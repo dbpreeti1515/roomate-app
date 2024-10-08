@@ -1,0 +1,163 @@
+
+
+import 'package:go_router/go_router.dart';
+import 'package:roomate/core/routes/route_constant.dart';
+
+import '../../features/onboarding_screen/view/onboarding_screen.dart';
+
+class AppRouter {
+  static GoRouter router = GoRouter(routes: [
+    GoRoute(
+      name: RouteConstants.onboarding,
+      path: AppRoutes.initialRoute,
+      builder: (context, state) => const OnboardingScreen(),
+    ),
+//     GoRoute(
+//       name: RouteConstants.login,
+//       path: AppRoutes.login,
+//       builder: (context, state) => LoginScreen(),
+//     ),
+//     // A
+//     GoRoute(
+//       name: RouteConstants.forgetPassword,
+//       path: AppRoutes.forgetPassword,
+//       builder: (context, state) => ForgetPasswordScreen(),
+//     ),
+//     GoRoute(
+//       name: RouteConstants.resetPassword,
+//       path: AppRoutes.resetPassword,
+//       builder: (context, state) => ResetPasswordScreen(),
+//     ),
+//     GoRoute(
+//       path: '/',
+//       redirect: (context, state) => '/home',
+//     ),
+//     GoRoute(
+//       path: '/home',
+//       name: RouteConstants.bottomNavigation,
+//       pageBuilder: (context, state) {
+//         // Extract the tab index from query parameters (default to 0 if not present)
+//         final tabIndex = int.parse(state.queryParameters['index'] ?? '0') ;
+//         return MaterialPage(child: NavigationMenuScreen(initialTabIndex: tabIndex));
+//       },
+//     ),
+//
+//
+//     GoRoute(
+//       name: RouteConstants.serviceScreen,
+//       path: AppRoutes.serviceScreen,
+//       builder: (context, state) => ServicesScreen(),
+//     ),
+//     GoRoute(
+//       name: RouteConstants.serviceScreenList,
+//       path: AppRoutes.serviceScreenList,
+//       builder: (context, state) {
+//         final services = state.extra as ServiceModal;
+//         return ServiceListScreen( services:services,);
+//       },
+//     ),
+//     GoRoute(
+//       name: RouteConstants.profileDetailsScreen,
+//       path: AppRoutes.profileDetailsScreen,
+//       builder: (context, state) => ProfileDetailsScreen(),
+//     ),
+//     GoRoute(
+//       name: RouteConstants.personalInformationScreen,
+//       path: AppRoutes.personalInformationScreen,
+//       builder: (context, state) => PersonalInformationScreen(),
+//     ),
+//     GoRoute(
+//       name: RouteConstants.postJobScreen,
+//       path: AppRoutes.postJobScreen,
+//       builder: (context, state) => PostJobScreen(),
+//     ),
+//
+//     GoRoute(
+//       name: RouteConstants.upcomingJobsScreen,
+//       path: AppRoutes.upcomingJobsScreen,
+//       builder: (context, state) => UpcomingJobsScreen(),
+//     ),
+//     GoRoute(
+//       name: RouteConstants.jobRequestScreen,
+//       path: AppRoutes.jobRequestScreen,
+//       builder: (context, state) => JobsRequestScreen(),
+//     ),
+//     GoRoute(
+//       name: RouteConstants.jobDetailsScreen,
+//       path: AppRoutes.jobDetailsScreen,
+//       builder: (context, state) => JobDetailsScreen(),
+//     ),
+//     GoRoute(
+//       name: RouteConstants.notificationSettingScreen,
+//       path: AppRoutes.notificationSettingScreen,
+//       builder: (context, state) => NotificationSettingScreen(),
+//     ),
+//     GoRoute(
+//       name: RouteConstants.ratingScreen,
+//       path: AppRoutes.ratingScreen,
+//       builder: (context, state) => RatingScreen(),
+//     ),
+//     GoRoute(
+//       name: RouteConstants.servicePartnerScreen,
+//       path: AppRoutes.servicePartnerScreen,
+//       builder: (context, state) => ServicePartnerScreen(),
+//     ),
+//     GoRoute(
+//       name: RouteConstants.listingScreen,
+//       path: AppRoutes.listingScreen,
+//       builder: (context, state) => ListingScreen(),
+//     ),
+//     GoRoute(
+//       name: RouteConstants.helpCenterScreen,
+//       path: AppRoutes.helpCenterScreen,
+//       builder: (context, state) => HelpCenterScreen(),
+//     ),
+//     GoRoute(
+//       name: RouteConstants.contactUsScreen,
+//       path: AppRoutes.contactUsScreen,
+//       builder: (context, state) => ContactUsScreen(),
+//     ),
+//     GoRoute(
+//       name: RouteConstants.howGastaWorksScreen,
+//       path: AppRoutes.howGastaWorksScreen,
+//       builder: (context, state) => HowGastaWorksScreen(),
+//     ),
+//     GoRoute(
+//       name: RouteConstants.privacyPolicyScreen,
+//       path: AppRoutes.privacyPolicyScreen,
+//       builder: (context, state) => PrivacyPolicyScreen(),
+//     ),
+//
+//     GoRoute(
+//       name: RouteConstants.termsOfServiceScreen,
+//       path: AppRoutes.termsOfServiceScreen,
+//       builder: (context, state) => TermsOfServiceScreen(),
+//     ),
+// GoRoute(
+//       name: RouteConstants.giveUsFeedbackScreen,
+//       path: AppRoutes.giveUsFeedbackScreen,
+//       builder: (context, state) => GiveUsFeedbackScreen(),
+//     ),
+//     GoRoute(
+//       name: RouteConstants.registrationScreen,
+//       path: AppRoutes.registrationScreen,
+//       builder: (context, state) =>  RegistrationScreen(),
+//     ),
+//     GoRoute(
+//       name: RouteConstants.subscriptionScreen,
+//       path: AppRoutes.subscriptionScreen,
+//       builder: (context, state) =>  SubscriptionScreen(),
+//     ),
+//     GoRoute(
+//       name: RouteConstants.subscriptionPlanScreen,
+//       path: AppRoutes.subscriptionPlanScreen,
+//       builder: (context, state) =>  SubscriptionPlanScreen(),
+//     ),
+//     GoRoute(
+//       name: RouteConstants.requestQuoteScreen,
+//       path: AppRoutes.requestQuoteScreen,
+//       builder: (context, state) =>  RequestQuoteScreen(),
+//     ),
+
+  ]);
+}
