@@ -115,7 +115,7 @@ class CW {
         contentPadding:
             contentPadding ?? const EdgeInsets.symmetric(horizontal: 20),
         hintStyle: hintStyle ??
-            Theme.of( context! )
+            theme
                 .textTheme
                 .bodyMedium
                 ?.copyWith(color: Colors.black),
@@ -216,7 +216,7 @@ class CW {
         contentPadding:
             contentPadding ?? const EdgeInsets.symmetric(horizontal: 20),
         hintStyle: hintStyle ??
-            Theme.of(Get.context!)
+            theme
                 .textTheme
                 .bodyMedium
                 ?.copyWith(color: Colors.black),

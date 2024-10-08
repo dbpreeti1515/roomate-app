@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:uuid/uuid.dart';
 import 'core/routes/app_routes.dart';
+import 'core/routes/route_constant.dart';
 import 'theme/theme_helper.dart';
 
 var uuid = Uuid();
@@ -75,11 +76,11 @@ class MyApp extends StatelessWidget {
       routeInformationParser: AppRouter.router.routeInformationParser,
       routerDelegate: AppRouter.router.routerDelegate,
       routeInformationProvider: AppRouter.router.routeInformationProvider,
-      title: 'Multi Service App',
+      title: 'RoomMate App',
     ///  initialBinding: InitialBindings(),
       theme: theme,
-      // getPages: AppRoutes.pages,
-      // initialRoute: AppRoutes.onBoarding,
+     //  getPages: AppRoutes.pages,
+     //  initialRoute: AppRoutes.onBoarding,
      // home: SplashScreen(),
     );
   }

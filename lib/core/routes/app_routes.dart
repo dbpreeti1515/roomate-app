@@ -2,16 +2,30 @@
 
 import 'package:go_router/go_router.dart';
 import 'package:roomate/core/routes/route_constant.dart';
+import 'package:roomate/features/sign_up/controller/signup_controller.dart';
+import 'package:roomate/features/signup_contact/view/screen/signup_contact_screen.dart';
 
 import '../../features/onboarding_screen/view/onboarding_screen.dart';
+import '../../features/sign_up/view/screen/signup_screen.dart';
 
 class AppRouter {
   static GoRouter router = GoRouter(routes: [
     GoRoute(
       name: RouteConstants.onboarding,
       path: AppRoutes.initialRoute,
-      builder: (context, state) => const OnboardingScreen(),
+      builder: (context, state) =>  const OnboardingScreen(),
     ),
+    GoRoute(
+      name: RouteConstants.signup,
+      path: AppRoutes.signup,
+      builder: (context, state) =>  SignupScreen(),
+    ),
+    GoRoute(
+      name: RouteConstants.signup_contact,
+      path: AppRoutes.signup_contact,
+      builder: (context, state) =>  SignupContactScreen(),
+    ),
+
 //     GoRoute(
 //       name: RouteConstants.login,
 //       path: AppRoutes.login,

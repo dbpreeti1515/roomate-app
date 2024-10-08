@@ -13,14 +13,13 @@ class SideOutlineButton extends StatelessWidget {
      this.buttonTextStyle, this.onPressed,this.alignment
 
   });
+
   final String title;
    String? iconpath ;
    final VoidCallback? onPressed;
    double? buttonWidth,buttonHeight,iconWidth,iconHeight;
    TextStyle? buttonTextStyle;
    Alignment? alignment;
-
-
 
   @override
   Widget build(BuildContext context) {
@@ -35,7 +34,7 @@ class SideOutlineButton extends StatelessWidget {
               vertical: buttonHeight??height * 0.025), // Adjust padding as needed
           minimumSize: Size(0, 0), // Ensure there's no fixed minimum size
           tapTargetSize: MaterialTapTargetSize.shrinkWrap, // Removes extra padding around the button
-          side: BorderSide(color: theme.primaryColor,width: 1.3), // Optional: border color
+          side:  BorderSide(color: Colors.grey.withOpacity(0.4),width: 1.3), // Optional: border color
         ),
         onPressed: onPressed,
         child: Row(
@@ -53,7 +52,7 @@ class SideOutlineButton extends StatelessWidget {
             Text(
               title,
               style:buttonTextStyle?? theme.textTheme.bodyMedium?.copyWith(
-                color: theme.primaryColor,
+                color: Colors.black,
                 fontWeight: FontWeight.w600,
               ),
             ),

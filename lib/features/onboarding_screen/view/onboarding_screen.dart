@@ -2,9 +2,10 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
+import 'package:roomate/core/components/appbar/inner_app_bar.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
-import '../../../core/constant/app_sizer.dart';
-import '../../../core/constant/app_text.dart';
+import '../../../core/routes/app_routes.dart';
 import '../../../core/routes/route_constant.dart';
 import '../../../core/utils/size_utils.dart';
 import '../../../theme/theme_helper.dart';
@@ -43,12 +44,12 @@ class OnboardingScreen extends GetView {
                     itemBuilder: (_, index) {
                       return Column(
                         children: [
-                          SizedBox(height: height * 0.02),
+                          SizedBox(height: height * 0.01),
                           SvgPicture.asset(
                             controller.imageInfoList[index].imageText,
                             alignment: Alignment.topCenter,
-                            height: height * 0.28,
-                            width: width * 0.4,
+                            height: height * 0.38,
+                            width: width * 0.45,
                           ),
                           Align(
                             alignment: Alignment.bottomCenter,
@@ -60,46 +61,27 @@ class OnboardingScreen extends GetView {
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   SizedBox(height: height * 0.07),
-                                  if (index == 0) ...{
-
-                                    Column(
-                                      mainAxisAlignment: MainAxisAlignment.start,
-                                      crossAxisAlignment: CrossAxisAlignment.start,
-                                      children: [
-                                        Text(
-                                          AppText.welcomeTo,
-                                          style: theme.textTheme.headlineLarge,
-                                          textAlign: TextAlign.left,
-                                        ),
-                                      ],
-                                    ),
-                                  } else ...{
-                                    Text(
-                                      controller
-                                          .imageInfoList[index].HeadingText,
-                                      style: theme.textTheme.headlineMedium,
-                                      textAlign: TextAlign.left,
-                                    ),
-                                  },
-                                  SizedBox(height: 10),
                                   Text(
                                     controller
-                                        .imageInfoList[index].HeadingText,
-                                    style: theme.textTheme.titleLarge!.copyWith(
+                                        .imageInfoList[index].headingText,
+                                    style: theme.textTheme.headlineLarge!.copyWith(
                                       fontWeight: FontWeight.w600,
                                       color: const Color(0xFF1C2541),
                                       height: 1.5,
                                     ),
                                     textAlign: TextAlign.left,
                                   ),
-                                  const SizedBox(
-                                    height: 10,
+                                  SizedBox(height: height * 0.02),
+                                  Text(
+                                    controller
+                                        .imageInfoList[index].subHeadingText,
+                                    style: theme.textTheme.titleSmall!.copyWith(
+                                      fontWeight: FontWeight.w500,
+                                      color: Colors.black.withOpacity(0.4),
+                                      height: 1.5,
+                                    ),
+                                    textAlign: TextAlign.left,
                                   ),
-                                  if (index == 1)
-                                    Text(
-                                      AppText.onboardingExtra.capitalize!,
-                                      style: theme.textTheme.titleSmall,
-                                    )
                                 ],
                               ),
                             ),
@@ -114,9 +96,8 @@ class OnboardingScreen extends GetView {
       ),
       bottomNavigationBar: Obx(
         () => Padding(
-          padding: EdgeInsets.only(
-            bottom: 15,
-            right: 23,
+          padding:  EdgeInsets.only(
+            bottom: height * 0.1,
             left: 23,
           ),
           child: Row(
@@ -144,28 +125,49 @@ class OnboardingScreen extends GetView {
                     duration: const Duration(milliseconds: 300),
                     curve: Curves.linearToEaseOut,
                   );
+
                   if (controller.currentPage.value == 2) {
                     // Get.offNamed(AppRoutes.signup);
+                    context.pushNamed(RouteConstants.signup);
                   }
+
                 },
                 child: Padding(
-                  padding: EdgeInsets.only(right: 17),
+                  padding: EdgeInsets.only(right: width * 0.09),
                   child: Stack(
                     alignment: Alignment.center,
                     children: [
                       Container(
                         height: height * 0.043,
-                        width: height * 0.11,
+                        width : controller.currentPage.value != 2 ?  height * 0.08 : height * 0.18,
+
                         decoration: BoxDecoration(
                           shape: BoxShape.rectangle,
                           color: theme.colorScheme.primary,
-                          borderRadius: BorderRadius.all(Radius.circular(10)),
+                          borderRadius: const BorderRadius.all(Radius.circular(10)),
                         ),
-                        child: const Icon(
-                          Icons.arrow_forward,
+                        child:controller.currentPage.value != 2 ? Icon(
+                          Icons.arrow_right_alt,
                           color: Colors.white,
+                          size: height * 0.03,
+                        ) : Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Text(
+                              " Get Started",
+                              style: theme.textTheme.titleSmall!.copyWith(
+                                color: Colors.white,
+                              ),
+                            ),
+
+                            Icon(
+                              Icons.arrow_right_alt,
+                              color: Colors.white,
+                              size: height * 0.03,
+                            ),
+                          ],
                         ),
-                      )
+                        )
                     ],
                   ),
                 ),

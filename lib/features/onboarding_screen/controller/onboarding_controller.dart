@@ -19,17 +19,17 @@ class OnboardingController extends GetxController {
   List<ImageInfoModel> imageInfoList = [
     ImageInfoModel(
       AppSvg.imgOnboardng1,
-      // AppText.onboarding1HeadingText,
+      AppText.onboarding1HeadingText,
       AppText.onboarding1Content,
     ),
     ImageInfoModel(
       AppSvg.imgOnboardng2,
-      // AppText.onboarding2HeadingText,
-      AppText.onboarding2Content,
+       "Personalize your profile",
+        "Tell others about your routine, hobbies, and lifestyle to find roommates who vibe with your way of living."
     ),
     ImageInfoModel(
       AppSvg.imgOnboardng3,
-      // AppText.onboarding3HeadingText,
+      AppText.onboarding3HeadingText,
       AppText.onboarding3Content,
     ),
   ];
@@ -57,6 +57,7 @@ class OnboardingController extends GetxController {
     }
 
     currentPage.value = pageIndex;
+
   }
 }
 

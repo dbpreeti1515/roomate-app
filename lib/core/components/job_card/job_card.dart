@@ -118,7 +118,7 @@ class ActiveJobCard extends StatelessWidget {
                 ),
                 CW.commonElevatedButton(
                     borderRadius: 6,
-                    width: width * 0.475,
+                    // width: width * 0.13,
                     height: height * 0.042,
                     onPressed: onCompletedPressed??(){
 

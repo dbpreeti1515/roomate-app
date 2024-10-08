@@ -2,18 +2,18 @@ class AppSvg {
   static String basePath = 'assets/svg';
   static String servicePath = 'assets/svg/service';
 
-
   // -- Svg Icons
   static String imgOnboardng1 = '$basePath/find_your_perfect_roommate.svg';
   static String imgOnboardng2 = '$basePath/personalize_your_profile.svg';
   static String imgOnboardng3 = '$basePath/know_before_meet.svg';
 
-// -- Login
+// -- signup
   static String apple = '$basePath/apple.svg';
   static String google = '$basePath/google.svg';
-  static String facebook = '$basePath/facebook.svg';
-  static String email = '$basePath/email.svg';
+  // static String facebook = '$basePath/facebook.svg';
+  static String email = '$basePath/gmail.svg';
   static String password = '$basePath/password.svg';
+  static String app_icon = '$basePath/app_icon.svg';
 
   // -- Bottom Bar Icons
   static String home = '$basePath/home.svg';
