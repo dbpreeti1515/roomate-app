@@ -15,6 +15,13 @@ class AppSvg {
   static String password = '$basePath/password.svg';
   static String app_icon = '$basePath/app_icon.svg';
 
+  //signup_contact
+  static String contact = '$basePath/contact.svg';
+
+  //signin
+  static String email_black = '$basePath/email_black.svg';
+
+
   // -- Bottom Bar Icons
   static String home = '$basePath/home.svg';
   static String home_active = '$basePath/home_active.svg';
@@ -104,7 +111,7 @@ class AppSvg {
   static String rating = '$basePath/rating.svg';
   static String term_of_service = '$basePath/term_of_service.svg';
   static String becomeServicePartner = '$basePath/become_service_partner.svg';
-  static String contact = '$basePath/contact.svg';
+  // static String contact = '$basePath/contact.svg';
 
 
   //Post Job

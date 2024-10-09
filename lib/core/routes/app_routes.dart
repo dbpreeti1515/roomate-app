@@ -4,8 +4,10 @@ import 'package:go_router/go_router.dart';
 import 'package:roomate/core/routes/route_constant.dart';
 import 'package:roomate/features/sign_up/controller/signup_controller.dart';
 import 'package:roomate/features/signup_contact/view/screen/signup_contact_screen.dart';
+import 'package:roomate/features/tell_us_about_yourself/view/screen/tell_us_about_ur_screen.dart';
 
 import '../../features/onboarding_screen/view/onboarding_screen.dart';
+import '../../features/sign_in/view/screen/signin_screen.dart';
 import '../../features/sign_up/view/screen/signup_screen.dart';
 
 class AppRouter {
@@ -24,6 +26,18 @@ class AppRouter {
       name: RouteConstants.signup_contact,
       path: AppRoutes.signup_contact,
       builder: (context, state) =>  SignupContactScreen(),
+    ),
+
+    GoRoute(
+      name: RouteConstants.signin_screen,
+      path: AppRoutes.signin_screen,
+      builder: (context, state) =>  SigninScreen(),
+    ),
+
+    GoRoute(
+      name: RouteConstants.tell_us_about_ur_screen,
+      path: AppRoutes.tell_us_about_ur_screen,
+      builder: (context, state) =>  TellMeAboutUrScreen(),
     ),
 
 //     GoRoute(

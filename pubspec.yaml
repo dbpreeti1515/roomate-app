@@ -41,6 +41,9 @@ dependencies:
 
   flutter_rating_bar: ^4.0.1
 
+  # textfont
+  google_fonts: 6.0.0
+
 dev_dependencies:
   flutter_test:
     sdk: flutter

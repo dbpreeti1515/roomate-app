@@ -111,7 +111,7 @@ class CW {
         labelText: lableText,
 
         labelStyle: lableStyle ??
-            theme.textTheme.bodyMedium!.copyWith(color: theme.primaryColor),
+            theme.textTheme.bodyMedium!.copyWith(color: Colors.black),
         contentPadding:
             contentPadding ?? const EdgeInsets.symmetric(horizontal: 20),
         hintStyle: hintStyle ??
@@ -121,9 +121,9 @@ class CW {
                 ?.copyWith(color: Colors.black),
         focusedBorder: OutlineInputBorder(
             borderSide: wantBorder
-                ? BorderSide(color: borderColor??theme.primaryColor, width: 2)
+                ? BorderSide(color: borderColor??Colors.black26, width: 2)
                 : BorderSide.none,
-            borderRadius: BorderRadius.circular(borderRadius ?? 5)),
+            borderRadius: BorderRadius.circular(borderRadius ?? 12)),
         disabledBorder: OutlineInputBorder(
             borderSide: wantBorder
                 ? BorderSide(color: borderColor??theme.primaryColor, width: 2)
