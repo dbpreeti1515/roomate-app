@@ -27,4 +27,12 @@ class AppColor {
   static const Color warningColor = Color(0xFFFFD700); // Yellow
   static const Color errorColor = Color(0xFFB00020); // Red
   static const Color successColor = Color(0xFF008000); // Green
+
+  // Selecting textbox color
+  static const Color select_text_box_color = Color(0xFF188CA3); // Yellow
+
+
+
+
+
 }

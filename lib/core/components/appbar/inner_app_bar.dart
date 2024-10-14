@@ -12,11 +12,14 @@ class InnerAppBar extends StatelessWidget {
       required this.title,
       this.onTap,
       this.arrowColor,
-      this.isBack});
+      this.isBack,
+      this.centerTitle
+      });
   final String title;
   GestureTapCallback? onTap;
   Color? arrowColor;
   bool? isBack;
+  bool? centerTitle;
   @override
   Widget build(BuildContext context) {
     final height = MediaQuery.sizeOf(context).height;
@@ -51,7 +54,7 @@ class InnerAppBar extends StatelessWidget {
                     () {
                       GoRouter.of(context).pop();
                     }),
-        centerTitle: false,
+        centerTitle: centerTitle ?? false,
         title: Text(
           title,
           style: theme.textTheme.headlineMedium!

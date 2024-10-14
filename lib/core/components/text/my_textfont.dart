@@ -54,7 +54,9 @@ class MyHeadingTextRoboto extends StatelessWidget {
   final int? maxLines;
   final TextAlign? textAlign;
   final TextDecoration? textDecoration;
-  const MyHeadingTextRoboto({
+   TextStyle? headingStyle;
+
+   MyHeadingTextRoboto({
     super.key,
     required this.text,
     this.fontSize,
@@ -64,6 +66,8 @@ class MyHeadingTextRoboto extends StatelessWidget {
     this.maxLines,
     this.textAlign,
     this.textDecoration,
+     this.headingStyle,
+
   });
 
   @override
@@ -140,7 +144,9 @@ class MySubHeadingPoppinsText extends StatelessWidget {
   final TextAlign? textAlign;
   final TextDecoration? textDecoration;
   final Color? decorationColor;
-  const MySubHeadingPoppinsText({
+        TextStyle? headingStyle;
+
+   MySubHeadingPoppinsText({
     super.key,
     required this.text,
     this.fontSize,
@@ -150,7 +156,8 @@ class MySubHeadingPoppinsText extends StatelessWidget {
     this.maxLines,
     this.textAlign,
     this.textDecoration,
-    this.decorationColor
+    this.decorationColor,
+    this.headingStyle
   });
 
   @override
@@ -159,7 +166,7 @@ class MySubHeadingPoppinsText extends StatelessWidget {
     final width = MediaQuery.sizeOf(context).width;
     return Text(
       text,
-      style: GoogleFonts.poppins(
+      style:headingStyle ??  GoogleFonts.poppins(
           fontSize: fontSize ?? width*0.045,
           fontWeight: fontWeight ?? FontWeight.w500,
           fontStyle: FontStyle.normal,

@@ -1,4 +1,3 @@
-
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
@@ -29,7 +28,6 @@ class SigninScreen extends GetView {
             title: 'Sign In',
             arrowColor: AppColor.black,
             onTap: () => context.go('/home?index=4'),
-
           ),
         ),
         body: SingleChildScrollView(
@@ -39,9 +37,7 @@ class SigninScreen extends GetView {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
-
                   SizedBox(height: height * 0.042),
-
                   SvgPicture.asset(
                     AppSvg.app_icon,
                     height: height * 0.1,
@@ -50,23 +46,24 @@ class SigninScreen extends GetView {
                   SizedBox(height: height * 0.035),
                   RichText(
                       text: TextSpan(
-                        text: 'Welcome to ',
+                    text: 'Welcome to ',
+                    style: theme.textTheme.headlineMedium?.copyWith(
+                      color: Colors.black,
+                      fontWeight: FontWeight.w400,
+                    ),
+                    children: [
+                      TextSpan(
+                        text: 'RoomEase',
                         style: theme.textTheme.headlineMedium?.copyWith(
-                          color: Colors.black,
-                          fontWeight: FontWeight.w400,
+                          color: theme.primaryColor,
+                          fontWeight: FontWeight.w600,
                         ),
-                        children: [
-                          TextSpan(
-                            text: 'RoomEase',
-                            style: theme.textTheme.headlineMedium?.copyWith(
-                              color: theme.primaryColor,
-                              fontWeight: FontWeight.w600,
-                            ),
-                          ),
-                        ],
-                      )),
-                  SizedBox( height: height * 0.039,),
-
+                      ),
+                    ],
+                  )),
+                  SizedBox(
+                    height: height * 0.039,
+                  ),
                   CW.commonTextField(
                     lableText: 'Email Address / Contact Number',
                     prefixIcon: Padding(
@@ -92,48 +89,48 @@ class SigninScreen extends GetView {
                       ),
                     ),
                   ),
-
                   SizedBox(
                     height: height * 0.039,
                   ),
-
-                  AppButton(title : "Sign In", onTap : (){context.pushNamed(RouteConstants.tell_us_about_ur_screen);}),
+                  AppButton(
+                      title: "Sign In",
+                      onTap: () {
+                        // context
+                        //     .pushNamed(RouteConstants.tell_us_about_ur_screen);
+                        GoRouter.of(context).goNamed(RouteConstants.tell_us_about_ur_screen);
+                      }),
                   SizedBox(height: height * 0.015),
                   RichText(
                       text: TextSpan(
-                        text: 'New Member? ',
+                    text: 'New Member? ',
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                      color: Colors.black,
+                      fontWeight: FontWeight.w400,
+                    ),
+                    children: [
+                      TextSpan(
+                        text: 'Sign Up',
+                        recognizer: TapGestureRecognizer()..onTap = () {},
                         style: theme.textTheme.bodyMedium?.copyWith(
-                          color: Colors.black,
-                          fontWeight: FontWeight.w400,
+                          color: theme.primaryColor,
+                          fontWeight: FontWeight.w600,
                         ),
-                        children: [
-                          TextSpan(
-                            text: 'Sign Up',
-                            recognizer: TapGestureRecognizer()
-                              ..onTap = () {
-
-                              } ,
-                            style: theme.textTheme.bodyMedium?.copyWith(
-                              color: theme.primaryColor,
-                              fontWeight: FontWeight.w600,
-                            ),
-                          ),
-                        ],
-                      )),
+                      ),
+                    ],
+                  )),
                   SizedBox(height: height * 0.03),
                   Row(
                     children: [
                       Container(
-                        height: height*0.001,
-                        width: width*0.4,
+                        height: height * 0.001,
+                        width: width * 0.4,
                         color: Colors.black26,
                       ),
                       Text("  or  "),
                       Container(
-                        height: height*0.001,
-                        width: width*0.4,
+                        height: height * 0.001,
+                        width: width * 0.4,
                         color: Colors.grey,
-
                       ),
                     ],
                   ),

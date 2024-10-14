@@ -1,50 +1,49 @@
 import 'package:flutter/material.dart';
+import 'package:get/get_common/get_reset.dart';
+import 'package:roomate/theme/theme_helper.dart';
+
+import '../../constant/app_colors.dart';
 
 class TextFieldDecoration {
-  static InputDecoration textFieldWhiteFillWithBorder(
+
+
+  static InputDecoration textFieldWhiteFillWithoutBorder(
       String hintText, BuildContext context,
-      {bool isDense = false}) {
+      {Color? colorHint}) {
     final screenWidth = MediaQuery.of(context).size.width;
     return InputDecoration(
-//isDense: isDense,
       contentPadding: const EdgeInsets.symmetric(
-        vertical: 0,
+        vertical: 10,
         horizontal: 10,
       ),
       hintText: hintText,
-      fillColor: const Color(0xFFF8FAFC),
+      fillColor: Colors.white,
       filled: true,
-      //errorText: null,
-      errorStyle: const TextStyle(fontSize: 0),
-      hintStyle: TextStyle(
-        fontSize: screenWidth * 0.033,
-      ),
       border: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(screenWidth * 0.01),
-        borderSide: BorderSide(color: Color(0xff262262)),
+        borderRadius: BorderRadius.circular(10),
+        borderSide: BorderSide(color: AppColor.grey),
+      ),
+      disabledBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(10),
+        borderSide: BorderSide(color: AppColor.grey),
+      ),
+      focusedBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(10),
+        borderSide: BorderSide(color: AppColor.grey),
       ),
       enabledBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(screenWidth * 0.01),
-        borderSide: BorderSide(color: Color(0xff262262)),
+        borderRadius: BorderRadius.circular(10),
+        borderSide: BorderSide(color: AppColor.grey.withOpacity(0.5)),
       ),
-      errorBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(screenWidth * 0.01),
-        borderSide: BorderSide(color: Colors.red),
-      ),focusedErrorBorder: OutlineInputBorder(
-      borderRadius: BorderRadius.circular(screenWidth * 0.01),
-      borderSide: BorderSide(color: Colors.redAccent
-        ,),
-    ),
-
-
-      focusedBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(screenWidth * 0.01),
-        borderSide: BorderSide(color: Color(0xff2e22ff)),
+      hintStyle: TextStyle(
+          fontSize: screenWidth * 0.040,
+          color: colorHint ?? Colors.grey,
+          fontWeight: FontWeight.w400,
       ),
     );
   }
 
-  static InputDecoration textFieldWhiteFillWithoutBorder(
+  static InputDecoration textFieldDecorationSmall(
       String hintText, BuildContext context,
       {Color? colorHint}) {
     final screenWidth = MediaQuery.of(context).size.width;
@@ -57,10 +56,17 @@ class TextFieldDecoration {
       fillColor: Colors.white,
       filled: true,
       border: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(5)
+        borderRadius: BorderRadius.circular(5),
+        borderSide: BorderSide(color: Colors.grey),
+
       ),
       hintStyle: TextStyle(
-          fontSize: screenWidth * 0.035, color: colorHint ?? Colors.black54),
+        fontSize: screenWidth * 0.041,
+        color: colorHint ?? Colors.grey,
+        fontWeight: FontWeight.w500,
+
+      ),
     );
   }
+
 }
