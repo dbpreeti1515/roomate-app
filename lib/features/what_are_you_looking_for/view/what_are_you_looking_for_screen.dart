@@ -1,0 +1,167 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
+import 'package:roomate/core/constant/app_svg.dart';
+import '../../../core/components/appbar/inner_app_bar.dart';
+import '../../../core/routes/route_constant.dart';
+import '../../../theme/theme_helper.dart';
+import '../controller/what_are_you_looking_for_controller.dart';
+
+class WhatAreYouLookingForScreen extends StatelessWidget {
+  final WhatAreYouLookingForController controller = Get.put(WhatAreYouLookingForController());
+
+  @override
+  Widget build(BuildContext context) {
+    final width = MediaQuery.of(context).size.width;
+    final height = MediaQuery.of(context).size.height;
+
+    return Scaffold(
+   appBar: PreferredSize(
+    preferredSize: Size.fromHeight(height * 0.095),
+    child: Column(
+    children: [
+    InnerAppBar(
+    arrowColor: Colors.black,
+    title: 'What Are You Looking For?',
+    isBack: true,
+    centerTitle: true,
+    onTap: () => Navigator.pop(context),
+    ),
+    ],
+    ),
+    ),
+      body: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisAlignment: MainAxisAlignment.start,
+        children: [
+          SizedBox(height: height * 0.02),
+          Padding(
+            padding:  EdgeInsets.symmetric(horizontal : width*0.06),
+            child: Text(
+              'Choose whether you\'re looking for a flat / roommate / both',
+              style: theme.textTheme.bodyLarge,
+              textAlign: TextAlign.center,
+            ),
+          ),
+
+          // Flat, Roomie, Both Options
+          SizedBox(height: height * 0.12),
+
+          Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            // crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                // crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  buildOptionCard(
+                    icon: AppSvg.homie,
+                    label: 'Flat',
+                    context: context,
+                    color: Color(0xFFE5F6E7),
+                    isSelected: controller.selectedOption.value == 'Flat',
+                    onTap: () {
+                      controller.updateSelection('Flat');
+                    },
+                  ),
+                  // Roomie Option
+                  buildOptionCard(
+                    icon: AppSvg.roomie,
+                    label: 'Roomie',
+                    context: context,
+                    color:  Color(0xFFE9F2F9),
+                    isSelected: controller.selectedOption.value == 'Roomie',
+                    onTap: () {
+                      controller.updateSelection('Roomie');
+                    },
+                  ),
+                ],
+              ),
+
+              SizedBox(height: height * 0.04),
+
+              // Both Option
+              buildOptionCard(
+                icon: AppSvg.roomie_homie,
+                label: 'Both',
+                context: context,
+                color: Color(0xFFF6E0D5),
+                isSelected: controller.selectedOption.value == 'Both',
+                onTap: () {
+                  controller.updateSelection('Both');
+                },
+              ),
+            ],
+          ),
+        ],
+      ),
+      bottomNavigationBar: InkWell(
+        onTap: () {
+          context.pushNamed(RouteConstants.list_your_flat_screen);
+        },
+        child: Container(
+          color: Colors.white,
+          height: height * 0.1,
+          child: Container(
+            margin: EdgeInsets.only(right: width * 0.05, bottom: width * 0.06),
+            child: Align(
+              alignment: Alignment.bottomRight,
+              child: CircleAvatar(
+                backgroundColor: theme.primaryColor,
+                radius: width * 0.06,
+                child: Icon(
+                  Icons.arrow_forward_ios,
+                  color: Colors.white,
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  // Helper method to build the option cards
+  Widget buildOptionCard({
+    required String icon,
+    required String label,
+    required Color color,
+    required bool isSelected,
+    required BuildContext context,
+    required Function() onTap,
+  }) {
+    final width = MediaQuery.of(context).size.width;
+    final height = MediaQuery.of(context).size.height;
+    return GestureDetector(
+      onTap: onTap,
+      child: Obx(
+         () =>  Container(
+          width: width*0.4,
+          height: height*0.15,
+          padding: EdgeInsets.symmetric(vertical: 20, horizontal: 20),
+          margin: EdgeInsets.symmetric(horizontal: 10),
+          decoration: BoxDecoration(
+            color: color,
+            borderRadius: BorderRadius.circular(15),
+            border: controller.selectedOption == label ? Border.all(color: Colors.teal, width: 3) : null,
+          ),
+          child: Column(
+            children: [
+              SvgPicture.asset(icon,),
+              SizedBox(height: 10),
+              Text(
+                label,
+                style: theme.textTheme.bodyLarge?.copyWith(
+                  fontWeight: FontWeight.bold,
+                  color: Colors.black
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

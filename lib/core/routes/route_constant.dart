@@ -8,6 +8,10 @@ class RouteConstants{
   static const String signup_contact = 'signup_contact';
   static const String signin_screen = '/signin_screen';
   static const String tell_us_about_ur_screen = '/tell_us_about_ur_screen';
+  static const String upload_your_profile_picture_screen = '/upload_your_profile_picture_screen';
+  static const String lifestyle_fit_screen = '/lifestyle_fit_screen';
+  static const String what_are_you_looking_for_screen = '/what_are_you_looking_for_screen';
+  static const String list_your_flat_screen = '/list_your_flat_screen';
 }
 
 
@@ -18,4 +22,8 @@ class AppRoutes {
   static const String signup_contact = '/signup_contact.dart';
   static const String signin_screen = '/signin_screen.dart';
   static const String tell_us_about_ur_screen = '/tell_us_about_ur_screen.dart';
+  static const String upload_your_profile_picture_screen = '/upload_your_profile_picture_screen.dart';
+  static const String lifestyle_fit_screen = '/lifestyle_fit_screen.dart';
+  static const String what_are_you_looking_for_screen = '/what_are_you_looking_for_screen.dart';
+  static const String list_your_flat_screen = '/list_your_flat_screen.dart';
 }

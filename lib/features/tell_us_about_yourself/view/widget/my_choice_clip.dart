@@ -11,7 +11,6 @@ import '../../../../theme/theme_helper.dart';
 
 class MyChoiceClip {
 
-
   static List<Widget> buildServiceList(List<Map<String, dynamic>> serviceList, BuildContext context) {
     final controller = Get.find<TellMeAboutUrController>();
     final height = MediaQuery.of(context).size.height;

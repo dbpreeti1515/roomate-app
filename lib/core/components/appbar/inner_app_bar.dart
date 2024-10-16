@@ -25,6 +25,7 @@ class InnerAppBar extends StatelessWidget {
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
     return Container(
+
       padding: EdgeInsets.only(top: height * 0.02),
       decoration: BoxDecoration(
         color: AppColor.white,
@@ -58,7 +59,7 @@ class InnerAppBar extends StatelessWidget {
         title: Text(
           title,
           style: theme.textTheme.headlineMedium!
-              .copyWith(color: Colors.black, fontWeight: FontWeight.w600),
+              .copyWith(color: Colors.black, fontWeight: FontWeight.w500),
         ),
       ),
     );

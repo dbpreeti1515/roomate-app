@@ -28,7 +28,27 @@ class AppSvg {
   static String location_circle = '$basePath/location_circle.svg';
   static String upload_photos = '$basePath/upload_photos.svg';
 
+  //upload your profile screen
+  static String upload_icon = '$basePath/upload_icon.svg';
 
+  //what are you looking for screen
+  static String homie = '$basePath/homie.svg';
+  static String roomie = '$basePath/roomie.svg';
+  static String roomie_homie = '$basePath/roomie_homie.svg';
+
+  //list your flat
+  static String balcony = '$basePath/balcony.svg';
+  static String bathroom = '$basePath/bathroom.svg';
+  static String furniture = '$basePath/furniture.svg';
+  static String gym = '$basePath/gym.svg';
+  static String internet = '$basePath/internet.svg';
+  static String laundary = '$basePath/laundry.svg';
+  static String lift = '$basePath/lift.svg';
+  static String parking = '$basePath/parking.svg';
+  static String air_conditioner = '$basePath/air_conditioner.svg';
+  static String pet_friendly = '$basePath/pet_friendly.svg';
+  static String safety_and_security = '$basePath/safety_and_security.svg';
+  static String swimming_pool = '$basePath/swimming_pool.svg';
 
 //
 //   // -- Bottom Bar Icons

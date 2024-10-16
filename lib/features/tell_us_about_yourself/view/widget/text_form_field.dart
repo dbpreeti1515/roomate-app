@@ -20,6 +20,7 @@ class TextFormFieldWithContainer{
     Color? colorHint,
     String? warningText,
     bool? isKeyboardNum,
+    int? maxLine,
     TextEditingController? controller,
   }) {
     final screenWidth = MediaQuery.of(context).size.width;
@@ -128,7 +129,7 @@ class TextFormFieldWithContainer{
   static Widget buildTextFieldDescription({
     TextStyle? style,
     double? screenSize,
-
+    int? maxLine,
     required String hintText,
     required BuildContext context,
     Color? colorHeading,
@@ -144,7 +145,7 @@ class TextFormFieldWithContainer{
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
         TextFormField(
-          maxLines: 3,
+          maxLines: maxLine ?? 3,
           validator: (value) {
             if (value!.isEmpty) {
               return 'Please enter some text';
@@ -186,7 +187,7 @@ class TextFormFieldWithContainer{
     return TextField(
       readOnly:  false,
       autocorrect: true,
-      autofocus: true,
+      autofocus: false,
       onChanged: (value) {
 
       },

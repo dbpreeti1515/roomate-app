@@ -2,9 +2,13 @@
 
 import 'package:go_router/go_router.dart';
 import 'package:roomate/core/routes/route_constant.dart';
+import 'package:roomate/features/lifestyle_fit/view/lifestyle_fit_screen.dart';
+import 'package:roomate/features/list_your_flat_screen/view/screen/list_your_flat_screen.dart';
 import 'package:roomate/features/sign_up/controller/signup_controller.dart';
 import 'package:roomate/features/signup_contact/view/screen/signup_contact_screen.dart';
 import 'package:roomate/features/tell_us_about_yourself/view/screen/tell_us_about_ur_screen.dart';
+import 'package:roomate/features/upload_your_profile_pic/view/screen/upload_your_profile_picture_screen.dart';
+import 'package:roomate/features/what_are_you_looking_for/view/what_are_you_looking_for_screen.dart';
 
 import '../../features/onboarding_screen/view/onboarding_screen.dart';
 import '../../features/sign_in/view/screen/signin_screen.dart';
@@ -38,6 +42,30 @@ class AppRouter {
       name: RouteConstants.tell_us_about_ur_screen,
       path: AppRoutes.tell_us_about_ur_screen,
       builder: (context, state) =>  TellMeAboutUrScreen(),
+    ),
+
+ GoRoute(
+      name: RouteConstants.upload_your_profile_picture_screen,
+      path: AppRoutes.upload_your_profile_picture_screen,
+      builder: (context, state) =>  UploadYourProfilePictureScreen(),
+    ),
+
+ GoRoute(
+      name: RouteConstants.lifestyle_fit_screen,
+      path: AppRoutes.lifestyle_fit_screen,
+      builder: (context, state) =>  LifestyleFitScreen(),
+    ),
+
+ GoRoute(
+      name: RouteConstants.what_are_you_looking_for_screen,
+      path: AppRoutes.what_are_you_looking_for_screen,
+      builder: (context, state) =>  WhatAreYouLookingForScreen(),
+    ),
+
+ GoRoute(
+      name: RouteConstants.list_your_flat_screen,
+      path: AppRoutes.list_your_flat_screen,
+      builder: (context, state) =>  ListYourFlatScreen(),
     ),
 
 //     GoRoute(

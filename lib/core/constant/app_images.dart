@@ -35,8 +35,10 @@ class AppImage {
   static String long_drive = '$interestPath/long_drive.png';
   static String riding = '$interestPath/riding.png';
   static String fashion = '$interestPath/fashion.png';
-
   static String reading = '$interestPath/reading.png';
   static String writing = '$interestPath/writing.png';
+
+  //upload your profile picture
+  static String user = '$interestPath/user.png';
 
 }

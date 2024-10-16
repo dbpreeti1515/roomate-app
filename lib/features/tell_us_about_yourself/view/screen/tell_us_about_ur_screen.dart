@@ -3,7 +3,9 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:roomate/core/constant/app_svg.dart';
+import 'package:roomate/core/routes/route_constant.dart';
 import 'package:roomate/features/tell_us_about_yourself/view/widget/my_choice_clip.dart';
+import 'package:roomate/features/tell_us_about_yourself/view/widget/upload_2_photos.dart';
 import 'package:roomate/theme/theme_helper.dart';
 import '../../../../core/components/appbar/inner_app_bar.dart';
 import '../../controller/tell_us_about_ur_controller.dart';
@@ -32,7 +34,9 @@ class TellMeAboutUrScreen extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+
             SizedBox(height: height * 0.02),
+
             Padding(
               padding: EdgeInsets.symmetric(horizontal: 40),
               child: Text(
@@ -41,6 +45,7 @@ class TellMeAboutUrScreen extends StatelessWidget {
                   "Complete Your Profile to help others know you better"
               ),
             ),
+
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -133,43 +138,46 @@ class TellMeAboutUrScreen extends StatelessWidget {
                 Text('*Upload 2 Personal Photos',
                   style: theme.textTheme.bodySmall,),
                 SizedBox(height: height*0.01,),
-                Obx(() => Row(
-                  children: List.generate(
-                    2,
-                      (index) => GestureDetector(
-                        onTap: () {
-                          // Implement image picker functionality
-                        },
-                        child: Padding(
-                          padding: EdgeInsets.symmetric(horizontal: width*0.02),
-                          child: Card(
-                            elevation: 2,
-                            child: Container(
-                              height: height * 0.2,
-                              width: width * 0.37,
-                              child: Stack(
-                                children: [
-                                  Container(
-                                    height: height * 0.2,
-                                    width: width * 0.37,
-                                    decoration: BoxDecoration(
-                                      color: Colors.grey.withOpacity(0.1),
-                                      border: Border.all(color: Colors.white),
-                                      borderRadius: BorderRadius.circular(8),
-                                    ),
-                                    child: controller.personalImages.length > index
-                                        ? Image.network(controller.personalImages[index])
-                                        : Padding(padding: EdgeInsets.all(width*0.12),child: SvgPicture.asset(AppSvg.upload_photos),),
-                                  ),
-                                  Align(alignment: Alignment.topRight, child: Icon(Icons.more_vert, color: Colors.grey,))
-                                ],
-                              ),
-                            )
-                          ),
-                        ),
-                      ),
-                  ),
-                )),
+
+                // Obx(() => Row(
+                //   children: List.generate(
+                //     2,
+                //     (index) => GestureDetector(
+                //         onTap: () {
+                //           // Implement image picker functionality
+                //         },
+                //         child: Padding(
+                //           padding: EdgeInsets.symmetric(horizontal: width*0.02),
+                //           child: Card(
+                //             elevation: 2,
+                //             child: Container(
+                //               height: height * 0.2,
+                //               width: width * 0.37,
+                //               child: Stack(
+                //                 children: [
+                //                   Container(
+                //                     height: height * 0.2,
+                //                     width: width * 0.37,
+                //                     decoration: BoxDecoration(
+                //                       color: Colors.grey.withOpacity(0.1),
+                //                       border: Border.all(color: Colors.white),
+                //                       borderRadius: BorderRadius.circular(8),
+                //                     ),
+                //                     child: controller.personalImages.length > index
+                //                         ? Image.network(controller.personalImages[index])
+                //                         : Padding(padding: EdgeInsets.all(width*0.12),child: SvgPicture.asset(AppSvg.upload_photos),),
+                //                   ),
+                //                   Align(alignment: Alignment.topRight,  child: Icon(Icons.more_vert, color: Colors.grey,))
+                //                 ],
+                //               ),
+                //             )
+                //           ),
+                //         ),
+                //       ),
+                //   ),
+                // )),
+                Upload2PhotosTellMeScreenWidget(),
+
                 SizedBox(height: height * 0.02),
                 Text('Select Your Interests:', style:
                   theme.textTheme.bodyLarge?.copyWith(
@@ -201,7 +209,6 @@ class TellMeAboutUrScreen extends StatelessWidget {
                 //     )),
                 //   ),
                 // ),
-
                 Obx(() => Wrap(
                   spacing: 6, // Adjusted for more filters per row
                   runSpacing: 6, // Vertical space between rows
@@ -214,25 +221,30 @@ class TellMeAboutUrScreen extends StatelessWidget {
                 SizedBox(height: height * 0.05),
               ],
             ),
+
           ],
         ),
       ),
-      bottomNavigationBar: Container(
-        color: Colors.white,
-        height: height*0.1,
+      bottomNavigationBar: InkWell(
+        onTap: (){
+         context.pushNamed(RouteConstants.upload_your_profile_picture_screen);
+        },
         child: Container(
-          margin:  EdgeInsets.only(right: width*0.05, bottom: width*0.02),
-          child: Align(
-            alignment: Alignment.bottomRight,
-            child:  CircleAvatar(
-              backgroundColor: Colors.black87.withOpacity(0.6),
-              radius: width*0.06,
-              child: Icon(Icons.arrow_forward_ios, color: Colors.white,),
+          color: Colors.white,
+          height: height*0.1,
+          child: Container(
+            margin:  EdgeInsets.only(right: width*0.05, bottom: width*0.02),
+            child: Align(
+              alignment: Alignment.bottomRight,
+              child:  CircleAvatar(
+                backgroundColor: Colors.black87.withOpacity(0.6),
+                radius: width*0.06,
+                child: Icon(Icons.arrow_forward_ios, color: Colors.white,),
+              ),
             ),
           ),
         ),
       ),
     );
-
    }
 }
