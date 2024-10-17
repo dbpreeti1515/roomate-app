@@ -2,18 +2,19 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
+import '../constant/app_svg.dart';
+import '../../features/tell_us_about_yourself/controller/tell_us_about_ur_controller.dart';
 
-import '../../../../core/constant/app_svg.dart';
-import '../../../../theme/theme_helper.dart';
-import '../../controller/tell_us_about_ur_controller.dart';
 
-class Upload2PhotosTellMeScreenWidget extends StatelessWidget {
+
+class Upload2PhotosWidget extends StatelessWidget {
+  List<String> personalImages ;
+  Upload2PhotosWidget({required this.personalImages});
 
   @override
   Widget build(BuildContext context) {
-    final TellMeAboutUrController controller = Get.put(TellMeAboutUrController());
+    // final TellMeAboutUrController controller = Get.put(TellMeAboutUrController());
     final width = MediaQuery.of(context).size.width;
     final height = MediaQuery.of(context).size.height;
     return Column(
@@ -42,8 +43,8 @@ class Upload2PhotosTellMeScreenWidget extends StatelessWidget {
                               border: Border.all(color: Colors.white),
                               borderRadius: BorderRadius.circular(8),
                             ),
-                            child: controller.personalImages.length > index
-                                ? Image.network(controller.personalImages[index])
+                            child: personalImages.length > index
+                                ? Image.network(personalImages[index])
                                 : Padding(padding: EdgeInsets.all(width*0.12),child: SvgPicture.asset(AppSvg.upload_photos),),
                           ),
                           Align(alignment: Alignment.topRight,  child: Icon(Icons.more_vert, color: Colors.grey,))
@@ -54,7 +55,8 @@ class Upload2PhotosTellMeScreenWidget extends StatelessWidget {
               ),
             ),
           ),
-        )),]
+        )),
+      ]
     );
   }
 }

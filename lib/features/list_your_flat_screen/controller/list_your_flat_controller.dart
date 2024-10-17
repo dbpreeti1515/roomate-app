@@ -8,6 +8,9 @@ class ListYourFlatController extends GetxController {
   // Dummy list of amenities
   var selectedAmenities = <String>[].obs;
 
+  var personalImages = <String>[].obs;
+  var personalVideo = <String>[].obs;
+
   void updateFlatType(String type) {
     selectedFlatType.value = type;
   }

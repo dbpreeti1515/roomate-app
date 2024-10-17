@@ -2,8 +2,10 @@
 
 import 'package:go_router/go_router.dart';
 import 'package:roomate/core/routes/route_constant.dart';
+import 'package:roomate/features/explore/view/screen/explore_screen.dart';
 import 'package:roomate/features/lifestyle_fit/view/lifestyle_fit_screen.dart';
 import 'package:roomate/features/list_your_flat_screen/view/screen/list_your_flat_screen.dart';
+import 'package:roomate/features/roomie_preference/view/roomie_preference_screen.dart';
 import 'package:roomate/features/sign_up/controller/signup_controller.dart';
 import 'package:roomate/features/signup_contact/view/screen/signup_contact_screen.dart';
 import 'package:roomate/features/tell_us_about_yourself/view/screen/tell_us_about_ur_screen.dart';
@@ -66,6 +68,18 @@ class AppRouter {
       name: RouteConstants.list_your_flat_screen,
       path: AppRoutes.list_your_flat_screen,
       builder: (context, state) =>  ListYourFlatScreen(),
+    ),
+
+ GoRoute(
+      name: RouteConstants.room_preference_screen,
+      path: AppRoutes.room_preference_screen,
+      builder: (context, state) =>  RoomiePreferenceScreen(),
+    ),
+
+ GoRoute(
+      name: RouteConstants.explore_screen,
+      path: AppRoutes.explore_screen,
+      builder: (context, state) =>  ExploreScreen(),
     ),
 
 //     GoRoute(

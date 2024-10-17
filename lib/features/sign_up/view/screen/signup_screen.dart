@@ -1,4 +1,5 @@
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
@@ -8,6 +9,7 @@ import 'package:roomate/core/components/appbar/inner_app_bar.dart';
 import 'package:roomate/core/components/buttons/sideOutlineButton.dart';
 import 'package:roomate/core/routes/app_routes.dart';
 import 'package:roomate/core/routes/route_constant.dart';
+import 'package:roomate/features/sign_in/view/screen/signin_screen.dart';
 import '../../../../core/constant/app_svg.dart';
 import '../../../../theme/theme_helper.dart';
 
@@ -96,6 +98,11 @@ class SignupScreen extends GetView {
                     color: theme.primaryColor,
                     fontWeight: FontWeight.w600,
                   ),
+                  recognizer: TapGestureRecognizer()
+                    ..onTap = () {
+                      // Add your onTap action here
+                      context.pushNamed(RouteConstants.signin_screen);
+                    },
                 ),
               ],
             )),

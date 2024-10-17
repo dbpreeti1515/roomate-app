@@ -1,27 +1,5 @@
-import 'dart:math';
-
 import 'package:get/get.dart';
 import 'package:roomate/core/constant/app_images.dart';
-import 'package:roomate/core/constant/app_images.dart';
-import 'package:roomate/core/constant/app_images.dart';
-import 'package:roomate/core/constant/app_images.dart';
-import 'package:roomate/core/constant/app_images.dart';
-import 'package:roomate/core/constant/app_images.dart';
-import 'package:roomate/core/constant/app_images.dart';
-import 'package:roomate/core/constant/app_images.dart';
-import 'package:roomate/core/constant/app_images.dart';
-import 'package:roomate/core/constant/app_images.dart';
-import 'package:roomate/core/constant/app_images.dart';
-import 'package:roomate/core/constant/app_images.dart';
-import 'package:roomate/core/constant/app_images.dart';
-import 'package:roomate/core/constant/app_images.dart';
-import 'package:roomate/core/constant/app_images.dart';
-import 'package:roomate/core/constant/app_images.dart';
-import 'package:roomate/core/constant/app_images.dart';
-import 'package:roomate/core/constant/app_images.dart';
-import 'package:roomate/core/constant/app_images.dart';
-
-import '../../../core/constant/app_svg.dart';
 
 class TellMeAboutUrController extends GetxController {
   // Form fields

@@ -12,6 +12,8 @@ class RouteConstants{
   static const String lifestyle_fit_screen = '/lifestyle_fit_screen';
   static const String what_are_you_looking_for_screen = '/what_are_you_looking_for_screen';
   static const String list_your_flat_screen = '/list_your_flat_screen';
+  static const String room_preference_screen = '/room_preference_screen';
+  static const String explore_screen = '/explore_screen';
 }
 
 
@@ -26,4 +28,6 @@ class AppRoutes {
   static const String lifestyle_fit_screen = '/lifestyle_fit_screen.dart';
   static const String what_are_you_looking_for_screen = '/what_are_you_looking_for_screen.dart';
   static const String list_your_flat_screen = '/list_your_flat_screen.dart';
+  static const String room_preference_screen = '/room_preference_screen.dart';
+  static const String explore_screen = '/explore_screen.dart';
 }

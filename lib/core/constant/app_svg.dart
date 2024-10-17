@@ -50,6 +50,20 @@ class AppSvg {
   static String safety_and_security = '$basePath/safety_and_security.svg';
   static String swimming_pool = '$basePath/swimming_pool.svg';
 
+  static String upload_videos = '$basePath/video.svg';
+
+
+  //explore screen
+  static String filter = '$basePath/filter.svg';
+  static String wrong = '$basePath/wrong.svg';
+  static String explore = '$basePath/explore.svg';
+  static String liked_users = '$basePath/liked_users.svg';
+  static String profile = '$basePath/profile.svg';
+  static String messages = '$basePath/messages.svg';
+  static String wrong_red = '$basePath/wrong_red.svg';
+
+
+
 //
 //   // -- Bottom Bar Icons
 //   static String home = '$basePath/home.svg';

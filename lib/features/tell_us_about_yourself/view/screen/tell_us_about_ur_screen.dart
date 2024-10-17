@@ -5,7 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:roomate/core/constant/app_svg.dart';
 import 'package:roomate/core/routes/route_constant.dart';
 import 'package:roomate/features/tell_us_about_yourself/view/widget/my_choice_clip.dart';
-import 'package:roomate/features/tell_us_about_yourself/view/widget/upload_2_photos.dart';
+import 'package:roomate/core/common/upload_2_photos.dart';
 import 'package:roomate/theme/theme_helper.dart';
 import '../../../../core/components/appbar/inner_app_bar.dart';
 import '../../controller/tell_us_about_ur_controller.dart';
@@ -176,7 +176,7 @@ class TellMeAboutUrScreen extends StatelessWidget {
                 //       ),
                 //   ),
                 // )),
-                Upload2PhotosTellMeScreenWidget(),
+                Upload2PhotosWidget(personalImages: controller.personalImages,),
 
                 SizedBox(height: height * 0.02),
                 Text('Select Your Interests:', style:

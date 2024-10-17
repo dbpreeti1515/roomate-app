@@ -1,9 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart' hide SearchController;
 import 'package:flutter_svg/flutter_svg.dart';
-
-import '../../constant/app_sizer.dart';
-import '../../constant/app_svg.dart';
 import '../text/my_text.dart';
 
 class FilterSortButton extends StatelessWidget {

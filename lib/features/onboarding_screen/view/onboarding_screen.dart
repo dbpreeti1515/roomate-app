@@ -127,8 +127,11 @@ class OnboardingScreen extends GetView {
                   );
 
                   if (controller.currentPage.value == 2) {
+
                     // Get.offNamed(AppRoutes.signup);
                     context.pushNamed(RouteConstants.signup);
+                    context.pushNamed(RouteConstants.explore_screen);
+
                   }
 
                 },

@@ -1,9 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
+import 'package:roomate/core/common/upload_2_photos.dart';
 import 'package:roomate/features/tell_us_about_yourself/view/widget/text_form_field.dart';
+import '../../../../core/common/upload_1_video.dart';
 import '../../../../core/components/appbar/inner_app_bar.dart';
 import '../../../../core/constant/app_svg.dart';
+import '../../../../core/routes/route_constant.dart';
 import '../../../../theme/theme_helper.dart';
 import '../../controller/list_your_flat_controller.dart';
 import '../widget/rent_per_person.dart';
@@ -117,6 +121,104 @@ class ListYourFlatScreen extends StatelessWidget {
                       ],
                     ),
 
+                    SizedBox(height: height * 0.02),
+                    Text('Upload Personal Images : ',
+                      style: theme.textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.w400),),
+                    SizedBox(height: height * 0.005),
+                    Text('*Upload 2 Personal Photos',
+                      style: theme.textTheme.bodySmall,),
+                    SizedBox(height: height*0.01,),
+
+                    // Obx(() => Row(
+                    //   children: List.generate(
+                    //     2,
+                    //     (index) => GestureDetector(
+                    //         onTap: () {
+                    //           // Implement image picker functionality
+                    //         },
+                    //         child: Padding(
+                    //           padding: EdgeInsets.symmetric(horizontal: width*0.02),
+                    //           child: Card(
+                    //             elevation: 2,
+                    //             child: Container(
+                    //               height: height * 0.2,
+                    //               width: width * 0.37,
+                    //               child: Stack(
+                    //                 children: [
+                    //                   Container(
+                    //                     height: height * 0.2,
+                    //                     width: width * 0.37,
+                    //                     decoration: BoxDecoration(
+                    //                       color: Colors.grey.withOpacity(0.1),
+                    //                       border: Border.all(color: Colors.white),
+                    //                       borderRadius: BorderRadius.circular(8),
+                    //                     ),
+                    //                     child: controller.personalImages.length > index
+                    //                         ? Image.network(controller.personalImages[index])
+                    //                         : Padding(padding: EdgeInsets.all(width*0.12),child: SvgPicture.asset(AppSvg.upload_photos),),
+                    //                   ),
+                    //                   Align(alignment: Alignment.topRight,  child: Icon(Icons.more_vert, color: Colors.grey,))
+                    //                 ],
+                    //               ),
+                    //             )
+                    //           ),
+                    //         ),
+                    //       ),
+                    //   ),
+                    // )),
+                    Upload2PhotosWidget(personalImages: controller.personalImages,),
+
+                    SizedBox(height: height * 0.02),
+
+                    Text('Upload Flat Images : ',
+                      style: theme.textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.w400),),
+                    SizedBox(height: height * 0.005),
+                    Text('*Upload 1 Video',
+                      style: theme.textTheme.bodySmall,),
+                    SizedBox(height: height*0.01,),
+
+                    // Obx(() => Row(
+                    //   children: List.generate(
+                    //     2,
+                    //     (index) => GestureDetector(
+                    //         onTap: () {
+                    //           // Implement image picker functionality
+                    //         },
+                    //         child: Padding(
+                    //           padding: EdgeInsets.symmetric(horizontal: width*0.02),
+                    //           child: Card(
+                    //             elevation: 2,
+                    //             child: Container(
+                    //               height: height * 0.2,
+                    //               width: width * 0.37,
+                    //               child: Stack(
+                    //                 children: [
+                    //                   Container(
+                    //                     height: height * 0.2,
+                    //                     width: width * 0.37,
+                    //                     decoration: BoxDecoration(
+                    //                       color: Colors.grey.withOpacity(0.1),
+                    //                       border: Border.all(color: Colors.white),
+                    //                       borderRadius: BorderRadius.circular(8),
+                    //                     ),
+                    //                     child: controller.personalImages.length > index
+                    //                         ? Image.network(controller.personalImages[index])
+                    //                         : Padding(padding: EdgeInsets.all(width*0.12),child: SvgPicture.asset(AppSvg.upload_photos),),
+                    //                   ),
+                    //                   Align(alignment: Alignment.topRight,  child: Icon(Icons.more_vert, color: Colors.grey,))
+                    //                 ],
+                    //               ),
+                    //             )
+                    //           ),
+                    //         ),
+                    //       ),
+                    //   ),
+                    // )),
+                    Upload1VideoWidget(personalVideo : controller.personalVideo),
+
+                    SizedBox(height: height * 0.02),
+
+
                   ],
                 ),
               ],
@@ -124,17 +226,26 @@ class ListYourFlatScreen extends StatelessWidget {
 
         ),
       ),
-      bottomNavigationBar: Padding(
-        padding: EdgeInsets.all(16.0),
-        child: ElevatedButton(
-          onPressed: () {
-            // Handle form submission
-          },
-          child: Text('Submit'),
-          style: ElevatedButton.styleFrom(
-            backgroundColor: Colors.teal,
-            padding: EdgeInsets.symmetric(vertical: 16),
-            textStyle: TextStyle(fontSize: 18),
+      bottomNavigationBar: InkWell(
+        onTap: () {
+          context.pushNamed(RouteConstants.room_preference_screen);
+        },
+        child: Container(
+          color: Colors.white,
+          height: height * 0.1,
+          child: Container(
+            margin: EdgeInsets.only(right: width * 0.05, bottom: width * 0.06),
+            child: Align(
+              alignment: Alignment.bottomRight,
+              child: CircleAvatar(
+                backgroundColor: theme.primaryColor,
+                radius: width * 0.06,
+                child: const Icon(
+                  Icons.arrow_forward_ios,
+                  color: Colors.white,
+                ),
+              ),
+            ),
           ),
         ),
       ),
