@@ -3,7 +3,6 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:roomate/core/constant/app_images.dart';
 import 'package:roomate/core/constant/app_svg.dart';
-import 'package:roomate/main.dart';
 import '../../../../theme/theme_helper.dart';
 import '../../controller/explore_controller.dart';
 
@@ -20,7 +19,7 @@ class ExploreScreen extends StatelessWidget {
       appBar: AppBar(
         leadingWidth: double.infinity,
         leading: Padding(
-          padding: const EdgeInsets.only(left: 18.0, top: 30),
+          padding:  EdgeInsets.only(left: 18.0, top: 30),
           child: Text(
             "Hi, ${controller.firstName.value}",
             style: theme.textTheme.headlineMedium?.copyWith(
@@ -79,117 +78,119 @@ class ExploreScreen extends StatelessWidget {
             ),
           ),
           SizedBox(height: height * 0.02),
-          Expanded(
-            child: Stack(
-              children: [
-                Positioned(
-                  top: height * 0.02,
-                  left: width * 0.05,
-                  right: width * 0.05,
-                  child: Obx(
-                        () => Card(
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(20),
+
+
+          Obx(
+            () => Container(
+              width: width*0.88,
+              height: height*0.71,
+              padding: EdgeInsets.all(10),
+              child: Stack(
+                children: [
+                  Container(
+                    padding: EdgeInsets.all(1),
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(20),
+                      gradient: LinearGradient(
+                        begin: Alignment.topCenter,
+                        end: Alignment.bottomCenter,
+                        colors: [
+                          Colors.transparent,
+                          Colors.black.withOpacity(0.3),
+                        ],
                       ),
-                      elevation: 5,
-                      shadowColor: Colors.black26,
-                      child: Container(
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(20),
-                          boxShadow: [
-                            BoxShadow(
-                              color: Colors.black.withOpacity(0.15),
-                              offset: Offset(0, 4), // Horizontal and vertical offset
-                              blurRadius: 10, // Smoothness of shadow
-                              spreadRadius: 2, // Spread of shadow
-                            ),
-                          ],
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.black.withOpacity(0.15),
+                          offset: Offset(
+                              0, 0), // Horizontal and vertical offset
+                          blurRadius: 10, // Smoothness of shadow
+                          spreadRadius: 06, // Spread of shadow
                         ),
-                        child: Stack(
-                          alignment: Alignment.bottomCenter,
-                          children: [
-                            Container(
-                              padding: EdgeInsets.all(1),
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(20),
-                                gradient: LinearGradient(
-                                  begin: Alignment.topCenter,
-                                  end: Alignment.bottomCenter,
-                                  colors: [
-                                    Colors.transparent,
-                                    Colors.black.withOpacity(0.3),
-                                  ],
-                                ),
-                              ),
-                              child: ClipRRect(
-                                borderRadius: BorderRadius.circular(20),
-                                child: Image.asset(
-                                  AppImage.indian_girl, // Replace with the actual image
-                                  fit: BoxFit.cover,
-                                  height: height * 0.6,
-                                  width: double.infinity,
-                                ),
-                              ),
-                            ),
-                            Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                Text(
-                                  "${controller.profiles[0]['name']}, ${controller.profiles[0]['age']}",
-                                  style: TextStyle(
-                                    color: Colors.white,
-                                    fontSize: 24,
-                                    fontWeight: FontWeight.bold,
-                                  ),
-                                ),
-                                SizedBox(height: 4),
-                                Text(
-                                  controller.profiles[0]['location']?.toString() ?? '', // Null-safe way
-                                  style: TextStyle(
-                                    color: Colors.white70,
-                                    fontSize: 16,
-                                  ),
-                                ),
-                                SizedBox(height: 4),
-                                Text(
-                                  controller.profiles[0]['details']?.toString() ?? '', // Null-safe way
-                                  style: TextStyle(
-                                    color: Colors.white70,
-                                    fontSize: 14,
-                                  ),
-                                ),
-                              ],
-                            ),
-                            Positioned(
-                              bottom: height * 0.02,
-                              left: width * 0.1,
-                              right: width * 0.1,
-                              child: Row(
-                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                children: [
-                                  CircleAvatar(
-                                    radius: width * 0.08,
-                                    backgroundColor: Colors.white,
-                                    child: Icon(Icons.close, color: Colors.red, size: 32),
-                                  ),
-                                  CircleAvatar(
-                                    radius: width * 0.08,
-                                    backgroundColor: Colors.white,
-                                    child: Icon(Icons.favorite, color: Colors.pink, size: 32),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ],
-                        ),
+                      ],
+                    ),
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(20),
+                      child: Image.asset(
+                        AppImage
+                            .indian_girl, // Replace with the actual image
+                        fit: BoxFit.cover,
+                        height: height * 0.65,
+                        width: double.infinity,
                       ),
                     ),
                   ),
-                ),
-              ],
+                  Positioned(
+                    bottom:width*0.26,
+                    left: width*0.03,
+                    child: Column(
+                      mainAxisAlignment : MainAxisAlignment.start,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          "${controller.profiles[0]['name']}, ${controller.profiles[0]['age']}",
+                          style: theme.textTheme.headlineMedium?.copyWith(
+                            fontWeight: FontWeight.w500, color: Colors.white
+                          ),
+                        ),
+                        SizedBox(height: 4),
+                        Text(
+                          controller.profiles[0]['location']
+                                  ?.toString() ??
+                              '', // Null-safe way
+                          style: theme.textTheme.bodyMedium?.copyWith(
+                              fontWeight: FontWeight.w400, color: Colors.white
+                          ),
+                        ),
+                        SizedBox(height: 4),
+                        Text(
+                          controller.profiles[0]['details']
+                                  ?.toString() ??
+                              '', // Null-safe way
+                          style: theme.textTheme.bodyMedium?.copyWith(
+                              fontWeight: FontWeight.w500, color: Colors.white
+                          ),
+                        ),
+                        SizedBox(height: 4),
+                        Text(
+                          controller.profiles[0]['looking_for']
+                                  ?.toString() ??
+                              '', // Null-safe way
+                          style: theme.textTheme.bodyMedium?.copyWith(
+                              fontWeight: FontWeight.w400, color: Colors.white
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  Positioned(
+                    left: width * 0.2,
+                    right: width * 0.2,
+                    bottom: width*0.00,
+                    child: Row(
+                      mainAxisAlignment:MainAxisAlignment.spaceBetween,
+                      children: [
+                        CircleAvatar(
+                          radius: width * 0.08,
+                          backgroundColor: Colors.white,
+                          child:  Icon(Icons.close,
+                              color: Colors.red, size: 32),
+                        ),
+                        CircleAvatar(
+                          radius: width * 0.08,
+                          backgroundColor: Colors.white,
+                          child: Icon(Icons.favorite,
+                              color: Colors.pink, size: 32),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
+
         ],
       ),
       bottomNavigationBar: BottomNavigationBar(

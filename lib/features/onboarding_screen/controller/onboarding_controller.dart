@@ -19,16 +19,19 @@ class OnboardingController extends GetxController {
   List<ImageInfoModel> imageInfoList = [
     ImageInfoModel(
       AppSvg.imgOnboardng1,
+      // AppImage.indian_girl,
       AppText.onboarding1HeadingText,
       AppText.onboarding1Content,
     ),
     ImageInfoModel(
       AppSvg.imgOnboardng2,
+        // AppImage.indian_girl,
        "Personalize your profile",
         "Tell others about your routine, hobbies, and lifestyle to find roommates who vibe with your way of living."
     ),
     ImageInfoModel(
       AppSvg.imgOnboardng3,
+      // AppImage.indian_girl,
       AppText.onboarding3HeadingText,
       AppText.onboarding3Content,
     ),

@@ -9,7 +9,8 @@ class ExploreController extends GetxController {
       'name': 'Ananya Verma',
       'age': 23,
       'location': 'Lives in Andheri, Mumbai',
-      'details': '2 BHK, ₹5000 / month\nLooking for female roommate',
+      'details': '2 BHK, ₹5000 / month',
+      'looking_for': 'Looking for female roommate',
     },
     // Add more profiles here if needed
   ].obs;

@@ -34,15 +34,15 @@ class OnboardingScreen extends GetView {
               child: Obx(() => PageView.builder(
                     pageSnapping: true,
                     allowImplicitScrolling: true,
-                    scrollBehavior: const ScrollBehavior(),
+                    scrollBehavior:  ScrollBehavior(),
                     dragStartBehavior: DragStartBehavior.start,
                     controller: controller.pageController.value,
                     itemCount: controller.pages,
-                    physics: const BouncingScrollPhysics(),
+                    physics:  BouncingScrollPhysics(),
                     scrollDirection: Axis.horizontal,
                     padEnds: true,
                     itemBuilder: (_, index) {
-                      return Column(
+                    return Column(
                         children: [
                           SizedBox(height: height * 0.01),
                           SvgPicture.asset(
@@ -51,41 +51,42 @@ class OnboardingScreen extends GetView {
                             height: height * 0.38,
                             width: width * 0.45,
                           ),
-                          Align(
-                            alignment: Alignment.bottomCenter,
-                            child: Padding(
-                              padding:
-                                  const EdgeInsets.symmetric(horizontal: 5),
-                              child: Column(
-                                mainAxisAlignment: MainAxisAlignment.start,
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  SizedBox(height: height * 0.07),
-                                  Text(
-                                    controller
-                                        .imageInfoList[index].headingText,
-                                    style: theme.textTheme.headlineLarge!.copyWith(
-                                      fontWeight: FontWeight.w600,
-                                      color: const Color(0xFF1C2541),
-                                      height: 1.5,
-                                    ),
-                                    textAlign: TextAlign.left,
-                                  ),
-                                  SizedBox(height: height * 0.02),
-                                  Text(
-                                    controller
-                                        .imageInfoList[index].subHeadingText,
-                                    style: theme.textTheme.titleSmall!.copyWith(
-                                      fontWeight: FontWeight.w500,
-                                      color: Colors.black.withOpacity(0.4),
-                                      height: 1.5,
-                                    ),
-                                    textAlign: TextAlign.left,
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ),
+                          // Align(
+                          //   alignment: Alignment.bottomCenter,
+                          //   child: Padding(
+                          //     padding:
+                          //         const EdgeInsets.symmetric(horizontal: 5),
+                          //     child: Column(
+                          //       mainAxisAlignment: MainAxisAlignment.start,
+                          //       crossAxisAlignment: CrossAxisAlignment.start,
+                          //       children: [
+                          //         SizedBox(height: height * 0.07),
+                          //         Text(
+                          //           controller
+                          //               .imageInfoList[index].headingText,
+                          //           style: theme.textTheme.headlineLarge!.copyWith(
+                          //             fontWeight: FontWeight.w600,
+                          //             color:  Color(0xFF1C2541),
+                          //             fontSize: width*0.075,
+                          //             height: 1.5,
+                          //           ),
+                          //           textAlign: TextAlign.left,
+                          //         ),
+                          //         SizedBox(height: height * 0.02),
+                          //         Text(
+                          //           controller
+                          //               .imageInfoList[index].subHeadingText,
+                          //           style: theme.textTheme.titleSmall!.copyWith(
+                          //             fontWeight: FontWeight.w500,
+                          //             color: Colors.black.withOpacity(0.4),
+                          //             height: 1.5,
+                          //           ),
+                          //           textAlign: TextAlign.left,
+                          //         ),
+                          //       ],
+                          //     ),
+                          //   ),
+                          // ),
                         ],
                       );
                     },
@@ -130,8 +131,7 @@ class OnboardingScreen extends GetView {
 
                     // Get.offNamed(AppRoutes.signup);
                     context.pushNamed(RouteConstants.signup);
-                    context.pushNamed(RouteConstants.explore_screen);
-
+                    // context.pushNamed(RouteConstants.explore_screen);
                   }
 
                 },
@@ -162,7 +162,6 @@ class OnboardingScreen extends GetView {
                                 color: Colors.white,
                               ),
                             ),
-
                             Icon(
                               Icons.arrow_right_alt,
                               color: Colors.white,
@@ -179,6 +178,7 @@ class OnboardingScreen extends GetView {
           ),
         ),
       ),
+
     );
   }
 }
