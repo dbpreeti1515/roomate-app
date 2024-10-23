@@ -152,7 +152,7 @@ class LifestyleFitScreen extends StatelessWidget {
       ),
       bottomNavigationBar: InkWell(
         onTap: () {
-          context.pushNamed(RouteConstants.list_your_flat_screen);
+          context.pushNamed(RouteConstants.what_are_you_looking_for_screen);
         },
         child: Container(
           color: Colors.white,

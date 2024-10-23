@@ -11,6 +11,7 @@ ThemeData get theme => ThemeHelper().themeData();
 
 /// Helper class for managing themes and colors.
 class ThemeHelper {
+
   // The current app theme
   //final _appTheme = PrefUtils().getThemeData();
 
@@ -121,6 +122,8 @@ class ThemeHelper {
 
   /// Returns the current theme data.
   ThemeData themeData() => _getThemeData();
+
+
 }
 
 /// Class containing the supported text theme styles.
@@ -128,141 +131,143 @@ class TextThemes {
   static TextTheme textTheme(ColorScheme colorScheme) => TextTheme(
 
 
-        bodyLarge: TextStyle(
-          color: AppColor.black,
-          fontSize: 16,//16
-          fontFamily: 'Poppins',
-          fontWeight: FontWeight.w400,
-        ),
-        bodyMedium: TextStyle(
-          color: AppColor.black,
-          fontSize: 14,//14
-          fontFamily: 'Poppins',
-          fontWeight: FontWeight.w400,
-        ),
-        bodySmall: TextStyle(
-          color: AppColor.black,
-          fontSize: 12, //12
-          fontFamily: 'Poppins',
-          fontWeight: FontWeight.w400,
-        ),
-        headlineLarge: TextStyle(
-          color: AppColor.black,
-          fontSize: 30, //30
-          fontFamily: 'Poppins',
-          fontWeight: FontWeight.w700,
-        ),
-        headlineMedium: TextStyle(
-          color: AppColor.black,
-          fontSize: 24, //24
-          fontFamily: 'Poppins',
-          fontWeight: FontWeight.w700,
-        ),
-        headlineSmall: TextStyle(
-          color: AppColor.black,
-          fontSize: 20,//20
-          fontFamily: 'Poppins',
-          fontWeight: FontWeight.w700,
-        ),
-        labelLarge: TextStyle(
-          color: AppColor.black,
-          fontSize: 12, //12
-          fontFamily: 'Poppins',
-          fontWeight: FontWeight.w500,
-        ),
-        labelMedium: TextStyle(
-          color: AppColor.black,
-          fontSize: 12, //12
-          fontFamily: 'Poppins',
-          fontWeight: FontWeight.w400,
-        ),
-        titleLarge: TextStyle(
-          color: AppColor.black,
-          fontSize: 18,//18
-          fontFamily: 'Poppins',
-          fontWeight: FontWeight.w500,
-        ),
-        titleMedium: TextStyle(
-          color: AppColor.black,
-          fontSize: 16, //16
-          fontFamily: 'Poppins',
-          fontWeight: FontWeight.w500,
-        ),
-        titleSmall: TextStyle(
-          color: AppColor.black,
-          fontSize: mediaQueryData.size.width * 0.036, //14
-          fontFamily: 'Poppins',
-          fontWeight: FontWeight.w500,
-        ),
-        //
-        // bodyLarge: TextStyle(
-        //   color: AppColor.black,
-        //   fontSize: mediaQueryData.size.width * 0.041,//16
-        //   fontFamily: 'Poppins',
-        //   fontWeight: FontWeight.w400,
-        // ),
-        // bodyMedium: TextStyle(
-        //   color: AppColor.black,
-        //   fontSize: mediaQueryData.size.width * 0.036,//14
-        //   fontFamily: 'Poppins',
-        //   fontWeight: FontWeight.w400,
-        // ),
-        // bodySmall: TextStyle(
-        //   color: AppColor.black,
-        //   fontSize: mediaQueryData.size.width * 0.031, //12
-        //   fontFamily: 'Poppins',
-        //   fontWeight: FontWeight.w400,
-        // ),
-        // headlineLarge: TextStyle(
-        //   color: AppColor.black,
-        //   fontSize: mediaQueryData.size.width * 0.075, //30
-        //   fontFamily: 'Poppins',
-        //   fontWeight: FontWeight.w700,
-        // ),
-        // headlineMedium: TextStyle(
-        //   color: AppColor.black,
-        //   fontSize: mediaQueryData.size.width * 0.061, //24
-        //   fontFamily: 'Poppins',
-        //   fontWeight: FontWeight.w700,
-        // ),
-        // headlineSmall: TextStyle(
-        //   color: AppColor.black,
-        //   fontSize: mediaQueryData.size.width * 0.051,//20
-        //   fontFamily: 'Poppins',
-        //   fontWeight: FontWeight.w700,
-        // ),
-        // labelLarge: TextStyle(
-        //   color: AppColor.black,
-        //   fontSize: mediaQueryData.size.width * 0.031, //12
-        //   fontFamily: 'Poppins',
-        //   fontWeight: FontWeight.w500,
-        // ),
-        // labelMedium: TextStyle(
-        //   color: AppColor.black,
-        //   fontSize: mediaQueryData.size.width * 0.031, //12
-        //   fontFamily: 'Poppins',
-        //   fontWeight: FontWeight.w400,
-        // ),
-        // titleLarge: TextStyle(
-        //   color: AppColor.black,
-        //   fontSize: mediaQueryData.size.width * 0.046,//18
-        //   fontFamily: 'Poppins',
-        //   fontWeight: FontWeight.w500,
-        // ),
-        // titleMedium: TextStyle(
-        //   color: AppColor.black,
-        //   fontSize: mediaQueryData.size.width * 0.041, //16
-        //   fontFamily: 'Poppins',
-        //   fontWeight: FontWeight.w500,
-        // ),
-        // titleSmall: TextStyle(
-        //   color: AppColor.black,
-        //   fontSize: mediaQueryData.size.width * 0.036, //14
-        //   fontFamily: 'Poppins',
-        //   fontWeight: FontWeight.w500,
-        // ),
+    bodyLarge: TextStyle(
+      color: AppColor.black,
+      fontSize: 16,//16
+      fontFamily: 'Poppins',
+      fontWeight: FontWeight.w400,
+    ),
+    bodyMedium: TextStyle(
+      color: AppColor.black,
+      fontSize: 14,//14
+      fontFamily: 'Poppins',
+      fontWeight: FontWeight.w400,
+    ),
+    bodySmall: TextStyle(
+      color: AppColor.black,
+      fontSize: 12, //12
+      fontFamily: 'Poppins',
+      fontWeight: FontWeight.w400,
+    ),
+    headlineLarge: TextStyle(
+      color: AppColor.black,
+      fontSize: 30, //30
+      fontFamily: 'Poppins',
+      fontWeight: FontWeight.w700,
+    ),
+    headlineMedium: TextStyle(
+      color: AppColor.black,
+      fontSize: 24, //24
+      fontFamily: 'Poppins',
+      fontWeight: FontWeight.w700,
+    ),
+    headlineSmall: TextStyle(
+      color: AppColor.black,
+      fontSize: 20,//20
+      fontFamily: 'Poppins',
+      fontWeight: FontWeight.w700,
+    ),
+    labelLarge: TextStyle(
+      color: AppColor.black,
+      fontSize: 12, //12
+      fontFamily: 'Poppins',
+      fontWeight: FontWeight.w500,
+    ),
+    labelMedium: TextStyle(
+      color: AppColor.black,
+      fontSize: 12, //12
+      fontFamily: 'Poppins',
+      fontWeight: FontWeight.w400,
+    ),
+    titleLarge: TextStyle(
+      color: AppColor.black,
+      fontSize: 18,//18
+      fontFamily: 'Poppins',
+      fontWeight: FontWeight.w500,
+    ),
+    titleMedium: TextStyle(
+      color: AppColor.black,
+      fontSize: 16, //16
+      fontFamily: 'Poppins',
+      fontWeight: FontWeight.w500,
+    ),
+    titleSmall: TextStyle(
+      color: AppColor.black,
+      fontSize: mediaQueryData.size.width * 0.036, //14
+      fontFamily: 'Poppins',
+      fontWeight: FontWeight.w500,
+    ),
 
-      );
+
+
+    // bodyLarge: TextStyle(
+    //   color: AppColor.black,
+    //   fontSize: mediaQueryData.size.width * 0.041,//16
+    //   fontFamily: 'Poppins',
+    //   fontWeight: FontWeight.w400,
+    // ),
+    // bodyMedium: TextStyle(
+    //   color: AppColor.black,
+    //   fontSize: mediaQueryData.size.width * 0.036,//14
+    //   fontFamily: 'Poppins',
+    //   fontWeight: FontWeight.w400,
+    // ),
+    // bodySmall: TextStyle(
+    //   color: AppColor.black,
+    //   fontSize: mediaQueryData.size.width * 0.031, //12
+    //   fontFamily: 'Poppins',
+    //   fontWeight: FontWeight.w400,
+    // ),
+    // headlineLarge: TextStyle(
+    //   color: AppColor.black,
+    //   fontSize: mediaQueryData.size.width * 0.075, //30
+    //   fontFamily: 'Poppins',
+    //   fontWeight: FontWeight.w700,
+    // ),
+    // headlineMedium: TextStyle(
+    //   color: AppColor.black,
+    //   fontSize: mediaQueryData.size.width * 0.061, //24
+    //   fontFamily: 'Poppins',
+    //   fontWeight: FontWeight.w700,
+    // ),
+    // headlineSmall: TextStyle(
+    //   color: AppColor.black,
+    //   fontSize: mediaQueryData.size.width * 0.051,//20
+    //   fontFamily: 'Poppins',
+    //   fontWeight: FontWeight.w700,
+    // ),
+    // labelLarge: TextStyle(
+    //   color: AppColor.black,
+    //   fontSize: mediaQueryData.size.width * 0.031, //12
+    //   fontFamily: 'Poppins',
+    //   fontWeight: FontWeight.w500,
+    // ),
+    // labelMedium: TextStyle(
+    //   color: AppColor.black,
+    //   fontSize: mediaQueryData.size.width * 0.031, //12
+    //   fontFamily: 'Poppins',
+    //   fontWeight: FontWeight.w400,
+    // ),
+    // titleLarge: TextStyle(
+    //   color: AppColor.black,
+    //   fontSize: mediaQueryData.size.width * 0.046,//18
+    //   fontFamily: 'Poppins',
+    //   fontWeight: FontWeight.w500,
+    // ),
+    // titleMedium: TextStyle(
+    //   color: AppColor.black,
+    //   fontSize: mediaQueryData.size.width * 0.041, //16
+    //   fontFamily: 'Poppins',
+    //   fontWeight: FontWeight.w500,
+    // ),
+    // titleSmall: TextStyle(
+    //   color: AppColor.black,
+    //   fontSize: mediaQueryData.size.width * 0.036, //14
+    //   fontFamily: 'Poppins',
+    //   fontWeight: FontWeight.w500,
+    // ),
+
+  );
 }
 
 /// Class containing the supported color schemes.

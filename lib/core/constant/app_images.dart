@@ -40,6 +40,6 @@ class AppImage {
 
   //upload your profile picture
   static String user = '$interestPath/user.png';
-  static String indian_girl = '$interestPath/indian_girl.jpg';
+  static String indian_girl = '$interestPath/indian_girl.png';
 
 }

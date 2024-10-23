@@ -21,6 +21,7 @@ class SigninScreen extends GetView {
     final height = MediaQuery.of(context).size.height;
 
     return Scaffold(
+
         appBar: PreferredSize(
           preferredSize: Size.fromHeight(height * 0.08),
           child: InnerAppBar(
@@ -153,5 +154,6 @@ class SigninScreen extends GetView {
             ),
           ),
         ));
+
   }
 }

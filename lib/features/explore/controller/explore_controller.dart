@@ -6,7 +6,7 @@ class ExploreController extends GetxController {
   RxString firstName = 'Kiara'.obs;
   var profiles = [
     {
-      'name': 'Ananya Verma',
+      'name': 'Angel Priya',
       'age': 23,
       'location': 'Lives in Andheri, Mumbai',
       'details': '2 BHK, ₹5000 / month',

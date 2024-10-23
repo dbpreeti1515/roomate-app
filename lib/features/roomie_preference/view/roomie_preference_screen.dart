@@ -260,7 +260,6 @@ class RoomiePreferenceScreen extends StatelessWidget {
   }
 
   // Helper method to build checkbox sections
-  // Helper method to build checkbox sections
   Widget buildCheckboxSection({
     required BuildContext context,
     required String title,
@@ -378,5 +377,4 @@ class RoomiePreferenceScreen extends StatelessWidget {
       ],
     );
   }
-
 }

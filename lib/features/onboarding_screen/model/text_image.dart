@@ -5,4 +5,5 @@ class ImageInfoModel {
 
   ImageInfoModel(this.imageText, this.headingText, this.subHeadingText);
 
+
 }

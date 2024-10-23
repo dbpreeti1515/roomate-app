@@ -109,10 +109,15 @@ class SignupScreen extends GetView {
             SizedBox(height: height * 0.09),
             Padding(
               padding:  EdgeInsets.all(width*0.01),
-              child: Text(
-               "By signing up, you agree to our Terms & Conditions and Privacy Policy",
-                style: theme.textTheme.bodySmall,
-                textAlign: TextAlign.center,
+              child: InkWell(
+                onTap: (){
+                  context.pushNamed(RouteConstants.onboarding);
+                },
+                child: Text(
+                 "By signing up, you agree to our Terms & Conditions and Privacy Policy",
+                  style: theme.textTheme.bodySmall,
+                  textAlign: TextAlign.center,
+                ),
               )
             ),
           ],

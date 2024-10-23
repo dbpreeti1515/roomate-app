@@ -61,10 +61,8 @@ class AppSvg {
   static String profile = '$basePath/profile.svg';
   static String messages = '$basePath/messages.svg';
   static String wrong_red = '$basePath/wrong_red.svg';
+  static String heart_shine = '$basePath/heart_shine.svg';
 
-
-
-//
 //   // -- Bottom Bar Icons
 //   static String home = '$basePath/home.svg';
 //   static String home_active = '$basePath/home_active.svg';
