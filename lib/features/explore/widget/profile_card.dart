@@ -18,6 +18,7 @@ class ProfileCard extends StatelessWidget {
 
     final width = MediaQuery.of(context).size.width;
     final height = MediaQuery.of(context).size.height;
+
     return Container(
         width: width * 0.88,
         height: height * 0.71,

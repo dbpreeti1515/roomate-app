@@ -14,6 +14,7 @@ class RouteConstants{
   static const String list_your_flat_screen = '/list_your_flat_screen';
   static const String room_preference_screen = '/room_preference_screen';
   static const String explore_screen = '/explore_screen';
+  static const String custom_bottom_bar = '/custom_bottom_bar';
 }
 
 
@@ -30,4 +31,6 @@ class AppRoutes {
   static const String list_your_flat_screen = '/list_your_flat_screen.dart';
   static const String room_preference_screen = '/room_preference_screen.dart';
   static const String explore_screen = '/explore_screen.dart';
+  static const String custom_bottom_bar = '/custom_bottom_bar.dart';
+
 }

@@ -10,7 +10,9 @@ import '../../controller/explore_controller.dart';
 import '../../widget/custom_bottom_bar.dart';
 
 class ExploreScreen extends StatelessWidget {
+
   final ExploreController controller = Get.put(ExploreController());
+
 
   @override
   Widget build(BuildContext context) {
@@ -86,12 +88,10 @@ class ExploreScreen extends StatelessWidget {
             ),
           ),
           SizedBox(height: height * 0.02),
-
           ProfileCard(),
-
         ],
       ),
-      bottomNavigationBar : CustomBottomNavBar(),
+
     );
   }
 }

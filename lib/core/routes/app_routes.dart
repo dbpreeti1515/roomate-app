@@ -3,6 +3,7 @@
 import 'package:go_router/go_router.dart';
 import 'package:roomate/core/routes/route_constant.dart';
 import 'package:roomate/features/explore/view/screen/explore_screen.dart';
+import 'package:roomate/features/explore/widget/custom_bottom_bar.dart';
 import 'package:roomate/features/lifestyle_fit/view/lifestyle_fit_screen.dart';
 import 'package:roomate/features/list_your_flat_screen/view/screen/list_your_flat_screen.dart';
 import 'package:roomate/features/roomie_preference/view/roomie_preference_screen.dart';
@@ -80,6 +81,12 @@ class AppRouter {
       name: RouteConstants.explore_screen,
       path: AppRoutes.explore_screen,
       builder: (context, state) =>  ExploreScreen(),
+    ),
+
+ GoRoute(
+      name: RouteConstants.custom_bottom_bar,
+      path: AppRoutes.custom_bottom_bar,
+      builder: (context, state) =>  CustomBottomNavBar(),
     ),
 
 //     GoRoute(
