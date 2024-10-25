@@ -1,7 +1,7 @@
 import 'dart:core';
 
 class AppSvg {
-  static String basePath = 'assets/svg';
+  static const String  basePath = 'assets/svg';
   static String servicePath = 'assets/svg/service';
   static String interestPath = 'assets/svg/interests';
 
@@ -132,6 +132,10 @@ class AppSvg {
   // miscellenious
 
   static String phone = '$basePath/phone.svg';
+
+  static const  String male = '$basePath/phone.svg';
+  static const String female = '$basePath/phone.svg';
+  static const String nonBinary = '$basePath/nonBinary.svg';
 
 //   static String send = '$basePath/send.svg';
 //   static String timer = '$basePath/timer.svg';

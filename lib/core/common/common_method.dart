@@ -11,6 +11,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../theme/theme_helper.dart';
 import '../constant/app_colors.dart';
+import 'common_widget.dart';
 
 class CM {
   //? -- Usefull Do not Remove
@@ -19,7 +20,6 @@ class CM {
   //   bool result = await InternetConnectionChecker().hasConnection;
   //   return result;
   // }
-
   /// FOR UNFOCS KEYBOARD
   static void unFocsKeyBoard() {
     FocusManager.instance.primaryFocus?.unfocus();
@@ -51,6 +51,8 @@ class CM {
       duration: duration ?? const Duration(seconds: 2),
     );
     ScaffoldMessenger.of(Get.context!).showSnackBar(snackBar);
+
+    CW.commonElevatedButton(onPressed: onPressed, child: child)
   }
 
   ///flutter pub add shared_preferences --For Local DataBase

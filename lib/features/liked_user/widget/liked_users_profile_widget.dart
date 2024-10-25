@@ -1,9 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import '../../explore/controller/explore_controller.dart';
 import '../../../core/constant/app_images.dart';
-import '../../../core/constant/app_svg.dart';
 import '../../../theme/theme_helper.dart';
 
 class LikedUserProfileWidget extends StatelessWidget {
@@ -81,7 +79,7 @@ class LikedUserProfileWidget extends StatelessWidget {
                   // Name and Age
                   Text(
                     "${controller.profiles[0]['name']}, ${controller.profiles[0]['age']}",
-                    style: theme.textTheme.headlineMedium?.copyWith(
+                    style: theme.textTheme.headlineSmall?.copyWith(
                       fontWeight: FontWeight.bold,
                       color: Colors.white,
                       fontSize: nameFontSize, // Explicit font size
@@ -92,7 +90,7 @@ class LikedUserProfileWidget extends StatelessWidget {
                   // Location
                   Text(
                     controller.profiles[0]['location']?.toString() ?? '',
-                    style: theme.textTheme.bodyMedium?.copyWith(
+                    style: theme.textTheme.bodySmall?.copyWith(
                       color: Colors.white70,
                       fontSize: locationFontSize, // Explicit font size
                     ),
@@ -102,7 +100,7 @@ class LikedUserProfileWidget extends StatelessWidget {
                   // Details
                   Text(
                     controller.profiles[0]['details']?.toString() ?? '',
-                    style: theme.textTheme.bodyMedium?.copyWith(
+                    style: theme.textTheme.bodySmall?.copyWith(
                       color: Colors.white70,
                       fontSize: detailsFontSize, // Explicit font size
                     ),
@@ -112,7 +110,7 @@ class LikedUserProfileWidget extends StatelessWidget {
                   // Looking for
                   Text(
                     controller.profiles[0]['looking_for']?.toString() ?? '',
-                    style: theme.textTheme.bodyMedium?.copyWith(
+                    style: theme.textTheme.bodySmall?.copyWith(
                       color: Colors.white70,
                       fontSize: detailsFontSize, // Explicit font size
                     ),
