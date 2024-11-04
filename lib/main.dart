@@ -1,16 +1,39 @@
+import 'package:firebase_analytics/firebase_analytics.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:get/get.dart';
+import 'package:get/get_core/src/get_main.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:uuid/uuid.dart';
 import 'core/routes/app_routes.dart';
 import 'core/routes/route_constant.dart';
+import 'firebase_options.dart';
 import 'theme/theme_helper.dart';
 
 var uuid = Uuid();
 
+@pragma('vm:entry-point')
+Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
+  // Get.toNamed(RouteConstants.AUDIO_CALL_SCREEN);
+  // Get.to(
+  //     CallAcceptDeclinePage(
+  //       user: user.value!,
+  //       callType: callType == 'video' ? CallType.video : CallType.audio,
+  //       callStatus: DuringCallStatus.ringing,
+  //       roomId: roomId!,
+  //     ),
+  await Firebase.initializeApp();
+}
+
+FirebaseAnalytics analytics = FirebaseAnalytics.instance;
+
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  // FirebaseMessaging messaging = FirebaseMessaging.instance;
+  await Firebase.initializeApp();
+  // final NotificationServices notificationServices = NotificationServices();
+  FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
 
   await GetStorage.init();
 
@@ -19,9 +42,6 @@ void main() async {
     DeviceOrientation.portraitDown,
   ]);
 
-  /// -- Initialize Firebase & Autheantication Repository
-  // await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform)
-  //     .then((FirebaseApp value) => Get.put(AuthRepository()));
 
   // await FirebaseAppCheck.instance.activate(
   //   androidProvider: AndroidProvider.debug,
@@ -37,7 +57,7 @@ void main() async {
   //   provisional: false,
   //   sound: true,
   // );
-
+  //
   // if (settings.authorizationStatus == AuthorizationStatus.authorized) {
   //   print('User granted permission');
   //

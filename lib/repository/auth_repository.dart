@@ -9,6 +9,7 @@ import '../commonModals/user_model/matchPreferencesModel.dart';
 import '../commonModals/user_model/userModel.dart';
 import '../core/snackBar/mySncakBar.dart';
 import '../data/exceptions/app_exception.dart';
+import '../data/services/pushNotification.dart';
 
 class FirebaseAuthService {
   final FirebaseAuth _auth = FirebaseAuth.instance;
@@ -25,7 +26,7 @@ class FirebaseAuthService {
   }
 
   Future getDeviceToken() async {
-    // deviceToken = await NotificationServices().getDeviceToken();
+    deviceToken = await NotificationServices().getDeviceToken();
   }
 
   Future<bool> isUserLoggedIn() async {
@@ -63,7 +64,7 @@ class FirebaseAuthService {
       if (!user.emailVerified) {
         await user.sendEmailVerification();
         if (!resend) {
-          // Get.toNamed(RouteConstants.EAMIL_VERIFACTION_SCREEN, arguments: user.email);
+          Get.toNamed(RouteConstants.EAMIL_VERIFACTION_SCREEN, arguments: user.email);
         }
       } else {
         // MySnackBar.showError(message: 'Email is already verified');
@@ -95,11 +96,11 @@ class FirebaseAuthService {
           throw e;
         },
         codeSent: (String verificationId, int? resendToken) async {
-          // await Get.toNamed(RouteConstants.OTP_VERIFICATION_SCEEN, arguments: {
-          //   'verificationId': verificationId,
-          //   'phoneNumber': phoneNumber,
-          //   'resendToken': resendToken
-          // });
+          await Get.toNamed(RouteConstants.OTP_VERIFICATION_SCEEN, arguments: {
+            'verificationId': verificationId,
+            'phoneNumber': phoneNumber,
+            'resendToken': resendToken
+          });
         },
         codeAutoRetrievalTimeout: (String verificationId) {
           print('Auto-retrieval timeout: $verificationId');
@@ -192,13 +193,14 @@ class FirebaseAuthService {
             bool profileComplete = userDoc['profileComplete'] ??
                 false; // Check the 'profileComplete' field
             if (profileComplete) {
-              // Get.offAllNamed(RouteConstants.NAVIGATION_SCREEN);
+              Get.offAllNamed(RouteConstants.NAVIGATION_SCREEN);
             } else {
               // Get.to(() => RegistrationScreenView());
             }
           } else {
-           // await saveUserToFirestore(user);
-           // Get.to(() => RegistrationScreenView());
+            await saveUserToFirestore(user);
+            // Get.to(() =>
+            //     RegistrationScreenView());
           }
         });
 
@@ -317,13 +319,13 @@ class FirebaseAuthService {
         return null; // The user canceled the sign-in
       }
       final GoogleSignInAuthentication googleAuth =
-          await googleUser.authentication;
+      await googleUser.authentication;
       final AuthCredential credential = GoogleAuthProvider.credential(
         accessToken: googleAuth.accessToken,
         idToken: googleAuth.idToken,
       );
       UserCredential userCredential =
-          await _auth.signInWithCredential(credential);
+      await _auth.signInWithCredential(credential);
       User? user = userCredential.user;
       if (user != null) {
         DocumentSnapshot userDoc = await FirebaseFirestore.instance
@@ -335,7 +337,7 @@ class FirebaseAuthService {
           bool profileComplete = userDoc['profileComplete'] ??
               false; // Fetch the profileComplete field, default to false
           if (profileComplete) {
-            // Get.offAllNamed(Routes.NAVIGATION_SCREEN);
+            Get.offAllNamed(RouteConstants.NAVIGATION_SCREEN);
           } else {
 
             // Get.to(() => RegistrationScreenView());
@@ -361,16 +363,17 @@ class FirebaseAuthService {
     try {
       String email = user.email ?? '';
       MatchPreferenceModel matchPreference = MatchPreferenceModel(
-        minAgeRange: '',
-        maxAgeRange: '',
-        distanceRange: '',
-        gender: '',
-        searchingFor: '',
-        heightFormat: '',
-        smoking: '',
-        alcohol: '',
-        exercise: '',
-        disability: '',
+          minAgeRange: '',
+          maxAgeRange: '',
+          distanceRange: '',
+          gender: '',
+          searchingFor: '',
+          heightFormat: '',
+          smoking: '',
+          alcohol: '',
+          exercise: '',
+          disability: '',
+          // isGlobalSearch: true
       );
       UserModel userModel = UserModel(
         uid: user.uid,
@@ -395,6 +398,11 @@ class FirebaseAuthService {
         whatAreYouSearchingFor: '',
         fcmToken: deviceToken,
         isOnCall: false,
+        messageNotification: true,
+        newMatchNotification: true,
+        pushNotification: true,
+        profileVerification: false,
+        profileVisibility: true,
         likedUsers: [],
         likedBy: [],
         superLike: [],
@@ -402,6 +410,7 @@ class FirebaseAuthService {
         disLikedUsers: [],
         chatRoomsIdList: [],
         matchedUserList: [],
+        blockedUsers: [],
         profileComplete: false,
       );
       await FirebaseFirestore.instance

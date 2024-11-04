@@ -92,7 +92,6 @@ class ChatController extends GetxController {
           print('Current user is null');
           return;
         }
-
         // Process each chat room in the stream
         for (var chatRoom in fetchedChats) {
           // Find the opposite participant

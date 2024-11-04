@@ -9,9 +9,12 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
+import 'package:lottie/lottie.dart';
+import 'package:open_filex/open_filex.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:shimmer/shimmer.dart';
 import '../../../commonModals/chatRoomModel.dart';
+import '../../../core/common/common_widget.dart';
 import '../../../core/components/text/my_textfont.dart';
 import '../../../core/constant/app_colors.dart';
 import '../../../repository/chatRepo.dart';
@@ -27,6 +30,7 @@ class ChateDetailScreenView extends GetView<ChateDetailScreenController> {
 
   @override
   Widget build(BuildContext context) {
+    // final controller = Get.put(ChateDetailScreenController());
     var oppositeParticipant = controller.chatRoomData.value.participants!
         .firstWhere((participant) =>
             participant.userId != FirebaseAuth.instance.currentUser!.uid);
@@ -54,115 +58,115 @@ class ChateDetailScreenView extends GetView<ChateDetailScreenController> {
             ],
           ),
         ),
-        actions: [
-          // Video call button
-          IconButton(
-            icon: SvgPicture.asset('assets/svg/icons/Call_icon.svg'),
-            onPressed: () async {
-              // Fetch the opposite user
-              await controller.getOppUser();
-
-              // Check if oppositeUser is non-null before proceeding
-              if (controller.oppositeUser.value != null) {
-                Get.to(
-                  CallAcceptDeclinePage(
-                    user: controller.oppositeUser.value!,
-                    callType: CallType.audio,
-                  ),
-                  // arguments: {
-                  //   'user': controller.oppositeUser.value!,      // Pass the user model
-                  //   'callType': CallType.audio,     // or CallType.audio based on your requirement
-                  //   'callStatus': DuringCallStatus.calling, // Set call status
-                  //   'roomId': 'your-room-id-here',  // If joining an existing room
-                  // },
-                );
-                // Navigator.push(
-                //   context,
-                //   MaterialPageRoute(
-                //     builder: (context) => CallAcceptDeclinePage(
-                //       user: controller.oppositeUser.value!,
-                //       callType: CallType.audio,
-                //     ),
-                //   ),
-                // );
-              } else {
-                // Handle the case where the user could not be fetched
-                print('Opposite user is null. Cannot initiate video call.');
-              }
-            },
-          ),
-
-          IconButton(
-            icon: SvgPicture.asset('assets/svg/icons/Video_Icon.svg'),
-            onPressed: () async {
-              // Fetch the opposite user
-              await controller.getOppUser();
-
-              // Check if oppositeUser is non-null before proceeding
-              if (controller.oppositeUser.value != null) {
-                Get.to(
-                  CallAcceptDeclinePage(
-                    user: controller.oppositeUser.value!,
-                    callType: CallType.video,
-                  ),
-                  // arguments: {
-                  //   'user': controller.oppositeUser.value!,      // Pass the user model
-                  //   'callType': CallType.video,     // or CallType.audio based on your requirement
-                  //   'callStatus': DuringCallStatus.calling, // Set call status
-                  //   'roomId': 'your-room-id-here',  // If joining an existing room
-                  // },
-                );
-                // Navigator.push(
-                //   context,
-                //   MaterialPageRoute(
-                //     builder: (context) => CallAcceptDeclinePage(
-                //       user: controller.oppositeUser.value!,
-                //       callType: CallType.video,
-                //     ),
-                //   ),
-                // );
-              } else {
-                // Handle the case where the user could not be fetched
-                print('Opposite user is null. Cannot initiate video call.');
-              }
-            },
-          ),
-          SizedBox(
-            width: width * 0.03,
-          )
-
-          // IconButton(onPressed: (){}, icon: Icon)
-
-          // IconButton(
-          //   icon: Icon(Icons.video_call),
-          //   onPressed: () {
-          //     String currentUserId = FirebaseAuth.instance.currentUser!.uid;
-          //     //String chatRoomId = controller.chatRoomData.value.chatRoomId!;  // Replace with your logic to get chatRoomId
-          //    // String receiverUserId = oppositeParticipant.userId;  // Replace with the ID of the user you're chatting with
-          //     // Get.to(
-          //     //   VideoCallScreen(
-          //     //     currentUserId: currentUserId,  // Current user ID
-          //     //     chatId: chatRoomId,         // Chat or call session ID
-          //     //     receiverUserId: receiverUserId, // Receiver's user ID
-          //     //     isCaller: true,             // Whether this user is the caller
-          //     //   ),
-          //     // );
-          //     // Navigator.push(
-          //     //   context,
-          //     //   MaterialPageRoute(
-          //     //     builder: (context) => VideoCallScreen(
-          //     //       currentUserId: currentUserId,
-          //     //       chatId: chatRoomId,
-          //     //       receiverUserId: receiverUserId,
-          //     //       isCaller: true,
-          //     //
-          //     //       // Optional, if you want to handle it
-          //     //     ),
-          //     //   ),
-          //     // );
-          //   },
-          // ),
-        ],
+        // actions: [
+        //   // Video call button
+        //   IconButton(
+        //     icon: SvgPicture.asset('assets/svg/icons/Call_icon.svg'),
+        //     onPressed: () async {
+        //       // Fetch the opposite user
+        //       await controller.getOppUser();
+        //
+        //       // Check if oppositeUser is non-null before proceeding
+        //       if (controller.oppositeUser.value != null) {
+        //         Get.to(
+        //           CallAcceptDeclinePage(
+        //             user: controller.oppositeUser.value!,
+        //             callType: CallType.audio,
+        //           ),
+        //           // arguments: {
+        //           //   'user': controller.oppositeUser.value!,      // Pass the user model
+        //           //   'callType': CallType.audio,     // or CallType.audio based on your requirement
+        //           //   'callStatus': DuringCallStatus.calling, // Set call status
+        //           //   'roomId': 'your-room-id-here',  // If joining an existing room
+        //           // },
+        //         );
+        //         // Navigator.push(
+        //         //   context,
+        //         //   MaterialPageRoute(
+        //         //     builder: (context) => CallAcceptDeclinePage(
+        //         //       user: controller.oppositeUser.value!,
+        //         //       callType: CallType.audio,
+        //         //     ),
+        //         //   ),
+        //         // );
+        //       } else {
+        //         // Handle the case where the user could not be fetched
+        //         print('Opposite user is null. Cannot initiate video call.');
+        //       }
+        //     },
+        //   ),
+        //
+        //   IconButton(
+        //     icon: SvgPicture.asset('assets/svg/icons/Video_Icon.svg'),
+        //     onPressed: () async {
+        //       // Fetch the opposite user
+        //       await controller.getOppUser();
+        //
+        //       // Check if oppositeUser is non-null before proceeding
+        //       if (controller.oppositeUser.value != null) {
+        //         Get.to(
+        //           CallAcceptDeclinePage(
+        //             user: controller.oppositeUser.value!,
+        //             callType: CallType.video,
+        //           ),
+        //           // arguments: {
+        //           //   'user': controller.oppositeUser.value!,      // Pass the user model
+        //           //   'callType': CallType.video,     // or CallType.audio based on your requirement
+        //           //   'callStatus': DuringCallStatus.calling, // Set call status
+        //           //   'roomId': 'your-room-id-here',  // If joining an existing room
+        //           // },
+        //         );
+        //         // Navigator.push(
+        //         //   context,
+        //         //   MaterialPageRoute(
+        //         //     builder: (context) => CallAcceptDeclinePage(
+        //         //       user: controller.oppositeUser.value!,
+        //         //       callType: CallType.video,
+        //         //     ),
+        //         //   ),
+        //         // );
+        //       } else {
+        //         // Handle the case where the user could not be fetched
+        //         print('Opposite user is null. Cannot initiate video call.');
+        //       }
+        //     },
+        //   ),
+        //   SizedBox(
+        //     width: width * 0.03,
+        //   )
+        //
+        //   // IconButton(onPressed: (){}, icon: Icon)
+        //
+        //   // IconButton(
+        //   //   icon: Icon(Icons.video_call),
+        //   //   onPressed: () {
+        //   //     String currentUserId = FirebaseAuth.instance.currentUser!.uid;
+        //   //     //String chatRoomId = controller.chatRoomData.value.chatRoomId!;  // Replace with your logic to get chatRoomId
+        //   //    // String receiverUserId = oppositeParticipant.userId;  // Replace with the ID of the user you're chatting with
+        //   //     // Get.to(
+        //   //     //   VideoCallScreen(
+        //   //     //     currentUserId: currentUserId,  // Current user ID
+        //   //     //     chatId: chatRoomId,         // Chat or call session ID
+        //   //     //     receiverUserId: receiverUserId, // Receiver's user ID
+        //   //     //     isCaller: true,             // Whether this user is the caller
+        //   //     //   ),
+        //   //     // );
+        //   //     // Navigator.push(
+        //   //     //   context,
+        //   //     //   MaterialPageRoute(
+        //   //     //     builder: (context) => VideoCallScreen(
+        //   //     //       currentUserId: currentUserId,
+        //   //     //       chatId: chatRoomId,
+        //   //     //       receiverUserId: receiverUserId,
+        //   //     //       isCaller: true,
+        //   //     //
+        //   //     //       // Optional, if you want to handle it
+        //   //     //     ),
+        //   //     //   ),
+        //   //     // );
+        //   //   },
+        //   // ),
+        // ],
       ),
       body: Column(
         children: [
@@ -392,30 +396,30 @@ class ChateDetailScreenView extends GetView<ChateDetailScreenController> {
                                     ),
                                     Obx(() => Row(
                                           children: [
-                                            IconButton(
-                                                onPressed: () {
-                                                  controller.playAudioFromUrl(
-                                                      message.audioUrl!,
-                                                      message.audioDuration!);
-                                                },
-                                                icon: message.audioUrl ==
-                                                        controller
-                                                            .playingUrl.value
-                                                    ? Icon(
-                                                        Icons.pause,
-                                                        color: isSent
-                                                            ? Colors.white
-                                                            : Colors.black,
-                                                        size: width * 0.08,
-                                                      )
-                                                    : Icon(
-                                                        Icons
-                                                            .play_arrow_outlined,
-                                                        color: isSent
-                                                            ? Colors.white
-                                                            : Colors.black,
-                                                        size: width * 0.08,
-                                                      )),
+                                            // IconButton(
+                                            //     // onPressed: () {
+                                            //     //   controller.playAudioFromUrl(
+                                            //     //       message.audioUrl!,
+                                            //     //       message.audioDuration!);
+                                            //     // },
+                                            //     icon: message.audioUrl ==
+                                            //             controller
+                                            //                 .playingUrl.value
+                                            //         ? Icon(
+                                            //             Icons.pause,
+                                            //             color: isSent
+                                            //                 ? Colors.white
+                                            //                 : Colors.black,
+                                            //             size: width * 0.08,
+                                            //           )
+                                            //         : Icon(
+                                            //             Icons
+                                            //                 .play_arrow_outlined,
+                                            //             color: isSent
+                                            //                 ? Colors.white
+                                            //                 : Colors.black,
+                                            //             size: width * 0.08,
+                                            //           )),
                                             SizedBox(
                                               width: width * 0.02,
                                             ),
@@ -586,7 +590,7 @@ class ChateDetailScreenView extends GetView<ChateDetailScreenController> {
                               ),
                               child: IconButton(
                                   onPressed: () {
-                                    controller.cancelRecording();
+                                    // controller.cancelRecording();
                                   },
                                   icon: Icon(
                                     Icons.delete_outline,
@@ -740,7 +744,7 @@ class ChateDetailScreenView extends GetView<ChateDetailScreenController> {
                                       width: width * 0.13,
                                       height: height * 0.1,
                                       decoration: BoxDecoration(
-                                        color: AppColor.appColorPurple,
+                                        color: AppChatColor.appColorPurple,
                                         shape: BoxShape.circle,
                                       ),
                                       child: Padding(
@@ -761,7 +765,7 @@ class ChateDetailScreenView extends GetView<ChateDetailScreenController> {
                                   return GestureDetector(
                                     onTapDown: (_) async {
                                       // controller.isRecording.value = true;
-                                      await controller.startRecording();
+                                      // await controller.startRecording();
                                       print('tttttttt');
                                     },
                                     onTapUp: (_) async {
@@ -771,13 +775,13 @@ class ChateDetailScreenView extends GetView<ChateDetailScreenController> {
                                       print(controller.durationToSeconds(
                                           controller.audioDuration.value));
 
-                                      if (!controller.isCancelled.value) {
-                                        print(
-                                            '{{{{{{{{{{{{{{{{{{{{{{{{{{{{{object}}}}}}}}}}}}}}}}}}}}}}}}}}}}}');
-                                        await controller.stopAndSendAudio(
-                                            controller.chatRoomData.value
-                                                .chatRoomId!);
-                                      }
+                                      // if (!controller.isCancelled.value) {
+                                      //   print(
+                                      //       '{{{{{{{{{{{{{{{{{{{{{{{{{{{{{object}}}}}}}}}}}}}}}}}}}}}}}}}}}}}');
+                                      //   await controller.stopAndSendAudio(
+                                      //       controller.chatRoomData.value
+                                      //           .chatRoomId!);
+                                      // }
 
                                       // controller.isRecording.value = false;
                                     },
@@ -785,7 +789,7 @@ class ChateDetailScreenView extends GetView<ChateDetailScreenController> {
                                       // Detect swipe up gesture to cancel the recording
 
                                       if (details.delta.dy < -10) {
-                                        controller.cancelRecording();
+                                        // controller.cancelRecording();
                                         print(
                                             'Swipe up detected, cancelling recording');
                                         print(
@@ -812,7 +816,7 @@ class ChateDetailScreenView extends GetView<ChateDetailScreenController> {
                                           ? height * 0.1
                                           : height * 0.1,
                                       decoration: BoxDecoration(
-                                        color: AppColor.appColorPurple,
+                                        color: AppChatColor.appColorPurple,
                                         shape: BoxShape.circle,
                                         boxShadow: [
                                           BoxShadow(
@@ -916,7 +920,7 @@ class ChateDetailScreenView extends GetView<ChateDetailScreenController> {
             mainAxisAlignment: MainAxisAlignment.spaceAround,
             children: [
               _buildAttachmentOption(context, Icons.camera_alt, 'Camera',
-                  AppColor.chatScreenBlue, chatRoomId),
+                  AppChatColor.chatScreenBlue, chatRoomId),
               // _buildAttachmentOption(context, Icons.insert_drive_file, 'Document', Colors.red, chatRoomId),
               _buildAttachmentOption(
                   context, Icons.photo, 'Gallery', Colors.blue, chatRoomId),

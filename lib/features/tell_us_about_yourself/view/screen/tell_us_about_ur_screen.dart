@@ -247,7 +247,4 @@ class TellMeAboutUrScreen extends StatelessWidget {
       ),
     );
    }
-
-
-
 }

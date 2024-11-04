@@ -2,10 +2,12 @@
 
 import 'package:go_router/go_router.dart';
 import 'package:roomate/core/routes/route_constant.dart';
+import 'package:roomate/features/chat/views/screen/chat_screen.dart';
 import 'package:roomate/features/explore/view/screen/explore_screen.dart';
 import 'package:roomate/features/explore/widget/custom_bottom_bar.dart';
 import 'package:roomate/features/lifestyle_fit/view/lifestyle_fit_screen.dart';
 import 'package:roomate/features/list_your_flat_screen/view/screen/list_your_flat_screen.dart';
+import 'package:roomate/features/profile_multi_screen/profile_details/view/screen/profile_detail_screen.dart';
 import 'package:roomate/features/roomie_preference/view/roomie_preference_screen.dart';
 import 'package:roomate/features/sign_up/controller/signup_controller.dart';
 import 'package:roomate/features/signup_contact/view/screen/signup_contact_screen.dart';
@@ -87,6 +89,18 @@ class AppRouter {
       name: RouteConstants.custom_bottom_bar,
       path: AppRoutes.custom_bottom_bar,
       builder: (context, state) =>  CustomBottomNavBar(),
+    ),
+
+ GoRoute(
+      name: RouteConstants.chat_screen,
+      path: AppRoutes.chat_screen,
+      builder: (context, state) =>  ChatScreen(),
+    ),
+
+ GoRoute(
+      name: RouteConstants.profile_detail_screen,
+      path: AppRoutes.profile_detail_screen,
+      builder: (context, state) =>  ProfileDetailScreen(),
     ),
 
 //     GoRoute(

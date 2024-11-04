@@ -52,7 +52,7 @@ class CM {
     );
     ScaffoldMessenger.of(Get.context!).showSnackBar(snackBar);
 
-    CW.commonElevatedButton(onPressed: onPressed, child: child)
+    // CW.commonElevatedButton(onPressed: "onPressed", child: "child")
   }
 
   ///flutter pub add shared_preferences --For Local DataBase

@@ -1,12 +1,12 @@
-import 'package:ability_amore/app/modules/chat/controllers/chat_controller.dart';
-import 'package:ability_amore/app/widgets/customeImageView.dart';
-import 'package:ability_amore/app/modules/signUpScreen/model/userModel.dart';
-import 'package:ability_amore/app/routes/app_pages.dart';
-import 'package:ability_amore/app/utils/customeText/myText.dart';
-import 'package:ability_amore/theme/theme.dart';
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import '../../../../utils/constants/application_colors.dart';
+import 'package:roomate/core/constant/app_colors.dart';
+import '../../../../commonModals/user_model/userModel.dart';
+import '../../../../core/components/text/my_textfont.dart';
+import '../../../../theme/theme_helper.dart';
+import '../../controllers/chat_controller.dart';
+import 'customeImageView.dart';
 
 class NewConnectionsSection extends GetView<ChatController> {
   const NewConnectionsSection({super.key});
@@ -34,14 +34,14 @@ class NewConnectionsSection extends GetView<ChatController> {
               ),
               InkWell(
                 onTap: () {
-                  Get.toNamed(Routes.NEWCONNECTION_SCREEN,arguments: controller.newConnectionList);
+                  // Get.toNamed(Routes.NEWCONNECTION_SCREEN,arguments: controller.newConnectionList);
                 },
                 child: Padding(
                   padding: EdgeInsets.only(right: height * 0.011),
                   child: Text(
                     'See All',
                     style: theme.textTheme.titleMedium!.copyWith(
-                        color: AppColor.appColorDartPink,
+                        color: AppChatColor.appColorDartPink,
                         fontWeight: FontWeight.bold),
                   ),
                 ),
@@ -99,7 +99,7 @@ class NewConnectionsSection extends GetView<ChatController> {
                                   height: height * 0.015,
                                   width: width * 0.03,
                                   decoration: const BoxDecoration(
-                                    color: AppColor.appColorPink,
+                                    color: AppChatColor.appColorPink,
                                     shape: BoxShape.circle,
                                     boxShadow: [
                                       BoxShadow(

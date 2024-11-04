@@ -2,6 +2,7 @@ import 'dart:core';
 
 class AppSvg {
   static const String  basePath = 'assets/svg';
+  static const String  basePathProfile = 'assets/svg/profile_screen';
   static String servicePath = 'assets/svg/service';
   static String interestPath = 'assets/svg/interests';
 
@@ -137,6 +138,21 @@ class AppSvg {
   static const String female = '$basePath/phone.svg';
   static const String nonBinary = '$basePath/nonBinary.svg';
 
+  // Profile Screen Icons
+  static String profileDetails = '$basePathProfile/profile_details.svg';
+  static String gallery = '$basePathProfile/gallery.svg';
+  static String lifestyleFit = '$basePathProfile/lifestyle_fit.svg';
+  static String listYourFlat = '$basePathProfile/list_your_flat.svg';
+  static String roomiePreferences = '$basePathProfile/roomie_preferences.svg';
+  static String notifications = '$basePathProfile/notifications.svg';
+  static String accountSettings = '$basePathProfile/account_settings.svg';
+  static String instagramVerification = '$basePathProfile/instagram_verification.svg';
+  static String privacyPolicy = '$basePathProfile/privacy_policy.svg';
+  static String termsOfService = '$basePathProfile/terms_of_service.svg';
+
+
+  static String happy_emoji = '$basePath/happy_emoji.svg';
+
 //   static String send = '$basePath/send.svg';
 //   static String timer = '$basePath/timer.svg';
 //   static String web = '$basePath/web.svg';
@@ -204,4 +220,6 @@ class AppSvg {
 //
 //   //profile screen
 //   static String my_subscription = '$basePath/my_subscription.svg';
+
+
 }

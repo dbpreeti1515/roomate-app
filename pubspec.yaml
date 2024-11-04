@@ -6,7 +6,10 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 version: 1.0.0+1
 
 environment:
-  sdk: ^3.5.3
+  sdk: ">=3.4.0 <4.0.0"
+#  sdk: ^3.5.3
+#  sdk: '>=3.2.3 <3.5.3'
+
 
 dependencies:
   flutter:
@@ -39,24 +42,24 @@ dependencies:
   lottie: ^3.1.2
   image_picker: ^1.0.4
   swipe_cards: ^2.0.0+1
-  flutter_launcher_icons: ^0.14.1
+#  flutter_launcher_icons: ^0.13.1
   flutter_tts: ^4.0.2
   file_picker: ^8.0.6
   open_filex: ^4.1.0
   path_provider: ^2.1.4
-  flutter_sound:
+#  flutter_sound:
   pull_to_refresh:
   permission_handler: ^11.0.1
-  just_audio: ^0.9.40
+#  just_audio: ^0.9.40
   particles_flutter: ^1.0.1
-  flutter_webrtc: ^0.11.7
+#  flutter_webrtc: ^0.11.7
   firebase_messaging: ^15.1.2
   app_settings: ^5.1.1
   flutter_local_notifications: ^17.2.3
-  vibration: ^1.7.3
+#  vibration: ^1.7.3
   awesome_notifications: ^0.9.3+1
   firebase_analytics:  # Check for the latest version
-  sound_mode: ^3.0.0
+#  sound_mode: ^3.0.0
   fluttertoast:
   # url launcher
   url_launcher: ^6.3.0
@@ -84,6 +87,8 @@ flutter:
     - assets/svg/
     - assets/svg/interests/
     - assets/images/
+    - assets/svg/profile_screen/
+
 #    - assets/svg/service/
 #    - assets/gifs/
     - assets/fonts/

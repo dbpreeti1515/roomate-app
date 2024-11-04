@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:roomate/features/chat/views/screen/chat_screen.dart';
+import 'package:roomate/features/chateDetailScreen/views/chate_detail_screen_view.dart';
+import 'package:roomate/features/profile_screen/view/screen/profile_screen.dart';
 import '../../liked_user/view/liked_users_screen.dart';
 import '../view/screen/explore_screen.dart';
 
@@ -15,8 +18,8 @@ class _CustomBottomNavBarState extends State<CustomBottomNavBar> {
   final List<Widget> _screens = [
     ExploreScreen(),       // Explore Screen
     LikedUsersScreen(),
-    ExploreScreen(),       // Explore Screen
-    LikedUsersScreen(),    // Liked Users Screen
+    ChatScreen(),  // Explore Screen
+    ProfileScreen(),    // Liked Users Screen
     // MessagesScreen(),      // Messages Screen
     // ProfileScreen(),       // Profile Screen
   ];

@@ -1,10 +1,11 @@
-import 'package:ability_amore/app/widgets/customeImageView.dart';
-import 'package:ability_amore/app/repository/chatRepo.dart';
-import 'package:ability_amore/app/utils/customeText/myText.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import '../../../../routes/app_pages.dart';
-import 'package:ability_amore/app/modules/chat/controllers/chat_controller.dart';
+import 'package:roomate/core/routes/route_constant.dart';
+
+import '../../../../core/components/text/my_textfont.dart';
+import '../../../../repository/chatRepo.dart';
+import '../../controllers/chat_controller.dart';
+import 'customeImageView.dart';
 
 class ChatList extends GetView<ChatController> {
   ChatList({super.key});
@@ -24,7 +25,7 @@ class ChatList extends GetView<ChatController> {
             return InkWell(
               onTap: () {
                 Get.toNamed(
-                  Routes.CHATE_DETAIL_SCREEN,
+                  RouteConstants.CHATE_DETAIL_SCREEN,
                   arguments: {
                     'Value':
                         controller.chatRoomDisplayList.value[index].chatRoom,

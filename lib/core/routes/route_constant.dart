@@ -15,7 +15,15 @@ class RouteConstants{
   static const String room_preference_screen = '/room_preference_screen';
   static const String explore_screen = '/explore_screen';
   static const String custom_bottom_bar = '/custom_bottom_bar';
+
   static const String chate_detail_screen_view = '/chate_detail_screen_view';
+  static const String chat_screen = '/chat_screen';
+  static const String CHATE_DETAIL_SCREEN = '/chate_detail_screen';
+  static const String EAMIL_VERIFACTION_SCREEN = '/eamil_verifaction_screen';
+  static const String OTP_VERIFICATION_SCEEN = '/otp_verifcation_screen';
+  static const String NAVIGATION_SCREEN = '/route_constants';
+
+  static const String profile_detail_screen = '/profile_detail_screen';
 
 }
 
@@ -34,7 +42,9 @@ class AppRoutes {
   static const String explore_screen = '/explore_screen.dart';
   static const String custom_bottom_bar = '/custom_bottom_bar.dart';
   static const String chate_detail_screen_view = '/chate_detail_screen_view.dart';
+  static const String chat_screen = '/chat_screen.dart';
 
+  static const String profile_detail_screen = '/profile_detail_screen.dart';
 
 
 }

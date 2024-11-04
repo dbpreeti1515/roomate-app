@@ -1,0 +1,249 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:go_router/go_router.dart';
+import 'package:roomate/core/constant/app_images.dart';
+import 'package:roomate/core/constant/app_svg.dart';
+import 'package:roomate/core/snackBar/mySncakBar.dart';
+
+import '../../../../core/routes/route_constant.dart';
+import '../../../../theme/theme_helper.dart';
+
+class ProfileScreen extends StatelessWidget {
+  const ProfileScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final double screenHeight = MediaQuery.of(context).size.height;
+    final double screenWidth = MediaQuery.of(context).size.width;
+
+    return Scaffold(
+      appBar: AppBar(
+        elevation: 0,
+        backgroundColor: Colors.white,
+        automaticallyImplyLeading: false,
+      ),
+      backgroundColor: Colors.white,
+      body: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 16.0),
+        child: Column(
+          children: [
+            SizedBox(height: screenHeight * 0.02),
+            Stack(
+              alignment: Alignment.center,
+              children: [
+                Container(
+                  width: screenHeight * 0.15, // Outer circle size (adjust as needed)
+                  height: screenHeight * 0.15,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    gradient: LinearGradient(
+                      colors: [Colors.pink, Colors.purple, Colors.blue],
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
+                    ),
+                  ),
+                  child: Padding(
+                    padding: const EdgeInsets.all(2.0), // Thickness of the gradient ring
+                    child: CircleAvatar(
+                      radius: screenHeight * 0.07,
+                      backgroundImage: AssetImage(AppImage.indian_girl), // Replace with your image path
+                    ),
+                  ),
+                ),
+                Positioned(
+                  bottom: 0,
+                  right: 4,
+                  child: CircleAvatar(
+                    radius: 12,
+                    backgroundColor: Colors.white,
+                    child: Icon(
+                      Icons.edit,
+                      size: 16,
+                      color: Colors.black,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            SizedBox(height: screenHeight * 0.02),
+            Text(
+              'Kiara Shama',
+              style: theme.textTheme.bodyLarge?.copyWith(
+                fontSize: screenWidth * 0.045,
+                fontWeight: FontWeight.bold,
+                color: Colors.black,
+              ),
+            ),
+            SizedBox(height: 8),
+            Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    SvgPicture.asset(AppSvg.location_circle, color: Colors.grey , height: screenHeight*0.025,),
+                    SizedBox(height: 14),
+                    Text(
+                      'Mumbai, Maharashtra',
+                      style: theme.textTheme.bodyLarge?.copyWith(
+                        fontSize: screenWidth * 0.036,
+                        color: Colors.black,
+                      ),
+                    ),
+                  ],
+                ),
+                SizedBox(height: 4),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Icon(Icons.verified, size: 16, color: Colors.pink),
+                    Text(
+                      ' Instagram Verified',
+                      style: TextStyle(fontSize: screenWidth * 0.035, color: Colors.black),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+            SizedBox(height: screenHeight * 0.03),
+            Expanded(
+              child: ListView(
+                children: [
+                  _buildProfileOption(
+                    svgIcon: AppSvg.profileDetails,
+                    title: 'Profile Details',
+                    context: context,
+                    onTap: () {
+                      context.pushNamed(RouteConstants.profile_detail_screen);
+                    },
+                  ),
+                  SizedBox(height: screenHeight*0.0151,),
+                  _buildProfileOption(
+                    svgIcon: AppSvg.gallery,
+                    title: 'Gallery',
+                    context: context,
+                    onTap: () {},
+                  ),
+                  SizedBox(height: screenHeight*0.0151,),
+                  _buildProfileOption(
+                    svgIcon: AppSvg.lifestyleFit,
+                    title: 'Lifestyle Fit',
+                    context: context,
+                    onTap: () {},
+                  ),
+                  SizedBox(height: screenHeight*0.0151,),
+                  _buildProfileOption(
+                    svgIcon: AppSvg.listYourFlat,
+                    title: 'List Your Flat',
+                    context: context,
+                    onTap: () {},
+                  ),
+                  SizedBox(height: screenHeight*0.0151,),
+                  _buildProfileOption(
+                    svgIcon: AppSvg.roomiePreferences,
+                    title: 'Roomie Preferences',
+                    context: context,
+                    onTap: () {},
+                  ),
+                  SizedBox(height: screenHeight*0.0151,),
+                  _buildProfileOption(
+                    svgIcon: AppSvg.notifications,
+                    title: 'Notifications',
+                    context: context,
+                    onTap: () {},
+                  ),
+                  SizedBox(height: screenHeight*0.0151,),
+                  _buildProfileOption(
+                    svgIcon: AppSvg.accountSettings,
+                    title: 'Account Settings',
+                    context: context,
+                    onTap: () {},
+                  ),
+                  SizedBox(height: screenHeight*0.0151,),
+                  _buildProfileOption(
+                    svgIcon: AppSvg.instagramVerification,
+                    title: 'Instagram Verification',
+                    context: context,
+                    onTap: () {},
+                  ),
+                  SizedBox(height: screenHeight*0.0151,),
+                  _buildProfileOption(
+                    svgIcon: AppSvg.privacyPolicy,
+                    title: 'Privacy Policy',
+                    context: context,
+                    onTap: () {},
+                  ),
+                  SizedBox(height: screenHeight*0.0151,),
+                  _buildProfileOption(
+                    svgIcon: AppSvg.termsOfService,
+                    title: 'Terms of Service',
+                    context: context,
+                    onTap: () {},
+                  ),
+                  SizedBox(height: screenHeight*0.0151,),
+                  Align(
+                    alignment: Alignment.bottomLeft,
+                    child: Container(
+                      padding: EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                      decoration: BoxDecoration(
+                        border: Border.all(color: theme.primaryColor), // Outline color
+                        borderRadius: BorderRadius.circular(8), // Rounded corners
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min, // Row takes only as much space as needed
+                        children: [
+                          Icon(
+                            Icons.logout, // Replace with your preferred logout icon
+                            color: theme.primaryColor,
+                          ),
+                          SizedBox(width: 8), // Space between icon and text
+                          Text(
+                            'Logout',
+                            style: TextStyle(
+                              color: theme.primaryColor,
+                              fontSize: 16,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                  SizedBox(height: screenHeight*0.0351,),
+
+                ] ,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildProfileOption({required String svgIcon, required String title, required VoidCallback onTap,required BuildContext context}) {
+    final screenWidth = MediaQuery.of(context).size.width;
+    return Container(
+
+      decoration: BoxDecoration(
+        color: Colors.white,
+        border: Border.all(color: Colors.grey.shade300), // Border color
+        borderRadius: BorderRadius.circular(12),
+        // Rounded corners
+      ),
+      child: ListTile(
+        contentPadding: EdgeInsets.symmetric(horizontal: screenWidth*0.022),
+        leading: SvgPicture.asset(
+          svgIcon,
+          height: 24,
+          color: Colors.black, // Set color if needed
+        ),
+        title: Text(
+          title,
+          style: const TextStyle(fontWeight: FontWeight.w500),
+        ),
+        trailing: const Icon(Icons.arrow_forward_ios, size: 16),
+        onTap: onTap,
+      ),
+    );
+  }
+}
