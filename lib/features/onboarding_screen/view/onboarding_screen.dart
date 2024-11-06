@@ -126,7 +126,7 @@ class OnboardingScreen extends StatelessWidget {
               ),
               InkWell(
                 splashColor: Colors.transparent,
-                overlayColor: MaterialStateProperty.all(Colors.transparent),
+                overlayColor: WidgetStateProperty.all(Colors.transparent),
                 onTap: () {
                   controller.pageController.value.nextPage(
                     duration: const Duration(milliseconds: 300),
@@ -135,8 +135,8 @@ class OnboardingScreen extends StatelessWidget {
 
                   if (controller.currentPage.value == 2) {
                     // Get.offNamed(AppRoutes.signup);
-                    // context.pushNamed(RouteConstants.signup);
-                    context.pushNamed(RouteConstants.custom_bottom_bar);
+                    context.pushNamed(RouteConstants.signup);
+                    // context.pushNamed(RouteConstants.custom_bottom_bar);
 
                   }
                 },

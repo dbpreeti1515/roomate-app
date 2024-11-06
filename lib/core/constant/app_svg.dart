@@ -150,8 +150,12 @@ class AppSvg {
   static String privacyPolicy = '$basePathProfile/privacy_policy.svg';
   static String termsOfService = '$basePathProfile/terms_of_service.svg';
 
-
   static String happy_emoji = '$basePath/happy_emoji.svg';
+  static String delete_bucket = '$basePathProfile/delete_bucket.svg';
+  static String upload = '$basePathProfile/upload.svg';
+  static String sad_emoji = '$basePathProfile/sad_emoji.svg';
+  static String get_in_touch = '$basePathProfile/get_in_touch.svg';
+  static String instagram = '$basePathProfile/instagram.svg';
 
 //   static String send = '$basePath/send.svg';
 //   static String timer = '$basePath/timer.svg';

@@ -29,14 +29,14 @@ class InnerAppBar extends StatelessWidget {
       padding: EdgeInsets.only(top: height * 0.02),
       decoration: BoxDecoration(
         color: AppColor.white,
-        boxShadow: [
-          BoxShadow(
-            color: AppColor.black.withOpacity(0.1),
-            spreadRadius: 1,
-            blurRadius: 15,
-            offset: const Offset(0, 3),
-          ),
-        ],
+        // boxShadow: [
+        //   BoxShadow(
+        //     color: AppColor.black.withOpacity(0.1),
+        //     spreadRadius: 1,
+        //     blurRadius: 15,
+        //     offset: const Offset(0, 3),
+        //   ),
+        // ],
       ),
       child: AppBar(
         titleSpacing: 0,

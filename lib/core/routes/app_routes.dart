@@ -7,7 +7,13 @@ import 'package:roomate/features/explore/view/screen/explore_screen.dart';
 import 'package:roomate/features/explore/widget/custom_bottom_bar.dart';
 import 'package:roomate/features/lifestyle_fit/view/lifestyle_fit_screen.dart';
 import 'package:roomate/features/list_your_flat_screen/view/screen/list_your_flat_screen.dart';
+import 'package:roomate/features/profile_multi_screen/account_settings/view/screen/accounts_settings.dart';
+import 'package:roomate/features/profile_multi_screen/get_in_touch/view/get_in_touch_screen.dart';
+import 'package:roomate/features/profile_multi_screen/instagram_verification/view/screen/instagram_verification_screen.dart';
+import 'package:roomate/features/profile_multi_screen/notifications/view/screen/notification_screen.dart';
 import 'package:roomate/features/profile_multi_screen/profile_details/view/screen/profile_detail_screen.dart';
+import 'package:roomate/features/profile_multi_screen/reset_password_screen/view/screen/reset_password_screen.dart';
+import 'package:roomate/features/profile_multi_screen/set_password/view/screen/set_new_password_screen.dart';
 import 'package:roomate/features/roomie_preference/view/roomie_preference_screen.dart';
 import 'package:roomate/features/sign_up/controller/signup_controller.dart';
 import 'package:roomate/features/signup_contact/view/screen/signup_contact_screen.dart';
@@ -16,6 +22,8 @@ import 'package:roomate/features/upload_your_profile_pic/view/screen/upload_your
 import 'package:roomate/features/what_are_you_looking_for/view/what_are_you_looking_for_screen.dart';
 
 import '../../features/onboarding_screen/view/onboarding_screen.dart';
+import '../../features/profile_multi_screen/gallery/view/screen/gallery_screen.dart';
+import '../../features/profile_multi_screen/list_your_flat/view/screen/list_your_flat_profile_screen.dart';
 import '../../features/sign_in/view/screen/signin_screen.dart';
 import '../../features/sign_up/view/screen/signup_screen.dart';
 
@@ -102,6 +110,56 @@ class AppRouter {
       path: AppRoutes.profile_detail_screen,
       builder: (context, state) =>  ProfileDetailScreen(),
     ),
+
+ GoRoute(
+      name: RouteConstants.gallery_screen,
+      path: AppRoutes.gallery_screen,
+      builder: (context, state) =>  GalleryScreen(),
+    ),
+
+ GoRoute(
+      name: RouteConstants.list_your_flat_profile_screen,
+      path: AppRoutes.list_your_flat_profile_screen,
+      builder: (context, state) =>  ListYourFlatProfileScreen(),
+    ),
+
+ GoRoute(
+      name: RouteConstants.notification_screen,
+      path: AppRoutes.notification_screen,
+      builder: (context, state) =>  NotificationScreen(),
+    ),
+
+ GoRoute(
+      name: RouteConstants.account_settings,
+      path: AppRoutes.account_settings,
+      builder: (context, state) =>  AccountSettingsScreen(),
+    ),
+
+ GoRoute(
+      name: RouteConstants.reset_password_screen,
+      path: AppRoutes.reset_password_screen,
+      builder: (context, state) =>  ResetPasswordScreen(),
+    ),
+
+ GoRoute(
+      name: RouteConstants.set_new_password_screen,
+      path: AppRoutes.set_new_password_screen,
+      builder: (context, state) =>  SetNewPasswordScreen(),
+    ),
+
+ GoRoute(
+      name: RouteConstants.get_in_touch_screen,
+      path: AppRoutes.get_in_touch_screen,
+      builder: (context, state) =>  GetInTouchScreen(),
+    ),
+
+
+ GoRoute(
+      name: RouteConstants.instagram_verification_screen,
+      path: AppRoutes.instagram_verification_screen,
+      builder: (context, state) =>  InstagramVerificationScreen(),
+    ),
+
 
 //     GoRoute(
 //       name: RouteConstants.login,

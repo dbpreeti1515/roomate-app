@@ -29,9 +29,11 @@ class ProfileDetailScreen extends StatelessWidget {
         preferredSize: Size.fromHeight(height * 0.08),
         child: InnerAppBar(
           title: 'Profile Details',
-          isBack: false,
+          isBack: true,
+          arrowColor: Colors.black,
           centerTitle: true,
-          onTap: () => context.go('/home?index=4'),
+          onTap: () => Navigator.pop(context),
+
         ),
       ),
       body: SingleChildScrollView(
@@ -245,7 +247,7 @@ class ProfileDetailScreen extends StatelessWidget {
               ),
             ),
             onPressed: () {
-              showProfileUpdatedDialog(context,"Profile Updated !","Your profile details have been\nsuccessfully updated.");
+              showProfileUpdatedDialog(context,"Profile Updated !","Your profile details have been successfully updated.");
             },
             child: const Text(
               'Save Changes',
@@ -261,4 +263,5 @@ class ProfileDetailScreen extends StatelessWidget {
       ),
     );
   }
+  
 }

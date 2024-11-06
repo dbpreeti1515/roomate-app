@@ -34,7 +34,7 @@ class ProfileScreen extends StatelessWidget {
                 Container(
                   width: screenHeight * 0.15, // Outer circle size (adjust as needed)
                   height: screenHeight * 0.15,
-                  decoration: BoxDecoration(
+                  decoration: const BoxDecoration(
                     shape: BoxShape.circle,
                     gradient: LinearGradient(
                       colors: [Colors.pink, Colors.purple, Colors.blue],
@@ -122,49 +122,63 @@ class ProfileScreen extends StatelessWidget {
                     svgIcon: AppSvg.gallery,
                     title: 'Gallery',
                     context: context,
-                    onTap: () {},
+                    onTap: () {
+                      context.pushNamed(RouteConstants.gallery_screen);
+                    },
                   ),
                   SizedBox(height: screenHeight*0.0151,),
                   _buildProfileOption(
                     svgIcon: AppSvg.lifestyleFit,
                     title: 'Lifestyle Fit',
                     context: context,
-                    onTap: () {},
+                    onTap: () {
+                      context.pushNamed(RouteConstants.lifestyle_fit_screen);
+                    },
                   ),
                   SizedBox(height: screenHeight*0.0151,),
                   _buildProfileOption(
                     svgIcon: AppSvg.listYourFlat,
                     title: 'List Your Flat',
                     context: context,
-                    onTap: () {},
+                    onTap: () {
+                      context.pushNamed(RouteConstants.list_your_flat_profile_screen);
+                    },
                   ),
                   SizedBox(height: screenHeight*0.0151,),
                   _buildProfileOption(
                     svgIcon: AppSvg.roomiePreferences,
                     title: 'Roomie Preferences',
                     context: context,
-                    onTap: () {},
+                    onTap: () {
+                      context.pushNamed(RouteConstants.room_preference_screen);
+                    },
                   ),
                   SizedBox(height: screenHeight*0.0151,),
                   _buildProfileOption(
                     svgIcon: AppSvg.notifications,
                     title: 'Notifications',
                     context: context,
-                    onTap: () {},
+                    onTap: () {
+                      context.pushNamed(RouteConstants.notification_screen);
+                    },
                   ),
                   SizedBox(height: screenHeight*0.0151,),
                   _buildProfileOption(
                     svgIcon: AppSvg.accountSettings,
                     title: 'Account Settings',
                     context: context,
-                    onTap: () {},
+                    onTap: () {
+                      context.pushNamed(RouteConstants.account_settings);
+                    },
                   ),
                   SizedBox(height: screenHeight*0.0151,),
                   _buildProfileOption(
                     svgIcon: AppSvg.instagramVerification,
                     title: 'Instagram Verification',
                     context: context,
-                    onTap: () {},
+                    onTap: () {
+                      context.pushNamed(RouteConstants.instagram_verification_screen);
+                    },
                   ),
                   SizedBox(height: screenHeight*0.0151,),
                   _buildProfileOption(
@@ -246,4 +260,5 @@ class ProfileScreen extends StatelessWidget {
       ),
     );
   }
+
 }

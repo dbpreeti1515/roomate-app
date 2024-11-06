@@ -21,7 +21,7 @@ class RoomiePreferenceScreen extends StatelessWidget {
           children: [
             InnerAppBar(
               arrowColor: Colors.black,
-              title: 'Roommie Preferences',
+              title: 'Roomie Preferences',
               isBack: true,
               centerTitle: true,
               onTap: () => Navigator.pop(context),
@@ -188,7 +188,7 @@ class RoomiePreferenceScreen extends StatelessWidget {
       ),
       bottomNavigationBar: InkWell(
         onTap: () {
-          context.pushNamed(RouteConstants.explore_screen);
+          context.pushNamed(RouteConstants.custom_bottom_bar);
         },
         child: Container(
           color: Colors.white,

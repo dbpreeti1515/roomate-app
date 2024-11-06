@@ -4,6 +4,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
+import '../../../../core/components/appbar/inner_app_bar.dart';
 import '../../../../core/components/text/my_textfont.dart';
 import '../../../../core/constant/app_colors.dart';
 import '../../../../core/constant/app_text.dart';
@@ -24,19 +25,19 @@ class ChatScreen extends GetView<ChatController> {
     final width = MediaQuery.sizeOf(context).width;
     return Scaffold(
       backgroundColor: Colors.white,
-      appBar: AppBar(
-        automaticallyImplyLeading: false,
-        shadowColor: Colors.black,
-        elevation: 1.5,
-        centerTitle: true,
-        toolbarHeight: height * 0.1,
-        title: const Text('Chats'),
-        titleTextStyle: GoogleFonts.libreBaskerville(
-          color: AppChatColor.appColorPink,
-          fontSize: mediaQueryData.size.width * 0.071,
-          fontWeight: FontWeight.bold,
+      appBar:  PreferredSize(
+        preferredSize: Size.fromHeight(height * 0.095),
+        child: Column(
+          children: [
+            InnerAppBar(
+              arrowColor: Colors.black,
+              title: 'Chat Screen',
+              isBack: false,
+              centerTitle: true,
+              onTap: () => Navigator.pop(context),
+            ),
+          ],
         ),
-        backgroundColor: Colors.white,
       ),
       body: Obx(
         () => Column(

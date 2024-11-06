@@ -21,6 +21,7 @@ class ProfileUpdatedDialog extends StatelessWidget {
         padding: EdgeInsets.all(screenWidth * 0.05),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.start ,
+          crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisSize: MainAxisSize.min,
           children: [
             SizedBox(
@@ -50,7 +51,7 @@ class ProfileUpdatedDialog extends StatelessWidget {
                     backgroundColor: Colors.grey.shade200,
                     child: Icon(
                       Icons.close,
-                      size: screenWidth * 0.04, // Size of the 'X' icon inside the circle
+                      size: screenWidth * 0.05, // Size of the 'X' icon inside the circle
                       color: Colors.black,
                     ),
                   ),
@@ -71,7 +72,7 @@ class ProfileUpdatedDialog extends StatelessWidget {
               alignment: Alignment.centerRight,
               child: SvgPicture.asset(
                 AppSvg.happy_emoji, // Replace with the correct path in AppSvg
-                height: screenWidth * 0.1, // Size of the emoji icon
+                height: screenWidth * 0.07, // Size of the emoji icon
               ),
             ),
             SizedBox(height: screenHeight * 0.015),
