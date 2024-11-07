@@ -39,10 +39,16 @@ class InnerAppBar extends StatelessWidget {
         // ],
       ),
       child: AppBar(
+
+        elevation: 0,
+        backgroundColor: Colors.white,
+        automaticallyImplyLeading: false,
+        foregroundColor: Colors.white,
+        shadowColor: Colors.transparent,
+        surfaceTintColor: Colors.white,
+
         titleSpacing: 0,
         leadingWidth: isBack == false ? width * 0.05 : width * 0.12,
-        backgroundColor: theme.colorScheme.background,
-        elevation: 0,
         leading: isBack == false
             ? SizedBox()
             : IconButton(

@@ -135,8 +135,8 @@ class OnboardingScreen extends StatelessWidget {
 
                   if (controller.currentPage.value == 2) {
                     // Get.offNamed(AppRoutes.signup);
-                    context.pushNamed(RouteConstants.signup);
-                    // context.pushNamed(RouteConstants.custom_bottom_bar);
+                    // context.pushNamed(RouteConstants.signup);
+                    context.pushNamed(RouteConstants.custom_bottom_bar);
 
                   }
                 },

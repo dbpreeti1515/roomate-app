@@ -1,0 +1,99 @@
+import 'package:flutter/material.dart';
+import 'package:roomate/features/flat_personal_profile_screen/view/widget/blocked_successfully_bottom_sheet.dart';
+
+import '../../../../theme/theme_helper.dart';
+
+class ConfirmBlockReportBottomSheet extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    final screenWidth = MediaQuery.of(context).size.width;
+    final screenHeight = MediaQuery.of(context).size.height;
+
+    return Padding(
+      padding: EdgeInsets.all(screenWidth * 0.08),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            "Want to block/report user?",
+            style: theme.textTheme.bodyLarge?.copyWith(
+                fontSize: screenWidth * 0.041,
+                color: Colors.black,
+                fontWeight: FontWeight.w500),
+            textAlign: TextAlign.center,
+          ),
+          SizedBox(height: screenHeight * 0.02),
+          Text(
+            "By block/report, they will no longer be able to view or contact your profile. This action cannot be undone. Are you sure you want to continue?",
+            style: theme.textTheme.bodyMedium?.copyWith(
+              fontSize: screenWidth * 0.036,
+              color: Colors.black,
+            ),
+            textAlign: TextAlign.start,
+          ),
+          SizedBox(height: screenHeight * 0.03),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+            children: [
+              ElevatedButton(
+                onPressed: () {
+                  Navigator.pop(context); // Dismiss the bottom sheet
+                },
+                style: ElevatedButton.styleFrom(
+                  minimumSize: Size(screenWidth * 0.41, screenHeight * 0.07),
+                  backgroundColor: Theme.of(context).primaryColor,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                ),
+                child: Text(
+                  "Cancel",
+                  style: theme.textTheme.bodyLarge?.copyWith(
+                    fontSize: screenWidth * 0.04,
+                    color: Colors.white,
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
+              ),
+              ElevatedButton(
+                onPressed: () {
+                  // Execute block/report action here
+                  Navigator.pop(context); // Dismiss the bottom sheet
+                  showModalBottomSheet(
+                    context: context,
+                    isScrollControlled: true, // This allows the bottom sheet to adjust to the keyboard
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.only(
+                        topLeft: Radius.circular(20),
+                        topRight: Radius.circular(20),
+                      ),
+                    ),
+                    builder: (context) => BlockedSuccessfullyBottomSheet(),
+                  );
+
+                },
+                style: ElevatedButton.styleFrom(
+                  minimumSize: Size(screenWidth * 0.41, screenHeight * 0.07),
+                  backgroundColor: Colors.white,
+                  side: BorderSide(color: Theme.of(context).primaryColor),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                ),
+                child: Text(
+                  "Block/Report",
+                  style: theme.textTheme.bodyLarge?.copyWith(
+                    fontSize: screenWidth * 0.041,
+                    color: theme.primaryColor,
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}

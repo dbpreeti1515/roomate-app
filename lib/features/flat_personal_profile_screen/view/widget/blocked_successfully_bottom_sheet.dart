@@ -1,0 +1,60 @@
+import 'package:flutter/material.dart';
+
+import '../../../../theme/theme_helper.dart';
+
+class BlockedSuccessfullyBottomSheet extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    final screenWidth = MediaQuery.of(context).size.width;
+    final screenHeight = MediaQuery.of(context).size.height;
+
+    return Padding(
+      padding: EdgeInsets.all(screenWidth * 0.08),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          Text(
+            "User Blocked Successfully !",
+            style: theme.textTheme.bodyLarge?.copyWith(
+                fontSize: screenWidth * 0.041,
+                color: Colors.black,
+                fontWeight: FontWeight.w500
+            ),
+            textAlign: TextAlign.center,
+          ),
+          SizedBox(height: screenHeight * 0.02),
+          Text(
+            "You have successfully blocked this user. They will no longer be able to view your profile or contact you. If you change your mind, you can unblock them from your settings.",
+            style: theme.textTheme.bodyMedium?.copyWith(
+              fontSize: screenWidth * 0.036,
+              color: Colors.black,
+            ),
+            textAlign: TextAlign.start,
+          ),
+          SizedBox(height: screenHeight * 0.03),
+          ElevatedButton(
+            onPressed: () {
+              Navigator.pop(context); // Dismiss the bottom sheet
+            },
+            style: ElevatedButton.styleFrom(
+              minimumSize: Size(screenWidth * 0.81, screenHeight * 0.07),
+              backgroundColor: Theme.of(context).primaryColor,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(8),
+              ),
+            ),
+            child: Text(
+              "Cancel",
+              style: theme.textTheme.bodyLarge?.copyWith(
+                fontSize: screenWidth * 0.04,
+                color: Colors.white,
+                fontWeight: FontWeight.w500,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

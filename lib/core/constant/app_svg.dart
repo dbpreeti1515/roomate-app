@@ -3,6 +3,7 @@ import 'dart:core';
 class AppSvg {
   static const String  basePath = 'assets/svg';
   static const String  basePathProfile = 'assets/svg/profile_screen';
+  static const String  subInterestPath = 'assets/svg/interests/subinterests';
   static String servicePath = 'assets/svg/service';
   static String interestPath = 'assets/svg/interests';
 
@@ -63,6 +64,17 @@ class AppSvg {
   static String messages = '$basePath/messages.svg';
   static String wrong_red = '$basePath/wrong_red.svg';
   static String heart_shine = '$basePath/heart_shine.svg';
+
+  //subinterests
+  static String cheers = '$subInterestPath/cheers.svg';
+  static String moon_star  = '$subInterestPath/moon_star.svg';
+  static String music = '$subInterestPath/music.svg';
+  static String on_a_budget = '$subInterestPath/on_a_budget.svg';
+  static String smoke  = '$subInterestPath/smoke.svg';
+  static String spark = '$subInterestPath/spark.svg';
+  static String spin_ball = '$subInterestPath/spin_ball.svg';
+  static String spoon_plat = '$subInterestPath/spoon_plat.svg';
+  static String twin_heart = '$subInterestPath/twin_heart.svg';
 
 //   // -- Bottom Bar Icons
 //   static String home = '$basePath/home.svg';

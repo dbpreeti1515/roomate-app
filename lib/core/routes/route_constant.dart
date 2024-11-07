@@ -32,6 +32,7 @@ class RouteConstants{
   static const String set_new_password_screen = '/set_new_password_screen';
   static const String get_in_touch_screen = '/get_in_touch_screen';
   static const String instagram_verification_screen = '/instagram_verification_screen';
+  static const String flat_personal_profile_screen = '/flat_personal_profile_screen';
 
 }
 
@@ -61,5 +62,6 @@ class AppRoutes {
   static const String set_new_password_screen = '/set_new_password_screen.dart';
  static const String get_in_touch_screen = '/get_in_touch_screen.dart';
  static const String instagram_verification_screen = '/instagram_verification_screen.dart';
+ static const String flat_personal_profile_screen = '/flat_personal_profile_screen.dart';
 
 }

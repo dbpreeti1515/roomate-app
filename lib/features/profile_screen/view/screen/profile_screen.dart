@@ -18,9 +18,15 @@ class ProfileScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
+
         elevation: 0,
         backgroundColor: Colors.white,
         automaticallyImplyLeading: false,
+        foregroundColor: Colors.white,
+        shadowColor: Colors.transparent,
+        surfaceTintColor: Colors.white,
+
+
       ),
       backgroundColor: Colors.white,
       body: Padding(
