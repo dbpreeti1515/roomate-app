@@ -20,23 +20,25 @@ class ExploreScreen extends StatelessWidget {
     final height = MediaQuery.of(context).size.height;
 
     return Scaffold (
-      backgroundColor: Colors.white,
-      appBar: AppBar(
-        leadingWidth: double.infinity,
-        leading: Padding(
-          padding:  EdgeInsets.only(left: 18.0, top: 30),
-          child: Text(
-            "Hi, ${controller.firstName.value}",
-            style: theme.textTheme.headlineMedium?.copyWith(
-              fontWeight: FontWeight.w400,
+
+      body: Column(
+        // mainAxisAlignment: MainAxisAlignment.start,
+        // crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          SizedBox(height: height*0.02,),
+          Padding(
+            padding:  EdgeInsets.only(left: 18.0, top: 30),
+            child: Container(
+              width: double.infinity,
+              child: Text(
+                textAlign: TextAlign.start,
+                "Hi, ${controller.firstName.value}",
+                style: theme.textTheme.headlineMedium?.copyWith(
+                  fontWeight: FontWeight.w400,
+                ),
+              ),
             ),
           ),
-        ),
-        elevation: 0,
-        backgroundColor: Colors.white,
-      ),
-      body: Column(
-        children: [
           Padding(
             padding: EdgeInsets.symmetric(
                 horizontal: width * 0.05, vertical: height * 0.02),

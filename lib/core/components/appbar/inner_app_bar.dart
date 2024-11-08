@@ -13,20 +13,24 @@ class InnerAppBar extends StatelessWidget {
       this.onTap,
       this.arrowColor,
       this.isBack,
-      this.centerTitle
+      this.centerTitle,
+      this.heightPadding,
+      this.widthPadding
       });
   final String title;
   GestureTapCallback? onTap;
   Color? arrowColor;
   bool? isBack;
   bool? centerTitle;
+  double? heightPadding;
+  double? widthPadding;
   @override
   Widget build(BuildContext context) {
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
     return Container(
 
-      padding: EdgeInsets.only(top: height * 0.02),
+      padding: EdgeInsets.only(top: heightPadding ?? height * 0.02,),
       decoration: BoxDecoration(
         color: AppColor.white,
         // boxShadow: [
@@ -62,11 +66,15 @@ class InnerAppBar extends StatelessWidget {
                       GoRouter.of(context).pop();
                     }),
         centerTitle: centerTitle ?? false,
-        title: Text(
+        title:  Text(
           title,
-          style: theme.textTheme.headlineMedium!
-              .copyWith(color: Colors.black, fontWeight: FontWeight.w500),
-        ),
+          style: theme.textTheme.headlineMedium!.copyWith(
+            color: Colors.black,
+            fontWeight: FontWeight.w500,
+          ),
+          maxLines: 2, // Allow unlimited lines
+          overflow: TextOverflow.visible, // Ensure text wraps to the next line
+        )
       ),
     );
   }
@@ -123,6 +131,72 @@ class InnerSortFilterAppBar extends StatelessWidget {
              .copyWith(color: Colors.black, fontWeight: FontWeight.w600),
         ),
 
+      ),
+    );
+  }
+}
+
+
+
+class InnerAppBar2Liner extends StatelessWidget {
+  InnerAppBar2Liner({
+    super.key,
+    required this.title,
+    this.onTap,
+    this.arrowColor,
+    this.isBack,
+    this.centerTitle,
+    this.heightPadding,
+    required this.widthPadding,
+  });
+
+  final String title;
+  final GestureTapCallback? onTap;
+  final Color? arrowColor;
+  final bool? isBack;
+  final bool? centerTitle;
+  final double? heightPadding;
+  final double widthPadding;
+
+  @override
+  Widget build(BuildContext context) {
+    final height = MediaQuery.of(context).size.height;
+    final width = MediaQuery.of(context).size.width;
+
+    return Padding(
+      padding: EdgeInsets.only(top: heightPadding ?? height * 0.02, right: width*0.08),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          if (isBack ?? true)
+            IconButton(
+              icon: Icon(
+                Icons.arrow_back_ios,
+                color: arrowColor ?? theme.primaryColor,
+                size: height * 0.02,
+              ),
+              onPressed: onTap ??
+                      () {
+                    GoRouter.of(context).pop();
+                  },
+            ),
+            Expanded(
+            child: Padding(
+              padding: EdgeInsets.symmetric(horizontal: widthPadding,),
+              child: Text(
+                title,
+                style: theme.textTheme.headlineMedium!.copyWith(
+                  color: Colors.black,
+                  fontWeight: FontWeight.w500,
+                ),
+                maxLines: 2, // Allows the text to wrap up to two lines
+                overflow: TextOverflow.ellipsis, // Adds ellipsis if text overflows after two lines
+                textAlign: centerTitle == true ? TextAlign.center : TextAlign.start,
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }

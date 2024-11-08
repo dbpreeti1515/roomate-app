@@ -51,8 +51,7 @@ class LifestyleFitScreen extends StatelessWidget {
               onChanged: controller.updateDrinking,
             ),
 
-            Divider(color: Colors.grey.withOpacity(0.5),),
-            SizedBox(height: height*0.02,),
+            spacerDivider(height),
 
             // Smoking Section
             buildRadioSection(
@@ -62,8 +61,7 @@ class LifestyleFitScreen extends StatelessWidget {
               onChanged: controller.updateSmoking,
             ),
 
-            Divider(color: Colors.grey.withOpacity(0.5),),
-            SizedBox(height: height*0.02,),
+            spacerDivider(height),
 
             // Diet Section
             buildRadioSection(
@@ -73,8 +71,7 @@ class LifestyleFitScreen extends StatelessWidget {
               onChanged: controller.updateDiet,
             ),
 
-            Divider(color: Colors.grey.withOpacity(0.5),),
-            SizedBox(height: height*0.02,),
+            spacerDivider(height),
 
             // Cleanliness Section
             buildRadioSection(
@@ -84,8 +81,7 @@ class LifestyleFitScreen extends StatelessWidget {
               onChanged: controller.updateCleanliness,
             ),
 
-            Divider(color: Colors.grey.withOpacity(0.5),),
-            SizedBox(height: height*0.02,),
+            spacerDivider(height),
 
             // Outgoingness Section
             buildRadioSection(
@@ -95,8 +91,7 @@ class LifestyleFitScreen extends StatelessWidget {
               onChanged: controller.updateOutgoingness,
             ),
 
-            Divider(color: Colors.grey.withOpacity(0.5),),
-            SizedBox(height: height*0.02,),
+            spacerDivider(height),
 
             // Relationship Status Section
             buildRadioSection(
@@ -107,8 +102,7 @@ class LifestyleFitScreen extends StatelessWidget {
               onChanged: controller.updateRelationshipStatus,
             ),
 
-            Divider(color: Colors.grey.withOpacity(0.5),),
-            SizedBox(height: height*0.02,),
+            spacerDivider(height),
 
             // Music Lover Section
             buildRadioSection(
@@ -121,8 +115,7 @@ class LifestyleFitScreen extends StatelessWidget {
               selectedValue: controller.musicLover, // Pass RxString directly
               onChanged: controller.updateMusicLover,
             ),
-            Divider(color: Colors.grey.withOpacity(0.5),),
-            SizedBox(height: height*0.02,),
+            spacerDivider(height),
 
             // Music Lover Section
             buildRadioSection(
@@ -132,8 +125,7 @@ class LifestyleFitScreen extends StatelessWidget {
                   controller.sleepingSchedule, // Pass RxString directly
               onChanged: controller.updatesleepingSchedule,
             ),
-            Divider(color: Colors.grey.withOpacity(0.5),),
-            SizedBox(height: height*0.02,),
+            spacerDivider(height),
 
             // Music Lover Section
             buildRadioSection(
@@ -144,8 +136,7 @@ class LifestyleFitScreen extends StatelessWidget {
               onChanged: controller.updatespendingHabits,
             ),
 
-            Divider(color: Colors.grey.withOpacity(0.5),),
-            SizedBox(height: height*0.02,),
+            SizedBox(height: height*0.01,),
 
           ],
         ),
@@ -176,49 +167,58 @@ class LifestyleFitScreen extends StatelessWidget {
     );
   }
 
-  // Helper method to build radio button sections
+// Helper method to build radio button sections
   Widget buildRadioSection({
     required String title,
     required List<String> options,
-    required RxString selectedValue, // Pass RxString for reactivity
+    required RxString selectedValue,
     required Function(String) onChanged,
   }) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         // Section title
-        Text(title,
-            style: theme.textTheme.bodyLarge
-                ?.copyWith(fontWeight: FontWeight.w500)),
+        Text(
+          title,
+          style: theme.textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.w500),
+        ),
         SizedBox(height: 8),
 
-        // Horizontal scrolling for radio buttons
-        SingleChildScrollView(
-          scrollDirection: Axis.horizontal,
-          child: Column(
-            children: options.map((option) {
-              return Padding(
-                padding: const EdgeInsets.only(
-                    right: 1.0), // Add some spacing between item
-                child: Obx(
-                  () => SizedBox(
-                    width: 200, // Set a fixed width for each RadioListTile
-                    child: RadioListTile<String>(
-                      value: option,
-                      groupValue: selectedValue.value, // Use the reactive value
-                      title: Text(option,
-                          style:
-                              theme.textTheme.bodyMedium), // Display the option
-                      onChanged: (value) {
-                        onChanged(value!);
-                      },
-                    ),
+        // Wrapping row of radio buttons
+        Wrap(
+          spacing: 8.0, // Space between each radio button
+          runSpacing: 4.0, // Space between lines if wrapped
+          children: options.map((option) {
+            return Obx(
+                  () => Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Radio<String>(
+                    value: option,
+                    groupValue: selectedValue.value,
+                    onChanged: (value) {
+                      onChanged(value!);
+                    },
                   ),
-                ),
-              );
-            }).toList(),
-          ),
+                  Text(
+                    option,
+                    style: theme.textTheme.bodyMedium,
+                  ),
+                ],
+              ),
+            );
+          }).toList(),
         ),
+      ],
+    );
+  }
+
+  Widget spacerDivider(double height){
+    return Column(
+      children: [
+        SizedBox(height: height*0.02,),
+        Divider(color: Colors.grey.withOpacity(0.5),),
+        SizedBox(height: height*0.02,),
       ],
     );
   }

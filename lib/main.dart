@@ -34,6 +34,8 @@ void main() async {
   await Firebase.initializeApp();
   // final NotificationServices notificationServices = NotificationServices();
   FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
+  // Hide the status bar
+  SystemChrome.setEnabledSystemUIMode(SystemUiMode.manual, overlays: [SystemUiOverlay.bottom]);
 
   await GetStorage.init();
 

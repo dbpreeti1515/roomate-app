@@ -63,7 +63,7 @@ class SignupScreen extends GetView {
             SideOutlineButton(
               title: "Continue With Contact Number",
               iconpath: AppSvg.phone,
-              buttonWidth: width * 0.14,
+              buttonWidth: width * 0.15,
               buttonHeight: height * 0.035,
               onPressed: () {
                 context.pushNamed(RouteConstants.signup_contact);
@@ -73,14 +73,14 @@ class SignupScreen extends GetView {
             SideOutlineButton(
               title: "Continue With Gmail",
               iconpath: AppSvg.email,
-              buttonWidth: width * 0.23,
+              buttonWidth: width * 0.229,
               buttonHeight: height * 0.035,
             ),
             SizedBox(height: height * 0.025),
             SideOutlineButton(
               title: "Continue With Apple",
               iconpath: AppSvg.apple,
-              buttonWidth: width * 0.23,
+              buttonWidth: width * 0.235,
               buttonHeight: height * 0.035,
             ),
             SizedBox(height: height * 0.035),

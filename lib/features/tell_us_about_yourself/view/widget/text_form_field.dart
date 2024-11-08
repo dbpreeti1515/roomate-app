@@ -24,7 +24,7 @@ class TextFormFieldWithContainer{
     TextEditingController? controller,
   }) {
     final screenWidth = MediaQuery.of(context).size.width;
-    final double text1size = screenWidth * 0.035;
+    final double text1size = screenWidth * 0.041;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [

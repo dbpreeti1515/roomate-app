@@ -1,4 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:go_router/go_router.dart';
+import 'package:roomate/core/components/appbar/inner_app_bar.dart';
+import 'package:roomate/core/constant/app_svg.dart';
+import 'package:roomate/core/routes/route_constant.dart';
 
 import '../../../../theme/theme_helper.dart';
 
@@ -16,13 +21,15 @@ class BlockedSuccessfullyBottomSheet extends StatelessWidget {
         children: [
           Text(
             "User Blocked Successfully !",
-            style: theme.textTheme.bodyLarge?.copyWith(
-                fontSize: screenWidth * 0.041,
+            style: theme.textTheme.headlineSmall?.copyWith(
+                fontSize: screenWidth * 0.051,
                 color: Colors.black,
                 fontWeight: FontWeight.w500
             ),
             textAlign: TextAlign.center,
           ),
+          SizedBox(height: screenHeight * 0.03),
+          SvgPicture.asset(AppSvg.verified, width: 100,height: 100,),
           SizedBox(height: screenHeight * 0.02),
           Text(
             "You have successfully blocked this user. They will no longer be able to view your profile or contact you. If you change your mind, you can unblock them from your settings.",
@@ -35,7 +42,7 @@ class BlockedSuccessfullyBottomSheet extends StatelessWidget {
           SizedBox(height: screenHeight * 0.03),
           ElevatedButton(
             onPressed: () {
-              Navigator.pop(context); // Dismiss the bottom sheet
+              context.pushReplacementNamed(RouteConstants.custom_bottom_bar); // Dismiss the bottom sheet
             },
             style: ElevatedButton.styleFrom(
               minimumSize: Size(screenWidth * 0.81, screenHeight * 0.07),
@@ -45,7 +52,7 @@ class BlockedSuccessfullyBottomSheet extends StatelessWidget {
               ),
             ),
             child: Text(
-              "Cancel",
+              "Okay",
               style: theme.textTheme.bodyLarge?.copyWith(
                 fontSize: screenWidth * 0.04,
                 color: Colors.white,

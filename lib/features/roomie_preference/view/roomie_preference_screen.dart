@@ -73,109 +73,91 @@ class RoomiePreferenceScreen extends StatelessWidget {
                     // context: context,
                     title: 'Drinking :',
                     options: ['Yes', 'Sometimes', 'No'],
-                    context: context,
                     selectedValue: controller.drinking,
                     onChanged: controller.updateDrinking,
                   ),
 
-                  Divider(color: Colors.grey.withOpacity(0.5)),
-                  SizedBox(height: height * 0.02),
+                  spacerDivider(height),
 
                   // Smoking Section
                   buildRadioSection(
                     // context: context,
                     title: 'Smoking :',
-                    context: context,
                     options: ['Yes', 'Sometimes', 'No'],
                     selectedValue: controller.smoking,
                     onChanged: controller.updateSmoking,
                   ),
 
-                  Divider(color: Colors.grey.withOpacity(0.5)),
-                  SizedBox(height: height * 0.02),
-
+                  spacerDivider(height),
                   // Diet Section
                   buildRadioSection(
                     // context: context,
                     title: 'Diet :',
-                    context: context,
                     options: ['Veg', 'Non-Veg', 'Both'],
                     selectedValue: controller.diet,
                     onChanged: controller.updateDiet,
                   ),
 
-                  Divider(color: Colors.grey.withOpacity(0.5)),
-                  SizedBox(height: height * 0.02),
+                  spacerDivider(height),
 
                   // Cleanliness Section
                   buildRadioSection(
                     title: 'Cleanliness :',
                     options: ['Super Tidy', 'Clean', 'Slob'],
-                    context: context,
                     selectedValue: controller.cleanliness,
                     onChanged: controller.updateCleanliness,
                   ),
 
-                  Divider(color: Colors.grey.withOpacity(0.5)),
-                  SizedBox(height: height * 0.02),
+                  spacerDivider(height),
 
                   // Outgoingness Section
                   buildRadioSection(
                     title: 'Outgoingness :',
                     options: ['Extrovert', 'Ambivert', 'Introvert'],
-                    context: context,
                     selectedValue: controller.outgoingness,
                     onChanged: controller.updateOutgoingness,
                   ),
 
-                  Divider(color: Colors.grey.withOpacity(0.5)),
-                  SizedBox(height: height * 0.02),
+                  spacerDivider(height),
 
                   // Relationship Status Section
                   buildRadioSection(
                     // context: context,
                     title: 'Relationship Status :',
-                    context: context,
                     options: ['Single', 'Committed', 'Married'],
                     selectedValue: controller.relationshipStatus,
                     onChanged: controller.updateRelationshipStatus,
                   ),
 
-                  Divider(color: Colors.grey.withOpacity(0.5)),
-                  SizedBox(height: height * 0.02),
+                  spacerDivider(height),
 
                   // Music Lover Section
                   buildRadioSection(
                     // context: context,
                     title: 'Music Lover :',
-                    context: context,
                     options: ['Music Enthusiast', 'Casual Listener', 'Not Interested'],
                     selectedValue: controller.musicLover,
                     onChanged: controller.updateMusicLover,
                   ),
 
-                  Divider(color: Colors.grey.withOpacity(0.5)),
-                  SizedBox(height: height * 0.02),
+                  spacerDivider(height),
 
                   // Sleeping Schedule Section
                   buildRadioSection(
                     // context: context,
                     title: 'Sleeping Schedule :',
                     options: ['Night Owl', 'Morning Bird'],
-                    context: context,
                     selectedValue: controller.sleepingSchedule,
                     onChanged: controller.updatesleepingSchedule,
                   ),
 
-                  Divider(color: Colors.grey.withOpacity(0.5)),
-                  SizedBox(height: height * 0.02),
+                  spacerDivider(height),
 
                   // Spending Habits Section
                   buildRadioSection(
                     // context: context,
                     title: 'Spending Habits :',
                     options: ['High', 'On a Budget'],
-                    context: context,
                     selectedValue: controller.spendingHabits,
                     onChanged: controller.updatespendingHabits,
                   ),
@@ -212,49 +194,58 @@ class RoomiePreferenceScreen extends StatelessWidget {
     );
   }
 
-  // Helper method to build radio button sections
+// Helper method to build radio button sections
   Widget buildRadioSection({
-    required BuildContext context,
     required String title,
     required List<String> options,
-    required RxString selectedValue, // Pass RxString for reactivity
+    required RxString selectedValue,
     required Function(String) onChanged,
   }) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         // Section title
-        Text(title,
-            style: Theme.of(context).textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.w600),),
+        Text(
+          title,
+          style: theme.textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.w500),
+        ),
         SizedBox(height: 8),
 
-        // Horizontal scrolling for radio buttons
-        SingleChildScrollView(
-          scrollDirection: Axis.horizontal,
-          child: Column(
-            children: options.map((option) {
-              return Padding(
-                padding: const EdgeInsets.only(
-                    right: 1.0), // Add some spacing between item
-                child: Obx(
-                      () => SizedBox(
-                    width: 200, // Set a fixed width for each RadioListTile
-                    child: RadioListTile<String>(
-                      value: option,
-                      groupValue: selectedValue.value, // Use the reactive value
-                      title: Text(option,
-                          style:
-                          theme.textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w500),), // Display the option
-                      onChanged: (value) {
-                        onChanged(value!);
-                      },
-                    ),
+        // Wrapping row of radio buttons
+        Wrap(
+          spacing: 8.0, // Space between each radio button
+          runSpacing: 4.0, // Space between lines if wrapped
+          children: options.map((option) {
+            return Obx(
+                  () => Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Radio<String>(
+                    value: option,
+                    groupValue: selectedValue.value,
+                    onChanged: (value) {
+                      onChanged(value!);
+                    },
                   ),
-                ),
-              );
-            }).toList(),
-          ),
+                  Text(
+                    option,
+                    style: theme.textTheme.bodyMedium,
+                  ),
+                ],
+              ),
+            );
+          }).toList(),
         ),
+      ],
+    );
+  }
+
+  Widget spacerDivider(double height){
+    return Column(
+      children: [
+        SizedBox(height: height*0.02,),
+        Divider(color: Colors.grey.withOpacity(0.5),),
+        SizedBox(height: height*0.02,),
       ],
     );
   }
