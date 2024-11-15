@@ -8,6 +8,7 @@ import 'package:roomate/features/explore/widget/custom_bottom_bar.dart';
 import 'package:roomate/features/flat_personal_profile_screen/view/screen/flat_personal_profile_screen.dart';
 import 'package:roomate/features/lifestyle_fit/view/lifestyle_fit_screen.dart';
 import 'package:roomate/features/list_your_flat_screen/view/screen/list_your_flat_screen.dart';
+import 'package:roomate/features/otp_screen/view/otp_screen.dart';
 import 'package:roomate/features/profile_multi_screen/account_settings/view/screen/accounts_settings.dart';
 import 'package:roomate/features/profile_multi_screen/get_in_touch/view/get_in_touch_screen.dart';
 import 'package:roomate/features/profile_multi_screen/instagram_verification/view/screen/instagram_verification_screen.dart';
@@ -16,8 +17,10 @@ import 'package:roomate/features/profile_multi_screen/profile_details/view/scree
 import 'package:roomate/features/profile_multi_screen/reset_password_screen/view/screen/reset_password_screen.dart';
 import 'package:roomate/features/profile_multi_screen/set_password/view/screen/set_new_password_screen.dart';
 import 'package:roomate/features/roomie_preference/view/roomie_preference_screen.dart';
+import 'package:roomate/features/sign_in/view/screen/otp_user_exist_screen.dart';
 import 'package:roomate/features/sign_up/controller/signup_controller.dart';
 import 'package:roomate/features/signup_contact/view/screen/signup_contact_screen.dart';
+import 'package:roomate/features/splash_screen/view/splash_screen.dart';
 import 'package:roomate/features/tell_us_about_yourself/view/screen/tell_us_about_ur_screen.dart';
 import 'package:roomate/features/upload_your_profile_pic/view/screen/upload_your_profile_picture_screen.dart';
 import 'package:roomate/features/what_are_you_looking_for/view/what_are_you_looking_for_screen.dart';
@@ -31,8 +34,20 @@ import '../../features/sign_up/view/screen/signup_screen.dart';
 class AppRouter {
   static GoRouter router = GoRouter(routes: [
     GoRoute(
-      name: RouteConstants.onboarding,
+      name: RouteConstants.tell_us_about_ur_screen,
       path: AppRoutes.initialRoute,
+      builder: (context, state) =>   TellMeAboutUrScreen(),
+    ),
+
+    // GoRoute(
+    //   name: RouteConstants.splash_screen,
+    //   path: AppRoutes.initialRoute,
+    //   builder: (context, state) =>   SplashScreen(),
+    // ),
+
+    GoRoute(
+      name: RouteConstants.onboarding,
+      path: AppRoutes.onBoarding,
       builder: (context, state) =>  const OnboardingScreen(),
     ),
     GoRoute(
@@ -52,11 +67,11 @@ class AppRouter {
       builder: (context, state) =>  SigninScreen(),
     ),
 
-    GoRoute(
-      name: RouteConstants.tell_us_about_ur_screen,
-      path: AppRoutes.tell_us_about_ur_screen,
-      builder: (context, state) =>  TellMeAboutUrScreen(),
-    ),
+    // GoRoute(
+    //   name: RouteConstants.tell_us_about_ur_screen,
+    //   path: AppRoutes.tell_us_about_ur_screen,
+    //   builder: (context, state) =>  TellMeAboutUrScreen(),
+    // ),
 
  GoRoute(
       name: RouteConstants.upload_your_profile_picture_screen,
@@ -168,6 +183,18 @@ class AppRouter {
       builder: (context, state) =>  FlatPersonalProfileScreen(),
     ),
 
+
+ GoRoute(
+      name: RouteConstants.otp_screen,
+      path: AppRoutes.otp_screen,
+      builder: (context, state) =>  OtpScreen(),
+    ),
+
+ GoRoute(
+      name: RouteConstants.otp_user_exist_screen,
+      path: AppRoutes.otp_user_exist_screen,
+      builder: (context, state) =>  OtpUserExistScreen(),
+    ),
 
 //     GoRoute(
 //       name: RouteConstants.login,

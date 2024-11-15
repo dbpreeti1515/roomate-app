@@ -2,13 +2,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
-import 'package:google_fonts/google_fonts.dart';
-import 'package:pull_to_refresh/pull_to_refresh.dart';
 import '../../../../core/components/appbar/inner_app_bar.dart';
 import '../../../../core/components/text/my_textfont.dart';
-import '../../../../core/constant/app_colors.dart';
-import '../../../../core/constant/app_text.dart';
-import '../../../../core/utils/size_utils.dart';
 import '../../controllers/chat_controller.dart';
 import '../widgets/chat_list.dart';
 import '../widgets/new_connection.dart';

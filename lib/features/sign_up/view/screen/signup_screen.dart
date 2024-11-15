@@ -10,13 +10,21 @@ import 'package:roomate/core/components/buttons/sideOutlineButton.dart';
 import 'package:roomate/core/routes/app_routes.dart';
 import 'package:roomate/core/routes/route_constant.dart';
 import 'package:roomate/features/sign_in/view/screen/signin_screen.dart';
+import '../../../../core/common/common_method.dart';
 import '../../../../core/constant/app_svg.dart';
+import '../../../../core/constant/app_text.dart';
+import '../../../../core/network/network_manager.dart';
+import '../../../../data/repositories/auth_repository.dart';
 import '../../../../theme/theme_helper.dart';
+import '../../controller/signup_controller.dart';
 
 class SignupScreen extends GetView {
 
+  // RxBool isLoading = false.obs;
+  final SignupController signupController = Get.put(SignupController());
   @override
   Widget build(BuildContext context) {
+    final GoRouter router = GoRouter.of(context);
     final width = MediaQuery.of(context).size.width;
     final height = MediaQuery.of(context).size.height;
 
@@ -70,11 +78,18 @@ class SignupScreen extends GetView {
               },
             ),
             SizedBox(height: height * 0.025),
-            SideOutlineButton(
-              title: "Continue With Gmail",
-              iconpath: AppSvg.email,
-              buttonWidth: width * 0.229,
+            Obx(  ()=> signupController.isLoading.value ? SideOutlineButtonWithProgressBar(
+              // buttonWidth: width * 0.229,
               buttonHeight: height * 0.035,
+            ) : SideOutlineButton(
+                title: "Continue With Gmail",
+                iconpath: AppSvg.email,
+                buttonWidth: width * 0.229,
+                buttonHeight: height * 0.035,
+                onPressed: (){
+                  clickOnGoogleSignIn(router, context);
+                },
+              ),
             ),
             SizedBox(height: height * 0.025),
             SideOutlineButton(
@@ -127,5 +142,37 @@ class SignupScreen extends GetView {
 
   }
 
+  void clickOnGoogleSignIn(GoRouter router, BuildContext context) async {
+    try {
+
+      signupController.isLoading.value = true;
+
+      // final isConnected = await NetworkManager.instance.isConnected();
+      // if (!isConnected) {
+      //   // CM.showSnackBar(
+      //   //   message: AppText.noInternetMessage, context: context,
+      //   // );
+      //   // Remove Loader
+      //
+      //   isLoading.value = false;
+      //   return;
+      // }
+
+      var sign= await AuthRepository.instance.signInWIthGoogle(router, context);
+      print('${sign?.user} and ${sign?.credential}');
+
+      signupController.isLoading.value = false;
+
+      CM.showSnackBar(
+          message:
+          'Account Created Successfully...',
+          duration: Duration(seconds: 4), context: context);
+
+    } catch (e) {
+      signupController.isLoading.value = false;
+      // CM.showSnackBar(context:context,message: e.toString());
+      print(e.toString());
+    }
+  }
 
 }

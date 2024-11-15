@@ -1,10 +1,14 @@
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:intl/intl.dart';
 import 'package:roomate/core/constant/app_images.dart';
 
 class TellMeAboutUrController extends GetxController {
   // Form fields
   var fullName = ''.obs;
-  var dateOfBirth = DateTime.now().obs;
+  var dayOfBirth = ''.obs;
+  var monthOfBirth = ''.obs;
+  var yearOfBirth = ''.obs;
   var gender = ''.obs;
   var bio = ''.obs;
   var location = ''.obs;
@@ -12,9 +16,76 @@ class TellMeAboutUrController extends GetxController {
 
   var selectedServiceTypes = <String>[].obs;
 
+  // Error messages for validation
+  var fullNameError = ''.obs;
+  var bioError = ''.obs;
+  var dobError = ''.obs;
+
+  TextEditingController fullNameController = TextEditingController();
+
+  // Validation logic
+  bool validateFullName() {
+    if (fullName.value.trim().isEmpty) {
+      fullNameError.value = 'Full name is required';
+      return false;
+    } else if (fullName.value.trim().length < 3) {
+      fullNameError.value = 'Full name must be at least 3 characters long';
+      return false;
+    }
+    fullNameError.value = '';
+    return true;
+  }
+
+  bool validateBio() {
+    if (bio.value.trim().isEmpty) {
+      bioError.value = 'Bio is required';
+      return false;
+    } else if (bio.value.trim().length < 10) {
+      bioError.value = 'Bio must be at least 10 characters long';
+      return false;
+    }
+    bioError.value = '';
+    return true;
+  }
+
+  bool validateDOB() {
+    if (dayOfBirth.value.isEmpty ||
+        monthOfBirth.value.isEmpty ||
+        yearOfBirth.value.isEmpty) {
+      dobError.value = 'Date of Birth is required';
+      return false;
+    }
+
+    int? day = int.tryParse(dayOfBirth.value);
+    int? month = int.tryParse(monthOfBirth.value);
+    int? year = int.tryParse(yearOfBirth.value);
+
+    if (day == null || month == null || year == null) {
+      dobError.value = 'Invalid Date of Birth';
+      return false;
+    }
+
+    if (day < 1 || day > 31) {
+      dobError.value = 'Day must be between 1 and 31';
+      return false;
+    }
+    if (month < 1 || month > 12) {
+      dobError.value = 'Month must be between 1 and 12';
+      return false;
+    }
+    if (year < 1900 || year > DateTime.now().year) {
+      dobError.value = 'Enter a valid year';
+      return false;
+    }
+
+    dobError.value = '';
+    return true;
+  }
+
   // Methods to update fields
   void updateFullName(String name) {
     fullName.value = name;
+    validateFullName();
   }
 
   void updateGender(String selectedGender) {
@@ -23,10 +94,32 @@ class TellMeAboutUrController extends GetxController {
 
   void updateBio(String bioText) {
     bio.value = bioText;
+    validateBio();
   }
 
   void updateLocation(String loc) {
     location.value = loc;
+  }
+
+  void updateDayOfBirth(String day) {
+    if (day.length <= 2) {
+      dayOfBirth.value = day;
+    }
+    validateDOB();
+  }
+
+  void updateMonthOfBirth(String month) {
+    if (month.length <= 2) {
+      monthOfBirth.value = month;
+    }
+    validateDOB();
+  }
+
+  void updateYearOfBirth(String year) {
+    if (year.length <= 4) {
+      yearOfBirth.value = year;
+    }
+    validateDOB();
   }
 
   void addImage(String imagePath) {
@@ -43,7 +136,7 @@ class TellMeAboutUrController extends GetxController {
     }
   }
 
-   var services = [
+  var services = [
     {'title': 'Skin Care', 'icon': AppImage.skin_care},
     {'title': 'Drawing', 'icon': AppImage.drawing},
     {'title': 'Gardening', 'icon': AppImage.gardening},
@@ -54,58 +147,33 @@ class TellMeAboutUrController extends GetxController {
     {'title': 'Gym', 'icon': AppImage.gym},
     {'title': 'Writing', 'icon': AppImage.reading_video_game},
     {'title': 'Reading', 'icon': AppImage.reading_video_game},
-    {'title': 'cooking', 'icon': AppImage.cooking},
-    {'title': ' Video Game', 'icon': AppImage.reading_video_game},
+    {'title': 'Cooking', 'icon': AppImage.cooking},
+    {'title': 'Video Game', 'icon': AppImage.reading_video_game},
     {'title': 'Trading', 'icon': AppImage.trading},
     {'title': 'Card Game', 'icon': AppImage.card_game},
     {'title': 'Music', 'icon': AppImage.music},
     {'title': 'Socializing', 'icon': AppImage.socializing},
-    {'title': 'Shoping', 'icon': AppImage.shoping},
+    {'title': 'Shopping', 'icon': AppImage.shoping},
     {'title': 'Dancing', 'icon': AppImage.dancing},
     {'title': 'Board Game', 'icon': AppImage.board_game},
     {'title': 'Long Drive', 'icon': AppImage.long_drive},
     {'title': 'Riding', 'icon': AppImage.riding},
     {'title': 'Fashion', 'icon': AppImage.fashion},
-    // {'title': 'Carpenter', 'icon': AppSvg.carpenter},
-    // {'title': 'CCTV/Satellite/Alarms', 'icon': AppSvg.cctv},
-    // {'title': 'Cleaner', 'icon': AppSvg.clean},
-    // {'title': 'Curtains', 'icon': AppSvg.curtains},
-    // {'title': 'Mobility Service', 'icon': AppSvg.mobilityService},
-    // {'title': 'Drainage Specialist', 'icon': AppSvg.drainageSpecialist},
-    // {'title': 'Driveway', 'icon': AppSvg.driveway},
-    // {'title': 'Electrician', 'icon': AppSvg.electrician},
-    // {'title': 'Electrical Installation', 'icon': AppSvg.electricalInstallation},
-    // {'title': 'Energy Efficiency', 'icon': AppSvg.energyEfficiency},
-    // {'title': 'Fire Systems', 'icon': AppSvg.fireSystem},
-    // {'title': 'Flooring', 'icon': AppSvg.flooring},
-    // {'title': 'Future Assembly', 'icon': AppSvg.futureAssembly},
-    // {'title': 'Gardener', 'icon': AppSvg.gardening},
-    // {
-    //   'title': 'Installation & Maintenance',
-    //   'icon': AppSvg.installationMaintainence
-    // },
-    // {'title': 'Handyman', 'icon': AppSvg.handyman},
-    // {'title': 'Heat Pump', 'icon': AppSvg.heatPump},
-    // {'title': 'Heating', 'icon': AppSvg.heating},
-    // {'title': 'Home Accessibility', 'icon': AppSvg.homeAccessibility},
-    // {'title': 'Home Safety', 'icon': AppSvg.houseSafety},
-    // {'title': 'Interior Designer', 'icon': AppSvg.interiorDesigner},
-    // {'title': 'Kitchen Specialist', 'icon': AppSvg.kitchenSpecialist},
-    // {'title': 'Locksmith', 'icon': AppSvg.locksmith},
-    // {'title': 'Loft Conversion Specialist', 'icon': AppSvg.loftConversion},
-    // {'title': 'Metal Fabricator', 'icon': AppSvg.metalFabricator},
-    // {'title': 'Packers & Movers', 'icon': AppSvg.packersMovers},
-    // {'title': 'Painting', 'icon': AppSvg.painter},
-    // {'title': 'Personal Security', 'icon': AppSvg.personalSecurity},
-    // {'title': 'Pest Control', 'icon': AppSvg.pestControl},
-
   ].obs;
 
-
-
-
-
-
-
-
+  // Method to check if the profile is complete
+  bool isProfileComplete() {
+    return validateFullName() &&
+        validateBio() &&
+        validateDOB() &&
+        gender.isNotEmpty &&
+        location.isNotEmpty &&
+        personalImages.length == 2 &&
+        selectedServiceTypes.isNotEmpty;
+  }
 }
+
+// Usage Example in Widgets:
+// Use Obx() to listen to changes in the controller fields and display validation messages.
+// For example, to show an error message under the Full Name text field, use:
+// Obx(() => Text(controller.fullNameError.value, style: TextStyle(color: Colors.red)))

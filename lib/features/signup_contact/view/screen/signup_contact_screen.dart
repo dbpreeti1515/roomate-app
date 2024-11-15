@@ -3,9 +3,7 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
 import 'package:go_router/go_router.dart';
-
 import '../../../../core/common/common_widget.dart';
 import '../../../../core/components/appbar/inner_app_bar.dart';
 import '../../../../core/components/buttons/app_button.dart';
@@ -70,16 +68,36 @@ class SignupContactScreen extends StatelessWidget {
                       ),
                     ),
                   ),
+                  onChanged: (value) => controller.validateContactNumber(),
+                ),
+                Obx(
+                      () => controller.contactError.value.isNotEmpty
+                      ? Padding(
+                    padding: EdgeInsets.only(top: 8.0),
+                    child: Text(
+                      controller.contactError.value,
+                      style: TextStyle(color: Colors.red, fontSize: 12),
+                    ),
+                  ) : SizedBox(),
                 ),
                 SizedBox(height: height * 0.059),
-                AppButton(
-                  title: "Send OTP",
-                  onTap: () async {
-                    await controller.sendOtp();
-                    if (controller.verificationId.isNotEmpty) {
-                      showOtpBottomSheet(context, controller);
-                    }
-                  },
+                Obx(
+                      () => controller.isLoading.value && controller.contactError.value==''
+                      ? CircularProgressIndicator()
+                      : AppButton(
+                    title: "Send OTP",
+                    onTap: () async {
+                      await controller.sendOtp(context: context);
+                      // Wait until verificationId is set
+                      while (controller.verificationId.isEmpty) {
+                        await Future.delayed(Duration(milliseconds: 100));
+                      }
+                      if (controller.verificationId.isNotEmpty) {
+                        context.pushNamed(RouteConstants.otp_screen);
+                      }
+                      print(" ==========================  ${controller.verificationId}  ========================== ");
+                    },
+                  ),
                 ),
                 SizedBox(height: height * 0.015),
                 RichText(
@@ -112,55 +130,5 @@ class SignupContactScreen extends StatelessWidget {
       ),
     );
   }
-
-  // Method to show OTP input bottom sheet
-  void showOtpBottomSheet(BuildContext context, SignupContactController controller) {
-    final width = MediaQuery.of(context).size.width;
-
-    showModalBottomSheet(
-      context: context,
-      isScrollControlled: true,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
-      ),
-      builder: (BuildContext context) {
-        return Padding(
-          padding: EdgeInsets.all(width * 0.05),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(
-                'Enter OTP',
-                style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-              SizedBox(height: 16),
-              TextField(
-                controller: controller.otpController,
-                keyboardType: TextInputType.number,
-                maxLength: 6,
-                decoration: const InputDecoration(
-                  border: OutlineInputBorder(),
-                  hintText: 'Enter 6-digit OTP',
-                  counterText: '',
-                ),
-              ),
-              SizedBox(height: 20),
-              AppButton(
-                title: 'Verify OTP',
-                onTap: () async {
-                  await controller.verifyOtpAndSignUp(context: context);
-                  if (!controller.isLoading.value) {
-                    Navigator.pop(context); // Close the bottom sheet
-                  }
-                },
-              ),
-            ],
-          ),
-        );
-      },
-    );
-  }
-
 }
+

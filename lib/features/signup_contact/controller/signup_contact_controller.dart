@@ -3,10 +3,11 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:go_router/go_router.dart';
-import 'package:roomate/core/components/appbar/inner_app_bar.dart';
-import '../../../core/components/snackbar/app_snackbar.dart';
 import '../../../core/routes/route_constant.dart';
 
+import 'package:flutter/cupertino.dart';
+
+// Controller with additional validation logic
 class SignupContactController extends GetxController {
   final FirebaseAuth _auth = FirebaseAuth.instance;
   final FirebaseFirestore _firestore = FirebaseFirestore.instance;
@@ -16,39 +17,48 @@ class SignupContactController extends GetxController {
 
   var isLoading = false.obs;
   var verificationId = ''.obs;
+  var contactError = ''.obs;
 
-  // Method to send OTP
-  // Method to send OTP
-  Future<void> sendOtp() async {
+  // Method to validate contact number
+  void validateContactNumber() {
     String contactNumber = contactController.text.trim();
 
-    if (contactNumber.isEmpty) {
-      print("Enter your contact number");
+    if (!contactNumber.startsWith('+91')) {
+      contactController.text = '+91' + contactNumber;
+      contactController.selection = TextSelection.fromPosition(
+        TextPosition(offset: contactController.text.length),
+      );
+    } else if (contactNumber.length != 13) {
+      contactError.value = 'Please enter a valid 10-digit number after +91.';
+    } else {
+      contactError.value = '';
+    }
+  }
+
+  // Method to send OTP
+  Future<void> sendOtp({required BuildContext context}) async {
+    String contactNumber = contactController.text.trim();
+
+    if (contactNumber.isEmpty || contactError.value.isNotEmpty) {
+      contactError.value = "Enter a valid contact number.";
       return;
     }
 
     isLoading.value = true;
 
     await _auth.verifyPhoneNumber(
-      phoneNumber: contactNumber, // Assuming Indian country code
+      phoneNumber: contactNumber,
       verificationCompleted: (PhoneAuthCredential credential) async {
         await _auth.signInWithCredential(credential);
       },
       verificationFailed: (FirebaseAuthException e) {
         isLoading.value = false;
-        print(e.message ?? "Verification failed due to an unknown error.");
+        contactError.value = e.message ?? "Verification failed due to an unknown error.";
+        _showSnackbar(message: contactError.value, context: context);
       },
       codeSent: (String verId, int? resendToken) {
         verificationId.value = verId;
         isLoading.value = false;
-        print("OTP sent successfully.");
-
-        // Only attempt to parse if the text is not empty and numeric
-        if (otpController.text.isNotEmpty && int.tryParse(otpController.text) != null) {
-          print(int.parse(otpController.text));
-        } else {
-          print("OTP is empty or not a valid integer.");
-        }
       },
       codeAutoRetrievalTimeout: (String verId) {
         verificationId.value = verId;
@@ -57,45 +67,50 @@ class SignupContactController extends GetxController {
     );
   }
 
-
   // Method to verify OTP and create user in Firestore
-  Future<void> verifyOtpAndSignUp({required BuildContext context}) async {
-    String otp = otpController.text.trim();
+  Future<void> verifyOtpAndSignUp({required BuildContext context, required String otp, required bool alreadyExist}) async {
 
     if (otp.isEmpty) {
-      print( "Enter the OTP.");
+      contactError.value = "Enter the OTP.";
       return;
     }
 
     isLoading.value = true;
 
     try {
-      // Create phone auth credential
       PhoneAuthCredential credential = PhoneAuthProvider.credential(
         verificationId: verificationId.value,
         smsCode: otp,
       );
-        print('_____________________________________');
-        print(verificationId.value);
-      // Sign in with the credential
+
       UserCredential userCredential = await _auth.signInWithCredential(credential);
 
-      // Save user details in Firestore
       await _firestore.collection('users').doc(userCredential.user!.uid).set({
         'contactNumber': contactController.text.trim(),
         'createdAt': Timestamp.now(),
       });
 
       isLoading.value = false;
-
-      // Navigate to the next screen after sign-up
-      context.pushNamed(RouteConstants.tell_us_about_ur_screen);
-      print( "Sign-up successful!");
+      if(alreadyExist) {
+        context.pushNamed(RouteConstants.custom_bottom_bar);
+      } else {
+        context.pushNamed(RouteConstants.tell_us_about_ur_screen);
+      }
     } catch (e) {
       isLoading.value = false;
-      print("Invalid OTP or sign-up failed. $e" );
+      contactError.value = "Invalid OTP or sign-up failed. $e";
+      _showSnackbar(context: context, message: contactError.value);
     }
+  }
 
+  // Method to show Snackbar
+  void _showSnackbar({required String message, required BuildContext context}) {
+    context != null ? ScaffoldMessenger.of(context!).showSnackBar(
+      SnackBar(
+        content: Text(message),
+        backgroundColor: Colors.red,
+      ),
+    ) : null;
   }
 
   // Dispose controllers when done
@@ -105,4 +120,5 @@ class SignupContactController extends GetxController {
     otpController.dispose();
     super.dispose();
   }
+
 }

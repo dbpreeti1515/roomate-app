@@ -139,7 +139,7 @@ class WhatAreYouLookingForScreen extends StatelessWidget {
       child: Obx(
          () =>  Container(
           width: width*0.4,
-          height: height*0.15,
+          height: height*0.16,
           padding: EdgeInsets.symmetric(vertical: 20, horizontal: 20),
           margin: EdgeInsets.symmetric(horizontal: 10),
           decoration: BoxDecoration(

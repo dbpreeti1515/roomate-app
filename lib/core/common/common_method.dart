@@ -37,7 +37,7 @@ class CM {
   }
 
   ///FOR SHOW SNACKBAR required flutter pub add responsive_sizer
-  static void showSnackBar({required String message, Duration? duration}) {
+  static void showSnackBar({required String message,required BuildContext context ,  Duration? duration}) {
     var snackBar = SnackBar(
       elevation: .4,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
@@ -50,7 +50,7 @@ class CM {
       behavior: SnackBarBehavior.floating,
       duration: duration ?? const Duration(seconds: 2),
     );
-    ScaffoldMessenger.of(Get.context!).showSnackBar(snackBar);
+    ScaffoldMessenger.of(context).showSnackBar(snackBar);
 
     // CW.commonElevatedButton(onPressed: "onPressed", child: "child")
   }

@@ -1,6 +1,10 @@
 class RouteConstants{
-  static const String initialRoute = '/splash_screen';
+
+  static const String initialRoute = '/tell_us_about_ur_screen';
+  // static const String initialRoute = '/splash_screen';
   static const String login = 'login';
+  static const String splash_screen = 'splash_screen';
+  static const String onBoarding = 'onboarding_screen';
   static const String forgetPassword = 'forget_password';
   static const String onboarding = 'onboarding_screen';
   static const String resetPassword = 'reset_password_screen';
@@ -33,6 +37,8 @@ class RouteConstants{
   static const String get_in_touch_screen = '/get_in_touch_screen';
   static const String instagram_verification_screen = '/instagram_verification_screen';
   static const String flat_personal_profile_screen = '/flat_personal_profile_screen';
+  static const String otp_screen = '/otp_screen';
+  static const String otp_user_exist_screen = '/otp_user_exist_screen';
 
 }
 
@@ -63,5 +69,7 @@ class AppRoutes {
  static const String get_in_touch_screen = '/get_in_touch_screen.dart';
  static const String instagram_verification_screen = '/instagram_verification_screen.dart';
  static const String flat_personal_profile_screen = '/flat_personal_profile_screen.dart';
+ static const String otp_screen = '/otp_screen.dart';
+ static const String otp_user_exist_screen = '/otp_user_exist_screen.dart';
 
 }

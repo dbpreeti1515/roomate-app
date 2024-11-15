@@ -9,6 +9,7 @@ import 'package:get_storage/get_storage.dart';
 import 'package:uuid/uuid.dart';
 import 'core/routes/app_routes.dart';
 import 'core/routes/route_constant.dart';
+import 'data/repositories/auth_repository.dart';
 import 'firebase_options.dart';
 import 'theme/theme_helper.dart';
 
@@ -16,6 +17,7 @@ var uuid = Uuid();
 
 @pragma('vm:entry-point')
 Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
+
   // Get.toNamed(RouteConstants.AUDIO_CALL_SCREEN);
   // Get.to(
   //     CallAcceptDeclinePage(
@@ -24,14 +26,21 @@ Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
   //       callStatus: DuringCallStatus.ringing,
   //       roomId: roomId!,
   //     ),
+
   await Firebase.initializeApp();
+
 }
 
 FirebaseAnalytics analytics = FirebaseAnalytics.instance;
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await Firebase.initializeApp();
+
+  await Firebase.initializeApp(
+    ///options: DefaultFirebaseOptions.currentPlatform
+  ).then((FirebaseApp value) {
+    Get.put(AuthRepository());
+  });
   // final NotificationServices notificationServices = NotificationServices();
   FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
   // Hide the status bar

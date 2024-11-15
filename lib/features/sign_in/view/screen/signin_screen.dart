@@ -3,33 +3,40 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
-import 'package:get/get_state_manager/src/simple/get_view.dart';
 import 'package:go_router/go_router.dart';
 import 'package:roomate/core/common/common_widget.dart';
 import 'package:roomate/core/components/buttons/app_button.dart';
 import 'package:roomate/core/components/buttons/sideOutlineButton.dart';
+import 'package:roomate/features/sign_in/view/controller/signin_controller.dart';
 import '../../../../core/components/appbar/inner_app_bar.dart';
 import '../../../../core/constant/app_colors.dart';
 import '../../../../core/constant/app_svg.dart';
 import '../../../../core/routes/route_constant.dart';
+import '../../../../data/repositories/auth_repository.dart';
 import '../../../../theme/theme_helper.dart';
+import '../../../signup_contact/controller/signup_contact_controller.dart';
 
-class SigninScreen extends GetView {
+
+class SigninScreen extends StatelessWidget  {
   @override
   Widget build(BuildContext context) {
+
     final width = MediaQuery.of(context).size.width;
     final height = MediaQuery.of(context).size.height;
+    final SigninController controller = Get.put(SigninController());
+    final SignupContactController signupContactController =  Get.put(SignupContactController());
+    // final SignupController signupController =  Get.put(SignupController());
+    // final OtpController otpControlller =  Get.put(OtpController());
+    final GoRouter router = GoRouter.of(context);
 
     return Scaffold(
-
         appBar: PreferredSize(
           preferredSize: Size.fromHeight(height * 0.08),
           child: InnerAppBar(
-            isBack: true,
-            title: 'Sign In',
-            arrowColor: AppColor.black,
-            onTap: () => context.go('/home?index=4'),
-          ),
+              isBack: true,
+              title: 'Sign In',
+              arrowColor: AppColor.black,
+              onTap: () => Navigator.pop(context)),
         ),
         body: SingleChildScrollView(
           child: SafeArea(
@@ -65,6 +72,7 @@ class SigninScreen extends GetView {
                   SizedBox(
                     height: height * 0.039,
                   ),
+
                   CW.commonTextField(
                     lableText: 'Email Address / Contact Number',
                     prefixIcon: Padding(
@@ -89,17 +97,86 @@ class SigninScreen extends GetView {
                         ),
                       ),
                     ),
+                    controller: controller.contactController,
+                    onChanged: (value) => controller.validateContactNumber(),
                   ),
-                  SizedBox(
-                    height: height * 0.039,
+
+                  Obx(
+                    () => controller.contactError.value.isNotEmpty
+                        ? Padding(
+                            padding: EdgeInsets.only(top: 8.0),
+                            child: Text(
+                              controller.contactError.value,
+                              textAlign: TextAlign.start,
+                              style: TextStyle(color: Colors.red, fontSize: 12),
+                            ),
+                          )
+                        : SizedBox(),
                   ),
-                  AppButton(
-                      title: "Sign In",
-                      onTap: () {
-                        // context
-                        //     .pushNamed(RouteConstants.tell_us_about_ur_screen);
-                        GoRouter.of(context).goNamed(RouteConstants.tell_us_about_ur_screen);
-                      }),
+
+                  SizedBox(height: height * 0.029),
+
+                  // Obx(
+                  //   () => controller.isLoadingContact.value
+                  //       ? CircularProgressIndicator()
+                  //       : AppButton(
+                  //           title: "Sign in",
+                  //           onTap: () async {
+                  //             controller.isLoadingContact.value = true;
+                  //             await signupContactController.sendOtp(
+                  //                 context: context);
+                  //             // Wait until verificationId is set
+                  //             while (signupContactController
+                  //                 .verificationId.isEmpty) {
+                  //               await Future.delayed(
+                  //                   Duration(milliseconds: 100));
+                  //             }
+                  //             if (signupContactController
+                  //                 .verificationId.isNotEmpty) {
+                  //               context.pushNamed(RouteConstants.otp_screen);
+                  //             }
+                  //             controller.isLoadingContact.value = false;
+                  //             print(
+                  //                 " ==========================  ${signupContactController.verificationId}  ========================== ");
+                  //           },
+                  //         ),
+                  // ),
+
+                  Obx(
+                        () => controller.isLoadingContact.value
+                        ? CircularProgressIndicator()
+                        : AppButton(
+                      title: "Sign in",
+                      onTap: () async {
+                        controller.isLoadingContact.value = true;
+                        bool userExists = await controller.checkIfUserExists(controller.contactController.text.trim());
+                        if (userExists) {
+                          // User exists, proceed with sending OTP
+
+                           await signupContactController.sendOtp(context: context);
+                           context.pushNamed(RouteConstants.otp_user_exist_screen);
+                          // Wait until verificationId is set
+                          // while (signupContactController.verificationId.isEmpty) {
+                          //   await Future.delayed(Duration(milliseconds: 100));
+                          // }
+                          // if (signupContactController.verificationId.isNotEmpty) {
+                          //   // OTP verification succeeded, navigate to explore screen
+                          //   context.pushNamed(RouteConstants.explore_screen);
+                          // }
+
+                        } else {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            const SnackBar(
+                              content: Text('User not found. Please sign up first.'),
+                              backgroundColor: Colors.red,
+                            ),
+                          );
+                        }
+                        controller.isLoadingContact.value = false;
+                      },
+                    ),
+                  ),
+
                   SizedBox(height: height * 0.015),
                   RichText(
                       text: TextSpan(
@@ -136,11 +213,24 @@ class SigninScreen extends GetView {
                     ],
                   ),
                   SizedBox(height: height * 0.03),
-                  SideOutlineButton(
-                    title: "Continue With Gmail",
-                    iconpath: AppSvg.email,
-                    buttonWidth: width * 0.23,
-                    buttonHeight: height * 0.035,
+                  Obx(
+                    () => controller.isLoadingGmail.value
+                        ? SideOutlineButtonWithProgressBar(
+                            // buttonWidth: width * 0.229,
+                            buttonHeight: height * 0.035,
+                            onPressed: () {
+                            },
+                          )
+                        : SideOutlineButton(
+                            title: "Continue With Gmail",
+                            iconpath: AppSvg.email,
+                            buttonWidth: width * 0.229,
+                            buttonHeight: height * 0.035,
+                            onPressed: () {
+                               clickOnGoogleSignIn(router, context);
+                              controller.isLoadingGmail.value= true;
+                            },
+                          ),
                   ),
                   SizedBox(height: height * 0.025),
                   SideOutlineButton(
@@ -155,5 +245,24 @@ class SigninScreen extends GetView {
           ),
         ));
 
+
+     }
+
+  void clickOnGoogleSignIn(GoRouter router, BuildContext context) async {
+    final SigninController controller = Get.put(SigninController());
+    try {
+      controller.isLoadingGmail.value = true;
+
+      var sign = await AuthRepository.instance.signInWIthGoogleUserExistOrNot(router, context);
+      print('${sign?.user} and ${sign?.credential}');
+
+      controller.isLoadingGmail.value = false;
+
+    } catch (e) {
+      controller.isLoadingGmail.value = false;
+      print(e.toString());
+    }
   }
+
+
 }

@@ -1,5 +1,6 @@
 
 import '../hobbiesModel.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 
 class UserModel {
   final String uid;
@@ -481,6 +482,120 @@ class UserModel {
 //     );
 //   }
 // }
+
+
+class UserModal {
+  bool status;
+  List<String> deviceToken;
+  UserData userData;
+
+  UserModal({
+    required this.status,
+    required this.deviceToken,
+    required this.userData,
+  });
+
+  // Factory constructor for parsing JSON data
+  factory UserModal.fromJson(Map<String, dynamic> json) {
+    return UserModal(
+      status: json['status'] as bool,
+      deviceToken: List<String>.from(json['device_token'] as List),
+      userData: UserData.fromJson(json['user_data'] as Map<String, dynamic>),
+    );
+  }
+
+  // Method to convert the instance to JSON
+  Map<String, dynamic> toJson() {
+    return {
+      'status': status,
+      'device_token': deviceToken,
+      'user_data': userData.toJson(),
+    };
+  }
+
+  factory UserModal.empty() => UserModal(
+      status: true,
+      deviceToken: [],
+      userData: UserData(
+          name: 'name',
+          email: '',
+          address: '',
+          phone: 0,
+          userImage: '',
+          userId: '',
+          createdAt: DateTime.now()));
+  factory UserModal.fromSnapshot( DocumentSnapshot<Map<String, dynamic>> document){
+
+    try{
+      if (document.data() != null) {
+        final data = document.data()!;
+
+        return UserModal(
+          status: data['status'] ?? true,
+          userData: UserData.fromJson(data['user_data']),
+          deviceToken: (data['deviceToken'] as List<dynamic>?)?.map((e)=>e.toString()).toList()??[],
+
+
+        );
+
+      }}catch (e, stackTrace) {
+      print('Error in  $e');
+      print('Stack Trace: $stackTrace');
+      return UserModal.empty();
+    }
+    return UserModal.empty();
+
+  }
+}
+
+class UserData {
+  String name;
+  String email;
+  String address;
+  int phone;
+  String userImage;
+  String userId;
+  DateTime createdAt;
+
+  UserData({
+    required this.name,
+    required this.email,
+    required this.address,
+    required this.phone,
+    required this.userImage,
+    required this.userId,
+    required this.createdAt,
+  });
+
+  // Factory constructor for parsing JSON data
+  factory UserData.fromJson(Map<String, dynamic> json) {
+    return UserData(
+      name: json['name'] as String,
+      email: json['email'] as String,
+      address: json['address'] as String,
+      phone: json['phone'] as int,
+      userImage: json['user_image'] as String,
+      userId: json['user_id'] as String,
+      createdAt: DateTime.parse(json['created_at'] as String),
+    );
+  }
+
+  // Method to convert the instance to JSON
+  Map<String, dynamic> toJson() {
+    return {
+      'name': name,
+      'email': email,
+      'address': address,
+      'phone': phone,
+      'user_image': userImage,
+      'user_id': userId,
+      'created_at': createdAt.toIso8601String(),
+    };
+  }
+
+
+}
+
 
 
 
