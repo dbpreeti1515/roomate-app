@@ -21,6 +21,7 @@ class TextFormFieldWithContainer{
     String? warningText,
     bool? isKeyboardNum,
     int? maxLine,
+    required ValueChanged<String>? onChanged,
     TextEditingController? controller,
   }) {
     final screenWidth = MediaQuery.of(context).size.width;
@@ -51,6 +52,7 @@ class TextFormFieldWithContainer{
               }
               return null;
             },
+            onChanged: onChanged ?? (value){},
             controller: controller ?? TextEditingController(),
             cursorHeight: screenWidth * 0.046,
             textAlign: TextAlign.start,
@@ -67,21 +69,23 @@ class TextFormFieldWithContainer{
     );
   }
 
-   static Widget buildTextFieldDayMonthYear({
+  static Widget buildTextFieldDayMonthYear({
     required String label,
-     TextStyle? style,
-     double? screenSize,
-
     required String hintText,
     required BuildContext context,
+    required TextEditingController controller,
+    required FocusNode focusNode,
+    required double screenSize,
+    required int maxLength,
+    TextStyle? style,
     Color? colorHeading,
     Color? colorHint,
     String? warningText,
     bool? isKeyboardNum,
-    TextEditingController? controller,
   }) {
     final screenWidth = MediaQuery.of(context).size.width;
     final double text1size = screenWidth * 0.035;
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
@@ -93,37 +97,39 @@ class TextFormFieldWithContainer{
           color: colorHeading ?? Colors.black,
           headingStyle: style,
         ),
-
         SizedBox(height: MediaQuery.of(context).size.height * 0.01),
-
         SizedBox(
           width: screenSize,
-          height: screenWidth*0.09,
+          height: screenWidth * 0.09,
           child: TextFormField(
-            validator: (value) {
-              if (value!.isEmpty) {
-                return 'Please enter some text';
-              }
-              if(warningText != null && value.length < 6){
-                return warningText;
-              }
-              return null;
-            },
-            controller: controller ?? TextEditingController(),
+            controller: controller,
+            focusNode: focusNode,
             cursorHeight: screenWidth * 0.046,
             textAlign: TextAlign.start,
             keyboardType: isKeyboardNum ?? false
                 ? TextInputType.number
                 : TextInputType.text,
-            enabled: true,
+            maxLength: maxLength,
+            validator: (value) {
+              if (value!.isEmpty) {
+                return 'Please enter some text';
+              }
+              if (warningText != null && value.length < maxLength) {
+                return warningText;
+              }
+              return null;
+            },
             decoration: TextFieldDecoration.textFieldWhiteFillWithoutBorder(
-                hintText, context,
-                colorHint: colorHint ?? Colors.black45),
+              hintText,
+              context,
+              colorHint: colorHint ?? Colors.black45,
+            ).copyWith(counterText: ""), // Hide counter text
           ),
         ),
       ],
     );
   }
+
 
 
   static Widget buildTextFieldDescription({
@@ -136,6 +142,7 @@ class TextFormFieldWithContainer{
     Color? colorHint,
     String? warningText,
     bool? isKeyboardNum,
+    required ValueChanged<String>? onChanged,
     TextEditingController? controller,
   }) {
     final screenWidth = MediaQuery.of(context).size.width;
@@ -156,6 +163,7 @@ class TextFormFieldWithContainer{
             return null;
           },
           controller: controller ?? TextEditingController(),
+          onChanged: onChanged ?? (value){},
           cursorHeight: screenWidth * 0.046,
           textAlign: TextAlign.start,
           keyboardType: isKeyboardNum ?? false

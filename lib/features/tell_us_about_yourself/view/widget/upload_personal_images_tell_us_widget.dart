@@ -12,7 +12,7 @@ class UploadPersonalImagesTellUsWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final width = MediaQuery.of(context).size.width;
-    final height = MediaQuery.of(context).size.height;
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -20,9 +20,10 @@ class UploadPersonalImagesTellUsWidget extends StatelessWidget {
         Text(
           'Upload Personal Images : ',
           style: theme.textTheme.bodyLarge?.copyWith(
-              fontWeight: FontWeight.w500,
-              fontSize: width*0.041
-          )        ),
+            fontWeight: FontWeight.w500,
+            fontSize: width * 0.041,
+          ),
+        ),
         SizedBox(height: 8),
         Text(
           '*Upload 2 Personal Photos',
@@ -34,3 +35,4 @@ class UploadPersonalImagesTellUsWidget extends StatelessWidget {
     );
   }
 }
+

@@ -1,7 +1,7 @@
 class RouteConstants{
 
-  static const String initialRoute = '/tell_us_about_ur_screen';
-  // static const String initialRoute = '/splash_screen';
+  // static const String initialRoute = '/tell_us_about_ur_screen';
+  static const String initialRoute = '/splash_screen';
   static const String login = 'login';
   static const String splash_screen = 'splash_screen';
   static const String onBoarding = 'onboarding_screen';

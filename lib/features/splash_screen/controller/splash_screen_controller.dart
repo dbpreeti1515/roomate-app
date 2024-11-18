@@ -50,7 +50,7 @@ class SplashController extends GetxController {
           if (!deviceStorage.read("isFirstTime")) {
             await AppLocalStorage.init(user.uid);
           }
-          router.goNamed(RouteConstants.custom_bottom_bar);
+          router.goNamed(RouteConstants.tell_us_about_ur_screen);
         }
       } else {
         AuthRepository.instance.sendEmailVerification();

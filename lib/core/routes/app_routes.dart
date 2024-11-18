@@ -33,28 +33,38 @@ import '../../features/sign_up/view/screen/signup_screen.dart';
 
 class AppRouter {
   static GoRouter router = GoRouter(routes: [
+    // GoRoute(
+    //   name: RouteConstants.tell_us_about_ur_screen,
+    //   path: AppRoutes.initialRoute,
+    //   builder: (context, state) =>   TellMeAboutUrScreen(),
+    // ),
+    //
+    GoRoute(
+      name: RouteConstants.splash_screen,
+      path: AppRoutes.initialRoute,
+      builder: (context, state) =>   SplashScreen(),
+    ),
+
     GoRoute(
       name: RouteConstants.tell_us_about_ur_screen,
-      path: AppRoutes.initialRoute,
+      path: AppRoutes.tell_us_about_ur_screen,
       builder: (context, state) =>   TellMeAboutUrScreen(),
     ),
 
-    // GoRoute(
-    //   name: RouteConstants.splash_screen,
-    //   path: AppRoutes.initialRoute,
-    //   builder: (context, state) =>   SplashScreen(),
-    // ),
+
 
     GoRoute(
       name: RouteConstants.onboarding,
       path: AppRoutes.onBoarding,
       builder: (context, state) =>  const OnboardingScreen(),
     ),
+
     GoRoute(
       name: RouteConstants.signup,
       path: AppRoutes.signup,
       builder: (context, state) =>  SignupScreen(),
     ),
+
     GoRoute(
       name: RouteConstants.signup_contact,
       path: AppRoutes.signup_contact,
@@ -169,20 +179,17 @@ class AppRouter {
       builder: (context, state) =>  GetInTouchScreen(),
     ),
 
-
  GoRoute(
       name: RouteConstants.instagram_verification_screen,
       path: AppRoutes.instagram_verification_screen,
       builder: (context, state) =>  InstagramVerificationScreen(),
     ),
 
-
  GoRoute(
       name: RouteConstants.flat_personal_profile_screen,
       path: AppRoutes.flat_personal_profile_screen,
       builder: (context, state) =>  FlatPersonalProfileScreen(),
     ),
-
 
  GoRoute(
       name: RouteConstants.otp_screen,

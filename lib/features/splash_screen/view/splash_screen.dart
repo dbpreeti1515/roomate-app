@@ -19,7 +19,7 @@ class SplashScreen extends StatelessWidget {
     final GoRouter router = GoRouter.of(context);
     controller.manageSession(router);
     return Scaffold(
-      body: Center(child: SvgPicture.asset(AppSvg.homie,width: 120,height: 120,)),
+      body: Center(child: SvgPicture.asset(AppSvg.app_icon,width: 120,height: 120,)),
     );
   }
 

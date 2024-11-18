@@ -1,4 +1,7 @@
 import 'package:flutter/cupertino.dart';
+import 'package:get/get.dart';
+import 'package:get/get_core/src/get_main.dart';
+import 'package:roomate/features/tell_us_about_yourself/controller/tell_us_about_ur_controller.dart';
 import 'package:roomate/features/tell_us_about_yourself/view/widget/text_form_field.dart';
 
 import '../../../../theme/theme_helper.dart';
@@ -7,7 +10,7 @@ class BioFieldTellUsWidget extends StatelessWidget {
   final double width;
 
   BioFieldTellUsWidget({required this.width});
-
+  TellMeAboutUrController controller = Get.put(TellMeAboutUrController());
   @override
   Widget build(BuildContext context) {
     return Column(
@@ -29,6 +32,7 @@ class BioFieldTellUsWidget extends StatelessWidget {
         TextFormFieldWithContainer.buildTextFieldDescription(
           hintText: "Write a short description about yourself...",
           context: context,
+          onChanged: controller.updateFullName,
           screenSize: width * 0.12,
           style: theme.textTheme.bodyLarge,
         ),

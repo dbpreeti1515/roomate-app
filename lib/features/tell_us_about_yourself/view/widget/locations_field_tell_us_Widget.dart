@@ -1,14 +1,25 @@
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
+import 'package:geolocator/geolocator.dart';
+import 'package:get/get.dart';
+import 'package:get/get_core/src/get_main.dart';
+import 'package:roomate/core/constant/app_colors.dart';
+import 'package:roomate/features/tell_us_about_yourself/controller/tell_us_about_ur_controller.dart';
 import 'package:roomate/features/tell_us_about_yourself/view/widget/text_form_field.dart';
 
 import '../../../../core/constant/app_svg.dart';
+import '../../../../data/services/location/location_service.dart';
 import '../../../../theme/theme_helper.dart';
 
 class LocationsFieldTellUsWidget extends StatelessWidget {
+  TellMeAboutUrController controller = Get.put(TellMeAboutUrController());
   @override
   Widget build(BuildContext context) {
     final width = MediaQuery.of(context).size.width;
     final height = MediaQuery.of(context).size.height;
+    String locality = '';
+    String city = '';
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -19,13 +30,89 @@ class LocationsFieldTellUsWidget extends StatelessWidget {
               fontWeight: FontWeight.w500,
               fontSize: width*0.041
           )     ),
-        SizedBox(height: 8),
-        TextFormFieldWithContainer.buildTextFieldWithPrefix(
+        const SizedBox(height: 8),
+        buildTextContainerWithPrefix(
           hintText: 'Location',
           context: context,
           svgIcon: AppSvg.location_circle,
+          locationText: 'Location',
         ),
       ],
+    );
+  }
+
+   Widget buildTextContainerWithPrefix({
+    required String hintText,
+    required BuildContext context,
+    required String locationText,
+    required String svgIcon,
+    TextStyle? style,
+    Color? colorHeading,
+    Color? colorHint,
+  }) {
+    final width = MediaQuery.of(context).size.width;
+    final height = MediaQuery.of(context).size.height;
+
+    return Container(
+      padding: EdgeInsets.symmetric(
+        horizontal: width * 0.02,
+        vertical: height * 0.01,
+      ),
+      decoration: BoxDecoration(
+        border: Border.all(color: Colors.grey.shade400, width: 1),
+        borderRadius: BorderRadius.circular(8),
+      ),
+      child: Row(
+        children: [
+          Padding(
+            padding: EdgeInsets.only(right: width * 0.02),
+            child: SvgPicture.asset(
+              svgIcon,
+              width: width * 0.05,
+              height: width * 0.05,
+            ),
+          ),
+          Obx(
+          ()=> Expanded(
+              child: InkWell(
+                onTap: () async {
+
+                    Map<String, String> map = await LocationService.getCurrentLocation(context);
+                    String locality = map['locality'] ?? "Unknown" ;
+                    String city = map['city'] ?? "Unknown";
+                    String error = map['error'] ?? "error";
+                    String latitude = map['latitude'] ?? "Unknown";
+                    String longitude = map['longitude'] ?? "Unknown";
+
+                    Position position = await Geolocator.getCurrentPosition(desiredAccuracy: LocationAccuracy.low);
+                    print(position.latitude);
+                    print(position.longitude);
+
+
+
+                    print("___________________________");
+                    print("${position.latitude}  ${position.longitude}");
+                    print("___________________________");
+                    print("$city  $locality");
+
+                    if(controller.location.value != 'Location'){
+
+                    }else{
+                      controller.location.value = "$locality $city" ;
+                    }
+
+                },
+                child: Text(
+                  controller.location.value.isNotEmpty ? controller.location.value : hintText,
+                  style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                    color: locationText.isNotEmpty ? Colors.black : AppColor.grey,
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

@@ -1,16 +1,20 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
+import 'package:get/get_rx/src/rx_types/rx_types.dart';
+import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
+
+import '../../data/services/image_picker/file_picker.dart';
 import '../constant/app_svg.dart';
 
 class Upload2PhotosWidget extends StatelessWidget {
-  final List<String> personalImages;
-
-  // Observable to track which menu is visible by its index
-  final RxInt visibleMenuIndex = (-1).obs;
+  final RxList<String> personalImages;
 
   Upload2PhotosWidget({required this.personalImages});
-
+  FilePickerController controller = Get.put(FilePickerController());
+  // FilePickerController controller = FilePickerController.instance;
   @override
   Widget build(BuildContext context) {
     final width = MediaQuery.of(context).size.width;
@@ -22,8 +26,17 @@ class Upload2PhotosWidget extends StatelessWidget {
           children: List.generate(
             2,
                 (index) => GestureDetector(
-              onTap: () {
-                // Implement image picker functionality
+              onTap: () async {
+                if (personalImages.length > index) {
+                  // If an image already exists at this index, show options to replace or delete
+                  _showImageOptions(context, index);
+                } else {
+                  // Pick a new image
+                  await controller.pickImage();
+                  if (controller.image != null) {
+                    personalImages.add(controller.image!.path);
+                  }
+                }
               },
               child: Padding(
                 padding: EdgeInsets.symmetric(horizontal: width * 0.02),
@@ -43,71 +56,26 @@ class Upload2PhotosWidget extends StatelessWidget {
                             borderRadius: BorderRadius.circular(8),
                           ),
                           child: personalImages.length > index
-                              ? Image.network(personalImages[index])
+                              ? Image.file(
+                            File(personalImages[index]),
+                            fit: BoxFit.cover,
+                          )
                               : Padding(
                             padding: EdgeInsets.all(width * 0.12),
                             child: SvgPicture.asset(AppSvg.upload_photos),
                           ),
                         ),
-                        Align(
-                          alignment: Alignment.topRight,
-                          child: GestureDetector(
-                            onTap: () {
-                              // Toggle the visibility of the menu for this specific index
-                              visibleMenuIndex.value =
-                              visibleMenuIndex.value == index ? -1 : index;
-                            },
-                            child: Icon(Icons.more_vert, color: Colors.grey),
-                          ),
-                        ),
-                        // Custom menu container that stays within the bounds of the image
-                        Obx(() => Visibility(
-                          visible: visibleMenuIndex.value == index,
-                          child: Center(
-                            child: Container(
-                              width: width * 0.15,
-                              padding: EdgeInsets.all(8),
-                              decoration: BoxDecoration(
-                                color: Colors.white,
-                                borderRadius: BorderRadius.circular(8),
-                                boxShadow: [
-                                  BoxShadow(
-                                    color: Colors.black.withOpacity(0.1),
-                                    blurRadius: 5,
-                                    offset: Offset(0, 3),
-                                  ),
-                                ],
-                              ),
-                              child: Column(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  IconButton(
-                                    icon: SvgPicture.asset(
-                                      AppSvg.delete_bucket, // Replace with actual delete icon path in AppSvg
-                                      color: Colors.red,
-                                      height: 24,
-                                    ),
-                                    onPressed: () {
-                                      // Implement delete functionality
-                                      visibleMenuIndex.value = -1;
-                                    },
-                                  ),
-                                  IconButton(
-                                    icon: SvgPicture.asset(
-                                      AppSvg.upload, // Replace with actual upload icon path in AppSvg
-                                      color: Colors.grey,
-                                      height: 24,
-                                    ),
-                                    onPressed: () {
-                                      // Implement upload functionality
-                                      visibleMenuIndex.value = -1;
-                                    },
-                                  ),
-                                ],
-                              ),
+                        if (personalImages.length > index)
+                          Align(
+                            alignment: Alignment.topRight,
+                            child: GestureDetector(
+                              onTap: () {
+                                // Remove the image at this index
+                                personalImages.removeAt(index);
+                              },
+                              child: const Icon(Icons.close, color: Colors.red),
                             ),
                           ),
-                        )),
                       ],
                     ),
                   ),
@@ -119,4 +87,40 @@ class Upload2PhotosWidget extends StatelessWidget {
       ],
     );
   }
+
+  void _showImageOptions(BuildContext context, int index) {
+    showModalBottomSheet(
+      context: context,
+      builder: (_) {
+        return Container(
+          padding: EdgeInsets.all(16),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              ListTile(
+                leading: Icon(Icons.delete, color: Colors.red),
+                title: Text('Remove Image'),
+                onTap: () {
+                  personalImages.removeAt(index);
+                  Navigator.of(context).pop();
+                },
+              ),
+              ListTile(
+                leading: Icon(Icons.image, color: Colors.blue),
+                title: Text('Replace Image'),
+                onTap: () async {
+                  await controller.pickImage();
+                  if (controller.image != null) {
+                    personalImages[index] = controller.image!.path;
+                  }
+                  Navigator.of(context).pop();
+                },
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+
 }

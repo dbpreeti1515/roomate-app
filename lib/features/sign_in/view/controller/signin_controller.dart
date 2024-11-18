@@ -14,7 +14,7 @@ import '../../../signup_contact/controller/signup_contact_controller.dart';
 
 // Controller with additional validation logic
 class SigninController extends GetxController {
-
+    static SigninController get instance => Get.find();
   final TextEditingController contactController = TextEditingController();
   final TextEditingController otpController = TextEditingController();
   final FirebaseAuth _auth = FirebaseAuth.instance;

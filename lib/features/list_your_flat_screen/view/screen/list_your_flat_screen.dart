@@ -86,9 +86,9 @@ class ListYourFlatScreen extends StatelessWidget {
                       maxLine: 5,
                       hintText: 'Write a short description about your flat...',
                       context: context,
-                      // onChanged: (value) {
-                      //   controller.updateFlatDescription(value);
-                      // },
+                      onChanged: (value) {
+                        controller.updateFlatDescription(value);
+                      },
                     ),
                     SizedBox(height: height * 0.03),
 

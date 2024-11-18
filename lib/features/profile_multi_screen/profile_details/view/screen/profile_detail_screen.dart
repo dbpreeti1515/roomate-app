@@ -129,6 +129,9 @@ class ProfileDetailScreen extends StatelessWidget {
                   context: context ,
                   screenSize: width*0.12,
                   style:  theme.textTheme.bodyLarge,
+                  onChanged: (value) {
+                  controller.updateBio(value);
+                   },
                 ),
                 SizedBox(height: height * 0.02),
                 Text('Location : ',

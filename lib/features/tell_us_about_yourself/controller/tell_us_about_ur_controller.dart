@@ -11,7 +11,7 @@ class TellMeAboutUrController extends GetxController {
   var yearOfBirth = ''.obs;
   var gender = ''.obs;
   var bio = ''.obs;
-  var location = ''.obs;
+  var location = 'Location'.obs;
   var personalImages = <String>[].obs; // Store image paths
 
   var selectedServiceTypes = <String>[].obs;
@@ -20,6 +20,7 @@ class TellMeAboutUrController extends GetxController {
   var fullNameError = ''.obs;
   var bioError = ''.obs;
   var dobError = ''.obs;
+
 
   TextEditingController fullNameController = TextEditingController();
 
@@ -122,11 +123,6 @@ class TellMeAboutUrController extends GetxController {
     validateDOB();
   }
 
-  void addImage(String imagePath) {
-    if (personalImages.length < 2) {
-      personalImages.add(imagePath);
-    }
-  }
 
   void toggleServiceType(String type) {
     if (selectedServiceTypes.contains(type)) {
@@ -171,6 +167,19 @@ class TellMeAboutUrController extends GetxController {
         personalImages.length == 2 &&
         selectedServiceTypes.isNotEmpty;
   }
+
+  void addImage(String imagePath) {
+    if (personalImages.length < 2) {
+      personalImages.add(imagePath);
+    }
+  }
+
+  void removeImage(int index) {
+    if (index >= 0 && index < personalImages.length) {
+      personalImages.removeAt(index);
+    }
+  }
+
 }
 
 // Usage Example in Widgets:

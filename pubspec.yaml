@@ -74,6 +74,11 @@ dependencies:
   video_player: ^2.9.2
   carousel_slider: ^5.0.0
 
+   #location
+  geolocator: ^13.0.1
+  geocoding: ^3.0.0
+
+
 flutter_launcher_icons:
     android: "launcher_icon"
     ios: true
