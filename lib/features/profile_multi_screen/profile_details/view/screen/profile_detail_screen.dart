@@ -24,6 +24,8 @@ class ProfileDetailScreen extends StatelessWidget {
     final width = MediaQuery.of(context).size.width;
     final height = MediaQuery.of(context).size.height;
 
+    final TextEditingController bioController =
+    TextEditingController(text: controller.bio.value);
     return Scaffold(
       appBar: PreferredSize(
         preferredSize: Size.fromHeight(height * 0.08),
@@ -132,6 +134,7 @@ class ProfileDetailScreen extends StatelessWidget {
                   onChanged: (value) {
                   controller.updateBio(value);
                    },
+                  controller: bioController,
                 ),
                 SizedBox(height: height * 0.02),
                 Text('Location : ',

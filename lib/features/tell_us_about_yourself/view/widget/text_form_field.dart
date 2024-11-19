@@ -1,5 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:roomate/theme/theme_helper.dart';
 
@@ -69,6 +70,69 @@ class TextFormFieldWithContainer{
     );
   }
 
+  // static Widget buildTextFieldDayMonthYear({
+  //   required String label,
+  //   required String hintText,
+  //   required BuildContext context,
+  //   required TextEditingController controller,
+  //   required FocusNode focusNode,
+  //   required double screenSize,
+  //   required int maxLength,
+  //   required ValueChanged<String>? onChanged,
+  //   TextStyle? style,
+  //   Color? colorHeading,
+  //   Color? colorHint,
+  //   String? warningText,
+  //   bool? isKeyboardNum,
+  // }) {
+  //   final screenWidth = MediaQuery.of(context).size.width;
+  //   final double text1size = screenWidth * 0.035;
+  //
+  //   return Column(
+  //     crossAxisAlignment: CrossAxisAlignment.center,
+  //     children: [
+  //       MyHeadingTextRoboto(
+  //         text: label,
+  //         fontWeight: FontWeight.w500,
+  //         fontSize: text1size,
+  //         textAlign: TextAlign.start,
+  //         color: colorHeading ?? Colors.black,
+  //         headingStyle: style,
+  //       ),
+  //       SizedBox(height: MediaQuery.of(context).size.height * 0.01),
+  //       SizedBox(
+  //         width: screenSize,
+  //         height: screenWidth * 0.09,
+  //         child: TextFormField(
+  //           controller: controller,
+  //           focusNode: focusNode,
+  //           cursorHeight: screenWidth * 0.046,
+  //           onChanged: onChanged ?? (value){},
+  //           textAlign: TextAlign.start,
+  //           keyboardType: isKeyboardNum ?? false
+  //               ? TextInputType.number
+  //               : TextInputType.text,
+  //           maxLength: maxLength,
+  //           validator: (value) {
+  //             if (value!.isEmpty) {
+  //               return 'Please enter some text';
+  //             }
+  //             if (warningText != null && value.length < maxLength) {
+  //               return warningText;
+  //             }
+  //             return null;
+  //           },
+  //           decoration: TextFieldDecoration.textFieldWhiteFillWithoutBorder(
+  //             hintText,
+  //             context,
+  //             colorHint: colorHint ?? Colors.black45,
+  //           ).copyWith(counterText: ""), // Hide counter text
+  //         ),
+  //       ),
+  //     ],
+  //   );
+  // }
+
   static Widget buildTextFieldDayMonthYear({
     required String label,
     required String hintText,
@@ -77,6 +141,7 @@ class TextFormFieldWithContainer{
     required FocusNode focusNode,
     required double screenSize,
     required int maxLength,
+    required ValueChanged<String>? onChanged,
     TextStyle? style,
     Color? colorHeading,
     Color? colorHint,
@@ -105,11 +170,13 @@ class TextFormFieldWithContainer{
             controller: controller,
             focusNode: focusNode,
             cursorHeight: screenWidth * 0.046,
+            onChanged: onChanged,
             textAlign: TextAlign.start,
-            keyboardType: isKeyboardNum ?? false
-                ? TextInputType.number
-                : TextInputType.text,
+            keyboardType: isKeyboardNum ?? false ? TextInputType.number : TextInputType.text,
             maxLength: maxLength,
+            inputFormatters: [ // Optional: Limit input to numeric values only
+              FilteringTextInputFormatter.digitsOnly,
+            ],
             validator: (value) {
               if (value!.isEmpty) {
                 return 'Please enter some text';
@@ -143,11 +210,11 @@ class TextFormFieldWithContainer{
     String? warningText,
     bool? isKeyboardNum,
     required ValueChanged<String>? onChanged,
-    TextEditingController? controller,
+    required TextEditingController controller, // Now required
   }) {
     final screenWidth = MediaQuery.of(context).size.width;
-    final screenHeight = MediaQuery.of(context).size.height;
     final double text1size = screenWidth * 0.035;
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
@@ -157,27 +224,30 @@ class TextFormFieldWithContainer{
             if (value!.isEmpty) {
               return 'Please enter some text';
             }
-            if(warningText != null && value.length < 6){
+            if (warningText != null && value.length < 6) {
               return warningText;
             }
             return null;
           },
-          controller: controller ?? TextEditingController(),
-          onChanged: onChanged ?? (value){},
+          controller: controller,
+          onChanged: onChanged,
           cursorHeight: screenWidth * 0.046,
           textAlign: TextAlign.start,
           keyboardType: isKeyboardNum ?? false
               ? TextInputType.number
               : TextInputType.text,
           enabled: true,
-          style: theme.textTheme.bodyLarge,
+          style: style ?? theme.textTheme.bodyLarge,
           decoration: TextFieldDecoration.textFieldWhiteFillWithoutBorder(
-              hintText, context,
-              colorHint: colorHint ?? Colors.black45),
+            hintText,
+            context,
+            colorHint: colorHint ?? Colors.black45,
+          ),
         ),
       ],
     );
   }
+
 
   static Widget buildTextFieldWithPrefix({
     TextStyle? style,

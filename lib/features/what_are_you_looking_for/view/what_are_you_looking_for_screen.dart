@@ -97,29 +97,43 @@ class WhatAreYouLookingForScreen extends StatelessWidget {
           ),
         ],
       ),
-      bottomNavigationBar: InkWell(
-        onTap: () {
-          context.pushNamed(RouteConstants.list_your_flat_screen);
-        },
-        child: Container(
-          color: Colors.white,
-          height: height * 0.1,
+      bottomNavigationBar: Obx(() {
+        bool isOptionSelected = controller.selectedOption.isNotEmpty;
+
+        return InkWell(
+          onTap: isOptionSelected
+              ? () async {
+            try {
+              // await controller.saveWhatAreYouLookingFor();
+              context.pushNamed(RouteConstants.list_your_flat_screen);
+            } catch (e) {
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(content: Text(e.toString())),
+              );
+            }
+          }
+              : null, // Disable tap if no option is selected
           child: Container(
-            margin: EdgeInsets.only(right: width * 0.05, bottom: width * 0.06),
-            child: Align(
-              alignment: Alignment.bottomRight,
-              child: CircleAvatar(
-                backgroundColor: theme.primaryColor,
-                radius: width * 0.06,
-                child: Icon(
-                  Icons.arrow_forward_ios,
-                  color: Colors.white,
+            color: Colors.white,
+            height: height * 0.1,
+            child: Container(
+              margin: EdgeInsets.only(right: width * 0.05, bottom: width * 0.06),
+              child: Align(
+                alignment: Alignment.bottomRight,
+                child: CircleAvatar(
+                  backgroundColor: isOptionSelected ? theme.primaryColor : Colors.grey,
+                  radius: width * 0.06,
+                  child: Icon(
+                    Icons.arrow_forward_ios,
+                    color: isOptionSelected ? Colors.white : Colors.black,
+                  ),
                 ),
               ),
             ),
           ),
-        ),
-      ),
+        );
+      }),
+
     );
   }
 

@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:roomate/features/lifestyle_fit/view/widget/lifestyle_bottom_nav.dart';
+import 'package:roomate/features/lifestyle_fit/view/widget/radio_section_lifestyle_widget.dart';
+import 'package:roomate/features/lifestyle_fit/view/widget/spacer_widet.dart';
 import 'package:roomate/theme/theme_helper.dart';
 import '../../../core/components/appbar/inner_app_bar.dart';
 import '../../../core/routes/route_constant.dart';
@@ -44,57 +47,57 @@ class LifestyleFitScreen extends StatelessWidget {
             SizedBox(height: height*0.02,),
 
             // Drinking Section
-            buildRadioSection(
+            BuildRadioSectionWidget(
               title: 'Drinking :',
               options: ['Yes', 'Sometimes', 'No'],
               selectedValue: controller.drinking, // Pass RxString directly
               onChanged: controller.updateDrinking,
             ),
 
-            spacerDivider(height),
+            SpacerDividerWidget(height),
 
             // Smoking Section
-            buildRadioSection(
+            BuildRadioSectionWidget(
               title: 'Smoking :',
               options: ['Yes', 'Sometimes', 'No'],
               selectedValue: controller.smoking, // Pass RxString directly
               onChanged: controller.updateSmoking,
             ),
 
-            spacerDivider(height),
+            SpacerDividerWidget(height),
 
             // Diet Section
-            buildRadioSection(
+            BuildRadioSectionWidget(
               title: 'Diet :',
               options: ['Veg', 'Non-Veg', 'Both'],
               selectedValue: controller.diet, // Pass RxString directly
               onChanged: controller.updateDiet,
             ),
 
-            spacerDivider(height),
+            SpacerDividerWidget(height),
 
             // Cleanliness Section
-            buildRadioSection(
+            BuildRadioSectionWidget(
               title: 'Cleanliness :',
               options: ['Super Tidy', 'Clean', 'Slob'],
               selectedValue: controller.cleanliness, // Pass RxString directly
               onChanged: controller.updateCleanliness,
             ),
 
-            spacerDivider(height),
+            SpacerDividerWidget(height),
 
             // Outgoingness Section
-            buildRadioSection(
+            BuildRadioSectionWidget(
               title: 'Outgoingness :',
               options: ['Extrovert', 'Ambivert', 'Introvert'],
               selectedValue: controller.outgoingness, // Pass RxString directly
               onChanged: controller.updateOutgoingness,
             ),
 
-            spacerDivider(height),
+            SpacerDividerWidget(height),
 
             // Relationship Status Section
-            buildRadioSection(
+            BuildRadioSectionWidget(
               title: 'Relationship Status :',
               options: ['Single', 'Committed', 'Married'],
               selectedValue:
@@ -102,10 +105,10 @@ class LifestyleFitScreen extends StatelessWidget {
               onChanged: controller.updateRelationshipStatus,
             ),
 
-            spacerDivider(height),
+            SpacerDividerWidget(height),
 
             // Music Lover Section
-            buildRadioSection(
+            BuildRadioSectionWidget(
               title: 'Music Lover :',
               options: [
                 'Music Enthusiast',
@@ -115,20 +118,20 @@ class LifestyleFitScreen extends StatelessWidget {
               selectedValue: controller.musicLover, // Pass RxString directly
               onChanged: controller.updateMusicLover,
             ),
-            spacerDivider(height),
+            SpacerDividerWidget(height),
 
             // Music Lover Section
-            buildRadioSection(
+            BuildRadioSectionWidget(
               title: 'Sleeping Schedule :',
               options: ['Night Owl', 'Morning Bird'],
               selectedValue:
                   controller.sleepingSchedule, // Pass RxString directly
               onChanged: controller.updatesleepingSchedule,
             ),
-            spacerDivider(height),
+            SpacerDividerWidget(height),
 
             // Music Lover Section
-            buildRadioSection(
+            BuildRadioSectionWidget(
               title: 'Spending Habits :',
               options: ['High', 'On a Budget'],
               selectedValue:
@@ -141,85 +144,34 @@ class LifestyleFitScreen extends StatelessWidget {
           ],
         ),
       ),
-      bottomNavigationBar: InkWell(
-        onTap: () {
-          context.pushNamed(RouteConstants.what_are_you_looking_for_screen);
-        },
-        child: Container(
-          color: Colors.white,
-          height: height * 0.1,
-          child: Container(
-            margin: EdgeInsets.only(right: width * 0.05, bottom: width * 0.06),
-            child: Align(
-              alignment: Alignment.bottomRight,
-              child: CircleAvatar(
-                backgroundColor: theme.primaryColor,
-                radius: width * 0.06,
-                child: Icon(
-                  Icons.arrow_forward_ios,
-                  color: Colors.white,
-                ),
-              ),
-            ),
-          ),
-        ),
-      ),
+      // bottomNavigationBar: InkWell(
+      //   onTap: () async {
+      //     await controller.saveLifestyleData(context);
+      //     context.pushNamed(RouteConstants.what_are_you_looking_for_screen);
+      //   },
+      //   child: Container(
+      //     color: Colors.white,
+      //     height: height * 0.1,
+      //     child: Container(
+      //       margin: EdgeInsets.only(right: width * 0.05, bottom: width * 0.06),
+      //       child: Align(
+      //         alignment: Alignment.bottomRight,
+      //         child: CircleAvatar(
+      //           backgroundColor: theme.primaryColor,
+      //           radius: width * 0.06,
+      //           child: Icon(
+      //             Icons.arrow_forward_ios,
+      //             color: Colors.white,
+      //           ),
+      //         ),
+      //       ),
+      //     ),
+      //   ),
+      // ),
+      bottomNavigationBar: LifestyleFitBottomNav(),
+
     );
   }
 
-// Helper method to build radio button sections
-  Widget buildRadioSection({
-    required String title,
-    required List<String> options,
-    required RxString selectedValue,
-    required Function(String) onChanged,
-  }) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        // Section title
-        Text(
-          title,
-          style: theme.textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.w500),
-        ),
-        SizedBox(height: 8),
 
-        // Wrapping row of radio buttons
-        Wrap(
-          spacing: 8.0, // Space between each radio button
-          runSpacing: 4.0, // Space between lines if wrapped
-          children: options.map((option) {
-            return Obx(
-                  () => Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Radio<String>(
-                    value: option,
-                    groupValue: selectedValue.value,
-                    onChanged: (value) {
-                      onChanged(value!);
-                    },
-                  ),
-                  Text(
-                    option,
-                    style: theme.textTheme.bodyMedium,
-                  ),
-                ],
-              ),
-            );
-          }).toList(),
-        ),
-      ],
-    );
-  }
-
-  Widget spacerDivider(double height){
-    return Column(
-      children: [
-        SizedBox(height: height*0.02,),
-        Divider(color: Colors.grey.withOpacity(0.5),),
-        SizedBox(height: height*0.02,),
-      ],
-    );
-  }
 }

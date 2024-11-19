@@ -18,7 +18,8 @@ class ListYourFlatScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final width = MediaQuery.of(context).size.width;
     final height = MediaQuery.of(context).size.height;
-
+    final TextEditingController bioController =
+    TextEditingController(text: controller.flatDescription.value);
     return Scaffold(
       appBar:  PreferredSize(
         preferredSize: Size.fromHeight(height * 0.095),
@@ -88,7 +89,7 @@ class ListYourFlatScreen extends StatelessWidget {
                       context: context,
                       onChanged: (value) {
                         controller.updateFlatDescription(value);
-                      },
+                      }, controller: bioController,
                     ),
                     SizedBox(height: height * 0.03),
 
@@ -166,6 +167,7 @@ class ListYourFlatScreen extends StatelessWidget {
                     //       ),
                     //   ),
                     // )),
+
                     Upload2PhotosWidget(personalImages: controller.personalImages,),
 
                     SizedBox(height: height * 0.02),
@@ -214,6 +216,7 @@ class ListYourFlatScreen extends StatelessWidget {
                     //       ),
                     //   ),
                     // )),
+
                     Upload1VideoWidget(personalVideo : controller.personalVideo),
 
                     SizedBox(height: height * 0.02),

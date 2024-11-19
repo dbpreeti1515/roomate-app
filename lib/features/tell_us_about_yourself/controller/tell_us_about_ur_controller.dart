@@ -1,7 +1,15 @@
+import 'dart:developer';
+import 'dart:io';
+
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
+import 'package:roomate/core/common/common_method.dart';
 import 'package:roomate/core/constant/app_images.dart';
+import 'package:roomate/features/tell_us_about_yourself/repository/tell_me_about_ur_repository.dart';
+
+import '../../../data/firebase/firebase_storage/firebase_storage_setup.dart';
 
 class TellMeAboutUrController extends GetxController {
   // Form fields
@@ -21,15 +29,22 @@ class TellMeAboutUrController extends GetxController {
   var bioError = ''.obs;
   var dobError = ''.obs;
 
-
   TextEditingController fullNameController = TextEditingController();
+
+  // Firebase Auth instance to get current user's UID
+  final FirebaseAuth _auth = FirebaseAuth.instance;
+  final TellUsAboutYourselfRepository _repository = TellUsAboutYourselfRepository();
 
   // Validation logic
   bool validateFullName() {
-    if (fullName.value.trim().isEmpty) {
+    if (fullName.value
+        .trim()
+        .isEmpty) {
       fullNameError.value = 'Full name is required';
       return false;
-    } else if (fullName.value.trim().length < 3) {
+    } else if (fullName.value
+        .trim()
+        .length < 3) {
       fullNameError.value = 'Full name must be at least 3 characters long';
       return false;
     }
@@ -38,10 +53,14 @@ class TellMeAboutUrController extends GetxController {
   }
 
   bool validateBio() {
-    if (bio.value.trim().isEmpty) {
+    if (bio.value
+        .trim()
+        .isEmpty) {
       bioError.value = 'Bio is required';
       return false;
-    } else if (bio.value.trim().length < 10) {
+    } else if (bio.value
+        .trim()
+        .length < 10) {
       bioError.value = 'Bio must be at least 10 characters long';
       return false;
     }
@@ -74,7 +93,9 @@ class TellMeAboutUrController extends GetxController {
       dobError.value = 'Month must be between 1 and 12';
       return false;
     }
-    if (year < 1900 || year > DateTime.now().year) {
+    if (year < 1900 || year > DateTime
+        .now()
+        .year) {
       dobError.value = 'Enter a valid year';
       return false;
     }
@@ -122,7 +143,6 @@ class TellMeAboutUrController extends GetxController {
     }
     validateDOB();
   }
-
 
   void toggleServiceType(String type) {
     if (selectedServiceTypes.contains(type)) {
@@ -180,9 +200,71 @@ class TellMeAboutUrController extends GetxController {
     }
   }
 
-}
+
+  // Save user data to Firebase
+  Future<void> saveUserDataToFirebase(BuildContext context) async {
+    try {
+      // Get the current Firebase user
+      final FirebaseAuth _auth = FirebaseAuth.instance;
+      User? currentUser = _auth.currentUser;
+      if (currentUser == null) {
+        throw Exception('User not authenticated');
+      }
+
+      if (personalImages.length != 2) {
+        CM.showSnackBar(
+            message: 'Please upload exactly 2 images.', context: context);
+        return;
+      }
+
+      // Upload images and get URLs
+      List<String> imageUrls = [];
+      for (String imagePath in personalImages) {
+        File imageFile = File(imagePath);
+
+        if (await imageFile.exists()) {
+          String? imageUrl = await FirebaseStorageSetup
+              .uploadUserPersonalImages(
+            currentUser.uid,
+            imageFile,
+          );
+          if (imageUrl != null) {
+            imageUrls.add(imageUrl);
+          } else {
+            throw Exception('Failed to upload image.');
+          }
+        } else {
+          throw Exception('Image file does not exist: $imagePath');
+        }
+      }
+
+      if (imageUrls.length != 2) {
+        throw Exception('Failed to upload one or more images.');
+      }
+
+      await _repository.saveUserData(
+        uid: currentUser.uid,
+        fullName: fullName.value,
+        dayOfBirth: dayOfBirth.value,
+        monthOfBirth: monthOfBirth.value,
+        yearOfBirth: yearOfBirth.value,
+        gender: gender.value,
+        bio: bio.value,
+        location: location.value,
+        personalImages: imageUrls,
+        selectedServiceTypes: selectedServiceTypes,
+      );
+
+      CM.showSnackBar(
+          message: 'User data saved successfully!', context: context);
+    } catch (e) {
+      print('Error saving user data: $e');
+      CM.showSnackBar(message: 'Error ${e.toString()}', context: context);
+    }
+  }
 
 // Usage Example in Widgets:
 // Use Obx() to listen to changes in the controller fields and display validation messages.
 // For example, to show an error message under the Full Name text field, use:
 // Obx(() => Text(controller.fullNameError.value, style: TextStyle(color: Colors.red)))
+}
