@@ -104,8 +104,8 @@ class WhatAreYouLookingForScreen extends StatelessWidget {
           onTap: isOptionSelected
               ? () async {
             try {
-              // await controller.saveWhatAreYouLookingFor();
-              context.pushNamed(RouteConstants.list_your_flat_screen);
+              await controller.saveWhatAreYouLookingFor(context);
+
             } catch (e) {
               ScaffoldMessenger.of(context).showSnackBar(
                 SnackBar(content: Text(e.toString())),
@@ -123,10 +123,10 @@ class WhatAreYouLookingForScreen extends StatelessWidget {
                 child: CircleAvatar(
                   backgroundColor: isOptionSelected ? theme.primaryColor : Colors.grey,
                   radius: width * 0.06,
-                  child: Icon(
-                    Icons.arrow_forward_ios,
-                    color: isOptionSelected ? Colors.white : Colors.black,
-                  ),
+                  child: controller.isSaved.value ?  const Padding(
+                    padding: EdgeInsets.all(12.0),
+                    child: CircularProgressIndicator(color : Colors.white,strokeWidth: 2,),
+                  ): const Icon(Icons.arrow_forward_ios, color: Colors.white) ,
                 ),
               ),
             ),

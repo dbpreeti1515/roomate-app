@@ -270,8 +270,8 @@ class ChateDetailScreenController extends GetxController {
     }
   }
 
-  Future<void> fetchCurrentUser() async {
-    currentUser = await UserRepository().getCurrentUser();
+  Future<void> fetchCurrentUser(BuildContext context) async {
+    currentUser = await UserRepository().getCurrentUser(context);
   }
 
   void fetchMessages(String chatRoomId) {
@@ -305,7 +305,7 @@ class ChateDetailScreenController extends GetxController {
 
   Rxn<UserModel?> oppositeUser = Rxn<UserModel?>();
 
-  Future<void> getOppUser() async {
+  Future<void> getOppUser(BuildContext context) async {
     try {
       // Fetch opposite user based on current participants
       var oppositeParticipant = chatRoomData.value.participants!.firstWhere(
@@ -313,7 +313,7 @@ class ChateDetailScreenController extends GetxController {
           participant.userId != FirebaseAuth.instance.currentUser!.uid);
 
       UserModel? fetchedUser =
-      await UserRepository().getUserById(oppositeParticipant.userId);
+      await UserRepository().getUserById(oppositeParticipant.userId, context);
       oppositeUser.value = fetchedUser; // Set the opposite user
 
       // Initialize block status once opposite user is fetched
@@ -396,8 +396,7 @@ class ChateDetailScreenController extends GetxController {
   //       .isUserBlock;
   // }
 
-
-  Future<void> blockUser(String userId, bool blockStatus) async {
+  Future<void> blockUser(String userId, bool blockStatus,BuildContext context ) async {
     try {
       // Reference the chat room document in Firestore
       DocumentReference chatRoomRef = FirebaseFirestore.instance
@@ -447,7 +446,7 @@ class ChateDetailScreenController extends GetxController {
       userData.value = userData.value!.copyWith(blockedUsers: updatedBlockedUsers);
       userData.refresh(); // Ensures the UI updates based on the new blockedUsers list
       chatRoomData.value.participants = updatedParticipants;
-      userController.loadCurrentUser();
+      userController.loadCurrentUser(context);
       isBlocked.value = blockStatus;
 
       print('User $userId block status updated to $blockStatus');

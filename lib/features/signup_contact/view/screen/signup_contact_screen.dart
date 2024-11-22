@@ -1,6 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
@@ -68,19 +69,24 @@ class SignupContactScreen extends StatelessWidget {
                       ),
                     ),
                   ),
+                  maxLength: 13,
+                  inputFormatters: [
+                    FilteringTextInputFormatter.allow(RegExp(r'^[+91\d]*$')), // Allow only numbers and "+91"
+                    LengthLimitingTextInputFormatter(13), // Ensure length does not exceed +91 + 10 digits
+                  ],
                   onChanged: (value) => controller.validateContactNumber(),
                 ),
                 Obx(
                       () => controller.contactError.value.isNotEmpty
-                      ? Padding(
-                    padding: EdgeInsets.only(top: 8.0),
+                      ? Align(
+                     alignment: Alignment.topLeft,
                     child: Text(
                       controller.contactError.value,
                       style: TextStyle(color: Colors.red, fontSize: 12),
                     ),
                   ) : SizedBox(),
                 ),
-                SizedBox(height: height * 0.059),
+                SizedBox(height: height * 0.023),
                 Obx(
                       () => controller.isLoading.value && controller.contactError.value==''
                       ? CircularProgressIndicator()

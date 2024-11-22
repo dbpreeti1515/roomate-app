@@ -569,6 +569,7 @@ class UserData {
 
   // Factory constructor for parsing JSON data
   factory UserData.fromJson(Map<String, dynamic> json) {
+
     return UserData(
       name: json['name'] as String,
       email: json['email'] as String,
@@ -578,6 +579,7 @@ class UserData {
       userId: json['user_id'] as String,
       createdAt: DateTime.parse(json['created_at'] as String),
     );
+
   }
 
   // Method to convert the instance to JSON

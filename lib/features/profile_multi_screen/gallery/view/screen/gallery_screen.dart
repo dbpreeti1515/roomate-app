@@ -78,7 +78,6 @@ class GalleryScreen extends StatelessWidget {
                       SizedBox(height: height*0.01,),
                       Upload2PhotosWidget(personalImages: controller.personalImages,),
 
-
                       SizedBox(height: height*0.05,),
 
                       Text('Upload Flat Video : ',
@@ -87,12 +86,10 @@ class GalleryScreen extends StatelessWidget {
                       Text('*Upload 1 Video',
                         style: theme.textTheme.bodySmall,),
                       SizedBox(height: height*0.01,),
-                      Upload1VideoWidget(personalVideo: controller.personalImages,),
+                      Upload1VideoWidget(personalVideo: controller.personalVideo,),
                       SizedBox(height: height*0.01,),
-
                     ],
                   ),
-
                 ],
               ),
             )

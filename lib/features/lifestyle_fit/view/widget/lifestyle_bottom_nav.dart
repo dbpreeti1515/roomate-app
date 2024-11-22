@@ -30,12 +30,17 @@ class LifestyleFitBottomNav extends StatelessWidget {
             margin: EdgeInsets.only(right: width * 0.05, bottom: width * 0.06),
             child: Align(
               alignment: Alignment.bottomRight,
-              child: CircleAvatar(
-                backgroundColor: isFormComplete ? theme.primaryColor : Colors.black87,
-                radius: width * 0.06,
-                child: Icon(
-                  Icons.arrow_forward_ios,
-                  color: Colors.white ,
+              child: Obx(
+                   ()=> CircleAvatar(
+                  backgroundColor: isFormComplete ? theme.primaryColor : Colors.black87,
+                  radius: width * 0.06,
+                  child: controller.isSaved.value ?  const Padding(
+                    padding: EdgeInsets.all(12.0),
+                    child: CircularProgressIndicator(color: Colors.white,strokeWidth: 2,),
+                  ): const Icon(
+                    Icons.arrow_forward_ios,
+                    color: Colors.white ,
+                  ),
                 ),
               ),
             ),

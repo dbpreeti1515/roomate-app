@@ -114,7 +114,7 @@ class CW {
         labelStyle: lableStyle ??
             theme.textTheme.bodyMedium!.copyWith(color: Colors.black),
         contentPadding:
-            contentPadding ?? const EdgeInsets.symmetric(horizontal: 20),
+            contentPadding ?? const EdgeInsets.symmetric(horizontal: 10),
         hintStyle: hintStyle ??
             theme
                 .textTheme

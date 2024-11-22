@@ -1,6 +1,8 @@
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 import 'package:roomate/core/common/common_method.dart';
+import 'package:roomate/core/components/appbar/inner_app_bar.dart';
 
 import '../../../core/routes/route_constant.dart';
 import '../lifestyle_fit_repo/lifestyle_fit_repository.dart';
@@ -73,11 +75,6 @@ import '../lifestyle_fit_repo/lifestyle_fit_repository.dart';
 //   }
 // }
 
-import 'package:flutter/cupertino.dart';
-import 'package:get/get.dart';
-import 'package:roomate/core/common/common_method.dart';
-
-import '../lifestyle_fit_repo/lifestyle_fit_repository.dart';
 
 class LifestyleFitController extends GetxController {
   // Use RxString for reactive values
@@ -90,6 +87,8 @@ class LifestyleFitController extends GetxController {
   var musicLover = ''.obs;
   var sleepingSchedule = ''.obs;
   var spendingHabits = ''.obs;
+
+  var isSaved = false.obs;
 
   final LifestyleFitRepository _repository = LifestyleFitRepository();
 
@@ -119,6 +118,7 @@ class LifestyleFitController extends GetxController {
 
   Future<void> saveLifestyleData(BuildContext context) async {
     try {
+      isSaved.value = true;
       await _repository.saveLifestyleData(
         drinking: drinking.value,
         smoking: smoking.value,
@@ -129,16 +129,19 @@ class LifestyleFitController extends GetxController {
         musicLover: musicLover.value,
         sleepingSchedule: sleepingSchedule.value,
         spendingHabits: spendingHabits.value,
+        isSaved: isSaved.value,
+        context: context
       );
       CM.showSnackBar(message: "Lifestyle data saved successfully!", context: context);
-      Navigator.pushNamed(context, RouteConstants.what_are_you_looking_for_screen);
+
+      // context.pushNamed(RouteConstants.what_are_you_looking_for_screen);
+
+
     } catch (e) {
       CM.showSnackBar(message: "Failed to save lifestyle data: $e", context: context);
+    }finally{
+      isSaved.value = false;
     }
   }
 
-
 }
-
-
-

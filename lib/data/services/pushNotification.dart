@@ -1,4 +1,3 @@
-
 import 'package:app_settings/app_settings.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
@@ -22,7 +21,7 @@ class NotificationServices {
     if (_isInitialized) return;
 
     try {
-      await _initializeAwesomeNotifications();
+      await _initializeAwesomeNotifications(context);
       // setUpFirebaseNotifications(context);
       _isInitialized = true;
       print("+++++++++++++++++++++++ Notifications Initialized");
@@ -33,7 +32,7 @@ class NotificationServices {
 
   // Initialize Awesome Notifications
   // Initialize Awesome Notifications
-  Future<void> _initializeAwesomeNotifications() async {
+  Future<void> _initializeAwesomeNotifications(BuildContext context) async {
     // Check if notifications are allowed
     bool isAllowed = await AwesomeNotifications().isNotificationAllowed();
 
@@ -88,7 +87,7 @@ class NotificationServices {
         print(callerId);
         print('________________________');
         if (callerId != null) {
-          await getOppUser(callerId);
+          await getOppUser(callerId,context);
         }
         if (receivedAction.buttonKeyPressed == 'ACCEPT_CALL') {
           print('+++++++++++++++++++++++ ACCEPT_CALL Button Pressed');
@@ -210,11 +209,11 @@ class NotificationServices {
     });
   }
   // Fetch opponent user data from Firestore
-  Future<void> getOppUser(String userId) async {
+  Future<void> getOppUser(String userId,BuildContext context) async {
     try {
       print(
           "+++++++++++++++++++++++ Fetching Opponent User Data for ID: $userId");
-      UserModel? fetchedUser = await UserRepository().getUserById(userId);
+      UserModel? fetchedUser = await UserRepository().getUserById(userId,context);
       user.value = fetchedUser;
       if (user.value != null) {
         print(
@@ -245,7 +244,7 @@ class NotificationServices {
     String callerId = message['userId'] ?? 'Unknown Caller';
 
     // Fetch the opponent user's details (such as name and profile picture)
-    await getOppUser(callerId);
+    await getOppUser(callerId,context);
 
     String callType = message['callType'] ?? 'audio';
     String callTitle = user.value?.name ?? 'Unknown Caller';

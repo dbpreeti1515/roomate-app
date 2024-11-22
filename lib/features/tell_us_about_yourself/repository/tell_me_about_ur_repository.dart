@@ -1,4 +1,5 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:roomate/features/tell_us_about_yourself/controller/tell_us_about_ur_controller.dart';
 
 class TellUsAboutYourselfRepository {
   final FirebaseFirestore _firestore = FirebaseFirestore.instance;
@@ -15,8 +16,10 @@ class TellUsAboutYourselfRepository {
     required String location,
     required List<String> personalImages,
     required List<String> selectedServiceTypes,
+    required bool isSaved
   }) async {
     try {
+
       // Construct user data
       Map<String, dynamic> userData = {
         'fullName': fullName,
@@ -37,6 +40,8 @@ class TellUsAboutYourselfRepository {
           .doc(uid) // Use UID to identify the user
           .collection('user_detail')
           .add(userData); // Add as a new document in the user_detail collection
+
+       isSaved  = true;
     } catch (e) {
       throw Exception('Failed to save user data: $e');
     }

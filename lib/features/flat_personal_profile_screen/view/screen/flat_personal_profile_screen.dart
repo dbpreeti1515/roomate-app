@@ -1,10 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:roomate/features/profile_multi_screen/profile_details/view/widget/my_choice_clip_profile_detail.dart';
 import 'package:roomate/features/tell_us_about_yourself/controller/tell_us_about_ur_controller.dart';
-import 'package:roomate/features/tell_us_about_yourself/view/widget/my_choice_clip.dart';
-import '../../../../core/constant/app_images.dart';
-import '../../../../core/constant/app_svg.dart';
+
 import '../../../list_your_flat_screen/view/screen/list_your_flat_screen.dart';
 import '../../controller/flat_personal_profile_controller.dart';
 import '../widget/ammenities_section.dart';
@@ -47,7 +44,7 @@ class FlatPersonalProfileScreen extends StatelessWidget {
                     SizedBox(height: 20),
                     RentAndFlatType(screenWidth: screenWidth),
                     SizedBox(height: 20),
-                    AmenitiesSection(listyourFlatScreen: listyourFlatScreen),
+                    AmenitiesSection2(listyourFlatScreen: listyourFlatScreen),
                   ],
                 ) : Column(
                 crossAxisAlignment: CrossAxisAlignment.start,

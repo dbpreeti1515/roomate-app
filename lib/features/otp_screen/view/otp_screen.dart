@@ -30,18 +30,22 @@ class OtpScreen extends StatelessWidget {
         ),
       ),
       body: Padding(
-        padding: EdgeInsets.symmetric(horizontal: screenWidth * 0.1),
+        padding: EdgeInsets.symmetric(horizontal: screenWidth * 0.01),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
 
             SizedBox(height: screenHeight * 0.02),
-            Text(
-              'Enter the 6-digit code sent to your phone number',
-              textAlign: TextAlign.center,
-              style: theme.textTheme.bodyLarge?.copyWith(
-                  fontSize: screenWidth * 0.041,
-                  color: Colors.black.withOpacity(0.8)),
+
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: screenWidth * 0.1),
+              child: Text(
+                'Enter the 6-digit code sent to your phone number',
+                textAlign: TextAlign.center,
+                style: theme.textTheme.bodyLarge?.copyWith(
+                    fontSize: screenWidth * 0.041,
+                    color: Colors.black.withOpacity(0.8)),
+              ),
             ),
             SizedBox(height: screenHeight * 0.1),
             SingleChildScrollView(
@@ -85,6 +89,7 @@ class OtpScreen extends StatelessWidget {
               () => controller.isVerifing.value
                   ? CircularProgressIndicator()
                   : ElevatedButton(
+
                       onPressed: () async {
                         controller.isVerifing.value = true;
                         await signupController.verifyOtpAndSignUp(
@@ -96,16 +101,19 @@ class OtpScreen extends StatelessWidget {
                         controller.isVerifing.value = false;
                       },
                       style: ElevatedButton.styleFrom(
+                        fixedSize: Size(screenWidth * 0.85,screenHeight * 0.049),
                         backgroundColor: theme.primaryColor,
-                        padding: EdgeInsets.symmetric(
-                            vertical: screenHeight * 0.032,
-                            horizontal: screenWidth * 0.34),
+                        // padding: EdgeInsets.symmetric(
+                        //     vertical: screenHeight * 0.032,
+                        //     horizontal: screenWidth * 0.34
+                        //     ),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(8),
                         ),
                       ),
                       child: Text(
                         'Verify',
+                        textAlign: TextAlign.center,
                         style: theme.textTheme.bodyLarge?.copyWith(
                             color: Colors.white,
                             fontSize: screenWidth * 0.041,

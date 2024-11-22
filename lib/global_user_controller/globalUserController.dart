@@ -1,5 +1,7 @@
 
+import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
+import 'package:roomate/features/sign_in/view/screen/signin_screen.dart';
 
 import '../commonModals/user_model/matchPreferencesModel.dart';
 import '../commonModals/user_model/userModel.dart';
@@ -14,16 +16,16 @@ class GlobalUserController extends GetxController {
   @override
   void onInit() {
     super.onInit();
-    loadCurrentUser();
-    loadUserMatchPreferences();
+    // loadCurrentUser(context);
+    // loadUserMatchPreferences();
   }
 
   // Fetch the current user and store it
-  Future<void> loadCurrentUser() async {
+  Future<void> loadCurrentUser(BuildContext context) async {
     try {
       print(
           "______________________*****************////////////////////////////////////////");
-      UserModel? user = await _userRepository.getCurrentUser();
+      UserModel? user = await _userRepository.getCurrentUser(context);
       if (user != null) {
         currentUser.value = user; // Set the user data in the reactive variable
         currentUser.refresh();
@@ -36,9 +38,9 @@ class GlobalUserController extends GetxController {
   }
 
 
-  Future loadUserMatchPreferences() async {
+  Future loadUserMatchPreferences(BuildContext context) async {
     MatchPreferenceModel? preferences =
-    await _userRepository.fetchMatchPreferences().then((value) {
+    await _userRepository.fetchMatchPreferences(context).then((value) {
       return value;
     }).catchError((e) {
       MySnackBar.showToast(message: e.toString());

@@ -1,6 +1,7 @@
 
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter/cupertino.dart';
 
 import '../commonModals/commentModel.dart';
 import '../commonModals/hobbiesModel.dart';
@@ -61,7 +62,7 @@ class UserRepository {
     }
   }
 
-  Future<UserModel?> getCurrentUser() async {
+  Future<UserModel?> getCurrentUser(BuildContext context) async {
     try {
       String? currentUserId = _auth.currentUser?.uid;
       if (currentUserId == null) {
@@ -69,7 +70,7 @@ class UserRepository {
         return null;
       }
       // Fetch the user data by userId using the existing getUserById function
-      return await getUserById(currentUserId);
+      return await getUserById(currentUserId, context);
     } catch (e) {
       // MySnackBar.showError(message: 'Error fetching current user: $e');
       return null;
@@ -106,7 +107,7 @@ print(hobbiesList);
   }
 
   // Function to fetch user data by userId and map it to UserModel
-  Future<UserModel?> getUserById(String userId) async {
+  Future<UserModel?> getUserById(String userId,BuildContext context) async {
     try {
       DocumentSnapshot userDoc = await _firestore.collection('users').doc(userId).get();
 
@@ -114,87 +115,87 @@ print(hobbiesList);
         Map<String, dynamic> userData = userDoc.data() as Map<String, dynamic>;
         return UserModel.fromMap(userData);  // Convert Firestore document to UserModel
       } else {
-        MySnackBar.showError(message: 'User not found');
+        MySnackBar.showError(message: 'User not found', context: context);
         return null;
       }
     } on FirebaseException catch (e) {
       // Firebase-specific exceptions
       if (e.code == 'permission-denied') {
-        MySnackBar.showError(message: 'Permission denied. You do not have access to this data.');
+        MySnackBar.showError(message: 'Permission denied. You do not have access to this data.',context:context);
       } else if (e.code == 'not-found') {
-        MySnackBar.showError(message: 'User data not found.');
+        MySnackBar.showError(message: 'User data not found.', context: context);
       } else {
-        MySnackBar.showError(message: 'An error occurred while fetching user data: ${e.message}');
+        MySnackBar.showError(message: 'An error occurred while fetching user data: ${e.message}', context: context);
       }
       return null;
     } catch (e) {
       // General exceptions
-      MySnackBar.showError(message: 'Unexpected error: $e');
+      MySnackBar.showError(message: 'Unexpected error: $e', context: context);
       return null;
     }
   }
 
   // Function to save or update user data
-  Future<void> saveUser(UserModel userModel, String userId) async {
+  Future<void> saveUser(UserModel userModel, String userId,BuildContext context) async {
     try {
       await _firestore.collection('users').doc(userId).set(userModel.toMap());
-      MySnackBar.showSuccess(message: 'User data saved successfully');
+      MySnackBar.showSuccess(message: 'User data saved successfully', context: context);
     } on FirebaseException catch (e) {
       // Firebase-specific exceptions
       if (e.code == 'permission-denied') {
-        MySnackBar.showError(message: 'Permission denied. You do not have access to save this data.');
+        MySnackBar.showError(message: 'Permission denied. You do not have access to save this data.', context: context);
       } else if (e.code == 'resource-exhausted') {
-        MySnackBar.showError(message: 'Quota exceeded. Try again later.');
+        MySnackBar.showError(message: 'Quota exceeded. Try again later.', context: context);
       } else {
-        MySnackBar.showError(message: 'Error saving user data: ${e.message}');
+        MySnackBar.showError(message: 'Error saving user data: ${e.message}', context: context);
       }
     } catch (e) {
       // General exceptions
-      MySnackBar.showError(message: 'Unexpected error: $e');
+      MySnackBar.showError(message: 'Unexpected error: $e', context: context);
     }
   }
 
   // Function to update specific user fields
-  Future<void> updateUser(String userId, Map<String, dynamic> updatedData) async {
+  Future<void> updateUser(String userId, Map<String, dynamic> updatedData,BuildContext context) async {
     try {
       await _firestore.collection('users').doc(userId).update(updatedData);
-      MySnackBar.showSuccess(message: 'User data updated successfully');
+      MySnackBar.showSuccess(message: 'User data updated successfully', context: context);
     } on FirebaseException catch (e) {
       // Firebase-specific exceptions
       if (e.code == 'not-found') {
-        MySnackBar.showError(message: 'User not found.');
+        MySnackBar.showError(message: 'User not found.', context: context);
       } else if (e.code == 'permission-denied') {
-        MySnackBar.showError(message: 'Permission denied. You cannot update this data.');
+        MySnackBar.showError(message: 'Permission denied. You cannot update this data.', context: context);
       } else {
-        MySnackBar.showError(message: 'Error updating user data: ${e.message}');
+        MySnackBar.showError(message: 'Error updating user data: ${e.message}', context: context);
       }
     } catch (e) {
       // General exceptions
-      MySnackBar.showError(message: 'Unexpected error: $e');
+      MySnackBar.showError(message: 'Unexpected error: $e', context: context);
     }
   }
 
   // Function to delete user data
-  Future<void> deleteUser(String userId) async {
+  Future<void> deleteUser(String userId,BuildContext context) async {
     try {
       await _firestore.collection('users').doc(userId).delete();
-      MySnackBar.showSuccess(message: 'User data deleted successfully');
+      MySnackBar.showSuccess(message: 'User data deleted successfully', context: context);
     } on FirebaseException catch (e) {
       // Firebase-specific exceptions
       if (e.code == 'not-found') {
-        MySnackBar.showError(message: 'User not found. Cannot delete.');
+        MySnackBar.showError(message: 'User not found. Cannot delete.', context: context);
       } else if (e.code == 'permission-denied') {
-        MySnackBar.showError(message: 'Permission denied. Cannot delete this data.');
+        MySnackBar.showError(message: 'Permission denied. Cannot delete this data.', context: context);
       } else {
-        MySnackBar.showError(message: 'Error deleting user data: ${e.message}');
+        MySnackBar.showError(message: 'Error deleting user data: ${e.message}', context: context);
       }
     } catch (e) {
       // General exceptions
-      MySnackBar.showError(message: 'Unexpected error: $e');
+      MySnackBar.showError(message: 'Unexpected error: $e', context: context);
     }
   }
   // New function to fetch all users and store them in a list
-  Future<List<UserModel>> getAllUsersWithCompletedProfiles() async {
+  Future<List<UserModel>> getAllUsersWithCompletedProfiles(BuildContext context) async {
     List<UserModel> userList = [];
     try {
       final String? currentUserId = FirebaseAuth.instance.currentUser?.uid;
@@ -202,7 +203,7 @@ print(hobbiesList);
       print('Current user ID: $currentUserId');
 
       if (currentUserId == null) {
-        MySnackBar.showError(message: 'Error: Unable to retrieve current user.');
+        MySnackBar.showError(message: 'Error: Unable to retrieve current user.', context: context);
         return userList;
       }
       QuerySnapshot querySnapshot = await _firestore
@@ -224,16 +225,16 @@ print(hobbiesList);
       return userList;
     } on FirebaseException catch (e) {
       if (e.code == 'permission-denied') {
-        MySnackBar.showError(message: 'Permission denied. You do not have access to fetch users.');
+        MySnackBar.showError(message: 'Permission denied. You do not have access to fetch users.', context: context);
       } else {
-        MySnackBar.showError(message: 'Error fetching users: ${e.message}');
+        MySnackBar.showError(message: 'Error fetching users: ${e.message}', context: context);
       }
       return userList; // Return an empty list in case of error
     } catch (e) {
 
 
       print(StackTrace.fromString(e.toString()));
-      MySnackBar.showError(message: 'Unexpected error: $e');
+      MySnackBar.showError(message: 'Unexpected error: $e', context: context);
       return userList; // Return an empty list in case of error
     }
   }
@@ -243,11 +244,12 @@ print(hobbiesList);
     required String imageId,
     required String imageUrl,
     required String comment,
+    required BuildContext context
   }) async {
     try {
       String? currentUserId = _auth.currentUser?.uid;
       if (currentUserId == null) {
-        MySnackBar.showError(message: 'Error: Unable to retrieve current user.');
+        MySnackBar.showError(message: 'Error: Unable to retrieve current user.', context: context);
         return;
       }
       DocumentReference userCommentDoc = _firestore.collection('comments').doc(targetUserId);
@@ -292,10 +294,10 @@ print(hobbiesList);
           ]
         });
       }
-      MySnackBar.showSuccess(message: 'Comment added successfully.');
+      MySnackBar.showSuccess(message: 'Comment added successfully.', context: context);
     } catch (e) {
       print('Error adding comment: $e');
-      MySnackBar.showError(message: 'Error adding comment: $e');
+      MySnackBar.showError(message: 'Error adding comment: $e', context: context);
     }
   }
 
@@ -530,7 +532,7 @@ print(hobbiesList);
     }
   }
 
-  Future<MatchPreferenceModel?> fetchMatchPreferences() async {
+  Future<MatchPreferenceModel?> fetchMatchPreferences(BuildContext context) async {
     try {
       // Get the current user ID
       String userId = _auth.currentUser!.uid;
@@ -547,17 +549,17 @@ print(hobbiesList);
         return MatchPreferenceModel.fromMap(doc.data() as Map<String, dynamic>);
       } else {
         // If the document does not exist, return null or handle accordingly
-        MySnackBar.showError(message: 'Match preferences not found');
+        MySnackBar.showError(message: 'Match preferences not found', context: context);
         return null;
       }
     } catch (e) {
       print('Error fetching match preferences: $e');
-      MySnackBar.showError(message: 'Error fetching match preferences: $e');
+      MySnackBar.showError(message: 'Error fetching match preferences: $e', context: context);
       return null;
     }
   }
 
-  Future<void> updateMatchPreferences(MatchPreferenceModel preferences) async {
+  Future<void> updateMatchPreferences(MatchPreferenceModel preferences,BuildContext context) async {
     try {
       // Get the current user ID
       String userId = _auth.currentUser!.uid;
@@ -568,10 +570,10 @@ print(hobbiesList);
       // Update the Firestore document in the match_preferences collection
       await _firestore.collection('match_preferences').doc(userId).update(preferencesMap);
 
-      MySnackBar.showSuccess(message: 'Match preferences updated successfully');
+      MySnackBar.showSuccess(message: 'Match preferences updated successfully', context: context);
     } catch (e) {
       print('Error updating match preferences: $e');
-      MySnackBar.showError(message: 'Error updating match preferences: $e');
+      MySnackBar.showError(message: 'Error updating match preferences: $e', context: context);
     }
   }
 

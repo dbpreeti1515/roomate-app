@@ -1,8 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:roomate/features/roomie_preference/view/widget/age_range_pref_widget.dart';
+import 'package:roomate/features/roomie_preference/view/widget/checkbox_roomie_pref_widget.dart';
+import 'package:roomate/features/roomie_preference/view/widget/radio_section_pref_widget.dart';
 import '../../../core/components/appbar/inner_app_bar.dart';
 import '../../../core/routes/route_constant.dart';
+import '../../../core/snackBar/mySncakBar.dart';
 import '../../../theme/theme_helper.dart';
 import '../controller/roomie_preference_controller.dart';
 
@@ -61,7 +65,7 @@ class RoomiePreferenceScreen extends StatelessWidget {
                   SizedBox(height: height * 0.02),
 
                   // Preferred Age Section
-                  buildAgeRangeSection(context),
+                  buildAgeRangeSection(context, controller),
 
                   SizedBox(height: height * 0.02),
 
@@ -168,23 +172,25 @@ class RoomiePreferenceScreen extends StatelessWidget {
           );
         },
       ),
-      bottomNavigationBar: InkWell(
-        onTap: () {
-          context.pushNamed(RouteConstants.custom_bottom_bar);
-        },
+      bottomNavigationBar: Container(
+        color: Colors.white,
+        height: height * 0.1,
         child: Container(
-          color: Colors.white,
-          height: height * 0.1,
-          child: Container(
-            margin: EdgeInsets.only(right: width * 0.05, bottom: width * 0.06),
-            child: Align(
-              alignment: Alignment.bottomRight,
-              child: CircleAvatar(
-                backgroundColor: Theme.of(context).primaryColor,
-                radius: width * 0.06,
-                child: Icon(
-                  Icons.arrow_forward_ios,
-                  color: Colors.white,
+          margin: EdgeInsets.only(right: width * 0.05, bottom: width * 0.06),
+          child: Align(
+            alignment: Alignment.bottomRight,
+            child: InkWell(
+               onTap: (){
+                 controller.savePreferences(context);
+               },
+              child: Obx(
+                  ()=> CircleAvatar(
+                  backgroundColor: controller.validateForm() && controller.validatePreferredAge() ? Theme.of(context).primaryColor : Colors.black45,
+                  radius: width * 0.06,
+                  child: controller.isSaved.value ?  const Padding(
+                    padding: EdgeInsets.all(12.0),
+                    child: CircularProgressIndicator(color : Colors.white,strokeWidth: 2,),
+                  ): const Icon(Icons.arrow_forward_ios, color: Colors.white) ,
                 ),
               ),
             ),
@@ -251,6 +257,7 @@ class RoomiePreferenceScreen extends StatelessWidget {
   }
 
   // Helper method to build checkbox sections
+
   Widget buildCheckboxSection({
     required BuildContext context,
     required String title,
@@ -295,74 +302,104 @@ class RoomiePreferenceScreen extends StatelessWidget {
     );
   }
 
-// Helper method to build the age range section
-  Widget buildAgeRangeSection(BuildContext context) {
+  Widget buildAgeRangeSection(BuildContext context, RoomiePreferenceController controller) {
     final width = MediaQuery.of(context).size.width;
     final height = MediaQuery.of(context).size.height;
+    final FocusNode minAgeFocusNode = FocusNode();
+    final FocusNode maxAgeFocusNode = FocusNode();
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'Preferred age :',
+          'Preferred Age:',
           style: Theme.of(context).textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.w600),
         ),
         SizedBox(height: 8),
         Row(
           children: [
-            // TextFormField for minimum age
+            // Minimum age input
             Container(
-              width: width*0.11, // Set a fixed width to make it small
-              height: height*0.0451, // Set a fixed width to make it small
+              width: width * 0.11,
+              height: height * 0.0451,
               child: TextFormField(
+                focusNode: minAgeFocusNode,
                 keyboardType: TextInputType.number,
+                maxLength: 2,
                 decoration: InputDecoration(
-                  hintText: '20',
-                  hintStyle: theme.textTheme.bodyLarge?.copyWith(
+                  counterText: '', // Remove length counter
+                  hintText: '18',
+                  hintStyle: Theme.of(context).textTheme.bodyLarge?.copyWith(
                     color: Colors.grey,
-                    fontWeight: FontWeight.w500
+                    fontWeight: FontWeight.w500,
                   ),
                   contentPadding: EdgeInsets.symmetric(vertical: 10, horizontal: 10),
                   border: OutlineInputBorder(),
                 ),
+                onChanged: (value) {
+                  final parsedValue = int.tryParse(value) ?? 0;
+                  if (value.length == 2) {
+                    if (parsedValue < 13) {
+                      MySnackBar.showError(
+                          message: "Minimum age must be at least 13.",
+                          context: context);
+                      return;
+                    }
+                    controller.updateMinValue(value);
+                    FocusScope.of(context).requestFocus(maxAgeFocusNode);
+                  }
+                },
               ),
             ),
             SizedBox(width: 8),
 
-            // 'Years' text
-            Text('Years', style: theme.textTheme.bodyMedium?.copyWith(
-                fontWeight: FontWeight.w500
-            )
-            ),
+            Text('Years', style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w500)),
 
             SizedBox(width: 8),
-
-            // 'to' text
             Text('to', style: Theme.of(context).textTheme.bodyMedium),
-
             SizedBox(width: 8),
 
-            // TextFormField for maximum age
+            // Maximum age input
             Container(
-              width: width*0.11, // Set a fixed width to make it small
-              height: height*0.0451, // Set a fixed width to make it small
+              width: width * 0.11,
+              height: height * 0.0451,
               child: TextFormField(
+                focusNode: maxAgeFocusNode,
                 keyboardType: TextInputType.number,
-                decoration:  InputDecoration(
-                  hintText: '45',
-                  hintStyle: theme.textTheme.bodyLarge?.copyWith(
-                    color: Colors.grey,
-                  ),
+                maxLength: 2,
+                decoration: InputDecoration(
+                  counterText: '',
+                  hintText: '27',
+                  hintStyle: Theme.of(context).textTheme.bodyLarge?.copyWith(color: Colors.grey),
                   contentPadding: EdgeInsets.symmetric(vertical: 10, horizontal: 10),
                   border: OutlineInputBorder(),
                 ),
+                onChanged: (value) {
+                  final parsedValue = int.tryParse(value) ?? 0;
+                  if (value.length == 2) {
+                    controller.updateMaxValue(value);
+
+                    if (parsedValue > 99) {
+                      MySnackBar.showError(
+                          message: "Maximum age must be 99 or less.",
+                          context: context);
+                      return;
+                    }
+                    if (parsedValue < (int.tryParse(controller.minAgeValue.value) ?? 13)) {
+                      MySnackBar.showError(
+                          message: "Maximum age must be greater than or equal to minimum age.",
+                          context: context);
+                      return;
+                    }
+
+                  }
+                },
               ),
             ),
+
             SizedBox(width: 8),
 
-            // 'Years' text after the second TextFormField
-            Text('Years', style: theme.textTheme.bodyMedium?.copyWith(
-                fontWeight: FontWeight.w500
-            )),
+            Text('Years', style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w500)),
           ],
         ),
       ],

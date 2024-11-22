@@ -1,4 +1,5 @@
 
+import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_rx/src/rx_types/rx_types.dart';
@@ -15,13 +16,13 @@ class ChatController extends GetxController {
   RxList<UserModel> newConnectionList = <UserModel>[].obs;
   RxBool isLoading = false.obs;
 
-  Future getNewConnections() async{
+  Future getNewConnections(BuildContext context) async{
     isLoading.value = true;
     ChatRepository().getMatchedUserListStream().listen((matchesList) async {
       try {
         newConnectionList.clear();
         for (String matchedUserId in matchesList) {
-          UserModel? matchedUser = await UserRepository().getUserById(matchedUserId);
+          UserModel? matchedUser = await UserRepository().getUserById(matchedUserId, context);
           if (matchedUser != null) {
             newConnectionList.value.add(matchedUser);
           }
@@ -81,13 +82,13 @@ class ChatController extends GetxController {
   RxList<ChatRoomDisplayModel> chatRoomDisplayList =
       <ChatRoomDisplayModel>[].obs;
 
-  void loadChatRoomsInRealTime() {
+  void loadChatRoomsInRealTime(BuildContext context) {
     try {
       chatRepository
           .streamChatRoomsForCurrentUser()
           .listen((fetchedChats) async {
             print(fetchedChats.length);
-        UserModel? currentUser = await userRepository.getCurrentUser();
+        UserModel? currentUser = await userRepository.getCurrentUser(context);
         if (currentUser == null) {
           print('Current user is null');
           return;
@@ -100,7 +101,7 @@ class ChatController extends GetxController {
 
           // Fetch the opposite user's details
           UserModel? oppositeUser =
-              await userRepository.getUserById(oppositeParticipant.userId);
+              await userRepository.getUserById(oppositeParticipant.userId,context);
           if (oppositeUser != null) {
             // Calculate unread message count
             int unreadCount = await chatRepository.getUnreadMessageCount(
@@ -301,10 +302,10 @@ class ChatController extends GetxController {
   @override
   void onInit() {
     // TODO: implement onInit
-    super.onInit();
-    getNewConnections();
-    loadChatRoomsInRealTime();
-    print('}}}}}}}}}}}}}}}}}}}}}');
+    // super.onInit();
+    // getNewConnections(context);
+    // loadChatRoomsInRealTime(context);
+    // print('}}}}}}}}}}}}}}}}}}}}}');
 
   }
 

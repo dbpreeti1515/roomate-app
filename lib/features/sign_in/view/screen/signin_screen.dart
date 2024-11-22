@@ -1,6 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
@@ -74,7 +75,12 @@ class SigninScreen extends StatelessWidget  {
                   ),
 
                   CW.commonTextField(
-                    lableText: 'Email Address / Contact Number',
+                    lableText: 'Contact Number',
+                    maxLength: 13,
+                    inputFormatters: [
+                      FilteringTextInputFormatter.allow(RegExp(r'^[+91\d]*$')), // Allow only numbers and "+91"
+                      LengthLimitingTextInputFormatter(13), // Ensure length does not exceed +91 + 10 digits
+                    ],
                     prefixIcon: Padding(
                       padding: EdgeInsets.all(width * 0.03),
                       child: SizedBox(
@@ -93,25 +99,27 @@ class SigninScreen extends StatelessWidget  {
                               height: height * 0.04,
                               color: Colors.grey,
                             ),
+
                           ],
                         ),
                       ),
                     ),
+                    keyboardType: TextInputType.number,
                     controller: controller.contactController,
                     onChanged: (value) => controller.validateContactNumber(),
                   ),
 
-                  Obx(
-                    () => controller.contactError.value.isNotEmpty
-                        ? Padding(
-                            padding: EdgeInsets.only(top: 8.0),
-                            child: Text(
-                              controller.contactError.value,
-                              textAlign: TextAlign.start,
-                              style: TextStyle(color: Colors.red, fontSize: 12),
-                            ),
+                  Align(
+                    alignment: Alignment.topLeft,
+                    child: Obx(
+                      () => controller.contactError.value.isNotEmpty
+                          ? Text(
+                            controller.contactError.value,
+                            textAlign: TextAlign.start,
+                            style: TextStyle(color: Colors.red, fontSize: 12),
                           )
-                        : SizedBox(),
+                          : SizedBox(),
+                    ),
                   ),
 
                   SizedBox(height: height * 0.029),

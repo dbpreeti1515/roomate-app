@@ -53,6 +53,11 @@ void main() async {
     DeviceOrientation.portraitDown,
   ]);
 
+  // Configure status bar visibility and color
+  SystemChrome.setEnabledSystemUIMode(
+      SystemUiMode.manual, overlays: SystemUiOverlay.values);
+  SystemChrome.setSystemUIOverlayStyle(
+      SystemUiOverlayStyle(statusBarColor: Colors.transparent));
 
   // await FirebaseAppCheck.instance.activate(
   //   androidProvider: AndroidProvider.debug,

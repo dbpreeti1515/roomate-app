@@ -73,6 +73,7 @@ class SignupScreen extends GetView {
               iconpath: AppSvg.phone,
               buttonWidth: width * 0.15,
               buttonHeight: height * 0.035,
+
               onPressed: () {
                 context.pushNamed(RouteConstants.signup_contact);
               },

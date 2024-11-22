@@ -226,7 +226,7 @@ class FilterExploreScreen extends StatelessWidget {
                 child: Text(
                   'CLEAR ALL',
                   style: theme.textTheme.bodyMedium?.copyWith(
-                    color: Colors.teal,
+                    color: theme.primaryColor,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
@@ -375,7 +375,7 @@ class FilterExploreScreen extends StatelessWidget {
           Navigator.pop(context);
         },
         child: Container(
-          color: Colors.teal,
+          color: theme.primaryColor,
           height: 60,
           child: const Center(
             child: Text(
@@ -388,8 +388,157 @@ class FilterExploreScreen extends StatelessWidget {
     );
 
   }
+  //
+  // // Method to build range section with sliders and input fields
+  // Widget buildRangeSection(
+  //     BuildContext context,
+  //     String title,
+  //     Rx<RangeValues> rangeValues,
+  //     TextEditingController minController,
+  //     TextEditingController maxController, {
+  //       required String unit,
+  //       required double minRange,
+  //       required double maxRange,
+  //     }) {
+  //   final width = MediaQuery.of(context).size.width;
+  //   final height = MediaQuery.of(context).size.height;
+  //   return Column(
+  //     crossAxisAlignment: CrossAxisAlignment.start,
+  //     children: [
+  //       Text(
+  //         '$title :',
+  //         style: theme.textTheme.bodyLarge?.copyWith(
+  //           fontWeight: FontWeight.w600,
+  //           fontSize: width * 0.041,
+  //         ),
+  //       ),
+  //       Obx(() => Column(
+  //         children: [
+  //           // Slider
+  //           SliderTheme(
+  //             data: SliderTheme.of(context).copyWith(
+  //               activeTrackColor: theme.primaryColor,
+  //               inactiveTrackColor: Colors.grey.shade300,
+  //               thumbColor: theme.primaryColor,
+  //               overlayColor: theme.primaryColor.withOpacity(0.2),
+  //               valueIndicatorColor: theme.primaryColor,
+  //               valueIndicatorTextStyle: const TextStyle(color: Colors.white),
+  //               thumbShape: const RoundSliderThumbShape(enabledThumbRadius: 12),
+  //               overlayShape: const RoundSliderOverlayShape(overlayRadius: 24),
+  //               valueIndicatorShape: const PaddleSliderValueIndicatorShape(),
+  //             ),
+  //             child: RangeSlider(
+  //               values: rangeValues.value,
+  //               min: minRange,
+  //               max: maxRange,
+  //               divisions: (maxRange - minRange).toInt(),
+  //               labels: RangeLabels(
+  //                 '${rangeValues.value.start.toStringAsFixed(0)} $unit',
+  //                 '${rangeValues.value.end.toStringAsFixed(0)} $unit',
+  //               ),
+  //               onChanged: (RangeValues values) {
+  //                 minController.text = values.start.toStringAsFixed(0);
+  //                 maxController.text = values.end.toStringAsFixed(0);
+  //                 rangeValues.value = values;
+  //               },
+  //             ),
+  //           ),
+  //           Row(
+  //             mainAxisAlignment: MainAxisAlignment.center,
+  //             crossAxisAlignment: CrossAxisAlignment.center,
+  //             children: [
+  //               // Minimum input field
+  //               Container(
+  //                 width: width * 0.22,
+  //                 height: height * 0.0451,
+  //                 padding: EdgeInsets.symmetric(horizontal: width * 0.01),
+  //                 decoration: BoxDecoration(
+  //                   borderRadius: BorderRadius.circular(width * 0.03),
+  //                   border: Border.all(
+  //                     color: Colors.grey,
+  //                   ),
+  //                 ),
+  //                 child: Row(
+  //                   children: [
+  //                     Expanded(
+  //                       child: TextFormField(
+  //                         controller: minController,
+  //                         keyboardType: TextInputType.number,
+  //                         decoration: InputDecoration(
+  //                           hintText: '20 $unit',
+  //                           border: InputBorder.none,
+  //                           hintStyle: theme.textTheme.bodyLarge?.copyWith(
+  //                             color: Colors.grey,
+  //                             fontWeight: FontWeight.w500,
+  //                           ),
+  //                           contentPadding: EdgeInsets.only(
+  //                               top: width * 0.01, bottom: width * 0.026, left: width * 0.012),
+  //                         ),
+  //                         onChanged: (value) {
+  //                           double? newMin = double.tryParse(value);
+  //                           if (newMin != null && newMin >= minRange && newMin <= rangeValues.value.end) {
+  //                             rangeValues.value = RangeValues(newMin, rangeValues.value.end);
+  //                           }
+  //                             minController.text = value + unit;
+  //                         },
+  //                       ),
+  //                     ),
+  //                     // Text(unit, style: theme.textTheme.bodyLarge),
+  //                   ],
+  //                 ),
+  //               ),
+  //               SizedBox(width: width * 0.05),
+  //               Text('-', style: Theme.of(context).textTheme.bodyLarge),
+  //               SizedBox(width: width * 0.05),
+  //               // Maximum input field
+  //               Container(
+  //                 width: width * 0.22,
+  //                 height: height * 0.0451,
+  //                 padding: EdgeInsets.symmetric(horizontal: width * 0.01),
+  //                 decoration: BoxDecoration(
+  //                   borderRadius: BorderRadius.circular(width * 0.03),
+  //                   border: Border.all(
+  //                     color: Colors.grey,
+  //                   ),
+  //                 ),
+  //                 child: Row(
+  //                   children: [
+  //                     Expanded(
+  //                       child: TextFormField(
+  //                         controller: maxController,
+  //                         keyboardType: TextInputType.number,
+  //                         decoration: InputDecoration(
+  //                           hintText: '20 $unit',
+  //                           border: InputBorder.none,
+  //                           hintStyle: theme.textTheme.bodyLarge?.copyWith(
+  //                             color: Colors.grey,
+  //                             fontWeight: FontWeight.w500,
+  //                           ),
+  //                           contentPadding: EdgeInsets.only(
+  //                               top: width * 0.01, bottom: width * 0.026, left: width * 0.012),
+  //                         ),
+  //                         onChanged: (value) {
+  //                           double? newMax = double.tryParse(value);
+  //                           if (newMax != null && newMax >= rangeValues.value.start && newMax <= maxRange) {
+  //                             rangeValues.value = RangeValues(rangeValues.value.start, newMax);
+  //                           }
+  //                         },
+  //                       ),
+  //                     ),
+  //                     // Text(unit, style: theme.textTheme.bodyLarge),
+  //                   ],
+  //                 ),
+  //               ),
+  //             ],
+  //           ),
+  //         ],
+  //       )),
+  //     ],
+  //   );
+  // }
 
-  // Method to build range section with sliders and input fields
+  // Method to display the modal bottom sheet
+
   Widget buildRangeSection(
       BuildContext context,
       String title,
@@ -402,6 +551,7 @@ class FilterExploreScreen extends StatelessWidget {
       }) {
     final width = MediaQuery.of(context).size.width;
     final height = MediaQuery.of(context).size.height;
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -437,9 +587,9 @@ class FilterExploreScreen extends StatelessWidget {
                   '${rangeValues.value.end.toStringAsFixed(0)} $unit',
                 ),
                 onChanged: (RangeValues values) {
-                  minController.text = values.start.toStringAsFixed(0);
-                  maxController.text = values.end.toStringAsFixed(0);
                   rangeValues.value = values;
+                  minController.text = '${values.start.toStringAsFixed(0)} $unit';
+                  maxController.text = '${values.end.toStringAsFixed(0)} $unit';
                 },
               ),
             ),
@@ -448,85 +598,27 @@ class FilterExploreScreen extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
                 // Minimum input field
-                Container(
-                  width: width * 0.22,
-                  height: height * 0.0451,
-                  padding: EdgeInsets.symmetric(horizontal: width * 0.01),
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(width * 0.03),
-                    border: Border.all(
-                      color: Colors.grey,
-                    ),
-                  ),
-                  child: Row(
-                    children: [
-                      Expanded(
-                        child: TextFormField(
-                          controller: minController,
-                          keyboardType: TextInputType.number,
-                          decoration: InputDecoration(
-                            hintText: '20',
-                            border: InputBorder.none,
-                            hintStyle: theme.textTheme.bodyLarge?.copyWith(
-                              color: Colors.grey,
-                              fontWeight: FontWeight.w500,
-                            ),
-                            contentPadding: EdgeInsets.only(
-                                top: width * 0.01, bottom: width * 0.026, left: width * 0.012),
-                          ),
-                          onChanged: (value) {
-                            double? newMin = double.tryParse(value);
-                            if (newMin != null && newMin >= minRange && newMin <= rangeValues.value.end) {
-                              rangeValues.value = RangeValues(newMin, rangeValues.value.end);
-                            }
-                          },
-                        ),
-                      ),
-                      Text(unit, style: theme.textTheme.bodyLarge),
-                    ],
-                  ),
+                _buildInputField(
+                  context: context,
+                  controller: minController,
+                  rangeValues: rangeValues,
+                  isMinField: true,
+                  unit: unit,
+                  minRange: minRange,
+                  maxRange: rangeValues.value.end,
                 ),
                 SizedBox(width: width * 0.05),
                 Text('-', style: Theme.of(context).textTheme.bodyLarge),
                 SizedBox(width: width * 0.05),
                 // Maximum input field
-                Container(
-                  width: width * 0.22,
-                  height: height * 0.0451,
-                  padding: EdgeInsets.symmetric(horizontal: width * 0.01),
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(width * 0.03),
-                    border: Border.all(
-                      color: Colors.grey,
-                    ),
-                  ),
-                  child: Row(
-                    children: [
-                      Expanded(
-                        child: TextFormField(
-                          controller: maxController,
-                          keyboardType: TextInputType.number,
-                          decoration: InputDecoration(
-                            hintText: '20',
-                            border: InputBorder.none,
-                            hintStyle: theme.textTheme.bodyLarge?.copyWith(
-                              color: Colors.grey,
-                              fontWeight: FontWeight.w500,
-                            ),
-                            contentPadding: EdgeInsets.only(
-                                top: width * 0.01, bottom: width * 0.026, left: width * 0.012),
-                          ),
-                          onChanged: (value) {
-                            double? newMax = double.tryParse(value);
-                            if (newMax != null && newMax >= rangeValues.value.start && newMax <= maxRange) {
-                              rangeValues.value = RangeValues(rangeValues.value.start, newMax);
-                            }
-                          },
-                        ),
-                      ),
-                      Text(unit, style: theme.textTheme.bodyLarge),
-                    ],
-                  ),
+                _buildInputField(
+                  context: context,
+                  controller: maxController,
+                  rangeValues: rangeValues,
+                  isMinField: false,
+                  unit: unit,
+                  minRange: rangeValues.value.start,
+                  maxRange: maxRange,
                 ),
               ],
             ),
@@ -536,7 +628,66 @@ class FilterExploreScreen extends StatelessWidget {
     );
   }
 
-  // Method to display the modal bottom sheet
+  Widget _buildInputField({
+    required BuildContext context,
+    required TextEditingController controller,
+    required Rx<RangeValues> rangeValues,
+    required bool isMinField,
+    required String unit,
+    required double minRange,
+    required double maxRange,
+  }) {
+    final width = MediaQuery.of(context).size.width;
+    final height = MediaQuery.of(context).size.height;
+
+    return Container(
+      width: width * 0.22,
+      height: height * 0.0451,
+      padding: EdgeInsets.symmetric(horizontal: width * 0.01),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(width * 0.03),
+        border: Border.all(
+          color: Colors.grey,
+        ),
+      ),
+      child: Row(
+        children: [
+          Expanded(
+            child: TextFormField(
+              controller: controller,
+              keyboardType: TextInputType.number,
+              decoration: InputDecoration(
+                hintText: isMinField
+                    ? '${minRange.toStringAsFixed(0)} $unit'
+                    : '${maxRange.toStringAsFixed(0)} $unit',
+                border: InputBorder.none,
+                hintStyle: theme.textTheme.bodyLarge?.copyWith(
+                  color: Colors.grey,
+                  fontWeight: FontWeight.w500,
+                ),
+                contentPadding: EdgeInsets.only(
+                    top: width * 0.01, bottom: width * 0.026, left: width * 0.012),
+              ),
+              onChanged: (value) {
+                double? newValue = double.tryParse(value.replaceAll(unit, '').trim());
+                if (newValue != null && newValue >= minRange && newValue <= maxRange) {
+                  rangeValues.value = isMinField
+                      ? RangeValues(newValue, rangeValues.value.end)
+                      : RangeValues(rangeValues.value.start, newValue);
+                }
+                controller.text = '${newValue?.toStringAsFixed(0) ?? ''} $unit';
+                controller.selection = TextSelection.fromPosition(
+                  TextPosition(offset: controller.text.length),
+                );
+              },
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+
   void showFilterExploreScreen(BuildContext context) {
     showModalBottomSheet(
       context: context,

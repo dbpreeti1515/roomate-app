@@ -1,5 +1,9 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter/cupertino.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../../core/routes/route_constant.dart';
 
 class LifestyleFitRepository {
   final FirebaseFirestore _firestore = FirebaseFirestore.instance;
@@ -16,6 +20,8 @@ class LifestyleFitRepository {
     required String musicLover,
     required String sleepingSchedule,
     required String spendingHabits,
+    required bool isSaved, // Keep this as a flag to handle additional logic
+    required BuildContext context,
   }) async {
     try {
       // Get the current Firebase user
@@ -37,15 +43,24 @@ class LifestyleFitRepository {
         "musicLover": musicLover,
         "sleepingSchedule": sleepingSchedule,
         "spendingHabits": spendingHabits,
-        "timestamp": FieldValue.serverTimestamp(), // Add a timestamp for when data was saved
+        "timestamp": Timestamp.now(), // Use Timestamp.now() instead of FieldValue.serverTimestamp()
       };
 
-      // Push data to Firestore under Users -> uid -> lifestyle
-      await _firestore
-          .collection("Users")
-          .doc(uid)
-          .collection("lifestyle")
-          .add(lifestyleData);
+      // Update Firestore under Users -> uid
+      await _firestore.collection("Users").doc(uid).update({
+        "lifestyle_fit": FieldValue.arrayUnion([lifestyleData]), // Add to the list
+        "updatedAt": FieldValue.serverTimestamp(), // Optional: track the latest update timestamp
+      });
+
+      // Handle the `isSaved` parameter to perform additional logic if needed
+      if (isSaved) {
+        print("Lifestyle data marked as saved!");
+      } else {
+        print("Lifestyle data saved without marking as saved.");
+      }
+
+      // Navigate to the next screen after successful save
+      context.pushNamed(RouteConstants.what_are_you_looking_for_screen);
 
       print("Lifestyle data saved successfully!");
     } catch (e) {

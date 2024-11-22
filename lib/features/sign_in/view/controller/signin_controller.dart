@@ -37,7 +37,7 @@ class SigninController extends GetxController {
         TextPosition(offset: contactController.text.length),
       );
     } else if (contactNumber.length != 13) {
-      contactError.value = 'Please enter a valid 10-digit number after +91.';
+      contactError.value = 'Please enter a valid 10-digit number';
     } else {
       contactError.value = '';
     }

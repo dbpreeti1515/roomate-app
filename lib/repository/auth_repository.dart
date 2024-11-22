@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:roomate/core/routes/route_constant.dart';
@@ -29,14 +30,15 @@ class FirebaseAuthService {
     deviceToken = await NotificationServices().getDeviceToken();
   }
 
-  Future<bool> isUserLoggedIn() async {
+  Future<bool> isUserLoggedIn(BuildContext context) async {
     try {
       User? user = _auth.currentUser;
       return user != null;
     } catch (e) {
       // Handle any unexpected errors
       MySnackBar.showError(
-          message: 'Failed to check login status: ${e.toString()}');
+          message: 'Failed to check login status: ${e.toString()}', context: context,
+      );
       return false;
     }
   }
@@ -175,7 +177,7 @@ class FirebaseAuthService {
     }
   }
 
-  Future<void> loginWithEmail(String email, String password) async {
+  Future<void> loginWithEmail(String email, String password,BuildContext context) async {
     if (!isValidEmail(email)) {
       throw BadRequestException('The email address is not valid.');
     }
@@ -198,7 +200,7 @@ class FirebaseAuthService {
               // Get.to(() => RegistrationScreenView());
             }
           } else {
-            await saveUserToFirestore(user);
+            await saveUserToFirestore(user, context);
             // Get.to(() =>
             //     RegistrationScreenView());
           }
@@ -228,7 +230,7 @@ class FirebaseAuthService {
   bool _isSigningIn = false;
 
 
-  Future<User?> signInWithGoogle() async {
+  Future<User?> signInWithGoogle(BuildContext context) async {
     await getDeviceToken();
     print('dffdsdfsdfdsfsdfsdfdsfsdsffsdfdsfddSSSÈ');
     try {
@@ -265,7 +267,7 @@ class FirebaseAuthService {
             // Get.to(() => RegistrationScreenView());
           }
         } else {
-          await saveUserToFirestore(user);
+          await saveUserToFirestore(user,context);
           // Get.to(() => RegistrationScreenView());
         }
       }
@@ -275,12 +277,12 @@ class FirebaseAuthService {
       print(e.toString());
       throw _handleFirebaseAuthException(e);
     } catch (e) {
-      MySnackBar.showError(message: 'Google Sign-In failed: $e');
+      MySnackBar.showError(message: 'Google Sign-In failed: $e',context:context);
       return null;
     }
   }
 
-  Future<void> saveUserToFirestore(User user) async {
+  Future<void> saveUserToFirestore(User user,BuildContext context) async {
     await getDeviceToken();
     try {
       String email = user.email ?? '';
@@ -343,11 +345,11 @@ class FirebaseAuthService {
           .collection('match_preferences')
           .doc(user.uid)
           .set(matchPreference.toMap()); // Save match preferences data
-      MySnackBar.showSuccess(message: 'User information saved successfully!');
+      MySnackBar.showSuccess(message: 'User information saved successfully!',context:context);
     } on FirebaseAuthException catch (e) {
       throw _handleFirebaseAuthException(e);
     } catch (e) {
-      MySnackBar.showError(message: 'Error saving user data: $e');
+      MySnackBar.showError(message: 'Error saving user data: $e',context:context);
     }
   }
 
@@ -367,17 +369,17 @@ class FirebaseAuthService {
     }
   }
 
-  Future<void> signOutFromGoogle() async {
+  Future<void> signOutFromGoogle(BuildContext context) async {
     try {
       User user = _auth.currentUser!;
       await removeFcmToken(user.uid);
       await _googleSignIn.signOut();
       await _auth.signOut();
-      MySnackBar.showSuccess(message: 'Signed out successfully.');
+      MySnackBar.showSuccess(message: 'Signed out successfully.',context:context);
     } on FirebaseAuthException catch (e) {
       throw _handleFirebaseAuthException(e);
     } catch (e) {
-      MySnackBar.showError(message: 'Sign-out failed: $e');
+      MySnackBar.showError(message: 'Sign-out failed: $e',context:context);
     }
   }
 

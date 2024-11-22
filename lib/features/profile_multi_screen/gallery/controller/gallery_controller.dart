@@ -9,6 +9,7 @@ class GalleryController extends GetxController {
   var bio = ''.obs;
   var location = ''.obs;
   var personalImages = <String>[].obs; // Store image paths
+  var personalVideo = ''.obs; // Store image paths
 
   var selectedServiceTypes = <String>[].obs;
 

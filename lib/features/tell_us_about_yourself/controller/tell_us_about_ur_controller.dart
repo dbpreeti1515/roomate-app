@@ -4,14 +4,17 @@ import 'dart:io';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:roomate/core/common/common_method.dart';
 import 'package:roomate/core/constant/app_images.dart';
 import 'package:roomate/features/tell_us_about_yourself/repository/tell_me_about_ur_repository.dart';
 
+import '../../../core/routes/route_constant.dart';
 import '../../../data/firebase/firebase_storage/firebase_storage_setup.dart';
 
 class TellMeAboutUrController extends GetxController {
+
   // Form fields
   var fullName = ''.obs;
   var dayOfBirth = ''.obs;
@@ -28,6 +31,8 @@ class TellMeAboutUrController extends GetxController {
   var fullNameError = ''.obs;
   var bioError = ''.obs;
   var dobError = ''.obs;
+
+  RxBool isSaved = false.obs;
 
   TextEditingController fullNameController = TextEditingController();
 
@@ -253,10 +258,15 @@ class TellMeAboutUrController extends GetxController {
         location: location.value,
         personalImages: imageUrls,
         selectedServiceTypes: selectedServiceTypes,
+        isSaved: isSaved.value
       );
 
       CM.showSnackBar(
           message: 'User data saved successfully!', context: context);
+
+      context.pushNamed(RouteConstants.lifestyle_fit_screen);
+
+
     } catch (e) {
       print('Error saving user data: $e');
       CM.showSnackBar(message: 'Error ${e.toString()}', context: context);

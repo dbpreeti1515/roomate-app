@@ -22,6 +22,7 @@ class ServiceModal {
     }
     return data;
   }
+
 }
 
 class Services {
