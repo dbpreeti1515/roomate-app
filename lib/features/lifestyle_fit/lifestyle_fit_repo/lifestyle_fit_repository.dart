@@ -43,12 +43,12 @@ class LifestyleFitRepository {
         "musicLover": musicLover,
         "sleepingSchedule": sleepingSchedule,
         "spendingHabits": spendingHabits,
-        "timestamp": Timestamp.now(), // Use Timestamp.now() instead of FieldValue.serverTimestamp()
+        // "timestamp": Timestamp.now(), // Use Timestamp.now() instead of FieldValue.serverTimestamp()
       };
 
       // Update Firestore under Users -> uid
       await _firestore.collection("Users").doc(uid).update({
-        "lifestyle_fit": FieldValue.arrayUnion([lifestyleData]), // Add to the list
+        "lifestyle_fit": lifestyleData, // Add to the list
         "updatedAt": FieldValue.serverTimestamp(), // Optional: track the latest update timestamp
       });
 

@@ -26,7 +26,6 @@ class ProfileScreen extends StatelessWidget {
         shadowColor: Colors.transparent,
         surfaceTintColor: Colors.white,
 
-
       ),
       backgroundColor: Colors.white,
       body: Padding(
@@ -56,7 +55,7 @@ class ProfileScreen extends StatelessWidget {
                     ),
                   ),
                 ),
-                Positioned(
+                const Positioned(
                   bottom: 0,
                   right: 4,
                   child: CircleAvatar(

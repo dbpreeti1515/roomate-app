@@ -1,70 +1,215 @@
-import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:roomate/commonModals/user_model/userModel.dart';
-import 'package:roomate/features/lifestyle_fit/model/lifestyle_fit_model.dart';
-import 'package:roomate/features/roomie_preference/model/roomie_preference_model.dart';
+class OverallModel {
+  RoomiePreference roomiePreference;
+  List<String> deviceToken;
+  String whatAreYouLookingFor;
+  LifestyleFit lifestyleFit;
+  UserData userData;
 
-class OverrallModel {
-  String whatAreYouLookingFor;//
-  List<DeviceToken> deviceTokens; //
-  List<LifestyleFitModel> lifestyleFit; //
-  List<RoomiePreferenceModel> roomiePreferences; //
-  bool status;
-  List<UserData> user_data;
-
-  OverrallModel({
+  OverallModel({
+    required this.roomiePreference,
+    required this.deviceToken,
     required this.whatAreYouLookingFor,
-    required this.deviceTokens,
     required this.lifestyleFit,
-    required this.roomiePreferences,
-    required this.status,
-    required this.user_data,
+    required this.userData,
   });
 
-  factory OverrallModel.fromJson(Map<String, dynamic> json) {
-    return OverrallModel(
-      whatAreYouLookingFor: json['whatAreYouLookingFor'] ?? '',
-      deviceTokens: (json['device_token'] as List<dynamic>?)
-          ?.map((token) => DeviceToken(token: token))
-          .toList() ??
-          [],
-      lifestyleFit: (json['lifestyle_fit'] as List<dynamic>?)
-          ?.map((fit) => LifestyleFitModel.fromJson(fit as Map<String, dynamic>))
-          .toList() ??
-          [],
-      roomiePreferences: (json['roomie_preference'] as List<dynamic>?)
-          ?.map((pref) =>
-          RoomiePreferenceModel.fromJson(pref as Map<String, dynamic>))
-          .toList() ??
-          [],
-      status: json['"status'] ?? false,
-      user_data: (json['user_data'] as List<dynamic>?)
-          ?.map((token) => UserData.fromJson(token as Map<String, dynamic>))
-          .toList() ??
-          [],
+  factory OverallModel.fromJson(Map<String, dynamic> json) {
+    return OverallModel(
+      roomiePreference: RoomiePreference.fromJson(json['roomie_preference']),
+      deviceToken: List<String>.from(json['device_token']),
+      whatAreYouLookingFor: json['whatAreYouLookingFor'],
+      lifestyleFit: LifestyleFit.fromJson(json['lifestyle_fit']),
+      userData: UserData.fromJson(json['user_data']),
     );
   }
 
   Map<String, dynamic> toJson() {
     return {
+      'roomie_preference': roomiePreference.toJson(),
+      'device_token': deviceToken,
       'whatAreYouLookingFor': whatAreYouLookingFor,
-      'device_token': deviceTokens.map((token) => token.token).toList(),
-      'lifestyle_fit': lifestyleFit.map((fit) => fit.toJson()).toList(),
-      'roomie_preference': roomiePreferences.map((pref) => pref.toJson()).toList(),
-      'status' : status,
-      'user_data' : user_data.map((data) => data.toJson()).toList(),
-
+      'lifestyle_fit': lifestyleFit.toJson(),
+      'user_data': userData.toJson(),
     };
   }
-}
 
-class DeviceToken {
-  String token;
-
-  DeviceToken({required this.token});
-
-  factory DeviceToken.fromJson(String token) {
-    return DeviceToken(token: token);
+  @override
+  String toString() {
+    return toJson().toString();
   }
 }
 
+class RoomiePreference {
+  String outgoingness;
+  String drinking;
+  String spendingHabits;
+  String sleepingSchedule;
+  String smoking;
+  String maxPreferredValue;
+  List<String> lookingFor;
+  String relationshipStatus;
+  String minPreferredValue;
+  String diet;
+  String cleanliness;
+  String musicLover;
 
+  RoomiePreference({
+    required this.outgoingness,
+    required this.drinking,
+    required this.spendingHabits,
+    required this.sleepingSchedule,
+    required this.smoking,
+    required this.maxPreferredValue,
+    required this.lookingFor,
+    required this.relationshipStatus,
+    required this.minPreferredValue,
+    required this.diet,
+    required this.cleanliness,
+    required this.musicLover,
+  });
+
+  factory RoomiePreference.fromJson(Map<String, dynamic> json) {
+    return RoomiePreference(
+      outgoingness: json['outgoingness'],
+      drinking: json['drinking'],
+      spendingHabits: json['spendingHabits'],
+      sleepingSchedule: json['sleepingSchedule'],
+      smoking: json['smoking'],
+      maxPreferredValue: json['maxPreferredValue'],
+      lookingFor: List<String>.from(json['lookingFor']),
+      relationshipStatus: json['relationshipStatus'],
+      minPreferredValue: json['minPreferredValue'],
+      diet: json['diet'],
+      cleanliness: json['cleanliness'],
+      musicLover: json['musicLover'],
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'outgoingness': outgoingness,
+      'drinking': drinking,
+      'spendingHabits': spendingHabits,
+      'sleepingSchedule': sleepingSchedule,
+      'smoking': smoking,
+      'maxPreferredValue': maxPreferredValue,
+      'lookingFor': lookingFor,
+      'relationshipStatus': relationshipStatus,
+      'minPreferredValue': minPreferredValue,
+      'diet': diet,
+      'cleanliness': cleanliness,
+      'musicLover': musicLover,
+    };
+  }
+
+  @override
+  String toString() {
+    return toJson().toString();
+  }
+}
+
+class LifestyleFit {
+  String outgoingness;
+  String drinking;
+  String spendingHabits;
+  String sleepingSchedule;
+  String smoking;
+  String relationshipStatus;
+  String diet;
+  String cleanliness;
+  String musicLover;
+
+  LifestyleFit({
+    required this.outgoingness,
+    required this.drinking,
+    required this.spendingHabits,
+    required this.sleepingSchedule,
+    required this.smoking,
+    required this.relationshipStatus,
+    required this.diet,
+    required this.cleanliness,
+    required this.musicLover,
+  });
+
+  factory LifestyleFit.fromJson(Map<String, dynamic> json) {
+    return LifestyleFit(
+      outgoingness: json['outgoingness'],
+      drinking: json['drinking'],
+      spendingHabits: json['spendingHabits'],
+      sleepingSchedule: json['sleepingSchedule'],
+      smoking: json['smoking'],
+      relationshipStatus: json['relationshipStatus'],
+      diet: json['diet'],
+      cleanliness: json['cleanliness'],
+      musicLover: json['musicLover'],
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'outgoingness': outgoingness,
+      'drinking': drinking,
+      'spendingHabits': spendingHabits,
+      'sleepingSchedule': sleepingSchedule,
+      'smoking': smoking,
+      'relationshipStatus': relationshipStatus,
+      'diet': diet,
+      'cleanliness': cleanliness,
+      'musicLover': musicLover,
+    };
+  }
+
+  @override
+  String toString() {
+    return toJson().toString();
+  }
+}
+
+class UserData {
+  String address;
+  String userImage;
+  String userId;
+  int phone;
+  String name;
+  String createdAt;
+  String email;
+
+  UserData({
+    required this.address,
+    required this.userImage,
+    required this.userId,
+    required this.phone,
+    required this.name,
+    required this.createdAt,
+    required this.email,
+  });
+
+  factory UserData.fromJson(Map<String, dynamic> json) {
+    return UserData(
+      address: json['address'],
+      userImage: json['user_image'],
+      userId: json['user_id'],
+      phone: json['phone'],
+      name: json['name'],
+      createdAt: json['created_at'],
+      email: json['email'],
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'address': address,
+      'user_image': userImage,
+      'user_id': userId,
+      'phone': phone,
+      'name': name,
+      'created_at': createdAt,
+      'email': email,
+    };
+  }
+
+  @override
+  String toString() {
+    return toJson().toString();
+  }
+}

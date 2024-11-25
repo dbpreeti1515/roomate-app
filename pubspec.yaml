@@ -68,7 +68,7 @@ dependencies:
 
   # textfont
   google_fonts: 6.0.0
-  flutter_launcher_icons: "^0.14.1"
+#  flutter_launcher_icons: "^0.14.1"
 
   #slider
   video_player: ^2.9.2
@@ -78,10 +78,14 @@ dependencies:
   geolocator: ^13.0.1
   geocoding: ^3.0.0
 
-flutter_launcher_icons:
-    android: "launcher_icon"
-    ios: true
-    image_path: "assets/images/roomease.png"
+  #swipe card
+  card_swiper: any
+
+
+#flutter_launcher_icons:
+#    android: "launcher_icon"
+#    ios: true
+#    image_path: "assets/images/roomease.png"
 
 dev_dependencies:
   flutter_test:

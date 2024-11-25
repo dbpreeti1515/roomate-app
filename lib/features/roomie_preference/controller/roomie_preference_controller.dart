@@ -65,7 +65,7 @@ class RoomiePreferenceController extends GetxController {
   }
 
   // Method to save preferences to Firestore
-  Future<void> savePreferences(BuildContext context) async {
+  Future<void> savePreferences(BuildContext context,) async {
     isSaved.value =true;
     if (!validatePreferredAge()) {
       MySnackBar.showError(message: "Please enter valid preferred age ", context: context);
@@ -94,7 +94,7 @@ class RoomiePreferenceController extends GetxController {
       "sleepingSchedule": sleepingSchedule.value,
       "spendingHabits": spendingHabits.value,
     };
-    await repository.saveRoomiePreferences(preferences: preferences, context: context);
+    await repository.saveRoomiePreferences(preferences: preferences, context: context, isSaved :isSaved);
     isSaved.value =false;
   }
 

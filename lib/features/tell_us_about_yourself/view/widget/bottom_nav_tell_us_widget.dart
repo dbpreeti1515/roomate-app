@@ -23,8 +23,8 @@ class BottomNavTellUsWidget extends StatelessWidget {
       onTap: () async {
         // controller.saveUserDataToFirebase(context);
         // context.pushNamed(RouteConstants.lifestyle_fit_screen);
-        context.pushNamed(RouteConstants.room_preference_screen);
-        // context.pushNamed(RouteConstants.custom_bottom_bar);
+        // context.pushNamed(RouteConstants.room_preference_screen);
+        context.pushNamed(RouteConstants.custom_bottom_bar);
       },
       child: Container(
         color: Colors.white,

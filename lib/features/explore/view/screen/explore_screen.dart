@@ -5,29 +5,30 @@ import 'package:roomate/core/constant/app_images.dart';
 import 'package:roomate/core/constant/app_svg.dart';
 import 'package:roomate/features/explore/widget/filter_explore_widget.dart';
 import 'package:roomate/features/explore/widget/profile_card.dart';
+import 'package:swipe_cards/swipe_cards.dart';
+import '../../../../data/models/overrall_model.dart';
 import '../../../../theme/theme_helper.dart';
 import '../../controller/explore_controller.dart';
 import '../../widget/custom_bottom_bar.dart';
 
 class ExploreScreen extends StatelessWidget {
-
   final ExploreController controller = Get.put(ExploreController());
 
   @override
   Widget build(BuildContext context) {
-
     final width = MediaQuery.of(context).size.width;
     final height = MediaQuery.of(context).size.height;
 
-    return Scaffold (
-
+    return Scaffold(
       body: Column(
         // mainAxisAlignment: MainAxisAlignment.start,
         // crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          SizedBox(height: height*0.02,),
+          SizedBox(
+            height: height * 0.02,
+          ),
           Padding(
-            padding:  EdgeInsets.only(left: 18.0, top: 30),
+            padding: EdgeInsets.only(left: 18.0, top: 30),
             child: Container(
               width: double.infinity,
               child: Text(
@@ -66,8 +67,9 @@ class ExploreScreen extends StatelessWidget {
                 Padding(
                   padding: EdgeInsets.symmetric(horizontal: width * 0.041),
                   child: InkWell(
-                    onTap: (){
-                      FilterExploreScreen().showFilterExploreScreen(context);;
+                    onTap: () {
+                      FilterExploreScreen().showFilterExploreScreen(context);
+                      ;
                     },
                     child: Row(
                       children: [
@@ -90,10 +92,35 @@ class ExploreScreen extends StatelessWidget {
             ),
           ),
           SizedBox(height: height * 0.02),
-          ProfileCard(),
+          // ProfileCard(),
+
+          Expanded(
+              child: SwipeCards(
+                matchEngine: controller.matchEngine,
+                itemBuilder: (BuildContext context, int index) {
+                  final user = controller.swipeItems[index].content as OverallModel;
+                  return ProfileCard(user: user,
+                    onLike: () {
+                      controller.matchEngine.currentItem?.like();
+                    },
+                    onNope: () {
+                      controller.matchEngine.currentItem?.nope();
+                    },
+                  ); // Pass the user to ProfileCard
+                },
+                onStackFinished: () {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(content: Text("Stack Finished")),
+                  );
+                },
+                upSwipeAllowed: true,
+                fillSpace: true,
+              ),
+            )
+
         ],
       ),
-
     );
   }
 }
+

@@ -1,35 +1,39 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:roomate/core/routes/route_constant.dart';
+import 'package:roomate/core/snackBar/mySncakBar.dart';
 
 class RoomiePreferenceRepository {
+
   final FirebaseFirestore _firestore = FirebaseFirestore.instance;
 
   Future<void> saveRoomiePreferences({
     required Map<String, dynamic> preferences,
-    required BuildContext context
+    required BuildContext context,
+    required RxBool isSaved
   }) async {
     try {
-
       final FirebaseAuth _auth = FirebaseAuth.instance;
       User? currentUser = _auth.currentUser;
+
       if (currentUser == null) {
         throw Exception('User not authenticated');
       }
 
-      await _firestore
-          .collection('Users')
-          .doc(currentUser.uid)
-          .update({
-        "roomie_preference": FieldValue.arrayUnion([preferences]), // Add to the list
+      // Directly update the `roomie_preference` field with the preferences map
+      await _firestore.collection('Users').doc(currentUser.uid).update({
+        "roomie_preference": preferences, // Save the object directly
         "updatedAt": FieldValue.serverTimestamp(), // Optional: track the latest update timestamp
       });
 
+      // Navigate to the next screen
       context.pushNamed(RouteConstants.custom_bottom_bar);
     } catch (e) {
-      throw Exception('Error saving roomie preferences: $e');
+      MySnackBar.showError(message: "Error : $e", context: context);
+      isSaved.value = false;
     }
   }
 }

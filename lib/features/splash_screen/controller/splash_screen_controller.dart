@@ -3,6 +3,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:go_router/go_router.dart';
+import 'package:roomate/features/explore/controller/explore_controller.dart';
 import 'package:roomate/features/sign_up/controller/signup_controller.dart';
 import '../../../core/routes/route_constant.dart';
 import '../../../data/data sources/local/app_local_storage.dart';
@@ -17,6 +18,8 @@ class SplashController extends GetxController {
   void onInit() {
     super.onInit();
     print("on session");
+    ExploreController controller = Get.put(ExploreController());
+    controller.fetchUserData();
   }
 
   @override
