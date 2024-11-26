@@ -18,8 +18,6 @@ class SplashController extends GetxController {
   void onInit() {
     super.onInit();
     print("on session");
-    ExploreController controller = Get.put(ExploreController());
-    controller.fetchUserData();
   }
 
   @override

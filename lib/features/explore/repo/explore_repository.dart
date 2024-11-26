@@ -57,13 +57,19 @@ class ExploreRepository {
         throw Exception('User not authenticated');
       }
 
+      // Create a map to store both userId and timestamp
+      Map<String, dynamic> profileData = {
+        'uid': userId,
+        'timestamp': DateTime.now(),// Timestamp of when the user was added
+      };
+
       // Update the Firestore document for the current user
       await _firestore.collection('Users').doc(currentUser.uid).update({
-        key: FieldValue.arrayUnion([userId]), // Add the user ID to the array
-        "updatedAt": FieldValue.serverTimestamp(), // Optional: update timestamp
+        key: FieldValue.arrayUnion([profileData]), // Add the map to the array
+        "updatedAt": FieldValue.serverTimestamp(), // Optional: update the document's timestamp
       });
     } catch (e) {
-      MySnackBar.showError(message: "Error: $e", context: context);
+      MySnackBar.showError(message: "Error: $e", context: context, durationInSeconds: 5);
     }
   }
 }

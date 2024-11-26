@@ -127,12 +127,16 @@
 import 'dart:convert'; // For JSON encoding/decoding
 import 'dart:developer'; // For logging
 import 'package:cloud_firestore/cloud_firestore.dart'; // Firestore package
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart'; // For state management
+import 'package:roomate/features/explore/repo/explore_repository.dart';
 import 'package:swipe_cards/swipe_cards.dart';
 
 import '../../../data/models/overrall_model.dart';
 
 class ExploreController extends GetxController {
+  static ExploreController get instance => Get.find();
   // Dummy data for roomie profiles
   RxString firstName = 'Kiara'.obs;
   var profiles = [
@@ -144,19 +148,25 @@ class ExploreController extends GetxController {
       'looking_for': 'Looking for female roommate',
     },
   ].obs;
-
+  ExploreRepository exploreRepository = ExploreRepository();
   // Correct Rx variable declaration for OverallModel
   Rxn<OverallModel> userModel = Rxn<OverallModel>();
   List<SwipeItem> swipeItems = [];
   late MatchEngine matchEngine;
+  RxBool isLoading = true.obs;
+  RxBool isUserFetched = false.obs;
+  late  User? currentUser ;
+  Future<void> fetchCurrentUser(BuildContext context)async {
+    try{
 
-  @override
-  void onInit() {
-    super.onInit();
-    fetchUserData();
+      currentUser = FirebaseAuth.instance.currentUser;
+    }catch(e){}finally{
+      isUserFetched.value = true;
+    }
+
   }
 
-  Future<void> fetchUserData() async {
+  Future<void> fetchUserData(BuildContext context) async {
     try {
 
       // Fetch the user document from Firestore
@@ -177,8 +187,8 @@ class ExploreController extends GetxController {
         swipeItems.add(
           SwipeItem(
             content: user,
-            likeAction: () => log("Liked: ${user.userData.name}"),
-            nopeAction: () => log("Nope: ${user.userData.name}"),
+            nopeAction: (){exploreRepository.addToDislikedProfiles(dislikedUserId: user.userData.userId, context: context);},
+            likeAction: (){exploreRepository.addToLikedProfiles(likedUserId: user.userData.userId, context: context);},
             superlikeAction: () => log("Superliked: ${user.userData.name}"),
           ),
         );
@@ -189,6 +199,8 @@ class ExploreController extends GetxController {
       Future.delayed(Duration(milliseconds: 1000));
     } catch (e) {
       log("Error fetching user data: $e");
+    }finally{
+       isLoading.value = false;
     }
   }
 

@@ -3,6 +3,8 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:roomate/core/constant/app_images.dart';
 import 'package:roomate/core/constant/app_svg.dart';
+import 'package:roomate/features/explore/controller/profile_card_controller.dart';
+import 'package:roomate/features/explore/repo/explore_repository.dart';
 import 'package:roomate/features/explore/widget/filter_explore_widget.dart';
 import 'package:roomate/features/explore/widget/profile_card.dart';
 import 'package:swipe_cards/swipe_cards.dart';
@@ -11,13 +13,32 @@ import '../../../../theme/theme_helper.dart';
 import '../../controller/explore_controller.dart';
 import '../../widget/custom_bottom_bar.dart';
 
-class ExploreScreen extends StatelessWidget {
-  final ExploreController controller = Get.put(ExploreController());
+class ExploreScreen extends StatefulWidget {
+
+
+
+  @override
+  State<ExploreScreen> createState() => _ExploreScreenState();
+}
+
+class _ExploreScreenState extends State<ExploreScreen> {
+
+late ExploreController controller;
+ @override
+  void initState() {
+   controller = Get.put(ExploreController());
+   controller.fetchUserData(context);
+   controller.fetchCurrentUser(context);
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {
+
+    ExploreRepository exploreRepository = ExploreRepository();
     final width = MediaQuery.of(context).size.width;
     final height = MediaQuery.of(context).size.height;
+    ProfileCardController profileCardController = Get.put(ProfileCardController());
 
     return Scaffold(
       body: Column(
@@ -31,12 +52,15 @@ class ExploreScreen extends StatelessWidget {
             padding: EdgeInsets.only(left: 18.0, top: 30),
             child: Container(
               width: double.infinity,
-              child: Text(
-                textAlign: TextAlign.start,
-                "Hi, ${controller.firstName.value}",
-                style: theme.textTheme.headlineMedium?.copyWith(
-                  fontWeight: FontWeight.w400,
-                ),
+              child: Obx(
+                ()=> controller.isUserFetched.value ? Text(
+                  textAlign: TextAlign.start,
+                   "Hi, ${controller.currentUser?.displayName}",
+                  style: theme.textTheme.headlineMedium?.copyWith(
+                    fontWeight: FontWeight.w400,
+                  ),
+                ) : SizedBox(width : width*0.01 , height : height *0.01 ,
+                    child: Text('...')),
               ),
             ),
           ),
@@ -93,31 +117,42 @@ class ExploreScreen extends StatelessWidget {
           ),
           SizedBox(height: height * 0.02),
           // ProfileCard(),
-
-          Expanded(
-              child: SwipeCards(
-                matchEngine: controller.matchEngine,
-                itemBuilder: (BuildContext context, int index) {
-                  final user = controller.swipeItems[index].content as OverallModel;
-                  return ProfileCard(user: user,
-                    onLike: () {
-                      controller.matchEngine.currentItem?.like();
-                    },
-                    onNope: () {
-                      controller.matchEngine.currentItem?.nope();
-                    },
-                  ); // Pass the user to ProfileCard
-                },
-                onStackFinished: () {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(content: Text("Stack Finished")),
-                  );
-                },
-                upSwipeAllowed: true,
-                fillSpace: true,
+          Obx(
+              ()=> controller.isLoading.value ? Center(child: CircularProgressIndicator()) : Expanded(
+                child: SwipeCards(
+                  matchEngine: controller.matchEngine,
+                  itemBuilder: (BuildContext context, int index) {
+                    final user = controller.swipeItems[index].content as OverallModel;
+                    return ProfileCard(user: user,
+                      onLike: () async {
+                        profileCardController.showHeart.value = true;
+                        Future.delayed(Duration(milliseconds: 1000), () {
+                        });
+                        Future.delayed(Duration(milliseconds: 1000), () {
+                          profileCardController.showHeart.value = false;
+                          controller.matchEngine.currentItem?.like();
+                        });
+                       // await exploreRepository.addToLikedProfiles(likedUserId: user.userData.userId, context: context);
+                      },
+                      onNope: () async {
+                        controller.matchEngine.currentItem?.nope();
+                        // await exploreRepository.addToDislikedProfiles(dislikedUserId: user.userData.userId, context: context);
+                      },
+                    ); // Pass the user to ProfileCard
+                  },
+                  onStackFinished: () {
+                    controller.isLoading.value = true;
+                    controller.fetchUserData(context);
+                  },
+                  upSwipeAllowed: false,
+                  fillSpace: true,
+                  itemChanged: (swipItem, i){
+                    exploreRepository.addToViewedProfiles(viewedUserId: controller.swipeItems[i].content.userData.userId, context: context);
+                    print(i);
+                  },
+                ),
               ),
-            )
-
+          )
         ],
       ),
     );

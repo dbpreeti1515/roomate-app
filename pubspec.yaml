@@ -82,6 +82,8 @@ dependencies:
   card_swiper: any
 
 
+
+
 #flutter_launcher_icons:
 #    android: "launcher_icon"
 #    ios: true
@@ -107,6 +109,7 @@ flutter:
     - assets/svg/interests/subinterests/
     - assets/images/
     - assets/svg/profile_screen/
+    - assets/lottie/
 
 #    - assets/svg/service/
 #    - assets/gifs/
