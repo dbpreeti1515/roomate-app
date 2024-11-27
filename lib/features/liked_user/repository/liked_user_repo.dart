@@ -5,5 +5,7 @@ import 'package:get/get.dart';
 import 'package:roomate/core/snackBar/mySncakBar.dart';
 
 class LikedUserRepo {
+
   final FirebaseFirestore _firestore = FirebaseFirestore.instance;
+
 }

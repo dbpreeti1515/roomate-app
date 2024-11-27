@@ -19,11 +19,14 @@ class FlatPersonalProfileScreen extends StatelessWidget {
   final FlatPersonalProfileController controller = Get.put(FlatPersonalProfileController());
   final TellMeAboutUrController tellMeAboutUrController = Get.put(TellMeAboutUrController());
   final ListYourFlatScreen listyourFlatScreen = ListYourFlatScreen();
+   var likeProfileData ;
+  FlatPersonalProfileScreen({required this.likeProfileData});
 
   @override
   Widget build(BuildContext context) {
     final screenHeight = MediaQuery.of(context).size.height;
     final screenWidth = MediaQuery.of(context).size.width;
+    var user_data = likeProfileData["user_data"];
 
     return Scaffold(
       appBar: ProfileAppBar(),
@@ -49,16 +52,17 @@ class FlatPersonalProfileScreen extends StatelessWidget {
                 ) : Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  PersonalDetailsFP(controller: controller, screenWidth: screenWidth),
+                  PersonalDetailsFP(controller: controller, screenWidth: screenWidth, name: user_data['name'] ?? '' , description: user_data['description'] ?? '',),
                   SizedBox(height: 20),
 
-                  LifeStyleFP(),
+                  LifeStyleFP(lifeFitData : likeProfileData['lifestyle_fit']),
                   SizedBox(height: 20),
 
-                  Text(
-                    "Interests :",
-                    style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
-                  ),
+                    const Text(
+                      "Interests :",
+                      style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+                    ),
+
                   SizedBox(height: 10),
                   Wrap(
                     spacing: 6, // Adjusted for more filters per row

@@ -1,9 +1,15 @@
 class OverallModel {
+
   RoomiePreference roomiePreference;
   List<String> deviceToken;
   String whatAreYouLookingFor;
   LifestyleFit lifestyleFit;
   UserData userData;
+
+  // New fields added
+  List<Map<String, dynamic>> likedProfiles;
+  List<Map<String, dynamic>> dislikedProfiles;
+  List<Map<String, dynamic>> recentlyViewedProfiles;
 
   OverallModel({
     required this.roomiePreference,
@@ -11,6 +17,9 @@ class OverallModel {
     required this.whatAreYouLookingFor,
     required this.lifestyleFit,
     required this.userData,
+    required this.likedProfiles,
+    required this.dislikedProfiles,
+    required this.recentlyViewedProfiles,
   });
 
   factory OverallModel.fromJson(Map<String, dynamic> json) {
@@ -20,6 +29,10 @@ class OverallModel {
       whatAreYouLookingFor: json['whatAreYouLookingFor'],
       lifestyleFit: LifestyleFit.fromJson(json['lifestyle_fit']),
       userData: UserData.fromJson(json['user_data']),
+      likedProfiles: List<Map<String, dynamic>>.from(json['likedProfiles'] ?? []),
+      dislikedProfiles: List<Map<String, dynamic>>.from(json['dislikedProfiles'] ?? []),
+      recentlyViewedProfiles:
+      List<Map<String, dynamic>>.from(json['recentlyViewedProfiles'] ?? []),
     );
   }
 
@@ -30,6 +43,9 @@ class OverallModel {
       'whatAreYouLookingFor': whatAreYouLookingFor,
       'lifestyle_fit': lifestyleFit.toJson(),
       'user_data': userData.toJson(),
+      'likedProfiles': likedProfiles,
+      'dislikedProfiles': dislikedProfiles,
+      'recentlyViewedProfiles': recentlyViewedProfiles,
     };
   }
 
@@ -37,7 +53,9 @@ class OverallModel {
   String toString() {
     return toJson().toString();
   }
+
 }
+
 
 class RoomiePreference {
   String outgoingness;

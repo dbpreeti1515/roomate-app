@@ -183,6 +183,9 @@ class ExploreController extends GetxController {
       for (var doc in usersSnapshot.docs) {
         Map<String, dynamic> data = doc.data() as Map<String, dynamic>;
         OverallModel user = OverallModel.fromJson(data);
+
+
+
         // initilizeSwipeCard();
         swipeItems.add(
           SwipeItem(

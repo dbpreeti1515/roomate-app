@@ -3,6 +3,9 @@ import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:roomate/core/components/appbar/inner_app_bar.dart';
 import 'package:roomate/core/routes/route_constant.dart';
+import 'package:roomate/data/models/overrall_model.dart';
+import 'package:roomate/features/flat_personal_profile_screen/view/screen/flat_personal_profile_screen.dart';
+import 'package:roomate/features/liked_user/controller/liked_user_controller.dart';
 import '../../explore/controller/explore_controller.dart';
 import '../../../core/constant/app_images.dart';
 import '../../../theme/theme_helper.dart';
@@ -15,7 +18,11 @@ class LikedUserProfileWidget extends StatelessWidget {
   final double detailsFontSize;
   final double buttonSize;
   final double buttonIconSize;
-
+  final String name ;
+  final String location;
+  final String details;
+  final String imageUrl;
+  final Map<String, dynamic> likedOverallModel;
   // Constructor for the widget, allowing dynamic size adjustments
   const LikedUserProfileWidget({
     Key? key,
@@ -24,17 +31,24 @@ class LikedUserProfileWidget extends StatelessWidget {
     this.locationFontSize = 10.0,
     this.detailsFontSize = 10.0,
     this.buttonSize = 64.0,       // Circle button size
-    this.buttonIconSize = 32.0,   // Size of icons inside buttons
+    this.buttonIconSize = 32.0, // Size of icons inside buttons
+    required this.name,
+    required this.location,
+    required this.details,
+    required this.imageUrl,
+    required this.likedOverallModel,
   }) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
-    final ExploreController controller = Get.put(ExploreController());
+
 
     return InkWell(
       onTap: (){
-        context.pushNamed(RouteConstants.flat_personal_profile_screen);
+        context.pushNamed(RouteConstants.flat_personal_profile_screen, extra: likedOverallModel);
+        // Navigator.pushNamed(context, MaterialPageRoute(builder: FlatPersonalProfileScreen()));
       },
+
       child: Container(
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(borderRadius),
@@ -47,14 +61,13 @@ class LikedUserProfileWidget extends StatelessWidget {
             ),
           ],
         ),
-        child: Obx(
-              () => Stack(
+        child: Stack(
             children: [
               // Profile Image
               ClipRRect(
                 borderRadius: BorderRadius.circular(borderRadius),
-                child: Image.asset(
-                  AppImage.indian_girl, // Replace with the actual image
+                child: Image.network(
+                  imageUrl, // Replace with the actual image
                   fit: BoxFit.cover,
                   width: double.infinity,
                   height: double.infinity,
@@ -75,7 +88,6 @@ class LikedUserProfileWidget extends StatelessWidget {
                   ),
                 ),
               ),
-
               // User Information
               Positioned(
                 bottom: 8,
@@ -85,7 +97,7 @@ class LikedUserProfileWidget extends StatelessWidget {
                   children: [
                     // Name and Age
                     Text(
-                      "${controller.profiles[0]['name']}, ${controller.profiles[0]['age']}",
+                      name,
                       style: theme.textTheme.headlineSmall?.copyWith(
                         fontWeight: FontWeight.bold,
                         color: Colors.white,
@@ -96,7 +108,8 @@ class LikedUserProfileWidget extends StatelessWidget {
 
                     // Location
                     Text(
-                      controller.profiles[0]['location']?.toString() ?? '',
+                      'lived in : $location' ,
+                      // controller.profiles[0]['location']?.toString() ?? '',
                       style: theme.textTheme.bodySmall?.copyWith(
                         color: Colors.white70,
                         fontSize: locationFontSize, // Explicit font size
@@ -106,7 +119,8 @@ class LikedUserProfileWidget extends StatelessWidget {
 
                     // Details
                     Text(
-                      controller.profiles[0]['details']?.toString() ?? '',
+                      'details $details',
+                      // controller.profiles[0]['details']?.toString() ?? '',
                       style: theme.textTheme.bodySmall?.copyWith(
                         color: Colors.white70,
                         fontSize: detailsFontSize, // Explicit font size
@@ -116,7 +130,8 @@ class LikedUserProfileWidget extends StatelessWidget {
 
                     // Looking for
                     Text(
-                      controller.profiles[0]['looking_for']?.toString() ?? '',
+                      'looking for : $details',
+                      // controller.profiles[0]['looking_for']?.toString() ?? '',
                       style: theme.textTheme.bodySmall?.copyWith(
                         color: Colors.white70,
                         fontSize: detailsFontSize, // Explicit font size
@@ -127,8 +142,10 @@ class LikedUserProfileWidget extends StatelessWidget {
               ),
             ],
           ),
-        ),
+
       ),
     );
   }
+
 }
+

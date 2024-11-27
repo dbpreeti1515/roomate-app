@@ -188,7 +188,11 @@ class AppRouter {
  GoRoute(
       name: RouteConstants.flat_personal_profile_screen,
       path: AppRoutes.flat_personal_profile_screen,
-      builder: (context, state) =>  FlatPersonalProfileScreen(),
+      builder: (context, state){
+        final likeProfileData = state.extra ;
+       return FlatPersonalProfileScreen(likeProfileData: likeProfileData);
+      }
+
     ),
 
  GoRoute(

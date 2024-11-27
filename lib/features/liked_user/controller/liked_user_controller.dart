@@ -1,205 +1,151 @@
-// import 'dart:convert';
 // import 'dart:developer';
-//
 // import 'package:cloud_firestore/cloud_firestore.dart';
+// import 'package:firebase_auth/firebase_auth.dart';
+// import 'package:flutter/cupertino.dart';
 // import 'package:get/get.dart';
-//
 // import '../../../data/models/overrall_model.dart';
 //
-// class ExploreController extends GetxController {
-//   // Dummy data for roomie profiles
+// class LikedUserController extends GetxController {
+//   static LikedUserController get instance => Get.find();
 //
-//   RxString firstName = 'Kiara'.obs;
-//   var profiles = [
-//     {
-//       'name': 'Angel Priya',
-//       'age': 23,
-//       'location': 'Lives in Andheri, Mumbai',
-//       'details': '2 BHK, ₹5000 / month',
-//       'looking_for': 'Looking for female roommate',
-//     },
-//     // Add more profiles here if needed
-//   ].obs;
-//   // Rx<OverrallModel?> userModel = Rx<OverrallModel?>(null);
+//   Rxn<OverallModel> userModel = Rxn<OverallModel>();
+//   RxList<Map<String, dynamic>> likedProfilesUid = <Map<String, dynamic>>[].obs;
+//   RxList<OverallModel> likeProfile = RxList<OverallModel>();
+//   RxList<Map<String, dynamic>> dislikedProfiles = <Map<String, dynamic>>[].obs;
+//   RxList<Map<String, dynamic>> recentlyViewedProfiles = <Map<String, dynamic>>[].obs;
+//   RxBool isLoading = true.obs;
 //
-//
-//   // Fetch data dynamically from Firestore
-//   // Future<void> fetchUserData() async {
-//   //
-//   //   try {
-//   //     // Fetch the user document from Firestore
-//   //     DocumentSnapshot userSnapshot =
-//   //     await FirebaseFirestore.instance.collection('Users').doc("IUQWAOJw5NeeroRPmFGXs63r3Bl2").get();
-//   //
-//   //
-//   //     if (userSnapshot.exists) {
-//   //       // Convert the document snapshot into OverrallModel
-//   //
-//   //
-//   //       userModel.value =
-//   //           OverrallModel.fromJson(userSnapshot.data() as Map<String, dynamic>);
-//   //       print("------------------------------------------------");
-//   //       print("--------------3333----${userModel.value}-------------------");
-//   //
-//   //
-//   //
-//   //     }
-//   //   } catch (e) {
-//   //     print('Error fetching user data: $e');
-//   //   }
-//   // }
-//
-//   // Future<void> fetchUserData() async {
-//   //   try {
-//   //     print("Fetching document from Users/IUQWAOJw5NeeroRPmFGXs63r3Bl2");
-//   //
-//   //     // Fetch the user document from Firestore
-//   //     DocumentSnapshot userSnapshot = await FirebaseFirestore.instance
-//   //         .collection('Users')
-//   //         .doc("IUQWAOJw5NeeroRPmFGXs63r3Bl2")
-//   //         .get();
-//   //
-//   //     if (userSnapshot.exists) {
-//   //       print("Document exists: ${userSnapshot.exists}");
-//   //       print("Document data: ${userSnapshot.data()}");
-//   //
-//   //       log("----------------------------------");
-//   //       log("${userSnapshot}");
-//   //       log("----------------------------------");
-//   //
-//   //       // Check if the document data is null
-//   //       if (userSnapshot.data() != null) {
-//   //         userModel.value = OverrallModel.fromJson(userSnapshot.data() as Map<String, dynamic>);
-//   //         print("Parsed user model: ${userModel.value}");
-//   //       } else {
-//   //         print("Document data is null");
-//   //       }
-//   //     } else {
-//   //       print("Document does not exist.");
-//   //     }
-//   //   } catch (e) {
-//   //     print('Error fetching user data: $e');
-//   //   }
-//   // }
-//
-//   // Correct Rx variable declaration for OverallModel
-//   Rxn<OverallModel?> userModel = Rxn<OverallModel?>();
-//
-//   Future<void> fetchUserData() async {
+//   Future<void> fetchUserDataUid() async {
 //     try {
+//       isLoading.value = true;
 //
-//       // Fetch the user document from Firestore
+//       User? currentUser = FirebaseAuth.instance.currentUser;
+//       if (currentUser == null) {
+//         throw Exception("User is not authenticated");
+//       }
+//
 //       DocumentSnapshot userSnapshot = await FirebaseFirestore.instance
 //           .collection('Users')
-//           .doc("IUQWAOJw5NeeroRPmFGXs63r3Bl2")
+//           .doc(currentUser.uid)
 //           .get();
 //
-//       if (userSnapshot.exists) {
-//         log("----------------------------------");
-//         log("----------------------------------");
-//         print("Raw document data: ${userSnapshot.data()}");
-//
-//
-//         // Check if the document data is null
-//         if (userSnapshot.data() != null) {
-//           Map<String, dynamic> data = userSnapshot.data() as Map<String, dynamic>;
-//
-//           // Convert the data to JSON format and print it
-//           String jsonData = jsonEncode(data);
-//           print("JSON formatted data: $jsonData");
-//
-//           // Parse the JSON into your model
-//           userModel.value = OverallModel.fromJson(data);
-//           print("Parsed user model: ${userModel.value}");
-//         } else {
-//           print("Document data is null");
-//         }
-//       } else {
-//         print("Document does not exist.");
+//       if (!userSnapshot.exists) {
+//         throw Exception("User document does not exist");
 //       }
+//
+//       Map<String, dynamic> data = userSnapshot.data() as Map<String, dynamic>;
+//       userModel.value = OverallModel.fromJson(data);
+//
+//       // Fetch liked profiles
+//       List<Map<String, dynamic>> tempLikedProfiles = [];
+//       for (var likedProfile in data['likedProfiles'] ?? []) {
+//         // Fetch user data for each liked profile
+//         String likedUserId = likedProfile['uid'];
+//         DocumentSnapshot likedUserSnapshot = await FirebaseFirestore.instance
+//             .collection('Users')
+//             .doc(likedUserId)
+//             .get();
+//
+//         if (likedUserSnapshot.exists) {
+//           Map<String, dynamic> likedUserData = likedUserSnapshot.data() as Map<String, dynamic>;
+//           likedProfile['userData'] = likedUserData['likedProfiles'];  // Add user data to the profile
+//         }
+//
+//         likedProfile.add(likedProfile);
+//       }
+//
+//       likedProfilesUid.assignAll(tempLikedProfiles);
+//
+//       likedProfilesUid.sort((a, b) => b['timestamp'].compareTo(a['timestamp']));
+//
+//       log("Liked Profiles: $likedProfilesUid");
 //     } catch (e) {
-//       print('Error fetching user data: $e');
+//       log("Error fetching user data: $e");
+//     } finally {
+//       isLoading.value = false;
+//       log("-------------------------- ${likedProfilesUid.length}");
+//       log("-------------------------- ${likeProfile.length}");
 //     }
 //   }
 //
-//
 // }
-import 'dart:developer'; // For logging
-import 'package:cloud_firestore/cloud_firestore.dart'; // Firestore package
+import 'dart:developer';
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/cupertino.dart';
-import 'package:get/get.dart'; // For state management
-import 'package:roomate/features/explore/repo/explore_repository.dart';
-import 'package:roomate/features/liked_user/repository/liked_user_repo.dart';
-import 'package:swipe_cards/swipe_cards.dart';
+import 'package:get/get.dart';
 import '../../../data/models/overrall_model.dart';
 
 class LikedUserController extends GetxController {
   static LikedUserController get instance => Get.find();
 
-
-  LikedUserRepo likedUserRepo = LikedUserRepo();
-  // Correct Rx variable declaration for OverallModel
   Rxn<OverallModel> userModel = Rxn<OverallModel>();
-  List<SwipeItem> swipeItems = [];
-  late MatchEngine matchEngine;
+  RxList<Map<String, dynamic>> likedProfilesUid = <Map<String, dynamic>>[].obs;
+  RxList<OverallModel> likeProfile = RxList<OverallModel>();
+  RxList<Map<String, dynamic>> dislikedProfiles = <Map<String, dynamic>>[].obs;
+  RxList<Map<String, dynamic>> recentlyViewedProfiles = <Map<String, dynamic>>[].obs;
   RxBool isLoading = true.obs;
-  RxBool isUserFetched = false.obs;
-  late  User? currentUser ;
-  Future<void> fetchCurrentUser(BuildContext context)async {
-    try{
 
-      currentUser = FirebaseAuth.instance.currentUser;
-    }catch(e){}finally{
-      isUserFetched.value = true;
-    }
-
-  }
-
-  Future<void> fetchUserData(BuildContext context) async {
+  /// Fetch the current user's data, including liked profiles, and add user data for each liked profile
+  Future<void> fetchUserDataUid() async {
     try {
+      isLoading.value = true;
 
-      // Fetch the user document from Firestore
-      QuerySnapshot usersSnapshot = await FirebaseFirestore.instance
+      User? currentUser = FirebaseAuth.instance.currentUser;
+      if (currentUser == null) {
+        throw Exception("User is not authenticated");
+      }
+
+      // Fetch current user data
+      DocumentSnapshot userSnapshot = await FirebaseFirestore.instance
           .collection('Users')
+          .doc(currentUser.uid)
           .get();
 
-      // Clear existing swipe items
-      swipeItems.clear();
-
-      // Iterate through each document and create SwipeItem
-      for (var doc in usersSnapshot.docs) {
-        Map<String, dynamic> data = doc.data() as Map<String, dynamic>;
-        OverallModel user = OverallModel.fromJson(data);
+      if (!userSnapshot.exists) {
+        throw Exception("User document does not exist");
       }
-      update(); // Notify UI to rebuild
+
+      Map<String, dynamic> data = userSnapshot.data() as Map<String, dynamic>;
+      userModel.value = OverallModel.fromJson(data);
+
+      // Initialize the list of liked profiles
+      List<Map<String, dynamic>> tempLikedProfiles = [];
+
+      // Fetch user data for each liked profile
+      for (var likedProfile in data['likedProfiles'] ?? []) {
+        String likedUserId = likedProfile['uid'];
+
+        // Fetch liked user data
+        DocumentSnapshot likedUserSnapshot = await FirebaseFirestore.instance
+            .collection('Users')
+            .doc(likedUserId)
+            .get();
+
+        if (likedUserSnapshot.exists) {
+          Map<String, dynamic> likedUserData = likedUserSnapshot.data() as Map<String, dynamic>;
+
+          // Add the user data to the liked profile
+          likedProfile['userData'] = likedUserData;
+
+          // Add this profile with the updated user data to the temporary list
+          tempLikedProfiles.add(likedProfile);
+        }
+      }
+
+      // Assign all the updated liked profiles to the RxList
+      likedProfilesUid.assignAll(tempLikedProfiles);
+
+      // Sort profiles by timestamp (if present)
+      likedProfilesUid.sort((a, b) => b['timestamp'].compareTo(a['timestamp']));
+
+      log("Liked Profiles: $likedProfilesUid");
     } catch (e) {
       log("Error fetching user data: $e");
-    }finally{
+    } finally {
       isLoading.value = false;
+      log("-------------------------- ${likedProfilesUid.length}");
+      log("-------------------------- ${likeProfile.length}");
     }
   }
-
-// Future<void> initilizeSwipeCard()async {
-//   // Add a SwipeItem for this user
-//    swipeItems.add(
-//     SwipeItem(
-//       content: userModel.value,
-//       likeAction: () {
-//         log("Liked: ${userModel.value?.userData.name}");
-//       },
-//       nopeAction: () {
-//         log("Nope: ${userModel.value?.userData.name}");
-//       },
-//       superlikeAction: () {
-//         log("Superliked: ${userModel.value?.userData.name}");
-//       },
-//     ),
-//   );
-//
-//   // Initialize the MatchEngine with the swipeItems
-//   matchEngine = MatchEngine(swipeItems: swipeItems);
-//
-// }
-
 }

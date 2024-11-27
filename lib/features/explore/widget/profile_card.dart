@@ -21,7 +21,6 @@ class ProfileCard extends StatefulWidget {
   final Function onLike;
   final Function onNope;
 
-
   ProfileCard({
     required this.user,
     required this.onLike,

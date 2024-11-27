@@ -3,6 +3,9 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:roomate/core/constant/app_svg.dart';
 
 class LifeStyleFP extends StatelessWidget {
+  final lifeFitData;
+  LifeStyleFP({required this.lifeFitData});
+
   @override
   Widget build(BuildContext context) {
     return Column(
@@ -17,15 +20,15 @@ class LifeStyleFP extends StatelessWidget {
           spacing: 20,
           runSpacing: 15,
           children: [
-            buildLifestyleItem(AppSvg.cheers, "Sometimes"),
-            buildLifestyleItem(AppSvg.smoke, "No"),
-            buildLifestyleItem(AppSvg.spoon_plat, "Veg"),
-            buildLifestyleItem(AppSvg.spark, "Super Tidy"),
-            buildLifestyleItem(AppSvg.spin_ball, "Ambivert"),
-            buildLifestyleItem(AppSvg.twin_heart, "Single"),
-            buildLifestyleItem(AppSvg.music, "Music Enthusiast"),
-            buildLifestyleItem(AppSvg.moon_star, "Night Owl"),
-            buildLifestyleItem(AppSvg.on_a_budget, "On a Budget"),
+            buildLifestyleItem(AppSvg.cheers, lifeFitData['drinking']),
+            buildLifestyleItem(AppSvg.smoke, lifeFitData['smoking']),
+            buildLifestyleItem(AppSvg.spoon_plat, lifeFitData['diet']),
+            buildLifestyleItem(AppSvg.spark, lifeFitData['cleanliness']),
+            buildLifestyleItem(AppSvg.spin_ball, lifeFitData['outgoingness']),
+            buildLifestyleItem(AppSvg.twin_heart, lifeFitData['relationshipStatus']),
+            buildLifestyleItem(AppSvg.music, lifeFitData['musicLover']),
+            buildLifestyleItem(AppSvg.moon_star, lifeFitData['sleepingSchedule']),
+            buildLifestyleItem(AppSvg.on_a_budget, lifeFitData['spendingHabits']),
           ],
         ),
       ],

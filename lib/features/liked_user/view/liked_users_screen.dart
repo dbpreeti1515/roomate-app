@@ -1,9 +1,26 @@
+
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:get/get_core/src/get_main.dart';
+import 'package:roomate/features/liked_user/controller/liked_user_controller.dart';
+import '../../../commonModals/user_model/userModel.dart';
 import '../../../theme/theme_helper.dart';
 import '../widget/liked_users_profile_widget.dart';
 
-class LikedUsersScreen extends StatelessWidget {
+class LikedUsersScreen extends StatefulWidget {
   const LikedUsersScreen({super.key});
+
+  @override
+  State<LikedUsersScreen> createState() => _LikedUsersScreenState();
+}
+
+class _LikedUsersScreenState extends State<LikedUsersScreen> {
+  LikedUserController controller = Get.put(LikedUserController());
+  @override
+  void initState() {
+    // TODO: implement initState
+    controller.fetchUserDataUid();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -12,7 +29,7 @@ class LikedUsersScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         leading: SizedBox(),
-        title:  Container(
+        title: Container(
           margin: EdgeInsets.only(top: 40),
           child: Text(
             'Liked Profiles',
@@ -24,45 +41,63 @@ class LikedUsersScreen extends StatelessWidget {
         backgroundColor: Colors.white,
       ),
       body: Padding(
-        padding:  EdgeInsets.all(8.0),
+        padding: EdgeInsets.all(8.0),
         child: Column(
           children: [
             // Header or description
-             Padding(
+            Padding(
               padding: EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
               child: Text(
                 'Explore the profiles of users interested in sharing a space with you.',
                 textAlign: TextAlign.center,
-                style: theme.textTheme.bodyMedium?.copyWith(
-                  color: Colors.grey
-                ),
+                style: theme.textTheme.bodyMedium?.copyWith(color: Colors.grey),
               ),
             ),
             SizedBox(
-              height: height*0.01,
+              height: height * 0.01,
             ),
             // Grid of liked profiles
-            Expanded(
-              child: GridView.builder(
-                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: 2, // 2 columns in grid
-                  crossAxisSpacing: 10.0, // space between columns
-                  mainAxisSpacing: 10.0,  // space between rows
-                  childAspectRatio: 0.7,   // adjust to control card height/width
-                ),
-                itemCount: 4, // For demonstration purposes, adjust this to match the number of profiles
-                itemBuilder: (context, index) {
-                  return const LikedUserProfileWidget(
-                    borderRadius: 15.0,     // Rounder corners
-                    nameFontSize: 14.0,     // Font size optimized for smaller card
-                    locationFontSize: 10.0, // Location font size
-                    detailsFontSize: 10.0,  // Details font size
-                    buttonSize: 50.0,       // Adjust button size to match grid
-                    buttonIconSize: 24.0,   // Adjust button icon size
-                  );
-                },
-              ),
-            ),
+            Obx(
+              () => controller.isLoading.value
+                  ?   Center(child: CircularProgressIndicator())
+                  : Expanded(
+                      child: GridView.builder(
+                        gridDelegate:
+                            const SliverGridDelegateWithFixedCrossAxisCount(
+                          crossAxisCount: 2, // 2 columns in grid
+                          crossAxisSpacing: 10.0, // space between columns
+                          mainAxisSpacing: 10.0, // space between rows
+                          childAspectRatio:
+                              0.7, // adjust to control card height/width
+                        ),
+                        itemCount:
+                            controller.likedProfilesUid.length, // For demonstration purposes, adjust this to match the number of profiles
+                        itemBuilder: (context, index) {
+                          var profile = controller.likedProfilesUid[index];
+                          var userData = profile['userData'];
+                          var user_data = userData['user_data'];
+                          // print("-----------<>----------${userData}");
+                          // print("-----------ppp----------${user_data}------------");
+                          // print("-----------ppp----------${user_data['name']}------------");
+                          return LikedUserProfileWidget(
+                            borderRadius: 15.0, // Rounder corners
+                            nameFontSize:
+                                14.0, // Font size optimized for smaller card
+                            locationFontSize: 10.0, // Location font size
+                            detailsFontSize: 10.0, // Details font size
+                            buttonSize:
+                                50.0, // Adjust button size to match grid
+                            buttonIconSize: 24.0, // Adjust button icon size
+                            name: user_data['name']?? 'unknown',  // Accessing user data
+                            location: user_data['address']?? 'unknown',
+                            details:  user_data['email']?? 'unknown',
+                            imageUrl: user_data['user_image']?? 'https://lh3.googleusercontent.com/a/ACg8ocKShIEQMlOjJ1F9mZMdsMDVNfNqOviKSWWSL5IRUxTB3X5tovU=s96-c',
+                            likedOverallModel : userData,
+                          );
+                        },
+                      ),
+                    ),
+            )
           ],
         ),
       ),

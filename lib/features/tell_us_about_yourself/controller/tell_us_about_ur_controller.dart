@@ -205,7 +205,6 @@ class TellMeAboutUrController extends GetxController {
     }
   }
 
-
   // Save user data to Firebase
   Future<void> saveUserDataToFirebase(BuildContext context) async {
     try {
@@ -247,25 +246,24 @@ class TellMeAboutUrController extends GetxController {
         throw Exception('Failed to upload one or more images.');
       }
 
-      await _repository.saveUserData(
-        uid: currentUser.uid,
-        fullName: fullName.value,
-        dayOfBirth: dayOfBirth.value,
-        monthOfBirth: monthOfBirth.value,
-        yearOfBirth: yearOfBirth.value,
-        gender: gender.value,
-        bio: bio.value,
-        location: location.value,
-        personalImages: imageUrls,
-        selectedServiceTypes: selectedServiceTypes,
-        isSaved: isSaved.value
-      );
-
-      CM.showSnackBar(
-          message: 'User data saved successfully!', context: context);
-
-      context.pushNamed(RouteConstants.lifestyle_fit_screen);
-
+      // await _repository.saveUserData(
+      //   uid: currentUser.uid,
+      //   fullName: fullName.value,
+      //   dayOfBirth: dayOfBirth.value,
+      //   monthOfBirth: monthOfBirth.value,
+      //   yearOfBirth: yearOfBirth.value,
+      //   gender: gender.value,
+      //   bio: bio.value,
+      //   location: location.value,
+      //   personalImages: imageUrls,
+      //   selectedServiceTypes: selectedServiceTypes,
+      //   isSaved: isSaved.value
+      // );
+      //
+      // CM.showSnackBar(
+      //     message: 'User data saved successfully!', context: context);
+      //
+      // context.pushNamed(RouteConstants.lifestyle_fit_screen);
 
     } catch (e) {
       print('Error saving user data: $e');
