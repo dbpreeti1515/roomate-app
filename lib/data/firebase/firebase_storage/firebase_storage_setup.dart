@@ -2,6 +2,8 @@ import 'dart:developer';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_storage/firebase_storage.dart';
+import 'package:flutter/material.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 import 'dart:io';
@@ -22,14 +24,14 @@ class FirebaseStorageSetup extends GetxController {
       // Create a reference to the Firebase Storage path
       String fileName = imageFile.path.split('/').last;
 
-      print("-------------------------");
-      print(fileName);
+      // print("-------------------------");
+      // print(fileName);
 
       Reference storageRef = FirebaseStorage.instance
           .ref()
           .child('$uid/personalImages/$fileName');
 
-      print("-------------------------");
+      print("-------------------------Storage full path ---------------");
       print(storageRef.fullPath);
 
       // Upload the file to Firebase Storage

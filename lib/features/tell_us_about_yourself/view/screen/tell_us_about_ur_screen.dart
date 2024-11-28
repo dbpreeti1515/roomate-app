@@ -25,18 +25,21 @@ class TellMeAboutUrScreen extends StatelessWidget {
       appBar: AppBarTellUsWidget(height: height),
       body: SingleChildScrollView(
         padding: EdgeInsets.symmetric(horizontal: width * 0.034),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            ProfileCompletionTextTellUsWidget(),
-            FullNameFieldTellUsWidget(),
-            DobTellUsWidget(width: width),
-            GenderSelectionTellUsWidget(controller: controller),
-            BioFieldTellUsWidget(width: width),
-            LocationsFieldTellUsWidget(),
-            UploadPersonalImagesTellUsWidget(controller: controller),
-            InterestsSelectionTellUsWidget(controller: controller),
-          ],
+        child: Form(
+          key: controller.formKey,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              ProfileCompletionTextTellUsWidget(),
+              FullNameFieldTellUsWidget(),
+              DobTellUsWidget(width: width),
+              GenderSelectionTellUsWidget(controller: controller),
+              BioFieldTellUsWidget(width: width),
+              LocationsFieldTellUsWidget(),
+              UploadPersonalImagesTellUsWidget(controller: controller),
+              InterestsSelectionTellUsWidget(controller: controller),
+            ],
+          ),
         ),
       ),
       bottomNavigationBar: BottomNavTellUsWidget(width: width, height: height),

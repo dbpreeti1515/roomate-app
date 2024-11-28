@@ -22,8 +22,27 @@ class FullNameFieldTellUsWidget extends StatelessWidget {
           style: theme.textTheme.bodyLarge,
           controller: controller.fullNameController,
           onChanged: controller.updateFullName,
+          validator: (value) {
+            // Validate full name field
+            if (controller.fullName.value.trim().isEmpty) {
+              return 'Full name is required';
+            } else if (controller.fullName.value.trim().length < 3) {
+              return 'Full name must be at least 3 characters long';
+            }
+            return null;
+          },
         ),
+        Obx(() {
+          return controller.fullNameError.value.isNotEmpty
+              ? Align(
+                alignment: Alignment.topLeft,
+                child: Text(controller.fullNameError.value,
+                    textAlign: TextAlign.start,
+                    style: const TextStyle(color: Colors.red)),
+              )
+              : const SizedBox.shrink();
+        }),
       ],
     );
   }
- }
+}

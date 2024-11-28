@@ -6,6 +6,8 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:go_router/go_router.dart';
+import 'package:roomate/core/snackBar/mySncakBar.dart';
+import 'package:roomate/data/services/image_picker/file_picker.dart';
 import 'package:roomate/features/tell_us_about_yourself/controller/tell_us_about_ur_controller.dart';
 
 import '../../../../core/routes/route_constant.dart';
@@ -22,7 +24,10 @@ class BottomNavTellUsWidget extends StatelessWidget {
     return InkWell(
 
       onTap: () async {
-        controller.saveUserDataToFirebase(context);
+
+        controller.isProfileComplete()?
+           controller.saveUserDataToFirebase(context)
+            : MySnackBar.showError(message: "Please Fill all the details", context: context);
         // context.pushNamed(RouteConstants.lifestyle_fit_screen);
         // context.pushNamed(RouteConstants.room_preference_screen);
         // context.pushNamed(RouteConstants.custom_bottom_bar);

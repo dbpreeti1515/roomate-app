@@ -156,7 +156,26 @@ class DobTellUsWidget extends StatelessWidget {
               },
               screenSize: width * 0.125,
               style: theme.textTheme.bodyLarge,
+              validator: (value) {
+              // Validate full name field
+              if (controller.dayOfBirth.value.trim().isEmpty) {
+                return 'Day required';
+              } else if (int.parse(controller.dayOfBirth.value)<=31) {
+                return 'Enter valid day';
+              }
+              return null;
+            },
             ),
+            Obx(() {
+              return controller.dayOfBirth.value.isNotEmpty
+                  ? Align(
+                alignment: Alignment.topLeft,
+                child: Text(controller.dayOfBirth.value,
+                    textAlign: TextAlign.start,
+                    style: const TextStyle(color: Colors.red)),
+              )
+                  : const SizedBox.shrink();
+            }),
             SizedBox(width: width * 0.02),
             // Month Field
             TextFormFieldWithContainer.buildTextFieldDayMonthYear(
@@ -175,7 +194,26 @@ class DobTellUsWidget extends StatelessWidget {
               },
               screenSize: width * 0.125,
               style: theme.textTheme.bodyLarge,
+              validator: (value) {
+                // Validate full name field
+                if (controller.monthOfBirth.value.trim().isEmpty) {
+                  return 'Month required';
+                } else if (int.parse(controller.monthOfBirth.value)<=12) {
+                  return 'Enter valid Month';
+                }
+                return null;
+              },
             ),
+            Obx(() {
+              return controller.monthOfBirth.value.isNotEmpty
+                  ? Align(
+                alignment: Alignment.topLeft,
+                child: Text(controller.monthOfBirth.value,
+                    textAlign: TextAlign.start,
+                    style: const TextStyle(color: Colors.red)),
+              )
+                  : const SizedBox.shrink();
+            }),
             SizedBox(width: width * 0.02),
             // Year Field
             TextFormFieldWithContainer.buildTextFieldDayMonthYear(
@@ -190,8 +228,26 @@ class DobTellUsWidget extends StatelessWidget {
                 controller.updateYearOfBirth(value);
               },
               screenSize: width * 0.165,
-              style: theme.textTheme.bodyLarge,
+              validator: (value) {
+                // Validate full name field
+                if (controller.yearOfBirth.value.trim().isEmpty) {
+                  return 'Year required';
+                } else if (controller.yearOfBirth.value.length!=4) {
+                  return 'Enter valid Year';
+                }
+                return null;
+              },
             ),
+            Obx(() {
+              return controller.yearOfBirth.value.isNotEmpty
+                  ? Align(
+                alignment: Alignment.topLeft,
+                child: Text(controller.yearOfBirth.value,
+                    textAlign: TextAlign.start,
+                    style: const TextStyle(color: Colors.red)),
+              )
+                  : const SizedBox.shrink();
+            }),
           ],
         ),
       ],

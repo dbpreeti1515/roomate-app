@@ -80,8 +80,7 @@ dependencies:
 
   #swipe card
   card_swiper: any
-
-
+  firebase_app_check: ^0.3.1+6
 
 
 #flutter_launcher_icons:

@@ -1,6 +1,8 @@
 import 'package:firebase_analytics/firebase_analytics.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
@@ -12,8 +14,8 @@ import 'core/routes/route_constant.dart';
 import 'data/repositories/auth_repository.dart';
 import 'firebase_options.dart';
 import 'theme/theme_helper.dart';
-
-var uuid = Uuid();
+import 'package:firebase_app_check/firebase_app_check.dart';
+var uuid = const Uuid();
 
 @pragma('vm:entry-point')
 Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
@@ -28,7 +30,6 @@ Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
   //     ),
 
   await Firebase.initializeApp();
-
 }
 
 FirebaseAnalytics analytics = FirebaseAnalytics.instance;
@@ -41,6 +42,45 @@ void main() async {
   ).then((FirebaseApp value) {
     Get.put(AuthRepository());
   });
+
+  if(!kDebugMode) {
+    await FirebaseAppCheck.instance.activate(
+      androidProvider: AndroidProvider.playIntegrity,
+      appleProvider: AppleProvider.appAttest,
+      webProvider: ReCaptchaV3Provider('recaptcha-v3-site-key'),
+    );
+  } else {
+    await FirebaseAppCheck.instance.activate(
+      androidProvider: AndroidProvider.debug,
+      appleProvider: AppleProvider.debug,
+    );
+  }
+
+  // await FirebaseAppCheck.instance.activate(
+  //   androidProvider: AndroidProvider.playIntegrity,
+  //   // appleProvider: AppleProvider.appAttest,
+  //   webProvider: ReCaptchaV3Provider('recaptcha-v3-site-key'),
+  // );
+
+  // Check if the user is authenticated before proceeding
+  User? user = FirebaseAuth.instance.currentUser;
+  if (user == null) {
+    // If not authenticated, handle the sign-in process
+    print('-------------User is not authenticated------------');
+    // Navigate to login screen (optional)
+  } else {
+    // Proceed with token handling if the user is authenticated
+    print('-------------User is authenticated-------------');
+
+    // Refresh the App Check token
+    // await FirebaseAppCheck.instance.getToken(true).then((token) {
+    //   print('-------------App Check Token:------------- $token'); // Log or use the token as needed
+    // }).catchError((e) {
+    //   print('-------------Error getting App Check token:------------- $e');
+    // });
+  }
+
+
   // final NotificationServices notificationServices = NotificationServices();
   FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
   // Hide the status bar

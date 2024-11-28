@@ -21,6 +21,7 @@ class TextFormFieldWithContainer{
     Color? colorHint,
     String? warningText,
     bool? isKeyboardNum,
+    String? Function(String?)? validator,
     int? maxLine,
     required ValueChanged<String>? onChanged,
     TextEditingController? controller,
@@ -44,7 +45,7 @@ class TextFormFieldWithContainer{
 
         SizedBox(
           child: TextFormField(
-            validator: (value) {
+            validator: validator ?? (value) {
               if (value!.isEmpty) {
                 return 'Please enter some text';
               }
@@ -141,9 +142,11 @@ class TextFormFieldWithContainer{
     required FocusNode focusNode,
     required double screenSize,
     required int maxLength,
+    String? Function(String?)? validator,
     required ValueChanged<String>? onChanged,
     TextStyle? style,
     Color? colorHeading,
+
     Color? colorHint,
     String? warningText,
     bool? isKeyboardNum,
@@ -171,21 +174,24 @@ class TextFormFieldWithContainer{
             focusNode: focusNode,
             cursorHeight: screenWidth * 0.046,
             onChanged: onChanged,
+
+            validator: validator ?? (value) {
+              if (value!.isEmpty) {
+                return 'Please enter Valid Number';
+              }
+              if(warningText != null){
+                return warningText;
+              }
+              return null;
+            },
+
             textAlign: TextAlign.start,
             keyboardType: isKeyboardNum ?? false ? TextInputType.number : TextInputType.text,
             maxLength: maxLength,
             inputFormatters: [ // Optional: Limit input to numeric values only
               FilteringTextInputFormatter.digitsOnly,
             ],
-            validator: (value) {
-              if (value!.isEmpty) {
-                return 'Please enter some text';
-              }
-              if (warningText != null && value.length < maxLength) {
-                return warningText;
-              }
-              return null;
-            },
+
             decoration: TextFieldDecoration.textFieldWhiteFillWithoutBorder(
               hintText,
               context,

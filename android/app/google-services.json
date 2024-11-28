@@ -2,7 +2,7 @@
   "project_info": {
     "project_number": "141501828910",
     "project_id": "roomease-c67ab",
-    "storage_bucket": "roomease-c67ab.appspot.com"
+    "storage_bucket": "roomease-c67ab.firebasestorage.app"
   },
   "client": [
     {
@@ -12,7 +12,20 @@
           "package_name": "com.example.roomate"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "141501828910-necifcu9es2rp8flu7sip07r9pglvpkc.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.roomate",
+            "certificate_hash": "7694c6569e26ff660f70b270e8fb8713261287b5"
+          }
+        },
+        {
+          "client_id": "141501828910-mvgt4u38jigijbhovc480nivesut6kpm.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
           "current_key": "AIzaSyBmmGxxcD3DL0oCN9XiPfHvJtDqU1l9Vuo"
@@ -20,7 +33,19 @@
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "141501828910-mvgt4u38jigijbhovc480nivesut6kpm.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "141501828910-tu9fsraesfhrrt79gpaf4lf1hu497ki6.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.roomate"
+              }
+            }
+          ]
         }
       }
     }

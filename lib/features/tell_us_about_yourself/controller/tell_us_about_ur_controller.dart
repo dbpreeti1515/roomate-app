@@ -27,6 +27,10 @@ class TellMeAboutUrController extends GetxController {
 
   var selectedServiceTypes = <String>[].obs;
 
+  // Form validation key
+  final GlobalKey<FormState> formKey = GlobalKey<FormState>();
+
+
   // Error messages for validation
   var fullNameError = ''.obs;
   var bioError = ''.obs;
@@ -77,8 +81,8 @@ class TellMeAboutUrController extends GetxController {
     if (dayOfBirth.value.isEmpty ||
         monthOfBirth.value.isEmpty ||
         yearOfBirth.value.isEmpty) {
-      dobError.value = 'Date of Birth is required';
-      return false;
+        dobError.value = 'Date of Birth is required';
+        return false;
     }
 
     int? day = int.tryParse(dayOfBirth.value);
@@ -129,7 +133,7 @@ class TellMeAboutUrController extends GetxController {
   }
 
   void updateDayOfBirth(String day) {
-    if (day.length <= 2) {
+    if (day.length <= 2 && int.parse(day) < 31) {
       dayOfBirth.value = day;
     }
     validateDOB();
@@ -184,6 +188,14 @@ class TellMeAboutUrController extends GetxController {
 
   // Method to check if the profile is complete
   bool isProfileComplete() {
+    print("---------  1--------- $validateFullName() ----------------");
+    print("---------- 2-------- $validateBio() ----------------");
+    print("---------- 3-------- ${gender.isNotEmpty} ----------------");
+    print("-----------4------- ${location.isNotEmpty} ----------------");
+    print("-----------5------- ${personalImages.isNotEmpty} ----------------");
+    print("-----------6------- ${selectedServiceTypes.isNotEmpty} ----------------");
+
+
     return validateFullName() &&
         validateBio() &&
         validateDOB() &&
@@ -224,7 +236,10 @@ class TellMeAboutUrController extends GetxController {
       // Upload images and get URLs
       List<String> imageUrls = [];
       for (String imagePath in personalImages) {
+
+        // print("----------------$imagePath -------------------");
         File imageFile = File(imagePath);
+        // print("----------------$imageFile -------------------");
 
         if (await imageFile.exists()) {
           String? imageUrl = await FirebaseStorageSetup
@@ -246,24 +261,24 @@ class TellMeAboutUrController extends GetxController {
         throw Exception('Failed to upload one or more images.');
       }
 
-      // await _repository.saveUserData(
-      //   uid: currentUser.uid,
-      //   fullName: fullName.value,
-      //   dayOfBirth: dayOfBirth.value,
-      //   monthOfBirth: monthOfBirth.value,
-      //   yearOfBirth: yearOfBirth.value,
-      //   gender: gender.value,
-      //   bio: bio.value,
-      //   location: location.value,
-      //   personalImages: imageUrls,
-      //   selectedServiceTypes: selectedServiceTypes,
-      //   isSaved: isSaved.value
-      // );
-      //
-      // CM.showSnackBar(
-      //     message: 'User data saved successfully!', context: context);
-      //
-      // context.pushNamed(RouteConstants.lifestyle_fit_screen);
+      await _repository.saveUserData(
+        uid: currentUser.uid,
+        fullName: fullName.value,
+        dayOfBirth: dayOfBirth.value,
+        monthOfBirth: monthOfBirth.value,
+        yearOfBirth: yearOfBirth.value,
+        gender: gender.value,
+        bio: bio.value,
+        location: location.value,
+        personalImages: imageUrls,
+        selectedServiceTypes: selectedServiceTypes,
+        isSaved: isSaved.value
+      );
+
+      CM.showSnackBar(
+          message: 'User data saved successfully!', context: context);
+
+      context.pushNamed(RouteConstants.lifestyle_fit_screen);
 
     } catch (e) {
       print('Error saving user data: $e');
