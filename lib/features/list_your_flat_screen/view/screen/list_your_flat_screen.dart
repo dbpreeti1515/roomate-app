@@ -4,6 +4,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:roomate/core/common/upload_2_photos.dart';
+import 'package:roomate/features/list_your_flat_screen/widget/upload_photos_for_flat.dart';
 import 'package:roomate/features/tell_us_about_yourself/view/widget/text_form_field.dart';
 import '../../../../core/common/upload_1_video.dart';
 import '../../../../core/components/appbar/inner_app_bar.dart';
@@ -187,7 +188,7 @@ class ListYourFlatScreen extends StatelessWidget {
                   //   ),
                   // )),
 
-                  Upload2PhotosWidget(personalImages: controller.personalImages,),
+                  Upload2PhotosFlatWidget(personalImages: controller.personalImages,),
 
                   SizedBox(height: height * 0.02),
 
@@ -262,7 +263,7 @@ class ListYourFlatScreen extends StatelessWidget {
 
                   try {
                     await controller.saveFlatData(context);
-                    context.pushNamed(RouteConstants.room_preference_screen);
+
                   } catch (e) {
                     ScaffoldMessenger.of(context).showSnackBar(
                       SnackBar(content: Text(e.toString())),

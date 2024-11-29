@@ -34,7 +34,10 @@ class TellMeAboutUrController extends GetxController {
   // Error messages for validation
   var fullNameError = ''.obs;
   var bioError = ''.obs;
-  var dobError = ''.obs;
+  // var dobError = ''.obs;
+  var dayError = ''.obs;
+  var monthError = ''.obs;
+  var yearError = ''.obs;
 
   RxBool isSaved = false.obs;
 
@@ -78,10 +81,17 @@ class TellMeAboutUrController extends GetxController {
   }
 
   bool validateDOB() {
+    print("----------------------------------");
+    bool val = dayOfBirth.value.isEmpty ||
+        monthOfBirth.value.isEmpty ||
+        yearOfBirth.value.isEmpty;
+    print("$dayOfBirth $monthOfBirth $yearOfBirth");
+    print("------------- $val---------------------");
+
     if (dayOfBirth.value.isEmpty ||
         monthOfBirth.value.isEmpty ||
         yearOfBirth.value.isEmpty) {
-        dobError.value = 'Date of Birth is required';
+        dayError.value = 'Invalid DOB';
         return false;
     }
 
@@ -90,26 +100,28 @@ class TellMeAboutUrController extends GetxController {
     int? year = int.tryParse(yearOfBirth.value);
 
     if (day == null || month == null || year == null) {
-      dobError.value = 'Invalid Date of Birth';
+      dayError.value = 'Invalid Date of Birth';
       return false;
     }
 
     if (day < 1 || day > 31) {
-      dobError.value = 'Day must be between 1 and 31';
+      dayError.value = 'Day must be between 1 and 31';
       return false;
     }
     if (month < 1 || month > 12) {
-      dobError.value = 'Month must be between 1 and 12';
+      monthError.value = 'Month must be between 1 and 12';
       return false;
     }
     if (year < 1900 || year > DateTime
         .now()
         .year) {
-      dobError.value = 'Enter a valid year';
+      yearError.value = 'Enter a valid year';
       return false;
     }
 
-    dobError.value = '';
+    dayError.value = '';
+    monthError.value = '';
+    yearError.value = '';
     return true;
   }
 
@@ -219,6 +231,7 @@ class TellMeAboutUrController extends GetxController {
 
   // Save user data to Firebase
   Future<void> saveUserDataToFirebase(BuildContext context) async {
+    isSaved.value = true;
     try {
       // Get the current Firebase user
       final FirebaseAuth _auth = FirebaseAuth.instance;
@@ -283,6 +296,8 @@ class TellMeAboutUrController extends GetxController {
     } catch (e) {
       print('Error saving user data: $e');
       CM.showSnackBar(message: 'Error ${e.toString()}', context: context);
+    } finally{
+      isSaved.value = false;
     }
   }
 

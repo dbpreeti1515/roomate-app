@@ -21,8 +21,7 @@ class LifestyleFitBottomNav extends StatelessWidget {
           // Navigate to the next screen when the form is complete
            await controller.saveLifestyleData(context);
 
-        }
-            : null, // Disable tap if form is incomplete
+        } : null, // Disable tap if form is incomplete
         child: Container(
           color: Colors.white,
           height: height * 0.1,

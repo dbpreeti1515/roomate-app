@@ -38,12 +38,13 @@ class TellUsAboutYourselfRepository {
       await _firestore
           .collection('Users')
           .doc(uid) // Use UID to identify the user
-          .collection('user_detail')
-          .add(userData); // Add as a new document in the user_detail collection
-
+          .update({
+        "tell_us_about_yourself": userData, // Add to the list
+        "updatedAt": FieldValue.serverTimestamp(), // Optional: track the latest update timestamp
+      });
        isSaved  = true;
     } catch (e) {
-      throw Exception('Failed to save user data: $e');
+       print('Failed to save user data: $e');
     }
   }
 }

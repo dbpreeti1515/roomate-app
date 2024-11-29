@@ -47,7 +47,24 @@ class BioFieldTellUsWidget extends StatelessWidget {
           controller: bioController,
           screenSize: width * 0.12,
           style: theme.textTheme.bodyLarge,
+          validator: (value) {
+            // Validate full name field
+            if (controller.bio.value.trim().isEmpty) {
+              return 'Describe Yourself';
+            }
+            return null;
+          },
         ),
+        Obx(() {
+          return controller.bioError.value.isNotEmpty
+              ? Align(
+            alignment: Alignment.topLeft,
+            child: Text(controller.bioError.value,
+                textAlign: TextAlign.start,
+                style: const TextStyle(color: Colors.red)),
+          )
+              : const SizedBox.shrink();
+        }),
       ],
     );
   }

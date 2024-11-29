@@ -1,6 +1,5 @@
 import 'dart:developer';
 
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -9,9 +8,8 @@ import 'package:go_router/go_router.dart';
 import 'package:roomate/core/snackBar/mySncakBar.dart';
 import 'package:roomate/data/services/image_picker/file_picker.dart';
 import 'package:roomate/features/tell_us_about_yourself/controller/tell_us_about_ur_controller.dart';
-
 import '../../../../core/routes/route_constant.dart';
-import '../../../../data/firebase/firebase_storage/firebase_storage_setup.dart';
+import '../../../../theme/theme_helper.dart';
 
 class BottomNavTellUsWidget extends StatelessWidget {
   final double width;
@@ -24,33 +22,57 @@ class BottomNavTellUsWidget extends StatelessWidget {
     return InkWell(
 
       onTap: () async {
-
-        controller.isProfileComplete()?
-           controller.saveUserDataToFirebase(context)
-            : MySnackBar.showError(message: "Please Fill all the details", context: context);
+        //
+        // controller.isProfileComplete()  ?
+        //    controller.saveUserDataToFirebase(context)
+        //     : MySnackBar.showError(message: "Please Fill all the details", context: context);
         // context.pushNamed(RouteConstants.lifestyle_fit_screen);
-        // context.pushNamed(RouteConstants.room_preference_screen);
+        context.pushNamed(RouteConstants.list_your_flat_screen);
         // context.pushNamed(RouteConstants.custom_bottom_bar);
       },
 
       child: Container(
         color: Colors.white,
-        height: height * 0.08,
+        height: height * 0.1,
         child: Container(
-          margin: EdgeInsets.only(right: width * 0.05, bottom: width * 0.02),
+          margin: EdgeInsets.only(right: width * 0.05, bottom: width * 0.06),
           child: Align(
             alignment: Alignment.bottomRight,
-            child:  CircleAvatar(
-              backgroundColor: Colors.black87.withOpacity(0.6),
-              radius: width * 0.06,
-              child: controller.isSaved.value ?  const Padding(
-                padding: EdgeInsets.all(12.0),
-                child: CircularProgressIndicator(color : Colors.white,strokeWidth: 2,),
-              ): const Icon(Icons.arrow_forward_ios, color: Colors.white) ,
+            child: Obx(
+                  ()=> CircleAvatar(
+                backgroundColor: controller.isProfileComplete() ? theme.primaryColor : Colors.black87,
+                radius: width * 0.06,
+                child: controller.isSaved.value ?  const Padding(
+                  padding: EdgeInsets.all(12.0),
+                  child: CircularProgressIndicator(color: Colors.white,strokeWidth: 2,),
+                ): const Icon(
+                  Icons.arrow_forward_ios,
+                  color: Colors.white ,
+                ),
+              ),
             ),
           ),
         ),
       ),
+
+      // child: Container(
+      //   color: Colors.white,
+      //   height: height * 0.08,
+      //   child: Container(
+      //     margin: EdgeInsets.only(right: width * 0.05, bottom: width * 0.02),
+      //     child: Align(
+      //       alignment: Alignment.bottomRight,
+      //       child:  CircleAvatar(
+      //         backgroundColor: Colors.black87.withOpacity(0.6),
+      //         radius: width * 0.06,
+      //         child: controller.isSaved.value ?  const Padding(
+      //           padding: EdgeInsets.all(12.0),
+      //           child: CircularProgressIndicator(color : Colors.white,strokeWidth: 2,),
+      //         ): const Icon(Icons.arrow_forward_ios, color: Colors.white) ,
+      //       ),
+      //     ),
+      //   ),
+      // ),
 
     );
   }

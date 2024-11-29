@@ -35,5 +35,6 @@ class RoomiePreferenceRepository {
       MySnackBar.showError(message: "Error : $e", context: context);
       isSaved.value = false;
     }
+
   }
 }

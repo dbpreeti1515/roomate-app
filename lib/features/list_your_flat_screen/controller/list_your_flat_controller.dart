@@ -1,8 +1,10 @@
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 import 'package:roomate/core/snackBar/mySncakBar.dart';
 
 import '../../../core/common/common_method.dart';
+import '../../../core/routes/route_constant.dart';
 import '../repo/list_your_flat_repository.dart';
 
 class ListYourFlatController extends GetxController {
@@ -74,6 +76,7 @@ class ListYourFlatController extends GetxController {
       );
 
       CM.showSnackBar(message: 'Flat data saved successfully!', context: context);
+      context.pushNamed(RouteConstants.room_preference_screen);
     } catch (e) {
       Get.snackbar('Error', e.toString());
     } finally{

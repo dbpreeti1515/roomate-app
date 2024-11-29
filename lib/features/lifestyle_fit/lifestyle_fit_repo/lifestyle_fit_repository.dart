@@ -65,7 +65,9 @@ class LifestyleFitRepository {
       print("Lifestyle data saved successfully!");
     } catch (e) {
       print("Failed to save lifestyle data: $e");
-      throw Exception("Error saving lifestyle data: $e");
+      // throw Exception("Error saving lifestyle data: $e");
     }
   }
 }
+
+

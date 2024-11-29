@@ -215,6 +215,8 @@ class TextFormFieldWithContainer{
     Color? colorHint,
     String? warningText,
     bool? isKeyboardNum,
+    String? Function(String?)? validator,
+
     required ValueChanged<String>? onChanged,
     required TextEditingController controller, // Now required
   }) {
@@ -226,7 +228,7 @@ class TextFormFieldWithContainer{
       children: [
         TextFormField(
           maxLines: maxLine ?? 3,
-          validator: (value) {
+          validator: validator ?? (value) {
             if (value!.isEmpty) {
               return 'Please enter some text';
             }
