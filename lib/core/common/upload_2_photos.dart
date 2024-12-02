@@ -12,7 +12,7 @@ import '../constant/app_svg.dart';
 class Upload2PhotosWidget extends StatelessWidget {
   final RxList<String> personalImages;
 
-  Upload2PhotosWidget({required this.personalImages});
+  Upload2PhotosWidget({super.key, required this.personalImages});
   FilePickerController controller = Get.put(FilePickerController());
   // FilePickerController controller = FilePickerController.instance;
   @override

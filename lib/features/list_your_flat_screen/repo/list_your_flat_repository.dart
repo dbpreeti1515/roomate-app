@@ -26,7 +26,7 @@ class AuthListYourFlatRepository {
         'selectedAmenities': selectedAmenities,
         'personalImages': personalImages,
         'personalVideo': personalVideo,
-        'updatedAt': FieldValue.serverTimestamp(),
+        // 'updatedAt': FieldValue.serverTimestamp(),
       };
 
       // Firestore document path: Users -> uid -> ListYourFlat
@@ -36,8 +36,7 @@ class AuthListYourFlatRepository {
           // .collection('Properties')
           // .doc('ListYourFlat');
           .update({
-        "list_your_flat": FieldValue.arrayUnion([flatData]), // Add to the list
-        "updatedAt": FieldValue.serverTimestamp(), // Optional: track the latest update timestamp
+        "list_your_flat": flatData, // Add to the list
       });
 
     } catch (e) {

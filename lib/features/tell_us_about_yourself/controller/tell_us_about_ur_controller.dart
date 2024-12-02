@@ -200,19 +200,19 @@ class TellMeAboutUrController extends GetxController {
 
   // Method to check if the profile is complete
   bool isProfileComplete() {
-    print("---------  1--------- $validateFullName() ----------------");
-    print("---------- 2-------- $validateBio() ----------------");
-    print("---------- 3-------- ${gender.isNotEmpty} ----------------");
-    print("-----------4------- ${location.isNotEmpty} ----------------");
-    print("-----------5------- ${personalImages.isNotEmpty} ----------------");
-    print("-----------6------- ${selectedServiceTypes.isNotEmpty} ----------------");
-
+    // print("---------  1--------- $validateFullName() ----------------");
+    // print("---------- 2-------- $validateBio() ----------------");
+    // print("---------- 3-------- ${gender.isNotEmpty} ----------------");
+    // print("-----------4------- ${location.isNotEmpty} ----------------");
+    // print("-----------5------- ${personalImages.isNotEmpty} ----------------");
+    // print("-----------6------- ${selectedServiceTypes.isNotEmpty} ----------------");
+    //
 
     return validateFullName() &&
         validateBio() &&
         validateDOB() &&
         gender.isNotEmpty &&
-        location.isNotEmpty &&
+        // location.isNotEmpty &&
         personalImages.length == 2 &&
         selectedServiceTypes.isNotEmpty;
   }
@@ -291,7 +291,7 @@ class TellMeAboutUrController extends GetxController {
       CM.showSnackBar(
           message: 'User data saved successfully!', context: context);
 
-      context.pushNamed(RouteConstants.lifestyle_fit_screen);
+       context.pushNamed(RouteConstants.lifestyle_fit_screen);
 
     } catch (e) {
       print('Error saving user data: $e');
@@ -301,8 +301,10 @@ class TellMeAboutUrController extends GetxController {
     }
   }
 
+
 // Usage Example in Widgets:
 // Use Obx() to listen to changes in the controller fields and display validation messages.
 // For example, to show an error message under the Full Name text field, use:
 // Obx(() => Text(controller.fullNameError.value, style: TextStyle(color: Colors.red)))
+
 }

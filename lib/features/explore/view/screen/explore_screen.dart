@@ -15,8 +15,6 @@ import '../../widget/custom_bottom_bar.dart';
 
 class ExploreScreen extends StatefulWidget {
 
-
-
   @override
   State<ExploreScreen> createState() => _ExploreScreenState();
 }
@@ -34,126 +32,126 @@ late ExploreController controller;
 
   @override
   Widget build(BuildContext context) {
-
     ExploreRepository exploreRepository = ExploreRepository();
     final width = MediaQuery.of(context).size.width;
     final height = MediaQuery.of(context).size.height;
     ProfileCardController profileCardController = Get.put(ProfileCardController());
 
     return Scaffold(
-      body: Column(
-        // mainAxisAlignment: MainAxisAlignment.start,
-        // crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          SizedBox(
-            height: height * 0.02,
-          ),
-          Padding(
-            padding: EdgeInsets.only(left: 18.0, top: 30),
-            child: Container(
-              width: double.infinity,
-              child: Obx(
-                ()=> controller.isUserFetched.value ? Text(
-                  textAlign: TextAlign.start,
-                   "Hi, ${controller.currentUser?.displayName}",
-                  style: theme.textTheme.headlineMedium?.copyWith(
-                    fontWeight: FontWeight.w400,
-                  ),
-                ) : SizedBox(width : width*0.01 , height : height *0.01 ,
-                    child: Text('...')),
-              ),
+      body: SingleChildScrollView(
+        child: Column(
+          // mainAxisAlignment: MainAxisAlignment.start,
+          // crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            SizedBox(
+              height: height * 0.02,
             ),
-          ),
-          Padding(
-            padding: EdgeInsets.symmetric(
-                horizontal: width * 0.05, vertical: height * 0.02),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                RichText(
-                  text: TextSpan(
-                    text: "Let's find your ideal ",
-                    style: theme.textTheme.bodyLarge?.copyWith(
-                      color: Colors.black,
+            Padding(
+              padding: EdgeInsets.only(left: 18.0, top: 30),
+              child: Container(
+                width: double.infinity,
+                child: Obx(
+                  ()=> controller.isUserFetched.value ? Text(
+                    textAlign: TextAlign.start,
+                     "Hi, ${controller.currentUser?.displayName}",
+                    style: theme.textTheme.headlineMedium?.copyWith(
                       fontWeight: FontWeight.w400,
                     ),
-                    children: [
-                      TextSpan(
-                        text: "Roomie",
-                        style: theme.textTheme.bodyLarge?.copyWith(
-                          color: theme.primaryColor,
-                          fontWeight: FontWeight.w400,
-                        ),
-                      ),
-                    ],
-                  ),
+                  ) : SizedBox(width : width*0.01 , height : height *0.01 ,
+                      child: Text('...')),
                 ),
-                Padding(
-                  padding: EdgeInsets.symmetric(horizontal: width * 0.041),
-                  child: InkWell(
-                    onTap: () {
-                      FilterExploreScreen().showFilterExploreScreen(context);
-                      ;
-                    },
-                    child: Row(
+              ),
+            ),
+            Padding(
+              padding: EdgeInsets.symmetric(
+                  horizontal: width * 0.05, vertical: height * 0.02),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  RichText(
+                    text: TextSpan(
+                      text: "Let's find your ideal ",
+                      style: theme.textTheme.bodyLarge?.copyWith(
+                        color: Colors.black,
+                        fontWeight: FontWeight.w400,
+                      ),
                       children: [
-                        Text(
-                          'Filter',
-                          style: theme.textTheme.bodyMedium?.copyWith(
-                            fontWeight: FontWeight.w500,
+                        TextSpan(
+                          text: "Roomie",
+                          style: theme.textTheme.bodyLarge?.copyWith(
+                            color: theme.primaryColor,
+                            fontWeight: FontWeight.w400,
                           ),
-                        ),
-                        SizedBox(width: 4),
-                        SvgPicture.asset(
-                          AppSvg.filter,
-                          color: Colors.black,
                         ),
                       ],
                     ),
                   ),
-                ),
-              ],
-            ),
-          ),
-          SizedBox(height: height * 0.02),
-          // ProfileCard(),
-          Obx(
-              ()=> controller.isLoading.value ? Center(child: CircularProgressIndicator()) : Expanded(
-                child: SwipeCards(
-                  matchEngine: controller.matchEngine,
-                  itemBuilder: (BuildContext context, int index) {
-                    final user = controller.swipeItems[index].content as OverallModel;
-                    return ProfileCard(user: user,
-                      onLike: () async {
-                        profileCardController.showHeart.value = true;
-                        Future.delayed(Duration(milliseconds: 1000), () {
-                        });
-                        Future.delayed(Duration(milliseconds: 1000), () {
-                          profileCardController.showHeart.value = false;
-                          controller.matchEngine.currentItem?.like();
-                        });
-                       // await exploreRepository.addToLikedProfiles(likedUserId: user.userData.userId, context: context);
+                  Padding(
+                    padding: EdgeInsets.symmetric(horizontal: width * 0.041),
+                    child: InkWell(
+                      onTap: () {
+                        FilterExploreScreen().showFilterExploreScreen(context);
+                        ;
                       },
-                      onNope: () async {
-                        controller.matchEngine.currentItem?.nope();
-                        // await exploreRepository.addToDislikedProfiles(dislikedUserId: user.userData.userId, context: context);
-                      },
-                    ); // Pass the user to ProfileCard
-                  },
-                  onStackFinished: () {
-                    controller.isLoading.value = true;
-                    controller.fetchUserData(context);
-                  },
-                  upSwipeAllowed: false,
-                  fillSpace: true,
-                  itemChanged: (swipItem, i){
-                    exploreRepository.addToViewedProfiles(viewedUserId: controller.swipeItems[i].content.userData.userId, context: context);
-                    print(i);
-                  },
-                ),
+                      child: Row(
+                        children: [
+                          Text(
+                            'Filter',
+                            style: theme.textTheme.bodyMedium?.copyWith(
+                              fontWeight: FontWeight.w500,
+                            ),
+                          ),
+                          SizedBox(width: 4),
+                          SvgPicture.asset(
+                            AppSvg.filter,
+                            color: Colors.black,
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
               ),
-          )
-        ],
+            ),
+            SizedBox(height: height * 0.02),
+            // ProfileCard(),
+            Obx(
+                ()=> controller.isLoading.value ? const Center(child: CircularProgressIndicator()) : Expanded(
+                  child: SwipeCards(
+                    matchEngine: controller.matchEngine,
+                    itemBuilder: (BuildContext context, int index) {
+                      final user = controller.swipeItems[index].content as OverallModel;
+                      return ProfileCard(user: user,
+                        onLike: () async {
+                          profileCardController.showHeart.value = true;
+                          Future.delayed(Duration(milliseconds: 1000), () {
+                          });
+                          Future.delayed(Duration(milliseconds: 1000), () {
+                            profileCardController.showHeart.value = false;
+                            controller.matchEngine.currentItem?.like();
+                          });
+                          // await exploreRepository.addToLikedProfiles(likedUserId: user.userData.userId, context: context);
+                        },
+                        onNope: () async {
+                          controller.matchEngine.currentItem?.nope();
+                          // await exploreRepository.addToDislikedProfiles(dislikedUserId: user.userData.userId, context: context);
+                        },
+                      ); // Pass the user to ProfileCard
+                    },
+                    onStackFinished: () {
+                      controller.fetchUserData(context);
+                    },
+                    upSwipeAllowed: false,
+                    fillSpace: true,
+                    itemChanged: (swipItem, i){
+                      exploreRepository.addToViewedProfiles(viewedUserId: controller.swipeItems[i].content.userData.userId, context: context);
+                      print(i);
+                    },
+                  ),
+                ),
+            )
+          ],
+        ),
       ),
     );
   }

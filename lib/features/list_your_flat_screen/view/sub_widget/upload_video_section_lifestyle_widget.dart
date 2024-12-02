@@ -23,7 +23,7 @@ class UploadVideoSection extends StatelessWidget {
         SizedBox(height: smallSpacing),
         Text('*Upload 1 Video', style: theme.textTheme.bodySmall),
         SizedBox(height: smallSpacing),
-        Upload1VideoWidget(personalVideo: controller.personalVideo),
+        Upload1VideoWidget(),
       ],
     );
   }

@@ -56,14 +56,14 @@ class FlatPersonalProfileScreen extends StatelessWidget {
                   SizedBox(height: 20),
 
                   LifeStyleFP(lifeFitData : likeProfileData['lifestyle_fit']),
-                  SizedBox(height: 20),
+                  const SizedBox(height: 20),
 
                     const Text(
                       "Interests :",
                       style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
                     ),
 
-                  SizedBox(height: 10),
+                  const SizedBox(height: 10),
                   Wrap(
                     spacing: 6, // Adjusted for more filters per row
                     runSpacing: 6, // Vertical space between rows

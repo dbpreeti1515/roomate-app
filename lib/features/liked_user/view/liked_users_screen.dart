@@ -19,7 +19,7 @@ class _LikedUsersScreenState extends State<LikedUsersScreen> {
   @override
   void initState() {
     // TODO: implement initState
-    controller.fetchUserDataUid();
+    controller.fetchUserDataUid(context);
   }
 
   @override
@@ -31,7 +31,7 @@ class _LikedUsersScreenState extends State<LikedUsersScreen> {
         leading: SizedBox(),
         title: Container(
           margin: EdgeInsets.only(top: 40),
-          child: Text(
+          child: const Text(
             'Liked Profiles',
             style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
           ),
@@ -59,7 +59,7 @@ class _LikedUsersScreenState extends State<LikedUsersScreen> {
             // Grid of liked profiles
             Obx(
               () => controller.isLoading.value
-                  ?   Center(child: CircularProgressIndicator())
+                  ?   const Center(child: CircularProgressIndicator())
                   : Expanded(
                       child: GridView.builder(
                         gridDelegate:

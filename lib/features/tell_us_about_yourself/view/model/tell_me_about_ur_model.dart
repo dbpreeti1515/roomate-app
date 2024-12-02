@@ -52,7 +52,7 @@ class TellMeAboutUrModel {
   }
 
   // Convert instance to a map (for saving to Firestore, etc.)
-  Map<String, dynamic> toMap() {
+  Map<String, dynamic> toJson() {
     return {
       'fullName': fullName,
       'dayOfBirth': dayOfBirth,

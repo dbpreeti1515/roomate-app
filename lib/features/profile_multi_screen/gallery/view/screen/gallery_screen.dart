@@ -86,7 +86,7 @@ class GalleryScreen extends StatelessWidget {
                       Text('*Upload 1 Video',
                         style: theme.textTheme.bodySmall,),
                       SizedBox(height: height*0.01,),
-                      Upload1VideoWidget(personalVideo: controller.personalVideo,),
+                      // Upload1VideoWidget(personalVideo: controller.personalVideo,),
                       SizedBox(height: height*0.01,),
                     ],
                   ),

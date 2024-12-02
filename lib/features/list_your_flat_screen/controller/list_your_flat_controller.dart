@@ -1,10 +1,15 @@
+import 'dart:io';
+
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:roomate/core/snackBar/mySncakBar.dart';
+import 'package:roomate/features/flat_personal_profile_screen/controller/video_uploader_controller.dart';
 
 import '../../../core/common/common_method.dart';
 import '../../../core/routes/route_constant.dart';
+import '../../../data/firebase/firebase_storage/firebase_storage_setup.dart';
 import '../repo/list_your_flat_repository.dart';
 
 class ListYourFlatController extends GetxController {
@@ -54,6 +59,7 @@ class ListYourFlatController extends GetxController {
       selectedAmenities.add(amenity);
     }
   }
+
   void updatePersonalVideo(String value) {
     personalVideo.value = value;
   }
@@ -61,10 +67,55 @@ class ListYourFlatController extends GetxController {
 
   Future<void> saveFlatData(BuildContext context) async {
     isSaved.value = true;
-    try {
+    VideoUploaderController upController = Get.put(VideoUploaderController(context: context));
+      try {
+        // Get the current Firebase user
+        final FirebaseAuth _auth = FirebaseAuth.instance;
+        User? currentUser = _auth.currentUser;
+        if (currentUser == null) {
+          throw Exception('User not authenticated');
+        }
+
+        if (personalImages.length != 2) {
+          CM.showSnackBar(
+              message: 'Please upload exactly 2 images.', context: context);
+          return;
+        }
+
+        // Upload images and get URLs
+        List<String> imageUrls = [];
+        for (String imagePath in personalImages) {
+
+          // print("----------------$imagePath -------------------");
+          File imageFile = File(imagePath);
+          // print("----------------$imageFile -------------------");
+
+          if (await imageFile.exists()) {
+            String? imageUrl = await FirebaseStorageSetup
+                .uploadUserPersonalImages(
+              currentUser.uid,
+              imageFile,
+            );
+            if (imageUrl != null) {
+              imageUrls.add(imageUrl);
+            } else {
+              throw Exception('Failed to upload image.');
+            }
+          } else {
+            throw Exception('Image file does not exist: $imagePath');
+          }
+        }
+
+        if (imageUrls.length != 2) {
+          throw Exception('Failed to upload one or more images.');
+        }
+
+
       if (!isReadyToSubmit.value) {
         return MySnackBar.showError(message : 'Please complete all fields before submitting.', context : context);
       }
+
+      personalVideo.value = await upController.uploadVideoToStorage(currentUser.uid) ?? 'null';
 
       await _repository.saveFlatData(
         flatType: selectedFlatType.value,
@@ -77,8 +128,9 @@ class ListYourFlatController extends GetxController {
 
       CM.showSnackBar(message: 'Flat data saved successfully!', context: context);
       context.pushNamed(RouteConstants.room_preference_screen);
+
     } catch (e) {
-      Get.snackbar('Error', e.toString());
+      MySnackBar.showError(message: e.toString(), context: context) ;
     } finally{
       isSaved.value = false;
     }

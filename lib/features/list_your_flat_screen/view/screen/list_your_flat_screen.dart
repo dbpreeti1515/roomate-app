@@ -237,7 +237,7 @@ class ListYourFlatScreen extends StatelessWidget {
                   //   ),
                   // )),
 
-                  Upload1VideoWidget(personalVideo: controller.personalVideo),
+                  Upload1VideoWidget(),
 
                   SizedBox(height: height * 0.02),
 
@@ -283,7 +283,6 @@ class ListYourFlatScreen extends StatelessWidget {
           ),
         );
       }),
-
 
     );
   }

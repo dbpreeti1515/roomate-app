@@ -1,9 +1,16 @@
+import 'package:roomate/features/list_your_flat_screen/model/list_your_flat_model.dart';
+import 'package:roomate/features/tell_us_about_yourself/view/model/tell_me_about_ur_model.dart';
+
 class OverallModel {
 
   RoomiePreference roomiePreference;
-  List<String> deviceToken;
+  List<String> deviceToken ;
   String whatAreYouLookingFor;
   LifestyleFit lifestyleFit;
+  ListYourFlatModel listYourFlat;
+  TellMeAboutUrModel tellMeAboutUr;
+  String status;
+  String profilePic;
   UserData userData;
 
   // New fields added
@@ -19,7 +26,12 @@ class OverallModel {
     required this.userData,
     required this.likedProfiles,
     required this.dislikedProfiles,
+    required this.status,
+    required this.profilePic,
+    required this.tellMeAboutUr,
+    required this.listYourFlat,
     required this.recentlyViewedProfiles,
+    req
   });
 
   factory OverallModel.fromJson(Map<String, dynamic> json) {
@@ -28,11 +40,17 @@ class OverallModel {
       deviceToken: List<String>.from(json['device_token']),
       whatAreYouLookingFor: json['whatAreYouLookingFor'],
       lifestyleFit: LifestyleFit.fromJson(json['lifestyle_fit']),
+      listYourFlat: ListYourFlatModel.fromJson(json['list_your_flat']),
+      tellMeAboutUr: TellMeAboutUrModel.fromJson(json['tell_us_about_yourself']),
       userData: UserData.fromJson(json['user_data']),
+
+      status: json['status'],
+      profilePic: json['profile_pic'],
+      // updatedAt: json['profile_pic'],
+
       likedProfiles: List<Map<String, dynamic>>.from(json['likedProfiles'] ?? []),
       dislikedProfiles: List<Map<String, dynamic>>.from(json['dislikedProfiles'] ?? []),
-      recentlyViewedProfiles:
-      List<Map<String, dynamic>>.from(json['recentlyViewedProfiles'] ?? []),
+      recentlyViewedProfiles:  List<Map<String, dynamic>>.from(json['recentlyViewedProfiles'] ?? []),
     );
   }
 
@@ -42,7 +60,12 @@ class OverallModel {
       'device_token': deviceToken,
       'whatAreYouLookingFor': whatAreYouLookingFor,
       'lifestyle_fit': lifestyleFit.toJson(),
+      'list_your_flat': listYourFlat.toJson(),
+      'tell_us_about_yourself': tellMeAboutUr.toJson(),
       'user_data': userData.toJson(),
+      'status' : status,
+      'profile_pic' : profilePic,
+
       'likedProfiles': likedProfiles,
       'dislikedProfiles': dislikedProfiles,
       'recentlyViewedProfiles': recentlyViewedProfiles,

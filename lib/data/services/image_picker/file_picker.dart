@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:roomate/features/upload_your_profile_pic/controller/upload_pic_controller.dart';
 
 class FilePickerController extends GetxController {
   static FilePickerController get instance => Get.find();
@@ -105,7 +106,6 @@ class FlatFilePickerController extends GetxController {
     update();
   }
 }
-
 
 class ProfileImageController extends GetxController {
   static ProfileImageController get instance => Get.find();
