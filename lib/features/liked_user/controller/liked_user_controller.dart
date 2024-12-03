@@ -20,6 +20,8 @@ class LikedUserController extends GetxController {
 
   /// Fetch the current user's data, including liked profiles, and add user data for each liked profile
   Future<void> fetchUserDataUid(BuildContext context) async {
+    // await printJson(context);
+
     try {
       isLoading.value = true;
 
@@ -47,11 +49,12 @@ class LikedUserController extends GetxController {
         return; // Early return if data is null
       }
 
-      // Log the JSON data to help create your model class
-      String jsonString = jsonEncode(data);          // Convert to JSON string
-      log("User Data in JSON: $jsonString");   // Log the JSON string
+      Map<String, dynamic> jsonEncodableData = _convertToJsonEncodable(data);
+      // print("--------------------------------------------");
+      // log("${jsonEncodableData}");
+      // print("--------------------------------------------");
 
-      userModel.value = OverallModel.fromJson(data);
+      userModel.value = OverallModel.fromJson(jsonEncodableData);
 
       // Initialize lists as empty or handle missing data
       List<Map<String, dynamic>> tempLikedProfiles = [];
@@ -94,10 +97,83 @@ class LikedUserController extends GetxController {
       log("Error fetching user data: $e");
     } finally {
       isLoading.value = false;
-      log("-------------------------- ${likedProfilesUid.length}");
-      log("-------------------------- ${likeProfile.length}");
+    }
+
+  }
+
+  Future<void> printJson(BuildContext context) async {
+    User? currentUser = FirebaseAuth.instance.currentUser;
+
+    if (currentUser == null) {
+      MySnackBar.showError(message: "User is not authenticated", context: context);
+      return;
+    }
+
+    try {
+      // Fetch current user data from Firestore
+      DocumentSnapshot userSnapshot = await FirebaseFirestore.instance
+          .collection('Users')
+          .doc(currentUser.uid)
+          .get();
+
+      // Check if the document exists
+      if (userSnapshot.exists) {
+        // Convert the data to a JSON-like Map
+        Map<String, dynamic>? userData = userSnapshot.data() as Map<String, dynamic>?;
+
+        if (userData != null) {
+          // Recursively convert any non-JSON encodable objects (e.g., Timestamp) to JSON encodable formats
+          Map<String, dynamic> jsonEncodableData = _convertToJsonEncodable(userData);
+
+          // Parse the user model
+          // OverallModel user = OverallModel.fromJson(jsonEncodableData);
+          // log("--------------------------------------------");
+          // log("$user");
+          // log("--------------------------------------------");
+
+          // Print the JSON response
+
+          log("User Data (JSON): ${jsonEncode(jsonEncodableData)}");
+        } else {
+          print("User data is null for document ID: ${currentUser.uid}");
+        }
+      } else {
+        print("No user document found for ID: ${currentUser.uid}");
+      }
+    } catch (e) {
+      print("Error fetching user data: $e");
     }
   }
+
+  /// Helper function to recursively convert Timestamp objects to DateTime strings
+  Map<String, dynamic> _convertToJsonEncodable(Map<String, dynamic> data) {
+    return data.map((key, value) {
+      if (value is Timestamp) {
+        // Convert Timestamp to ISO8601 string
+        return MapEntry(key, value.toDate().toIso8601String());
+      } else if (value is Map) {
+        // Cast value to Map<String, dynamic> before calling the function recursively
+        return MapEntry(key, _convertToJsonEncodable(value as Map<String, dynamic>));
+      } else if (value is List) {
+        // Handle list items that might contain Timestamp objects or other nested maps
+        return MapEntry(key, value.map((item) {
+          if (item is Timestamp) {
+            return item.toDate().toIso8601String();
+          } else if (item is Map) {
+            // Cast item to Map<String, dynamic> before calling recursively
+            return _convertToJsonEncodable(item as Map<String, dynamic>);
+          } else {
+            return item;
+          }
+        }).toList());
+      } else {
+        // Return the value as is if no conversion is needed
+        return MapEntry(key, value);
+      }
+    });
+  }
+
+
 }
 
 // import 'dart:convert';

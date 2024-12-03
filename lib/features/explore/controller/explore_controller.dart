@@ -5,6 +5,7 @@ import 'package:cloud_firestore/cloud_firestore.dart'; // Firestore package
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart'; // For state management
+import 'package:roomate/core/common/controller/current_user_controller.dart';
 import 'package:roomate/features/explore/repo/explore_repository.dart';
 import 'package:swipe_cards/swipe_cards.dart';
 
@@ -13,7 +14,7 @@ import '../../../data/models/overrall_model.dart';
 class ExploreController extends GetxController {
   static ExploreController get instance => Get.find();
   // Dummy data for roomie profiles
-  RxString firstName = 'Kiara'.obs;
+  RxString firstName = '...'.obs;
   var profiles = [
     {
       'name': 'Angel Priya',
@@ -31,6 +32,8 @@ class ExploreController extends GetxController {
   RxBool isLoading = true.obs;
   RxBool isUserFetched = false.obs;
   late  User? currentUser ;
+  CurrentUserController currentUserController = Get.put(CurrentUserController());
+
   Future<void> fetchCurrentUser(BuildContext context)async {
     try{
       currentUser = FirebaseAuth.instance.currentUser;
@@ -42,40 +45,64 @@ class ExploreController extends GetxController {
   }
 
   Future<void> fetchUserData(BuildContext context) async {
-    print("------------------------try-1-----------------------${isLoading.value}-----------------------------------------------");
+
     try {
+
       // Fetch the user document from Firestore
       QuerySnapshot usersSnapshot = await FirebaseFirestore.instance
           .collection('Users')
           .get();
 
-      print("------------------------try0-----------------------${isLoading.value}-----------------------------------------------");
       // Clear existing swipe items
       swipeItems.clear();
 
-      print("------------------------try1-----------------------${isLoading.value}-----------------------------------------------");
-      // Iterate through each document and create SwipeItem
       for (var doc in usersSnapshot.docs) {
-        Map<String, dynamic> data = doc.data() as Map<String, dynamic>;
+
+        Map<String, dynamic>? userData = doc.data() as Map<String, dynamic>?;
+        if (userData != null) {
+        Map<String, dynamic> jsonEncodableData = _convertToJsonEncodable(userData);
+        // print("--------------------------------------------");
+        // log("${jsonEncodableData}");
+        // print("--------------------------------------------");
+
+        // Parse the user model
+
+          OverallModel user = OverallModel.fromJson(jsonEncodableData);
+
+        // print("-------------------overall-------------------------");
+        // log("-----overall-------${user}");
+        // print("--------------------------------------------");
+
+        // print("------------user ${user.userData.userId} ----------------");
+          if(currentUserController.currentUserData.value!.userData.userId != user.userData.userId){
+            swipeItems.add(
+              SwipeItem(
+                content: user,
+                nopeAction: () {
+                  exploreRepository.addToDislikedProfiles(
+                    dislikedUserId: user.userData.userId,
+                    context: context,
+                  );
+                },
+                likeAction: () {
+                  exploreRepository.addToLikedProfiles(
+                    likedUserId: user.userData.userId,
+                    context: context,
+                  );
+                },
+                superlikeAction: () => log("Superliked: ${user.userData.name}"),
+              ),
+            );
+          }
+
+        matchEngine = MatchEngine(swipeItems: swipeItems);
+        // print("------------swipeitems ${swipeItems.length} ----------------");
 
 
-        OverallModel user = OverallModel.fromJson(data);
-
-
-        print("------------------------try2-----------------------${isLoading.value}-----------------------------------------------");
-        // initilizeSwipeCard();
-          swipeItems.add(
-          SwipeItem(
-            content: user,
-            nopeAction: (){exploreRepository.addToDislikedProfiles(dislikedUserId: user.userData.userId, context: context);},
-            likeAction: (){exploreRepository.addToLikedProfiles(likedUserId: user.userData.userId, context: context);},
-            superlikeAction: () => log("Superliked: ${user.userData.name}"),
-          ),
-        );
-         matchEngine = MatchEngine(swipeItems: swipeItems);
-        Future.delayed(const Duration(milliseconds: 1000));
+      }else {
+          print("User data is null for document ID");
+        }
       }
-      print("------------------------try3-----------------------${isLoading.value}-----------------------------------------------");
 
       update(); // Notify UI to rebuild
 
@@ -83,8 +110,9 @@ class ExploreController extends GetxController {
       log("Error fetching user data: $e");
       print("------------------------catch-----------------------${isLoading.value}-----------------------------------------------");
     }finally{
+      matchEngine = MatchEngine(swipeItems: swipeItems);
       isLoading.value = false;
-      print("------------------------finally-----------------------${isLoading.value}-----------------------------------------------");
+      print("------------------------finally-----------------------${swipeItems.length}-----------------------------------------------");
     }
   }
 
@@ -110,4 +138,33 @@ class ExploreController extends GetxController {
 
   }
 
+
 }
+
+  /// Helper function to recursively convert Timestamp objects to DateTime strings
+  Map<String, dynamic> _convertToJsonEncodable(Map<String, dynamic> data) {
+    return data.map((key, value) {
+      if (value is Timestamp) {
+        // Convert Timestamp to ISO8601 string
+        return MapEntry(key, value.toDate().toIso8601String());
+      } else if (value is Map) {
+        // Cast value to Map<String, dynamic> before calling the function recursively
+        return MapEntry(key, _convertToJsonEncodable(value as Map<String, dynamic>));
+      } else if (value is List) {
+        // Handle list items that might contain Timestamp objects or other nested maps
+        return MapEntry(key, value.map((item) {
+          if (item is Timestamp) {
+            return item.toDate().toIso8601String();
+          } else if (item is Map) {
+            // Cast item to Map<String, dynamic> before calling recursively
+            return _convertToJsonEncodable(item as Map<String, dynamic>);
+          } else {
+            return item;
+          }
+        }).toList());
+      } else {
+        // Return the value as is if no conversion is needed
+        return MapEntry(key, value);
+      }
+    });
+  }

@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:roomate/features/liked_user/controller/liked_user_controller.dart';
-import '../../../commonModals/user_model/userModel.dart';
 import '../../../theme/theme_helper.dart';
 import '../widget/liked_users_profile_widget.dart';
 

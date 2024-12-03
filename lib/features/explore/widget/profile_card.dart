@@ -202,7 +202,7 @@ class _ProfileCardState extends State<ProfileCard> with SingleTickerProviderStat
                       children: [
                         // Name and Age
                         Text(
-                          '${widget.user.userData.name}, 23', // Modify as needed
+                          '${widget.user.tellUsAboutYourself.fullName}, ${calculateAge(int.parse(widget.user.tellUsAboutYourself.dayOfBirth),int.parse(widget.user.tellUsAboutYourself.monthOfBirth),int.parse(widget.user.tellUsAboutYourself.yearOfBirth))}', // Modify as needed
                           style: theme.textTheme.headlineMedium?.copyWith(
                             fontWeight: FontWeight.w500,
                             color: Colors.white,
@@ -211,7 +211,7 @@ class _ProfileCardState extends State<ProfileCard> with SingleTickerProviderStat
                         SizedBox(height: 4),
                         // Address
                         Text(
-                          'Lived in '+ widget.user.userData.address,
+                          'Lived in '+ widget.user.tellUsAboutYourself.location,
                           style: theme.textTheme.bodyMedium?.copyWith(
                             fontWeight: FontWeight.w400,
                             color: Colors.white,
@@ -219,10 +219,7 @@ class _ProfileCardState extends State<ProfileCard> with SingleTickerProviderStat
                         ),
                         SizedBox(height: 4),
                         // Lifestyle Fit (e.g., Cleanliness, Smoking)
-                        Text(
-                          widget.user.lifestyleFit!=''
-                              ? 'Cleanliness: ${widget.user.lifestyleFit.cleanliness}, Smoking: ${widget.user.lifestyleFit.smoking}'
-                              : 'No lifestyle data available',
+                        Text( "${widget.user.listYourFlat.flatType} , ${widget.user.listYourFlat.rentPerPerson} / month" ,
                           style: theme.textTheme.bodyMedium?.copyWith(
                             fontWeight: FontWeight.w500,
                             color: Colors.white,
@@ -231,7 +228,7 @@ class _ProfileCardState extends State<ProfileCard> with SingleTickerProviderStat
                         SizedBox(height: 4),
                         // Lifestyle Fit (e.g., Cleanliness, Smoking)
                         Text(
-                          'Looking for $roomiePref',
+                          'Looking for $roomiePref rommate',
                           style: theme.textTheme.bodyMedium?.copyWith(
                             color: Colors.white,
                           ),
@@ -283,6 +280,25 @@ class _ProfileCardState extends State<ProfileCard> with SingleTickerProviderStat
     );
 
   }
+
+  String calculateAge(int day, int month, int year) {
+    // Get the current date
+    DateTime currentDate = DateTime.now();
+
+    // Create a DateTime object from the provided date (day, month, year)
+    DateTime birthDate = DateTime(year, month, day);
+
+    // Calculate the difference in years
+    int age = currentDate.year - birthDate.year;
+
+    // Adjust age if the current date hasn't reached the birthday yet this year
+    if (currentDate.month < birthDate.month ||
+        (currentDate.month == birthDate.month && currentDate.day < birthDate.day)) {
+      age--;
+    }
+    return age.toString();
+  }
+
 }
 // class ProfileCard extends StatelessWidget {
 //   const ProfileCard({super.key});

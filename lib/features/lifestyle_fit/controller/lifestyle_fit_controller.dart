@@ -75,7 +75,6 @@ import '../lifestyle_fit_repo/lifestyle_fit_repository.dart';
 //   }
 // }
 
-
 class LifestyleFitController extends GetxController {
   // Use RxString for reactive values
   var drinking = ''.obs;
@@ -134,7 +133,7 @@ class LifestyleFitController extends GetxController {
       );
       CM.showSnackBar(message: "Lifestyle data saved successfully!", context: context);
 
-      // context.pushNamed(RouteConstants.what_are_you_looking_for_screen);
+      context.pushNamed(RouteConstants.what_are_you_looking_for_screen);
 
 
     } catch (e) {
