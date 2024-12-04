@@ -8,6 +8,8 @@ import 'package:roomate/features/explore/repo/explore_repository.dart';
 import 'package:roomate/features/explore/widget/filter_explore_widget.dart';
 import 'package:roomate/features/explore/widget/profile_card.dart';
 import 'package:swipe_cards/swipe_cards.dart';
+import '../../../../core/utils/calculate_age.dart';
+import '../../../../core/utils/filter_user.dart';
 import '../../../../data/models/overrall_model.dart';
 import '../../../../theme/theme_helper.dart';
 import '../../controller/explore_controller.dart';
@@ -20,6 +22,7 @@ class ExploreScreen extends StatefulWidget {
 
 class _ExploreScreenState extends State<ExploreScreen> {
 late CurrentUserController currentUserController;
+late FilterExploreController filterController;
 late ExploreController controller;
 
 
@@ -27,6 +30,8 @@ late ExploreController controller;
   void initState() {
 
    currentUserController = Get.put(CurrentUserController());
+   filterController = Get.put(FilterExploreController());
+
    controller = Get.put(ExploreController());
    currentUserController.fetchUserDataUid(context);
    controller.fetchCurrentUser(context);
@@ -42,92 +47,93 @@ late ExploreController controller;
     final height = MediaQuery.of(context).size.height;
     ProfileCardController profileCardController = Get.put(ProfileCardController());
 
-    return Scaffold(
-      body: Column(
-        // mainAxisAlignment: MainAxisAlignment.start,
-        // crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          SizedBox(
-            height: height * 0.02,
-          ),
-          Padding(
-            padding: EdgeInsets.only(left: 18.0, top: 30),
-            child: Container(
-              width: double.infinity,
-              child: Obx(
-                ()=> controller.isUserFetched.value ? Text(
-                  textAlign: TextAlign.start,
-                   "Hi, ${controller.currentUser?.displayName}",
-                  style: theme.textTheme.headlineMedium?.copyWith(
-                    fontWeight: FontWeight.w400,
-                  ),
-                ) : SizedBox(width : width*0.01 , height : height *0.01 ,
-                    child: Text('...')),
-              ),
+    return  Scaffold(
+        body: Column(
+          // mainAxisAlignment: MainAxisAlignment.start,
+          // crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            SizedBox(
+              height: height * 0.02,
             ),
-          ),
-          Padding(
-            padding: EdgeInsets.symmetric(
-                horizontal: width * 0.05, vertical: height * 0.02),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                RichText(
-                  text: TextSpan(
-                    text: "Let's find your ideal ",
-                    style: theme.textTheme.bodyLarge?.copyWith(
-                      color: Colors.black,
+            Padding(
+              padding: EdgeInsets.only(left: 18.0, top: 30),
+              child: Container(
+                width: double.infinity,
+                child: Obx(
+                  ()=> controller.isUserFetched.value ? Text(
+                    textAlign: TextAlign.start,
+                     "Hi, ${controller.currentUser?.displayName}",
+                    style: theme.textTheme.headlineMedium?.copyWith(
                       fontWeight: FontWeight.w400,
                     ),
-                    children: [
-                      TextSpan(
-                        text: "Roomie",
-                        style: theme.textTheme.bodyLarge?.copyWith(
-                          color: theme.primaryColor,
-                          fontWeight: FontWeight.w400,
-                        ),
-                      ),
-                    ],
-                  ),
+                  ) : SizedBox(width : width*0.01 , height : height *0.01 ,
+                      child: Text('...')),
                 ),
-                Padding(
-                  padding: EdgeInsets.symmetric(horizontal: width * 0.041),
-                  child: InkWell(
-                    onTap: () {
-                      FilterExploreScreen().showFilterExploreScreen(context);
-                      ;
-                    },
-                    child: Row(
+              ),
+            ),
+            Padding(
+              padding: EdgeInsets.symmetric(
+                  horizontal: width * 0.05, vertical: height * 0.02),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  RichText(
+                    text: TextSpan(
+                      text: "Let's find your ideal ",
+                      style: theme.textTheme.bodyLarge?.copyWith(
+                        color: Colors.black,
+                        fontWeight: FontWeight.w400,
+                      ),
                       children: [
-                        Text(
-                          'Filter',
-                          style: theme.textTheme.bodyMedium?.copyWith(
-                            fontWeight: FontWeight.w500,
+                        TextSpan(
+                          text: "Roomie",
+                          style: theme.textTheme.bodyLarge?.copyWith(
+                            color: theme.primaryColor,
+                            fontWeight: FontWeight.w400,
                           ),
-                        ),
-                        SizedBox(width: 4),
-                        SvgPicture.asset(
-                          AppSvg.filter,
-                          color: Colors.black,
                         ),
                       ],
                     ),
                   ),
-                ),
-              ],
+                  Padding(
+                    padding: EdgeInsets.symmetric(horizontal: width * 0.041),
+                    child: InkWell(
+                      onTap: () {
+                        FilterExploreScreen().showFilterExploreScreen(context);
+                        ;
+                      },
+                      child: Row(
+                        children: [
+                          Text(
+                            'Filter',
+                            style: theme.textTheme.bodyMedium?.copyWith(
+                              fontWeight: FontWeight.w500,
+                            ),
+                          ),
+                          SizedBox(width: 4),
+                          SvgPicture.asset(
+                            AppSvg.filter,
+                            color: Colors.black,
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
+              ),
             ),
-          ),
-          SizedBox(height: height * 0.02),
-          // ProfileCard(),
-          Obx(
-              ()=> controller.isLoading.value ? const Center(child: CircularProgressIndicator()) : Expanded(
-                child: SwipeCards(
-                  matchEngine: controller.matchEngine,
-                  itemBuilder: (BuildContext context, int index) {
-                    final user = controller.swipeItems[index].content as OverallModel;
+            SizedBox(height: height * 0.02),
+            // ProfileCard(),
+            Obx(
+                ()=> controller.isLoading.value ? const Center(child: CircularProgressIndicator()) : Expanded(
+                  child: SwipeCards(
 
-                    // if(filterdUser(user)){
+                    matchEngine: controller.matchEngine,
+                    itemBuilder: (BuildContext context, int index) {
+                      final user = controller.swipeItems[index].content as OverallModel;
+
                       return ProfileCard(user: user,
+
                         onLike: () async {
                           profileCardController.showHeart.value = true;
                           Future.delayed(Duration(milliseconds: 1000), () {
@@ -144,41 +150,28 @@ late ExploreController controller;
                         },
                       ); // Pass the user to ProfileCard
 
-                    // }
-
-
-                  },
-                  onStackFinished: () {
-                    controller.fetchUserData(context);
-                  },
-                  upSwipeAllowed: false,
-                  fillSpace: true,
-                  itemChanged: (swipItem, i){
-                    exploreRepository.addToViewedProfiles(viewedUserId: controller.swipeItems[i].content.userData.userId, context: context);
-                    print(i);
-                  },
+                    },
+                    onStackFinished: () {
+                      controller.fetchUserData(context);
+                    },
+                    upSwipeAllowed: false,
+                    fillSpace: true,
+                    itemChanged: (swipItem, i){
+                      exploreRepository.addToViewedProfiles(viewedUserId: controller.swipeItems[i].content.userData.userId, context: context);
+                      print(i);
+                    },
+                  ),
                 ),
-              ),
-          )
+            )
 
-        ],
+          ],
 
-      ),
-    );
-
+        ),
+      );
 
   }
 
-  // bool filterdUser({required OverallModel user}) {
-  //
-  //  FilterExploreController filterController  = Get.put(FilterExploreController());
-  //  int.parse(user.listYourFlat.rentPerPerson) >= int.parse(filterController.rentMinController.value.text) &&
-  //  int.parse(user.listYourFlat.rentPerPerson) <= int.parse(filterController.rentMaxController.value.text) ;
-  //
-  //   return false;
-  //
-  // }
 
-
+  
 }
 

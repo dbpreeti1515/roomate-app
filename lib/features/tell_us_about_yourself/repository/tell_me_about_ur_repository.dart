@@ -16,7 +16,9 @@ class TellUsAboutYourselfRepository {
     required String location,
     required List<String> personalImages,
     required List<String> selectedServiceTypes,
-    required bool isSaved
+    required bool isSaved,
+    required String latitude,
+    required String longitude,
   }) async {
     try {
 
@@ -29,6 +31,8 @@ class TellUsAboutYourselfRepository {
         'gender': gender,
         'bio': bio,
         'location': location,
+        'latitude': latitude,
+        'longitude': longitude,
         'personalImages': personalImages,
         'selectedServiceTypes': selectedServiceTypes,
         'createdAt': FieldValue.serverTimestamp(),

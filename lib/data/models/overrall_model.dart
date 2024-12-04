@@ -97,6 +97,8 @@ class TellUsAboutYourself {
     required this.fullName,
     required this.bio,
     required this.location,
+    required this.latitude,
+    required this.longitude,
     required this.personalImages,
     required this.monthOfBirth,
     required this.yearOfBirth,
@@ -108,6 +110,8 @@ class TellUsAboutYourself {
   late final String fullName;
   late final String bio;
   late final String location;
+  late final String latitude;
+  late final String longitude;
   late final List<String> personalImages;
   late final String monthOfBirth;
   late final String yearOfBirth;
@@ -120,6 +124,8 @@ class TellUsAboutYourself {
     fullName = json['fullName'];
     bio = json['bio'];
     location = json['location'];
+    latitude = json['latitude'];
+    longitude = json['longitude'];
     personalImages = List.castFrom<dynamic, String>(json['personalImages']);
     monthOfBirth = json['monthOfBirth'];
     yearOfBirth = json['yearOfBirth'];
@@ -134,6 +140,8 @@ class TellUsAboutYourself {
     _data['fullName'] = fullName;
     _data['bio'] = bio;
     _data['location'] = location;
+    _data['latitude'] = latitude;
+    _data['longitude'] = longitude;
     _data['personalImages'] = personalImages;
     _data['monthOfBirth'] = monthOfBirth;
     _data['yearOfBirth'] = yearOfBirth;

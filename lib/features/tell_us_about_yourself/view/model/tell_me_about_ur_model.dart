@@ -7,6 +7,8 @@ class TellMeAboutUrModel {
   String? yearOfBirth;
   String? gender;
   String? bio;
+  String? latitude;
+  String? longitude;
   String? location;
   List<String> interests;
   List<String> personalImages;
@@ -17,6 +19,8 @@ class TellMeAboutUrModel {
     this.monthOfBirth,
     this.yearOfBirth,
     this.gender,
+    this.latitude,
+    this.longitude,
     this.bio,
     this.location,
     List<String>? interests,
@@ -31,6 +35,8 @@ class TellMeAboutUrModel {
         monthOfBirth = '',
         yearOfBirth = '',
         gender = '',
+        latitude = '',
+        longitude = '',
         bio = '',
         location = '',
         interests = [],
@@ -44,6 +50,8 @@ class TellMeAboutUrModel {
       monthOfBirth: json['monthOfBirth'],
       yearOfBirth: json['yearOfBirth'],
       gender: json['gender'],
+      latitude: json['latitude'],
+      longitude: json['longitude'],
       bio: json['bio'],
       location: json['location'],
       interests: List<String>.from(json['interests'] ?? []),
@@ -59,6 +67,8 @@ class TellMeAboutUrModel {
       'monthOfBirth': monthOfBirth,
       'yearOfBirth': yearOfBirth,
       'gender': gender,
+      'latitude': latitude,
+      'longitude': longitude,
       'bio': bio,
       'location': location,
       'interests': interests,
@@ -75,6 +85,8 @@ class TellMeAboutUrModel {
       monthOfBirth: data['monthOfBirth'],
       yearOfBirth: data['yearOfBirth'],
       gender: data['gender'],
+      latitude: data['latitude'],
+      longitude: data['longitude'],
       bio: data['bio'],
       location: data['location'],
       interests: List<String>.from(data['interests'] ?? []),
@@ -90,7 +102,7 @@ class TellMeAboutUrModel {
         yearOfBirth != null &&
         gender != null &&
         bio != null &&
-        location != null &&
+        // location != null &&
         interests.isNotEmpty &&
         personalImages.length >= 2;
   }

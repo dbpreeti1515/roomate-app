@@ -358,9 +358,27 @@ class CW {
   }
 
 // Helper method to build the age range section
-  static Widget buildAgeRangeSection(BuildContext context, { required String title}) {
+  static Widget buildAgeRangeSection(BuildContext context, {
+    required String title,
+    TextEditingController? minAgeController,
+    TextEditingController? maxAgeController,
+    int? maxLines,
+    int? maxLength,
+    double? cursorHeight,
+    Widget? prefixIcon,
+    Widget? suffixIcon,
+    bool wantBorder = true,
+    Color? borderColor,
+    ValueChanged<String>? onChanged,
+    FormFieldValidator<String>? validator,
+    Color? fillColor,
+    Color? initialBorderColor,
+    double? initialBorderWidth,
+    TextInputType? keyboardType,
+  }) {
     final width = MediaQuery.of(context).size.width;
     final height = MediaQuery.of(context).size.height;
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -368,15 +386,29 @@ class CW {
           title,
           style: Theme.of(context).textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.w600),
         ),
-        SizedBox(height: 8),
+
+        const SizedBox(height: 8),
+
         Row(
           children: [
             // TextFormField for minimum age
             Container(
               width: width*0.11, // Set a fixed width to make it small
               height: height*0.0451, // Set a fixed width to make it small
+
               child: TextFormField(
                 keyboardType: TextInputType.number,
+                onChanged: onChanged ??
+                        (value) {
+                      value = value.trim();
+                      if (value.isEmpty || value.replaceAll(" ", "").isEmpty) {
+                        minAgeController?.text = "";
+                      }
+                    },
+                validator: validator,
+                maxLength: maxLength,
+                controller : minAgeController,
+                maxLines: maxLines,
                 decoration: InputDecoration(
                   hintText: '20',
                   hintStyle: theme.textTheme.bodyLarge?.copyWith(
@@ -409,16 +441,18 @@ class CW {
               height: height*0.0451, // Set a fixed width to make it small
               child: TextFormField(
                 keyboardType: TextInputType.number,
+                controller : maxAgeController,
                 decoration:  InputDecoration(
                   hintText: '45',
                   hintStyle: theme.textTheme.bodyLarge?.copyWith(
                     color: Colors.grey,
                   ),
-                  contentPadding: EdgeInsets.symmetric(vertical: 10, horizontal: 10),
-                  border: OutlineInputBorder(),
+                  contentPadding: const EdgeInsets.symmetric(vertical: 10, horizontal: 10),
+                  border: const OutlineInputBorder(),
                 ),
               ),
             ),
+
             SizedBox(width: 8),
 
             // 'Years' text after the second TextFormField
@@ -429,9 +463,8 @@ class CW {
         ),
       ],
     );
+
   }
-
-
 
 }
 

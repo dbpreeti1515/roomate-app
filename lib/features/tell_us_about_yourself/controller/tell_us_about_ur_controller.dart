@@ -23,6 +23,10 @@ class TellMeAboutUrController extends GetxController {
   var gender = ''.obs;
   var bio = ''.obs;
   var location = 'Location'.obs;
+
+  var latitude = 'latitude'.obs;
+  var longitude = 'longitude'.obs;
+
   var personalImages = <String>[].obs; // Store image paths
 
   var selectedServiceTypes = <String>[].obs;
@@ -283,15 +287,17 @@ class TellMeAboutUrController extends GetxController {
         gender: gender.value,
         bio: bio.value,
         location: location.value,
+        latitude: latitude.value,
+        longitude: longitude.value,
         personalImages: imageUrls,
         selectedServiceTypes: selectedServiceTypes,
         isSaved: isSaved.value
       );
 
       CM.showSnackBar(
-          message: 'User data saved successfully!', context: context);
 
-       context.pushNamed(RouteConstants.lifestyle_fit_screen);
+          message: 'User data saved successfully!', context: context);
+          context.pushNamed(RouteConstants.lifestyle_fit_screen);
 
     } catch (e) {
       print('Error saving user data: $e');

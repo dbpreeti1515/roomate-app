@@ -1,5 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
+import 'package:roomate/core/components/appbar/inner_app_bar.dart';
+import 'package:roomate/core/routes/route_constant.dart';
+import 'package:roomate/features/explore/controller/explore_controller.dart';
 import 'package:roomate/features/tell_us_about_yourself/controller/tell_us_about_ur_controller.dart';
 import '../../../../core/common/common_widget.dart';
 import '../../../../theme/theme_helper.dart';
@@ -19,12 +23,13 @@ class FilterExploreController extends GetxController {
   TextEditingController locationMaxController = TextEditingController();
   TextEditingController rentMinController = TextEditingController();
   TextEditingController rentMaxController = TextEditingController();
-
+  TextEditingController minAgeController = TextEditingController();
+  TextEditingController maxAgeController = TextEditingController();
   // Reactive variables for gender checkboxes
   RxBool isMaleSelected = false.obs;
   RxBool isFemaleSelected = false.obs;
   RxBool isNonBinarySelected = false.obs;
-
+  RxBool appliedFilter = false.obs;
   // Form fields
   var fullName = ''.obs;
   var dateOfBirth = DateTime.now().obs;
@@ -186,7 +191,7 @@ class FilterExploreScreen extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               // Age Range Section
-              CW.buildAgeRangeSection(context, title: 'Age Range'),
+              CW.buildAgeRangeSection(context, title: 'Age Range', minAgeController: controller.minAgeController, maxAgeController : controller.maxAgeController),
 
               Divider(
                 height: height*0.1,
@@ -314,8 +319,13 @@ class FilterExploreScreen extends StatelessWidget {
       ),
 
       bottomNavigationBar: InkWell(
-        onTap: () {
-          Navigator.pop(context);
+        onTap: () async {
+          ExploreController exploreController = Get.put(ExploreController());
+          controller.appliedFilter.value = true ;
+
+          exploreController.isLoading = true.obs ;
+          context.pushReplacementNamed(RouteConstants.custom_bottom_bar);
+          // Navigator.pop(context);
         },
         child: Container(
           color: theme.primaryColor,
@@ -526,13 +536,13 @@ class FilterExploreScreen extends StatelessWidget {
                 max: maxRange,
                 divisions: (maxRange - minRange).toInt(),
                 labels: RangeLabels(
-                  '${rangeValues.value.start.toStringAsFixed(0)} $unit',
-                  '${rangeValues.value.end.toStringAsFixed(0)} $unit',
+                  '${rangeValues.value.start.toStringAsFixed(0)}',
+                  '${rangeValues.value.end.toStringAsFixed(0)}',
                 ),
                 onChanged: (RangeValues values) {
                   rangeValues.value = values;
-                  minController.text = '${values.start.toStringAsFixed(0)} $unit';
-                  maxController.text = '${values.end.toStringAsFixed(0)} $unit';
+                  minController.text = '${values.start.toStringAsFixed(0)}';
+                  maxController.text = '${values.end.toStringAsFixed(0)}';
                 },
               ),
             ),
@@ -601,8 +611,8 @@ class FilterExploreScreen extends StatelessWidget {
               keyboardType: TextInputType.number,
               decoration: InputDecoration(
                 hintText: isMinField
-                    ? '${minRange.toStringAsFixed(0)} $unit'
-                    : '${maxRange.toStringAsFixed(0)} $unit',
+                    ? '${minRange.toStringAsFixed(0)}'
+                    : '${maxRange.toStringAsFixed(0)}',
                 border: InputBorder.none,
                 hintStyle: theme.textTheme.bodyLarge?.copyWith(
                   color: Colors.grey,
@@ -612,13 +622,13 @@ class FilterExploreScreen extends StatelessWidget {
                     top: width * 0.01, bottom: width * 0.026, left: width * 0.012),
               ),
               onChanged: (value) {
-                double? newValue = double.tryParse(value.replaceAll(unit, '').trim());
+                double? newValue = double.parse(value);
                 if (newValue != null && newValue >= minRange && newValue <= maxRange) {
                   rangeValues.value = isMinField
                       ? RangeValues(newValue, rangeValues.value.end)
                       : RangeValues(rangeValues.value.start, newValue);
                 }
-                controller.text = '${newValue?.toStringAsFixed(0) ?? ''} $unit';
+                controller.text = '${newValue?.toStringAsFixed(0) ?? ''}';
                 controller.selection = TextSelection.fromPosition(
                   TextPosition(offset: controller.text.length),
                 );
@@ -628,6 +638,7 @@ class FilterExploreScreen extends StatelessWidget {
         ],
       ),
     );
+
   }
 
 

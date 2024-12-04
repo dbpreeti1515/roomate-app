@@ -16,10 +16,13 @@ class LocationsFieldTellUsWidget extends StatelessWidget {
   TellMeAboutUrController controller = Get.put(TellMeAboutUrController());
   @override
   Widget build(BuildContext context) {
+
     final width = MediaQuery.of(context).size.width;
     final height = MediaQuery.of(context).size.height;
     String locality = '';
     String city = '';
+
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -50,6 +53,7 @@ class LocationsFieldTellUsWidget extends StatelessWidget {
     Color? colorHeading,
     Color? colorHint,
   }) {
+
     final width = MediaQuery.of(context).size.width;
     final height = MediaQuery.of(context).size.height;
 
@@ -99,6 +103,8 @@ class LocationsFieldTellUsWidget extends StatelessWidget {
 
                     }else{
                       controller.location.value = "$locality $city" ;
+                      controller.latitude.value = latitude ;
+                      controller.longitude.value = longitude ;
                     }
 
                 },

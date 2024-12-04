@@ -22,12 +22,14 @@ class BottomNavTellUsWidget extends StatelessWidget {
 
       onTap: () async {
 
-        controller.isProfileComplete()  ?
-           controller.saveUserDataToFirebase(context)
-            : MySnackBar.showError(message: "Please Fill all the details", context: context);
+        // controller.isProfileComplete()  ?
+        //    controller.saveUserDataToFirebase(context)
+        //     : MySnackBar.showError(message: "Please Fill all the details", context: context);
         // context.pushNamed(RouteConstants.lifestyle_fit_screen);
         // context.pushNamed(RouteConstants.upload_your_profile_picture_screen   );
-        // context.pushNamed(RouteConstants.custom_bottom_bar);
+
+        context.pushNamed(RouteConstants.custom_bottom_bar);
+
       },
 
       child: Container(

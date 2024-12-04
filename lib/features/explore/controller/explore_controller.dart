@@ -6,6 +6,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart'; // For state management
 import 'package:roomate/core/common/controller/current_user_controller.dart';
+import 'package:roomate/core/utils/filter_user.dart';
 import 'package:roomate/features/explore/repo/explore_repository.dart';
 import 'package:swipe_cards/swipe_cards.dart';
 
@@ -26,11 +27,11 @@ class ExploreController extends GetxController {
   ].obs;
   ExploreRepository exploreRepository = ExploreRepository();
   // Correct Rx variable declaration for OverallModel
-  Rxn<OverallModel> userModel = Rxn<OverallModel>();
-  List<SwipeItem> swipeItems = [];
-  late MatchEngine matchEngine;
-  RxBool isLoading = true.obs;
-  RxBool isUserFetched = false.obs;
+  Rxn<OverallModel> userModel = Rxn<OverallModel>() ;
+  List<SwipeItem> swipeItems = [] ;
+  late MatchEngine matchEngine ;
+  RxBool isLoading = true.obs ;
+  RxBool isUserFetched = false.obs ;
   late  User? currentUser ;
   CurrentUserController currentUserController = Get.put(CurrentUserController());
 
@@ -61,20 +62,22 @@ class ExploreController extends GetxController {
         Map<String, dynamic>? userData = doc.data() as Map<String, dynamic>?;
         if (userData != null) {
         Map<String, dynamic> jsonEncodableData = _convertToJsonEncodable(userData);
+
         // print("--------------------------------------------");
         // log("${jsonEncodableData}");
         // print("--------------------------------------------");
 
         // Parse the user model
 
-          OverallModel user = OverallModel.fromJson(jsonEncodableData);
+        OverallModel user = OverallModel.fromJson(jsonEncodableData);
 
         // print("-------------------overall-------------------------");
         // log("-----overall-------${user}");
         // print("--------------------------------------------");
 
         // print("------------user ${user.userData.userId} ----------------");
-          if(currentUserController.currentUserData.value!.userData.userId != user.userData.userId){
+
+          if(currentUserController.currentUserData.value!.userData.userId != user.userData.userId && filteredUser(user: user) ){
             swipeItems.add(
               SwipeItem(
                 content: user,
@@ -95,15 +98,15 @@ class ExploreController extends GetxController {
             );
           }
 
-        matchEngine = MatchEngine(swipeItems: swipeItems);
-        // print("------------swipeitems ${swipeItems.length} ----------------");
+
+         // print("------------swipeitems ${swipeItems.length} ----------------");
 
 
       }else {
           print("User data is null for document ID");
         }
       }
-
+      matchEngine = MatchEngine(swipeItems: swipeItems);
       update(); // Notify UI to rebuild
 
     } catch (e) {
@@ -112,7 +115,7 @@ class ExploreController extends GetxController {
     }finally{
       matchEngine = MatchEngine(swipeItems: swipeItems);
       isLoading.value = false;
-      print("------------------------finally-----------------------${swipeItems.length}-----------------------------------------------");
+      // print("------------------------finally-----------------------${swipeItems.length}-----------------------------------------------");
     }
   }
 
@@ -137,7 +140,6 @@ class ExploreController extends GetxController {
     matchEngine = MatchEngine(swipeItems: swipeItems);
 
   }
-
 
 }
 
