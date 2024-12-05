@@ -24,8 +24,8 @@ class TellMeAboutUrController extends GetxController {
   var bio = ''.obs;
   var location = 'Location'.obs;
 
-  var latitude = 'latitude'.obs;
-  var longitude = 'longitude'.obs;
+  var latitude = ''.obs;
+  var longitude = ''.obs;
 
   var personalImages = <String>[].obs; // Store image paths
 

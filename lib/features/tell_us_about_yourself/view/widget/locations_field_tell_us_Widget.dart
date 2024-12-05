@@ -85,19 +85,19 @@ class LocationsFieldTellUsWidget extends StatelessWidget {
                     String locality = map['locality'] ?? "Unknown" ;
                     String city = map['city'] ?? "Unknown";
                     String error = map['error'] ?? "error";
-                    String latitude = map['latitude'] ?? "Unknown";
-                    String longitude = map['longitude'] ?? "Unknown";
+
 
                     Position position = await Geolocator.getCurrentPosition(desiredAccuracy: LocationAccuracy.low);
                     print(position.latitude);
                     print(position.longitude);
+                    String latitude = position.latitude.toString() ?? "Unknown";
+                    String longitude = position.longitude.toString() ?? "Unknown";
 
 
-
-                    print("___________________________");
-                    print("${position.latitude}  ${position.longitude}");
-                    print("___________________________");
-                    print("$city  $locality");
+                    // print("___________________________");
+                    // print("${position.latitude}  ${position.longitude}");
+                    // print("___________________________");
+                    // print("$city  $locality");
 
                     if(controller.location.value != 'Location'){
 

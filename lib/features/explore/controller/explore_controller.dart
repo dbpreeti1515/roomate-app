@@ -77,7 +77,8 @@ class ExploreController extends GetxController {
 
         // print("------------user ${user.userData.userId} ----------------");
 
-          if(currentUserController.currentUserData.value!.userData.userId != user.userData.userId && filteredUser(user: user) ){
+         log("------------filteredUser---------------- ${filteredUser(user: user)}");
+         if(currentUserController.currentUserData.value!.userData.userId != user.userData.userId && filteredUser(user: user) ){
             swipeItems.add(
               SwipeItem(
                 content: user,

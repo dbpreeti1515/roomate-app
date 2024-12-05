@@ -12,10 +12,10 @@ class LikedUserController extends GetxController {
   static LikedUserController get instance => Get.find();
 
   Rxn<OverallModel> userModel = Rxn<OverallModel>();
-  RxList<Map<String, dynamic>> likedProfilesUid = <Map<String, dynamic>>[].obs;
+  // RxList<Map<String, dynamic>> likedProfilesUid = <Map<String, dynamic>>[].obs;
   RxList<OverallModel> likeProfile = RxList<OverallModel>();
-  RxList<Map<String, dynamic>> dislikedProfiles = <Map<String, dynamic>>[].obs;
-  RxList<Map<String, dynamic>> recentlyViewedProfiles = <Map<String, dynamic>>[].obs;
+  // RxList<Map<String, dynamic>> dislikedProfiles = <Map<String, dynamic>>[].obs;
+  // RxList<Map<String, dynamic>> recentlyViewedProfiles = <Map<String, dynamic>>[].obs;
   RxBool isLoading = true.obs;
 
   /// Fetch the current user's data, including liked profiles, and add user data for each liked profile
@@ -53,21 +53,21 @@ class LikedUserController extends GetxController {
       // print("--------------------------------------------");
       // log("${jsonEncodableData}");
       // print("--------------------------------------------");
-
-      userModel.value = OverallModel.fromJson(jsonEncodableData);
+      final userData = OverallModel.fromJson(jsonEncodableData);
+      userModel.value =userData;
 
       // Initialize lists as empty or handle missing data
-      List<Map<String, dynamic>> tempLikedProfiles = [];
-      List<Map<String, dynamic>> tempDislikedProfiles = [];
-      List<Map<String, dynamic>> tempRecentlyViewedProfiles = [];
+      List<OverallModel> tempLikedProfiles = [];
+      // List<Map<String, dynamic>> tempDislikedProfiles = [];
+      // List<Map<String, dynamic>> tempRecentlyViewedProfiles = [];
 
       // Fetch liked profiles if available
       // List likedProfilesList = data['likedProfiles'] ?? [];
       // log("Liked Profiles List: $likedProfilesList");
 
       // Fetch user data for each liked profile
-      for (var likedProfile in data['likedProfiles'] ?? []) {
-        String likedUserId = likedProfile['uid'];
+      for (OverallModel likedProfile in data['likedProfiles'] ?? []) {
+        String likedUserId = likedProfile.userData.userId;
 
         // Fetch liked user data
         DocumentSnapshot likedUserSnapshot = await FirebaseFirestore.instance
@@ -76,25 +76,26 @@ class LikedUserController extends GetxController {
             .get();
 
         if (likedUserSnapshot.exists) {
-          Map<String, dynamic> likedUserData = likedUserSnapshot.data() as Map<String, dynamic>;
+          OverallModel likedUserData = likedUserSnapshot.data() as OverallModel;
 
           // Add the user data to the liked profile
-          likedProfile['userData'] = likedUserData;
+          // likeProfile.add(likedUserData);
 
           // Add this profile with the updated user data to the temporary list
-          tempLikedProfiles.add(likedProfile);
+          tempLikedProfiles.add(likedUserData);
         }
       }
 
       // Assign all the updated liked profiles to the RxList
-      likedProfilesUid.assignAll(tempLikedProfiles);
+      likeProfile.assignAll(tempLikedProfiles);
 
       // Sort profiles by timestamp (if present)
-      likedProfilesUid.sort((a, b) => b['timestamp'].compareTo(a['timestamp']));
+      likeProfile.sort((a, b) => b.updatedAt.compareTo(a.updatedAt));
 
-      log("Liked Profiles: $likedProfilesUid");
-    } catch (e) {
-      log("Error fetching user data: $e");
+      // log("Liked Profiles: $likedProfilesUid");
+    } catch (e, stacktrace) {
+      // log("Error fetching user data: $e");
+      debugPrintStack(label: ' error $e stackTrace $stacktrace');
     } finally {
       isLoading.value = false;
     }

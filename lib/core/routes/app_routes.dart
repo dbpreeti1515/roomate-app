@@ -1,7 +1,8 @@
-
-
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:roomate/core/routes/route_constant.dart';
+import 'package:roomate/data/models/overrall_model.dart';
 import 'package:roomate/features/chat/views/screen/chat_screen.dart';
 import 'package:roomate/features/explore/view/screen/explore_screen.dart';
 import 'package:roomate/features/explore/widget/custom_bottom_bar.dart';
@@ -39,42 +40,41 @@ class AppRouter {
     //   builder: (context, state) =>   TellMeAboutUrScreen(),
     // ),
     //
+
     GoRoute(
       name: RouteConstants.splash_screen,
       path: AppRoutes.initialRoute,
-      builder: (context, state) =>   SplashScreen(),
+      builder: (context, state) => SplashScreen(),
     ),
 
     GoRoute(
       name: RouteConstants.tell_us_about_ur_screen,
       path: AppRoutes.tell_us_about_ur_screen,
-      builder: (context, state) =>   TellMeAboutUrScreen(),
+      builder: (context, state) => TellMeAboutUrScreen(),
     ),
-
-
 
     GoRoute(
       name: RouteConstants.onboarding,
       path: AppRoutes.onBoarding,
-      builder: (context, state) =>  const OnboardingScreen(),
+      builder: (context, state) => const OnboardingScreen(),
     ),
 
     GoRoute(
       name: RouteConstants.signup,
       path: AppRoutes.signup,
-      builder: (context, state) =>  SignupScreen(),
+      builder: (context, state) => SignupScreen(),
     ),
 
     GoRoute(
       name: RouteConstants.signup_contact,
       path: AppRoutes.signup_contact,
-      builder: (context, state) =>  SignupContactScreen(),
+      builder: (context, state) => SignupContactScreen(),
     ),
 
     GoRoute(
       name: RouteConstants.signin_screen,
       path: AppRoutes.signin_screen,
-      builder: (context, state) =>  SigninScreen(),
+      builder: (context, state) => SigninScreen(),
     ),
 
     // GoRoute(
@@ -83,128 +83,136 @@ class AppRouter {
     //   builder: (context, state) =>  TellMeAboutUrScreen(),
     // ),
 
- GoRoute(
+    GoRoute(
       name: RouteConstants.upload_your_profile_picture_screen,
       path: AppRoutes.upload_your_profile_picture_screen,
-      builder: (context, state) =>  UploadYourProfilePictureScreen(),
+      builder: (context, state) => UploadYourProfilePictureScreen(),
     ),
 
- GoRoute(
+    GoRoute(
       name: RouteConstants.lifestyle_fit_screen,
       path: AppRoutes.lifestyle_fit_screen,
-      builder: (context, state) =>  LifestyleFitScreen(),
+      builder: (context, state) => LifestyleFitScreen(),
     ),
 
- GoRoute(
+    GoRoute(
       name: RouteConstants.what_are_you_looking_for_screen,
       path: AppRoutes.what_are_you_looking_for_screen,
-      builder: (context, state) =>  WhatAreYouLookingForScreen(),
+      builder: (context, state) => WhatAreYouLookingForScreen(),
     ),
 
- GoRoute(
+    GoRoute(
       name: RouteConstants.list_your_flat_screen,
       path: AppRoutes.list_your_flat_screen,
-      builder: (context, state) =>  ListYourFlatScreen(),
+      builder: (context, state) => ListYourFlatScreen(),
     ),
 
- GoRoute(
+    GoRoute(
       name: RouteConstants.room_preference_screen,
       path: AppRoutes.room_preference_screen,
-      builder: (context, state) =>  RoomiePreferenceScreen(),
+      builder: (context, state) => RoomiePreferenceScreen(),
     ),
 
- GoRoute(
+    GoRoute(
       name: RouteConstants.explore_screen,
       path: AppRoutes.explore_screen,
-      builder: (context, state) =>  ExploreScreen(),
+      builder: (context, state) => ExploreScreen(),
     ),
 
- GoRoute(
+    GoRoute(
       name: RouteConstants.custom_bottom_bar,
       path: AppRoutes.custom_bottom_bar,
-      builder: (context, state) =>  CustomBottomNavBar(),
+      builder: (context, state) => CustomBottomNavBar(),
     ),
 
- GoRoute(
+    GoRoute(
       name: RouteConstants.chat_screen,
       path: AppRoutes.chat_screen,
-      builder: (context, state) =>  ChatScreen(),
+      builder: (context, state) => ChatScreen(),
     ),
 
- GoRoute(
+    GoRoute(
       name: RouteConstants.profile_detail_screen,
       path: AppRoutes.profile_detail_screen,
-      builder: (context, state) =>  ProfileDetailScreen(),
+      builder: (context, state) => ProfileDetailScreen(),
     ),
 
- GoRoute(
+    GoRoute(
       name: RouteConstants.gallery_screen,
       path: AppRoutes.gallery_screen,
-      builder: (context, state) =>  GalleryScreen(),
+      builder: (context, state) => GalleryScreen(),
     ),
 
- GoRoute(
+    GoRoute(
       name: RouteConstants.list_your_flat_profile_screen,
       path: AppRoutes.list_your_flat_profile_screen,
-      builder: (context, state) =>  ListYourFlatProfileScreen(),
+      builder: (context, state) => ListYourFlatProfileScreen(),
     ),
 
- GoRoute(
+    GoRoute(
       name: RouteConstants.notification_screen,
       path: AppRoutes.notification_screen,
-      builder: (context, state) =>  NotificationScreen(),
+      builder: (context, state) => NotificationScreen(),
     ),
 
- GoRoute(
+    GoRoute(
       name: RouteConstants.account_settings,
       path: AppRoutes.account_settings,
-      builder: (context, state) =>  AccountSettingsScreen(),
+      builder: (context, state) => AccountSettingsScreen(),
     ),
 
- GoRoute(
+    GoRoute(
       name: RouteConstants.reset_password_screen,
       path: AppRoutes.reset_password_screen,
-      builder: (context, state) =>  ResetPasswordScreen(),
+      builder: (context, state) => ResetPasswordScreen(),
     ),
 
- GoRoute(
+    GoRoute(
       name: RouteConstants.set_new_password_screen,
       path: AppRoutes.set_new_password_screen,
-      builder: (context, state) =>  SetNewPasswordScreen(),
+      builder: (context, state) => SetNewPasswordScreen(),
     ),
 
- GoRoute(
+    GoRoute(
       name: RouteConstants.get_in_touch_screen,
       path: AppRoutes.get_in_touch_screen,
-      builder: (context, state) =>  GetInTouchScreen(),
+      builder: (context, state) => GetInTouchScreen(),
     ),
 
- GoRoute(
+    GoRoute(
       name: RouteConstants.instagram_verification_screen,
       path: AppRoutes.instagram_verification_screen,
-      builder: (context, state) =>  InstagramVerificationScreen(),
+      builder: (context, state) => InstagramVerificationScreen(),
     ),
 
- GoRoute(
-      name: RouteConstants.flat_personal_profile_screen,
-      path: AppRoutes.flat_personal_profile_screen,
-      builder: (context, state){
-        final likeProfileData = state.extra ;
-       return FlatPersonalProfileScreen(likeProfileData: likeProfileData);
-      }
+    GoRoute(
+        name: RouteConstants.flat_personal_profile_screen,
+        path: AppRoutes.flat_personal_profile_screen,
+        builder: (context, state) {
+          // Check if state.extra is of type OverallModel
+          if (state.extra is OverallModel) {
+            final likeProfileData = state.extra as OverallModel;
+            return FlatPersonalProfileScreen(likeProfileData: likeProfileData);
+          } else {
+            // Handle the case where state.extra is not an OverallModel
+            return Center(
+                child: Text(
+              'Error',
+              style: TextStyle(color: Colors.red, fontSize: 30),
+            )); // Or any error handling widget
+          }
+        }),
 
-    ),
-
- GoRoute(
+    GoRoute(
       name: RouteConstants.otp_screen,
       path: AppRoutes.otp_screen,
-      builder: (context, state) =>  OtpScreen(),
+      builder: (context, state) => OtpScreen(),
     ),
 
- GoRoute(
+    GoRoute(
       name: RouteConstants.otp_user_exist_screen,
       path: AppRoutes.otp_user_exist_screen,
-      builder: (context, state) =>  OtpUserExistScreen(),
+      builder: (context, state) => OtpUserExistScreen(),
     ),
 
 //     GoRoute(
@@ -353,6 +361,5 @@ class AppRouter {
 //       path: AppRoutes.requestQuoteScreen,
 //       builder: (context, state) =>  RequestQuoteScreen(),
 //     ),
-
   ]);
 }

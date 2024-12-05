@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:roomate/core/constant/app_svg.dart';
+import 'package:roomate/data/models/overrall_model.dart';
 
 class LifeStyleFP extends StatelessWidget {
-  final lifeFitData;
-  LifeStyleFP({required this.lifeFitData});
+  final OverallModel overallData;
+  LifeStyleFP({required this.overallData});
 
   @override
   Widget build(BuildContext context) {
@@ -20,15 +21,15 @@ class LifeStyleFP extends StatelessWidget {
           spacing: 20,
           runSpacing: 15,
           children: [
-            buildLifestyleItem(AppSvg.cheers, lifeFitData['drinking']),
-            buildLifestyleItem(AppSvg.smoke, lifeFitData['smoking']),
-            buildLifestyleItem(AppSvg.spoon_plat, lifeFitData['diet']),
-            buildLifestyleItem(AppSvg.spark, lifeFitData['cleanliness']),
-            buildLifestyleItem(AppSvg.spin_ball, lifeFitData['outgoingness']),
-            buildLifestyleItem(AppSvg.twin_heart, lifeFitData['relationshipStatus']),
-            buildLifestyleItem(AppSvg.music, lifeFitData['musicLover']),
-            buildLifestyleItem(AppSvg.moon_star, lifeFitData['sleepingSchedule']),
-            buildLifestyleItem(AppSvg.on_a_budget, lifeFitData['spendingHabits']),
+            buildLifestyleItem(AppSvg.cheers, overallData.lifestyleFit.drinking),
+            buildLifestyleItem(AppSvg.smoke, overallData.lifestyleFit.smoking),
+            buildLifestyleItem(AppSvg.spoon_plat, overallData.lifestyleFit.diet),
+            buildLifestyleItem(AppSvg.spark, overallData.lifestyleFit.cleanliness),
+            buildLifestyleItem(AppSvg.spin_ball, overallData.lifestyleFit.outgoingness),
+            buildLifestyleItem(AppSvg.twin_heart, overallData.lifestyleFit.relationshipStatus),
+            buildLifestyleItem(AppSvg.music, overallData.lifestyleFit.musicLover),
+            buildLifestyleItem(AppSvg.moon_star, overallData.lifestyleFit.sleepingSchedule),
+            buildLifestyleItem(AppSvg.on_a_budget, overallData.lifestyleFit.spendingHabits),
           ],
         ),
       ],

@@ -1,6 +1,13 @@
 import 'dart:math';
 
-bool isInRange(double latA, double lonA, double latB, double lonB, double minDistance, double maxDistance) {
+bool isInRange(
+    {
+       required double latA,
+      required double lonA,
+      required double latB,
+      required double lonB,
+      required double minDistance,
+      required double maxDistance}) {
   // Convert degrees to radians
   double toRadians(double degree) {
     return degree * pi / 180;

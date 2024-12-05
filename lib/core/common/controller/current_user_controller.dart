@@ -92,7 +92,7 @@ class CurrentUserController extends GetxController {
       // Sort profiles by timestamp (if present)
       likedProfilesUid.sort((a, b) => b['timestamp'].compareTo(a['timestamp']));
 
-      log("Liked Profiles: $likedProfilesUid");
+      // log("Liked Profiles: $likedProfilesUid");
     } catch (e) {
       log("Error fetching user data: $e");
     } finally {

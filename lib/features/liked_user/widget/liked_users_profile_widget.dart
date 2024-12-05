@@ -22,7 +22,7 @@ class LikedUserProfileWidget extends StatelessWidget {
   final String location;
   final String details;
   final String imageUrl;
-  final Map<String, dynamic> likedOverallModel;
+  final OverallModel likedOverallModel;
   // Constructor for the widget, allowing dynamic size adjustments
   const LikedUserProfileWidget({
     Key? key,
@@ -45,7 +45,7 @@ class LikedUserProfileWidget extends StatelessWidget {
 
     return InkWell(
       onTap: (){
-        context.pushNamed(RouteConstants.flat_personal_profile_screen, extra: likedOverallModel);
+        context.pushNamed(RouteConstants.flat_personal_profile_screen, extra: likedOverallModel as OverallModel);
         // Navigator.pushNamed(context, MaterialPageRoute(builder: FlatPersonalProfileScreen()));
       },
 

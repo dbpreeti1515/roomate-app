@@ -2,6 +2,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
+import 'package:roomate/data/models/overrall_model.dart';
 import 'package:roomate/features/liked_user/controller/liked_user_controller.dart';
 import '../../../theme/theme_helper.dart';
 import '../widget/liked_users_profile_widget.dart';
@@ -45,7 +46,7 @@ class _LikedUsersScreenState extends State<LikedUsersScreen> {
           children: [
             // Header or description
             Padding(
-              padding: EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
+              padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
               child: Text(
                 'Explore the profiles of users interested in sharing a space with you.',
                 textAlign: TextAlign.center,
@@ -70,11 +71,12 @@ class _LikedUsersScreenState extends State<LikedUsersScreen> {
                               0.7, // adjust to control card height/width
                         ),
                         itemCount:
-                            controller.likedProfilesUid.length, // For demonstration purposes, adjust this to match the number of profiles
+                            controller.likeProfile.length, // For demonstration purposes, adjust this to match the number of profiles
                         itemBuilder: (context, index) {
-                          var profile = controller.likedProfilesUid[index];
-                          var userData = profile['userData'];
-                          var user_data = userData['user_data'];
+                          var profile = controller.likeProfile[index];
+                          OverallModel overallModel = controller.likeProfile[index];
+                          var user_data = overallModel.userData;
+
                           // print("-----------<>----------${userData}");
                           // print("-----------ppp----------${user_data}------------");
                           // print("-----------ppp----------${user_data['name']}------------");
@@ -87,11 +89,11 @@ class _LikedUsersScreenState extends State<LikedUsersScreen> {
                             buttonSize:
                                 50.0, // Adjust button size to match grid
                             buttonIconSize: 24.0, // Adjust button icon size
-                            name: user_data['name']?? 'unknown',  // Accessing user data
-                            location: user_data['address']?? 'unknown',
-                            details:  user_data['email']?? 'unknown',
-                            imageUrl: user_data['user_image']?? 'https://lh3.googleusercontent.com/a/ACg8ocKShIEQMlOjJ1F9mZMdsMDVNfNqOviKSWWSL5IRUxTB3X5tovU=s96-c',
-                            likedOverallModel : userData,
+                            name: user_data.name?? 'unknown',  // Accessing user data
+                            location: user_data.address?? 'unknown',
+                            details:  user_data.email?? 'unknown',
+                            imageUrl: user_data.userImage ?? 'https://lh3.googleusercontent.com/a/ACg8ocKShIEQMlOjJ1F9mZMdsMDVNfNqOviKSWWSL5IRUxTB3X5tovU=s96-c',
+                            likedOverallModel : overallModel,
                           );
                         },
                       ),

@@ -13,6 +13,7 @@ class OverallModel {
     required this.userData,
     required this.status,
     required this.updatedAt,
+    this.likedUser,
   });
   late final ListYourFlat listYourFlat;
   late final TellUsAboutYourself tellUsAboutYourself;
@@ -23,6 +24,7 @@ class OverallModel {
   late final UserData userData;
   late final bool status;
   late final String updatedAt;
+  List? likedUser;
 
   OverallModel.fromJson(Map<String, dynamic> json){
     listYourFlat = ListYourFlat.fromJson(json['list_your_flat']);
@@ -150,6 +152,7 @@ class TellUsAboutYourself {
 }
 
 class RoomiePreference {
+
   RoomiePreference({
     required this.outgoingness,
     required this.drinking,
@@ -164,6 +167,7 @@ class RoomiePreference {
     required this.musicLover,
     required this.cleanliness,
   });
+
   late final String outgoingness;
   late final String drinking;
   late final String sleepingSchedule;

@@ -14,7 +14,7 @@ import 'my_choice_clip_filter.dart';
 class FilterExploreController extends GetxController {
 
   // Reactive variables for range sliders (min and max values)
-  Rx<RangeValues> locationRange = RangeValues(1, 20).obs; // Default range for location slider
+  Rx<RangeValues> locationRange = RangeValues(0, 20).obs; // Default range for location slider
   Rx<RangeValues> rentRange = RangeValues(2000, 10000).obs;   // Default range for rent slider
 
   // Text controllers for manual input
@@ -196,7 +196,6 @@ class FilterExploreScreen extends StatelessWidget {
               Divider(
                 height: height*0.1,
                 color: Colors.grey.withOpacity(0.4),
-
               ),
 
 
@@ -208,7 +207,7 @@ class FilterExploreScreen extends StatelessWidget {
                 controller.locationMinController,
                 controller.locationMaxController,
                 unit: 'km',
-                minRange: 1,
+                minRange: 0,
                 maxRange: 20,
               ),
 

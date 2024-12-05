@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:roomate/data/models/overrall_model.dart';
 import 'package:roomate/features/tell_us_about_yourself/controller/tell_us_about_ur_controller.dart';
 
 import '../../../list_your_flat_screen/view/screen/list_your_flat_screen.dart';
@@ -19,14 +20,14 @@ class FlatPersonalProfileScreen extends StatelessWidget {
   final FlatPersonalProfileController controller = Get.put(FlatPersonalProfileController());
   final TellMeAboutUrController tellMeAboutUrController = Get.put(TellMeAboutUrController());
   final ListYourFlatScreen listyourFlatScreen = ListYourFlatScreen();
-   var likeProfileData ;
+   OverallModel likeProfileData ;
   FlatPersonalProfileScreen({required this.likeProfileData});
 
   @override
   Widget build(BuildContext context) {
     final screenHeight = MediaQuery.of(context).size.height;
     final screenWidth = MediaQuery.of(context).size.width;
-    var user_data = likeProfileData["user_data"];
+    UserData user_data = likeProfileData.userData;
 
     return Scaffold(
       appBar: ProfileAppBar(),
@@ -36,26 +37,26 @@ class FlatPersonalProfileScreen extends StatelessWidget {
           child: Column(
             children: [
                ProfileCarousel(),
-              SizedBox(height: 20),
+              const SizedBox(height: 20),
               ToggleDetails(controller: controller),
-              SizedBox(height: 20),
+              const SizedBox(height: 20),
               Obx ( ()=> controller.showFlatDetails.value ? Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
 
                     FlatDetailsFP(controller: controller, screenWidth: screenWidth),
-                    SizedBox(height: 20),
+                    const SizedBox(height: 20),
                     RentAndFlatType(screenWidth: screenWidth),
-                    SizedBox(height: 20),
+                    const SizedBox(height: 20),
                     AmenitiesSection2(listyourFlatScreen: listyourFlatScreen),
                   ],
                 ) : Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  PersonalDetailsFP(controller: controller, screenWidth: screenWidth, name: user_data['name'] ?? '' , description: user_data['description'] ?? '',),
+                  PersonalDetailsFP(controller: controller, screenWidth: screenWidth, name: user_data.name ?? '' , description: likeProfileData.listYourFlat.flatDescription ?? '',),
                   SizedBox(height: 20),
 
-                  LifeStyleFP(lifeFitData : likeProfileData['lifestyle_fit']),
+                  LifeStyleFP(overallData : likeProfileData),
                   const SizedBox(height: 20),
 
                     const Text(
@@ -68,7 +69,7 @@ class FlatPersonalProfileScreen extends StatelessWidget {
                     spacing: 6, // Adjusted for more filters per row
                     runSpacing: 6, // Vertical space between rows
                     children: [
-                      ...InterestsSecondPersonClip.buildServiceList(tellMeAboutUrController.services, context),
+                      ...InterestsSecondPersonClip.buildServiceList(likeProfileData , tellMeAboutUrController.services, context),
                     ],
                   )
                 ],
