@@ -73,13 +73,13 @@ class _LikedUsersScreenState extends State<LikedUsersScreen> {
                         itemCount:
                             controller.likeProfile.length, // For demonstration purposes, adjust this to match the number of profiles
                         itemBuilder: (context, index) {
-                          var profile = controller.likeProfile[index];
                           OverallModel overallModel = controller.likeProfile[index];
                           var user_data = overallModel.userData;
 
                           // print("-----------<>----------${userData}");
                           // print("-----------ppp----------${user_data}------------");
                           // print("-----------ppp----------${user_data['name']}------------");
+
                           return LikedUserProfileWidget(
                             borderRadius: 15.0, // Rounder corners
                             nameFontSize:

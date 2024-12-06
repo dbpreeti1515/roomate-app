@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
+import 'package:roomate/data/models/overrall_model.dart';
 
 import '../../../../core/constant/app_svg.dart';
 import '../../../../theme/theme_helper.dart';
@@ -11,12 +12,14 @@ import '../../../list_your_flat_screen/view/screen/list_your_flat_screen.dart';
 
 class AmenitiesSection2 extends StatelessWidget {
   final ListYourFlatScreen listyourFlatScreen;
+  final OverallModel overallModel;
   final ListYourFlatController controller = Get.put(ListYourFlatController());
 
-  AmenitiesSection2({required this.listyourFlatScreen});
+  AmenitiesSection2({required this.listyourFlatScreen, required this.overallModel});
 
   @override
   Widget build(BuildContext context) {
+    List<String> userAmenities = overallModel.listYourFlat.selectedAmenities;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -30,19 +33,19 @@ class AmenitiesSection2 extends StatelessWidget {
           spacing: 10,
           runSpacing: 10,
           children: [
-            buildAmenityIcon('Parking', AppSvg.parking, context),
-            buildAmenityIcon('Lift', AppSvg.lift, context),
-            buildAmenityIcon('Balcony', AppSvg.balcony, context),
-            buildAmenityIcon('Bathroom', AppSvg.bathroom, context),
-            buildAmenityIcon('Laundry', AppSvg.laundary, context),
-            buildAmenityIcon('Furniture', AppSvg.furniture, context),
-            buildAmenityIcon('Gym', AppSvg.gym, context),
-            buildAmenityIcon('Internet', AppSvg.internet, context),
-            buildAmenityIcon('Swimming', AppSvg.swimming_pool, context),
-            buildAmenityIcon('Pet Friendly', AppSvg.pet_friendly, context),
-            buildAmenityIcon(
+            if(userAmenities.contains("Parking"))  buildAmenityIcon('Parking', AppSvg.parking, context),
+            if(userAmenities.contains("Lift")) buildAmenityIcon('Lift', AppSvg.lift, context),
+            if(userAmenities.contains("Balcony")) buildAmenityIcon('Balcony', AppSvg.balcony, context),
+            if(userAmenities.contains("Bathroom")) buildAmenityIcon('Bathroom', AppSvg.bathroom, context),
+            if(userAmenities.contains("Laundry")) buildAmenityIcon('Laundry', AppSvg.laundary, context),
+            if(userAmenities.contains("Furniture")) buildAmenityIcon('Furniture', AppSvg.furniture, context),
+            if(userAmenities.contains("Gym")) buildAmenityIcon('Gym', AppSvg.gym, context),
+            if(userAmenities.contains("Internet")) buildAmenityIcon('Internet', AppSvg.internet, context),
+            if(userAmenities.contains("Swimming"))  buildAmenityIcon('Swimming', AppSvg.swimming_pool, context),
+            if(userAmenities.contains("Pet Friendly")) buildAmenityIcon('Pet Friendly', AppSvg.pet_friendly, context),
+            if(userAmenities.contains("Air Conditioner")) buildAmenityIcon(
                 'Air Conditioner', AppSvg.air_conditioner, context),
-            buildAmenityIcon(
+            if(userAmenities.contains("Safety and Security")) buildAmenityIcon(
                 'Safety and Security', AppSvg.safety_and_security, context),
           ],
         ),
@@ -54,37 +57,28 @@ class AmenitiesSection2 extends StatelessWidget {
     final double width = MediaQuery.of(context).size.width;
     final double height = MediaQuery.of(context).size.height;
 
-    return GestureDetector(
-      onTap: () {
-        controller.toggleAmenity(amenity);
-      },
-      child: Obx(() => Container(
-        width: width * 0.2,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.center,
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            SvgPicture.asset(
-              icon,
-              width: width * 0.15,
-              height: height * 0.07,
-              color: controller.selectedAmenities.contains(amenity)
-                  ? theme.primaryColor
-                  : Colors.black,
+    return  Container(
+      width: width * 0.2,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          SvgPicture.asset(
+            icon,
+            width: width * 0.15,
+            height: height * 0.07,
+            color:  theme.primaryColor,
+          ),
+          SizedBox(height: height * 0.005),
+          Text(
+            amenity,
+            textAlign: TextAlign.center,
+            style: theme.textTheme.bodyMedium?.copyWith(
+              color:  theme.primaryColor,
             ),
-            SizedBox(height: height * 0.005),
-            Text(
-              amenity,
-              textAlign: TextAlign.center,
-              style: theme.textTheme.bodyMedium?.copyWith(
-                color: controller.selectedAmenities.contains(amenity)
-                    ? theme.primaryColor
-                    : Colors.black,
-              ),
-            ),
-          ],
-        ),
-      )),
+          ),
+        ],
+      ),
     );
   }
 

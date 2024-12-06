@@ -46,20 +46,20 @@ bool filteredUser({required OverallModel user}) {
 
      bool result = true ;
 
-  log("-----------*************************************------------------");
-  log(" ");
-  log(" ");
-  log("$latA $lonA $latB $lonB $minArea $maxArea");
+  // log("-----------*************************************------------------");
+  // log(" ");
+  // log(" ");
+  // log("$latA $lonA $latB $lonB $minArea $maxArea");
 
   if(minRent != 0 && maxRent != 20000 ) {
     result = rent>= minRent && rent <= maxRent  ;
-    log("----------01--minRent $minRent rent $rent maxRent $maxRent------ minAge---------$result--->-----------------------");
+    // log("----------01--minRent $minRent rent $rent maxRent $maxRent------ minAge---------$result--->-----------------------");
   }
   // log("----------01-- $minRent $maxRent------ $result ----------->----------");
 
   if(result &&  minAge != 0 && maxAge != 0){
     result = userAge >= minAge && userAge <= maxAge  ;
-    log("----------01--$minAge userAge $userAge  maxAge $maxAge -------$result----->-----------------------");
+    // log("----------01--$minAge userAge $userAge  maxAge $maxAge -------$result----->-----------------------");
   }
 
   // log("-----------isInRange ----------------- $result");
@@ -75,7 +75,7 @@ bool filteredUser({required OverallModel user}) {
       bool checker =  userInterests.contains(e);
       if(checker == false){
         result =  false;
-        log("----------interests----${interests.toString()}---- $result-------------.>--------");
+        // log("----------interests----${interests.toString()}---- $result-------------.>--------");
         break;
       }
     }
@@ -83,11 +83,11 @@ bool filteredUser({required OverallModel user}) {
 
   if(result){
     result = isInRange(latA: latA, lonA: lonA, latB: latB, lonB: lonB, minDistance: minArea, maxDistance: maxArea);
-    log("-----------InisInRange ----------------- $result");
+    // log("-----------InisInRange ----------------- $result");
   }
 
-  log("");
-  log("");
+  // log("");
+  // log("");
   return result;
 
 }

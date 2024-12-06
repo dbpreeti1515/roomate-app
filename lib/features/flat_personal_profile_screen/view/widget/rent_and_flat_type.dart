@@ -1,10 +1,12 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:roomate/data/models/overrall_model.dart';
 
 class RentAndFlatType extends StatelessWidget {
   final double screenWidth;
+  final OverallModel overallModel;
 
-  RentAndFlatType({required this.screenWidth});
+  RentAndFlatType({required this.screenWidth,required this.overallModel,});
 
   @override
   Widget build(BuildContext context) {
@@ -25,7 +27,7 @@ class RentAndFlatType extends StatelessWidget {
                 children: [
                   Icon(Icons.currency_rupee, size: screenWidth * 0.06, color: Colors.black),
                   SizedBox(width: 8),
-                  Text('5000 / month per person', style: Theme.of(context).textTheme.bodyLarge),
+                  Text('${overallModel.listYourFlat.rentPerPerson} / month per person', style: Theme.of(context).textTheme.bodyLarge),
                 ],
               ),
             ),
@@ -43,7 +45,7 @@ class RentAndFlatType extends StatelessWidget {
                 borderRadius: BorderRadius.circular(4),
                 border: Border.all(color: Colors.black),
               ),
-              child: Text('2 BHK', style: Theme.of(context).textTheme.bodyLarge),
+              child: Text('${overallModel.listYourFlat.flatType}', style: Theme.of(context).textTheme.bodyLarge),
             ),
           ],
         ),

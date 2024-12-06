@@ -4,7 +4,7 @@ import 'package:get/get.dart';
 import '../../../core/constant/app_images.dart';
 
 class FlatPersonalProfileController extends GetxController {
-  var showFlatDetails = true.obs;
+  var showFlatDetails = false.obs;
   var isExpanded = false.obs;
 
   var services = [

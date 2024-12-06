@@ -6,6 +6,7 @@ import 'package:roomate/core/routes/route_constant.dart';
 import 'package:roomate/data/models/overrall_model.dart';
 import 'package:roomate/features/flat_personal_profile_screen/view/screen/flat_personal_profile_screen.dart';
 import 'package:roomate/features/liked_user/controller/liked_user_controller.dart';
+import '../../../core/utils/calculate_age.dart';
 import '../../explore/controller/explore_controller.dart';
 import '../../../core/constant/app_images.dart';
 import '../../../theme/theme_helper.dart';
@@ -41,7 +42,7 @@ class LikedUserProfileWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-
+    String roomiePref = likedOverallModel.roomiePreference.lookingFor.join(", ");
 
     return InkWell(
       onTap: (){
@@ -97,7 +98,8 @@ class LikedUserProfileWidget extends StatelessWidget {
                   children: [
                     // Name and Age
                     Text(
-                      name,
+                      '${likedOverallModel.tellUsAboutYourself.fullName}, ${calculateAge(int.parse(likedOverallModel.tellUsAboutYourself.dayOfBirth),int.parse(likedOverallModel.tellUsAboutYourself.monthOfBirth),int.parse(likedOverallModel.tellUsAboutYourself.yearOfBirth))}',
+
                       style: theme.textTheme.headlineSmall?.copyWith(
                         fontWeight: FontWeight.bold,
                         color: Colors.white,
@@ -108,7 +110,7 @@ class LikedUserProfileWidget extends StatelessWidget {
 
                     // Location
                     Text(
-                      'lived in : $location' ,
+                      'Lived in '+ likedOverallModel.tellUsAboutYourself.location,
                       // controller.profiles[0]['location']?.toString() ?? '',
                       style: theme.textTheme.bodySmall?.copyWith(
                         color: Colors.white70,
@@ -118,8 +120,8 @@ class LikedUserProfileWidget extends StatelessWidget {
                     const SizedBox(height: 4),
 
                     // Details
-                    Text(
-                      'details $details',
+                    Text( "${likedOverallModel.listYourFlat.flatType} , ${likedOverallModel.listYourFlat.rentPerPerson} / month" ,
+
                       // controller.profiles[0]['details']?.toString() ?? '',
                       style: theme.textTheme.bodySmall?.copyWith(
                         color: Colors.white70,
@@ -130,7 +132,7 @@ class LikedUserProfileWidget extends StatelessWidget {
 
                     // Looking for
                     Text(
-                      'looking for : $details',
+                      'Looking for $roomiePref rommate',
                       // controller.profiles[0]['looking_for']?.toString() ?? '',
                       style: theme.textTheme.bodySmall?.copyWith(
                         color: Colors.white70,

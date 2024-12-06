@@ -24,11 +24,11 @@ class _ProfileCarouselState extends State<ProfileCarousel> {
 
      itemsFlat =  [
        VideoPlayerWidget(url: currentUserController.currentUserData.value!.listYourFlat.personalVideo),
-       Image.asset(currentUserController.currentUserData.value!.listYourFlat.personalImages[0], fit: BoxFit.fitWidth),
-       Image.asset(currentUserController.currentUserData.value!.listYourFlat.personalImages[1], fit: BoxFit.cover),];
+       Image.network(currentUserController.currentUserData.value!.listYourFlat.personalImages[0], fit: BoxFit.fitWidth),
+       Image.network(currentUserController.currentUserData.value!.listYourFlat.personalImages[1], fit: BoxFit.cover),];
      itemsPersonal = [
-       Image.asset(currentUserController.currentUserData.value!.tellUsAboutYourself.personalImages[0], fit: BoxFit.fitWidth),
-       Image.asset(currentUserController.currentUserData.value!.tellUsAboutYourself.personalImages[1], fit: BoxFit.cover),];
+       Image.network(currentUserController.currentUserData.value!.tellUsAboutYourself.personalImages[0], fit: BoxFit.fitWidth),
+       Image.network(currentUserController.currentUserData.value!.tellUsAboutYourself.personalImages[1], fit: BoxFit.cover),];
   }
 
   @override

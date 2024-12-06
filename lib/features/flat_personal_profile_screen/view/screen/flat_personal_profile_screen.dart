@@ -21,7 +21,7 @@ class FlatPersonalProfileScreen extends StatelessWidget {
   final TellMeAboutUrController tellMeAboutUrController = Get.put(TellMeAboutUrController());
   final ListYourFlatScreen listyourFlatScreen = ListYourFlatScreen();
    OverallModel likeProfileData ;
-  FlatPersonalProfileScreen({required this.likeProfileData});
+  FlatPersonalProfileScreen({super.key, required this.likeProfileData});
 
   @override
   Widget build(BuildContext context) {
@@ -44,22 +44,22 @@ class FlatPersonalProfileScreen extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
 
-                    FlatDetailsFP(controller: controller, screenWidth: screenWidth),
+                    FlatDetailsFP(controller: controller, likedProfileData : likeProfileData, screenWidth: screenWidth),
                     const SizedBox(height: 20),
-                    RentAndFlatType(screenWidth: screenWidth),
+                    RentAndFlatType(screenWidth: screenWidth, overallModel: likeProfileData,),
                     const SizedBox(height: 20),
-                    AmenitiesSection2(listyourFlatScreen: listyourFlatScreen),
+                    AmenitiesSection2(listyourFlatScreen: listyourFlatScreen, overallModel : likeProfileData),
                   ],
                 ) : Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  PersonalDetailsFP(controller: controller, screenWidth: screenWidth, name: user_data.name ?? '' , description: likeProfileData.listYourFlat.flatDescription ?? '',),
+                  PersonalDetailsFP(controller: controller, screenWidth: screenWidth, name: user_data.name ?? '' , description: likeProfileData.listYourFlat.flatDescription ?? '', likedProfileData: likeProfileData,),
                   SizedBox(height: 20),
 
-                  LifeStyleFP(overallData : likeProfileData),
+                  LifeStyleFP(overallData : likeProfileData ),
                   const SizedBox(height: 20),
 
-                    const Text(
+                  const Text(
                       "Interests :",
                       style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
                     ),

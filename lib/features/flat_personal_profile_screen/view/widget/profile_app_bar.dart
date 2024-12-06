@@ -13,17 +13,21 @@ class ProfileAppBar extends StatelessWidget implements PreferredSizeWidget {
       backgroundColor: Colors.white,
       elevation: 0,
       title: Padding(
-        padding: EdgeInsets.only(left: 20, right: 10),
+        padding: const EdgeInsets.only(left: 20, right: 10),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Icon(Icons.arrow_back_ios, color: Colors.black),
+            InkWell(
+              onTap: (){
+                Navigator.pop(context);
+              },
+              child: Icon(Icons.arrow_back_ios, color: Colors.black)),
             PopupMenuButton(
               onSelected: (value) {
                 if (value == 'block') {
                   showModalBottomSheet(
                     context: context,
-                    shape: RoundedRectangleBorder(
+                    shape: const RoundedRectangleBorder(
                       borderRadius: BorderRadius.only(
                         topLeft: Radius.circular(20),
                         topRight: Radius.circular(20),
@@ -34,12 +38,12 @@ class ProfileAppBar extends StatelessWidget implements PreferredSizeWidget {
                 }
               },
               itemBuilder: (BuildContext context) => <PopupMenuEntry>[
-                PopupMenuItem(
+                const PopupMenuItem(
                   value: 'block',
                   child: Text('Block / Report User'),
                 ),
               ],
-              icon: Icon(Icons.more_vert),
+              icon: const Icon(Icons.more_vert),
             ),
           ],
         ),

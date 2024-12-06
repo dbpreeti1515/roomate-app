@@ -122,7 +122,7 @@ class ListYourFlatController extends GetxController {
         flatDescription: flatDescription.value,
         rentPerPerson: rentPerPersonController.text,
         selectedAmenities: selectedAmenities,
-        personalImages: personalImages,
+        personalImages: imageUrls,
         personalVideo: personalVideo.value,
       );
 

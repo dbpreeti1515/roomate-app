@@ -62,7 +62,7 @@ class ExploreController extends GetxController {
         Map<String, dynamic>? userData = doc.data() as Map<String, dynamic>?;
         if (userData != null) {
         Map<String, dynamic> jsonEncodableData = _convertToJsonEncodable(userData);
-
+        //
         // print("--------------------------------------------");
         // log("${jsonEncodableData}");
         // print("--------------------------------------------");
@@ -77,6 +77,7 @@ class ExploreController extends GetxController {
 
         // print("------------user ${user.userData.userId} ----------------");
 
+         log("------------likedUser---------------- ${user.likedProfiles?.length}");
          log("------------filteredUser---------------- ${filteredUser(user: user)}");
          if(currentUserController.currentUserData.value!.userData.userId != user.userData.userId && filteredUser(user: user) ){
             swipeItems.add(
