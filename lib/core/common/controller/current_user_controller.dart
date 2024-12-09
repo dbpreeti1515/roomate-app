@@ -5,8 +5,10 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 import 'package:roomate/core/snackBar/mySncakBar.dart';
 import '../../../data/models/overrall_model.dart';
+import '../../routes/route_constant.dart';
 
 class CurrentUserController extends GetxController {
   static CurrentUserController get instance => Get.find();
@@ -172,6 +174,10 @@ class CurrentUserController extends GetxController {
       }
     });
   }
+
+
+
+
 
 }
 

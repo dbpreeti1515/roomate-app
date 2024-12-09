@@ -16,6 +16,7 @@ class LikedUsersScreen extends StatefulWidget {
 
 class _LikedUsersScreenState extends State<LikedUsersScreen> {
   LikedUserController controller = Get.put(LikedUserController());
+
   @override
   void initState() {
     // TODO: implement initState

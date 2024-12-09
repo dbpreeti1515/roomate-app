@@ -139,6 +139,7 @@ class LikedUserProfileWidget extends StatelessWidget {
                         fontSize: detailsFontSize, // Explicit font size
                       ),
                     ),
+
                   ],
                 ),
               ),

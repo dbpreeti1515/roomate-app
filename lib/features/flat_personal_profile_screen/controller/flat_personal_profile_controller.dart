@@ -1,12 +1,20 @@
+import 'dart:developer';
+
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
+import 'package:roomate/features/liked_user/controller/liked_user_controller.dart';
 
 import '../../../core/constant/app_images.dart';
+import '../../../core/routes/route_constant.dart';
+import '../../../data/models/overrall_model.dart';
 
 class FlatPersonalProfileController extends GetxController {
   var showFlatDetails = false.obs;
   var isExpanded = false.obs;
-
+  RxBool isSaved = false.obs;
   var services = [
     {'title': 'Skin Care', 'icon': AppImage.skin_care},
     {'title': 'Drawing', 'icon': AppImage.drawing},
@@ -64,6 +72,7 @@ class FlatPersonalProfileController extends GetxController {
     // {'title': 'Pest Control', 'icon': AppSvg.pestControl},
 
   ].obs;
+  var likedUserController = Get.put(LikedUserController());
 
   TextEditingController rentController = TextEditingController(text: "₹ 5000 / month per person");
   TextEditingController flatTypeController = TextEditingController(text: "2 BHK");
@@ -75,4 +84,53 @@ class FlatPersonalProfileController extends GetxController {
   void toggleExpanded() {
     isExpanded.value = !isExpanded.value;
   }
+
+  Future<void> updateDislikedProfile({
+    required List<Profile>? likedProfileList,
+    required BuildContext context,
+  }) async {
+    isSaved.value = true;
+    try {
+
+      User? currentUser = FirebaseAuth.instance.currentUser;
+      var _firestore = FirebaseFirestore.instance;
+      if (currentUser == null) {
+        isSaved.value = false;
+        throw Exception("User not authenticated");
+      }
+
+      String uid = currentUser.uid;
+      // Convert Profile objects to Map format before storing in Firestore
+      List<Map<String, dynamic>> likedProfileMapList = likedProfileList?.map((profile) {
+        return profile.toJson();
+      }).toList() ?? [];
+
+      log("--------------- $likedProfileMapList ---");
+
+
+
+
+
+      await _firestore.collection("Users").doc(uid).update({
+        "likedProfiles": likedProfileMapList, // Add to the list
+        "updatedAt": FieldValue.serverTimestamp(), // Optional: track the latest update timestamp
+      });
+
+     await likedUserController.fetchUserDataUid(context);
+
+     Future.delayed(Duration( milliseconds: 1000),(){
+       Navigator.pop(context);
+     });
+
+    } catch (e, stackTrace) {
+      print("Failed to save lifestyle data: $e $stackTrace");
+      // throw Exception("Error saving lifestyle data: $e");
+
+    }finally{
+      isSaved.value = false;
+      // Navigate to the next screen after successful save
+
+  }
+  }
+
 }

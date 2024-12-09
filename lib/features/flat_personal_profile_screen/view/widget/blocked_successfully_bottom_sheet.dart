@@ -8,6 +8,8 @@ import 'package:roomate/core/routes/route_constant.dart';
 import '../../../../theme/theme_helper.dart';
 
 class BlockedSuccessfullyBottomSheet extends StatelessWidget {
+  const BlockedSuccessfullyBottomSheet({super.key});
+
   @override
   Widget build(BuildContext context) {
     final screenWidth = MediaQuery.of(context).size.width;
@@ -42,7 +44,9 @@ class BlockedSuccessfullyBottomSheet extends StatelessWidget {
           SizedBox(height: screenHeight * 0.03),
           ElevatedButton(
             onPressed: () {
+
               context.pushReplacementNamed(RouteConstants.custom_bottom_bar); // Dismiss the bottom sheet
+
             },
             style: ElevatedButton.styleFrom(
               minimumSize: Size(screenWidth * 0.81, screenHeight * 0.07),
@@ -63,5 +67,7 @@ class BlockedSuccessfullyBottomSheet extends StatelessWidget {
         ],
       ),
     );
+
+
   }
 }

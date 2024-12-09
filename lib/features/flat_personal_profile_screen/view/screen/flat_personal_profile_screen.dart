@@ -35,6 +35,7 @@ class FlatPersonalProfileScreen extends StatelessWidget {
         padding: EdgeInsets.all(16.0),
         child: SingleChildScrollView(
           child: Column(
+
             children: [
                ProfileCarousel(),
               const SizedBox(height: 20),
@@ -53,7 +54,9 @@ class FlatPersonalProfileScreen extends StatelessWidget {
                 ) : Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  PersonalDetailsFP(controller: controller, screenWidth: screenWidth, name: user_data.name ?? '' , description: likeProfileData.listYourFlat.flatDescription ?? '', likedProfileData: likeProfileData,),
+
+                  PersonalDetailsFP(controller: controller, screenWidth: screenWidth,
+                    name: user_data.name ?? '' , description: likeProfileData.listYourFlat.flatDescription ?? '', likedProfileData: likeProfileData,),
                   SizedBox(height: 20),
 
                   LifeStyleFP(overallData : likeProfileData ),
@@ -69,17 +72,19 @@ class FlatPersonalProfileScreen extends StatelessWidget {
                     spacing: 6, // Adjusted for more filters per row
                     runSpacing: 6, // Vertical space between rows
                     children: [
-                      ...InterestsSecondPersonClip.buildServiceList(likeProfileData , tellMeAboutUrController.services, context),
+                      ...InterestsSecondPersonClip.buildServiceList(likeProfileData, tellMeAboutUrController.services, context),
                     ],
-                  )
+                  ),
+
                 ],
               ),  )
             ],
+
           ),
         ),
       ),
 
-    bottomNavigationBar: BottomActionBarProfile(screenWidth: screenWidth, screenHeight: screenHeight),
+    bottomNavigationBar: BottomActionBarProfile(screenWidth: screenWidth, screenHeight: screenHeight, dislikedUid: likeProfileData.userData.userId,),
 
     );
   }

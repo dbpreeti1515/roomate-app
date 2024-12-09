@@ -30,11 +30,9 @@ class AuthListYourFlatRepository {
       };
 
       // Firestore document path: Users -> uid -> ListYourFlat
-      final docRef = _firestore
+       _firestore
           .collection('Users')
           .doc(currentUser.uid)
-          // .collection('Properties')
-          // .doc('ListYourFlat');
           .update({
         "list_your_flat": flatData, // Add to the list
       });
