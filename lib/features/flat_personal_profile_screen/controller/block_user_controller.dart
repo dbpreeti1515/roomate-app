@@ -35,10 +35,6 @@ class BlockUserController extends GetxController {
 
      );
 
-
-
-
-
     } catch (e) {
       // Handle error
     } finally {

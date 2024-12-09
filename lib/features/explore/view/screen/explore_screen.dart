@@ -154,6 +154,7 @@ late ExploreController controller;
                     onStackFinished: () {
                       controller.fetchUserData(context);
                     },
+
                     upSwipeAllowed: false,
                     fillSpace: true,
                     itemChanged: (swipItem, i){

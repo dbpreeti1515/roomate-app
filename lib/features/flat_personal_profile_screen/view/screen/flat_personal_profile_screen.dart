@@ -84,7 +84,7 @@ class FlatPersonalProfileScreen extends StatelessWidget {
         ),
       ),
 
-    bottomNavigationBar: BottomActionBarProfile(screenWidth: screenWidth, screenHeight: screenHeight, dislikedUid: likeProfileData.userData.userId,),
+    bottomNavigationBar: BottomActionBarProfile(screenWidth: screenWidth, screenHeight: screenHeight, dislikedUid: likeProfileData.userData.userId, likedProfileData : likeProfileData),
 
     );
   }

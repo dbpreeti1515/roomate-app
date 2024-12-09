@@ -71,15 +71,10 @@ class _LikedUsersScreenState extends State<LikedUsersScreen> {
                           childAspectRatio:
                               0.7, // adjust to control card height/width
                         ),
-                        itemCount:
-                            controller.likeProfile.length, // For demonstration purposes, adjust this to match the number of profiles
+                        itemCount : controller.likeProfile.length, // For demonstration purposes, adjust this to match the number of profiles
                         itemBuilder: (context, index) {
                           OverallModel overallModel = controller.likeProfile[index];
                           var user_data = overallModel.userData;
-
-                          // print("-----------<>----------${userData}");
-                          // print("-----------ppp----------${user_data}------------");
-                          // print("-----------ppp----------${user_data['name']}------------");
 
                           return LikedUserProfileWidget(
                             borderRadius: 15.0, // Rounder corners

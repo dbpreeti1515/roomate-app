@@ -4,9 +4,12 @@ import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:roomate/core/common/controller/current_user_controller.dart';
+import 'package:roomate/features/explore/controller/explore_controller.dart';
+import 'package:roomate/features/explore/repo/explore_repository.dart';
 import 'package:roomate/features/flat_personal_profile_screen/controller/flat_personal_profile_controller.dart';
 
 import '../../../../core/constant/app_svg.dart';
+import '../../../../core/snackBar/mySncakBar.dart';
 import '../../../../data/models/overrall_model.dart';
 
 class BottomActionBarProfile extends StatelessWidget {
@@ -15,7 +18,10 @@ class BottomActionBarProfile extends StatelessWidget {
   final String dislikedUid;
   final CurrentUserController currentUserController = Get.put(CurrentUserController());
   final FlatPersonalProfileController controller = Get.put(FlatPersonalProfileController());
-  BottomActionBarProfile({required this.screenWidth, required this.screenHeight , required this.dislikedUid});
+  final ExploreController exploreController = Get.put(ExploreController());
+  final ExploreRepository exploreRepo = Get.put(ExploreRepository());
+  final OverallModel likedProfileData ;
+  BottomActionBarProfile({required this.screenWidth, required this.screenHeight , required this.dislikedUid, required this.likedProfileData});
 
   @override
   Widget build(BuildContext context) {
@@ -54,17 +60,34 @@ class BottomActionBarProfile extends StatelessWidget {
           SizedBox(width: screenWidth * 0.1),
 
           InkWell(
+          onTap: () async {
 
-            child: Material(
+         try{
+           controller.isLikedSaved.value = true;
+
+           await exploreRepo.addToLikedProfiles(likedUserId: likedProfileData.userData.userId, context: context) ;
+           MySnackBar.showSuccess(message: "Done...", context: context, durationInSeconds: 2);
+           Navigator.pop(context);
+         }catch(e){
+
+         }finally{
+             controller.isLikedSaved.value = false;
+         }
+
+
+          },
+          child: Obx(
+          ()=> Material(
               elevation: 6,
               shape: CircleBorder(),
               shadowColor: Colors.grey.withOpacity(0.5),
-              child: CircleAvatar(
+              child: controller.isLikedSaved.value ? CircularProgressIndicator(strokeWidth: 3,) : CircleAvatar(
                 radius: screenWidth * 0.08,
                 backgroundColor: Colors.white,
                 child: SvgPicture.asset(AppSvg.heart_shine, width: 30, height: 30),
               ),
             ),
+          ),
           ),
         ],
       ),

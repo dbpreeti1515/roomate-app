@@ -1,5 +1,6 @@
 
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:roomate/features/flat_personal_profile_screen/model/blocked_user_model.dart';
 
 class OverallModel {
   OverallModel({
@@ -28,7 +29,9 @@ class OverallModel {
   late final String updatedAt;
   List<Profile>? viewedProfiles;
   List<Profile>? likedProfiles;
+  List<Profile>? likedByOther;
   List<Profile>? dislikedProfiles;
+  List<BlockUserModel>? blockedUsers;
 
   OverallModel.fromJson(Map<String, dynamic> json) {
     listYourFlat = ListYourFlat.fromJson(json['list_your_flat']);
@@ -46,8 +49,14 @@ class OverallModel {
     likedProfiles = (json['likedProfiles'] as List?)
         ?.map((e) => Profile.fromJson(e as Map<String, dynamic>))
         .toList();
+    likedByOther = (json['likedByOther'] as List?)
+        ?.map((e) => Profile.fromJson(e as Map<String, dynamic>))
+        .toList();
     dislikedProfiles = (json['dislikedProfiles'] as List?)
         ?.map((e) => Profile.fromJson(e as Map<String, dynamic>))
+        .toList();
+    blockedUsers = (json['blocked_users'] as List?)
+        ?.map((e) => BlockUserModel.fromJson(e as Map<String, dynamic>))
         .toList();
   }
 
@@ -64,7 +73,9 @@ class OverallModel {
     _data['updatedAt'] = updatedAt;
     _data['viewedProfiles'] = viewedProfiles?.map((e) => e.toJson()).toList();
     _data['likedProfiles'] = likedProfiles?.map((e) => e.toJson()).toList();
+    _data['likedByOther'] = likedByOther?.map((e) => e.toJson()).toList();
     _data['dislikedProfiles'] = dislikedProfiles?.map((e) => e.toJson()).toList();
+    _data['blockedUsers'] = blockedUsers?.map((e) => e.toJson()).toList();
     return _data;
   }
 }

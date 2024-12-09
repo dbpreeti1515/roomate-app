@@ -110,6 +110,7 @@ flutter:
     - assets/images/
     - assets/svg/profile_screen/
     - assets/lottie/
+    - assets/svg/icons/
 
 #    - assets/svg/service/
 #    - assets/gifs/

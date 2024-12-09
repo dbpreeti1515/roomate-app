@@ -13,6 +13,7 @@ class LikedUserController extends GetxController {
 
   // Rxn<OverallModel> userModel = Rxn<OverallModel>();
   // RxList<Map<String, dynamic>> likedProfilesUid = <Map<String, dynamic>>[].obs;
+
   RxList<OverallModel> likeProfile = RxList<OverallModel>();
 
   // RxList<Map<String, dynamic>> dislikedProfiles = <Map<String, dynamic>>[].obs;
@@ -25,6 +26,7 @@ class LikedUserController extends GetxController {
     // await printJson(context);
 
     try {
+
       isLoading.value = true;
 
       User? currentUser = FirebaseAuth.instance.currentUser;
@@ -69,7 +71,7 @@ class LikedUserController extends GetxController {
       // Fetch liked profiles if available
       // List likedProfilesList = data['likedProfiles'] ?? [];
 
-      List<Profile>?  allLikedProfiles = userData.likedProfiles ?? [];
+      List<Profile>?  allLikedProfiles = userData.likedByOther ?? [];
 
       log('-----------allLikedProfiles  ${userData.likedProfiles} ---------------');
 
@@ -120,7 +122,9 @@ class LikedUserController extends GetxController {
             .collection('Users')
             .doc(likedUserId)
             .get();
+
          log('-----------likeduser uid $likedUserId ---------------');
+
         if (likedUserSnapshot.exists) {
           Map<String, dynamic> likedUserData = likedUserSnapshot.data() as Map<String, dynamic>;
 

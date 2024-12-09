@@ -17,6 +17,7 @@ class ExploreRepository {
       userId: likedUserId,
       context: context,
     );
+    await _updateOtherUserData(key: 'likedByOther', userId: likedUserId, context: context);
   }
 
   /// Add a profile to the user's viewed profiles list
@@ -68,8 +69,43 @@ class ExploreRepository {
         key: FieldValue.arrayUnion([profileData]), // Add the map to the array
         "updatedAt": FieldValue.serverTimestamp(), // Optional: update the document's timestamp
       });
+
+    } catch (e) {
+      MySnackBar.showError(message: "Error: $e", context: context, durationInSeconds: 2);
+    }finally{
+
+    }
+  }
+
+
+  /// Internal method to update the Firestore document for the user's profile lists
+  Future<void> _updateOtherUserData({
+    required String key,
+    required String userId,
+    required BuildContext context,
+  }) async {
+    try {
+      final FirebaseAuth _auth = FirebaseAuth.instance;
+      User? currentUser = _auth.currentUser;
+
+      if (currentUser == null) {
+        throw Exception('User not authenticated');
+      }
+
+      // Create a map to store both userId and timestamp
+      Map<String, dynamic> profileData = {
+        'uid': currentUser.uid,
+        'timestamp': DateTime.now(),// Timestamp of when the user was added
+      };
+
+      // Update the Firestore document for the current user
+      await _firestore.collection('Users').doc(userId).update({
+        key: FieldValue.arrayUnion([profileData]), // Add the map to the array
+        "updatedAt": FieldValue.serverTimestamp(), // Optional: update the document's timestamp
+      });
     } catch (e) {
       MySnackBar.showError(message: "Error: $e", context: context, durationInSeconds: 5);
     }
   }
+
 }

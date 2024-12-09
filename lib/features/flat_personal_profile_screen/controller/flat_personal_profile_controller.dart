@@ -15,6 +15,8 @@ class FlatPersonalProfileController extends GetxController {
   var showFlatDetails = false.obs;
   var isExpanded = false.obs;
   RxBool isSaved = false.obs;
+  RxBool isLikedSaved = false.obs;
+
   var services = [
     {'title': 'Skin Care', 'icon': AppImage.skin_care},
     {'title': 'Drawing', 'icon': AppImage.drawing},
