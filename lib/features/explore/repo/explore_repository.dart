@@ -44,6 +44,18 @@ class ExploreRepository {
     );
   }
 
+  /// Add a profile to the user's disliked profiles list
+  Future<void> addToMatchListProfiles({
+    required String likedUserId,
+    required BuildContext context,
+  }) async {
+    await _updatetoMatchProfiles(
+      key: 'matchedUserList',
+      userId: likedUserId,
+      context: context,
+    );
+  }
+
   /// Internal method to update the Firestore document for the user's profile lists
   Future<void> _updateUserProfiles({
     required String key,
@@ -77,7 +89,6 @@ class ExploreRepository {
     }
   }
 
-
   /// Internal method to update the Firestore document for the user's profile lists
   Future<void> _updateOtherUserData({
     required String key,
@@ -105,6 +116,39 @@ class ExploreRepository {
       });
     } catch (e) {
       MySnackBar.showError(message: "Error: $e", context: context, durationInSeconds: 5);
+    }
+  }
+
+  /// Internal method to update the Firestore document for the user's profile lists
+  Future<void> _updatetoMatchProfiles({
+    required String key,
+    required String userId,
+    required BuildContext context,
+  }) async {
+    try {
+      final FirebaseAuth _auth = FirebaseAuth.instance;
+      User? currentUser = _auth.currentUser;
+
+      if (currentUser == null) {
+        throw Exception('User not authenticated');
+      }
+
+      // Update the Firestore document for the current user
+      await _firestore.collection('Users').doc(currentUser.uid).update({
+        key: FieldValue.arrayUnion([userId]), // Add the map to the array
+        "updatedAt": FieldValue.serverTimestamp(), // Optional: update the document's timestamp
+      });
+
+      // Update the Firestore document for the liked user
+      await _firestore.collection('Users').doc(userId).update({
+        key: FieldValue.arrayUnion([currentUser.uid]), // Add the map to the array
+        "updatedAt": FieldValue.serverTimestamp(), // Optional: update the document's timestamp
+      });
+
+    } catch (e) {
+      MySnackBar.showError(message: "Error: $e", context: context, durationInSeconds: 2);
+    }finally{
+
     }
   }
 

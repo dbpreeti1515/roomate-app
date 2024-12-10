@@ -5,6 +5,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:roomate/features/explore/repo/explore_repository.dart';
 import 'package:roomate/features/liked_user/controller/liked_user_controller.dart';
 
 import '../../../core/constant/app_images.dart';
@@ -75,6 +76,7 @@ class FlatPersonalProfileController extends GetxController {
 
   ].obs;
   var likedUserController = Get.put(LikedUserController());
+  var exploreRepo = ExploreRepository();
 
   TextEditingController rentController = TextEditingController(text: "₹ 5000 / month per person");
   TextEditingController flatTypeController = TextEditingController(text: "2 BHK");
@@ -87,9 +89,10 @@ class FlatPersonalProfileController extends GetxController {
     isExpanded.value = !isExpanded.value;
   }
 
-  Future<void> updateDislikedProfile({
+  Future<void> updateLikedProfile({
     required List<Profile>? likedProfileList,
     required BuildContext context,
+    required String dislikedUid
   }) async {
     isSaved.value = true;
     try {
@@ -109,15 +112,12 @@ class FlatPersonalProfileController extends GetxController {
 
       log("--------------- $likedProfileMapList ---");
 
-
-
-
-
       await _firestore.collection("Users").doc(uid).update({
         "likedProfiles": likedProfileMapList, // Add to the list
         "updatedAt": FieldValue.serverTimestamp(), // Optional: track the latest update timestamp
       });
 
+      await exploreRepo.addToDislikedProfiles(dislikedUserId: dislikedUid, context: context);
      await likedUserController.fetchUserDataUid(context);
 
      Future.delayed(Duration( milliseconds: 1000),(){

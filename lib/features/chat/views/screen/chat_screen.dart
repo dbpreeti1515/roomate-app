@@ -16,8 +16,13 @@ class ChatScreen extends GetView<ChatController> {
 
   @override
   Widget build(BuildContext context) {
+
+    controller.getNewConnections(context);
+    controller.loadChatRoomsInRealTime(context);
+
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
+
     return Scaffold(
       backgroundColor: Colors.white,
       appBar:  PreferredSize(
@@ -29,7 +34,7 @@ class ChatScreen extends GetView<ChatController> {
               title: 'Chat Screen',
               isBack: false,
               centerTitle: true,
-              onTap: () => Navigator.pop(context),
+              onTap : () => Navigator.pop(context),
             ),
           ],
         ),
@@ -40,6 +45,7 @@ class ChatScreen extends GetView<ChatController> {
             controller.newConnectionList.value.isNotEmpty
                 ? NewConnectionsSection()
                 : Container(),
+
             SizedBox(height: height * 0.02),
             controller.newConnectionList.value.isNotEmpty
                 ? Divider()

@@ -1,7 +1,13 @@
 
+import 'dart:developer';
+
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:get/get.dart';
+import 'package:get/get_core/src/get_main.dart';
+import 'package:roomate/core/common/controller/current_user_controller.dart';
+import 'package:roomate/data/models/overrall_model.dart';
 
 import '../commonModals/commentModel.dart';
 import '../commonModals/hobbiesModel.dart';
@@ -70,12 +76,16 @@ class UserRepository {
         return null;
       }
       // Fetch the user data by userId using the existing getUserById function
-      return await getUserById(currentUserId, context);
+      // return await getUserById(currentUserId, context);
+      return null;
     } catch (e) {
       // MySnackBar.showError(message: 'Error fetching current user: $e');
       return null;
     }
   }
+
+
+
 
 
 
@@ -113,7 +123,8 @@ print(hobbiesList);
 
       if (userDoc.exists) {
         Map<String, dynamic> userData = userDoc.data() as Map<String, dynamic>;
-        return UserModel.fromMap(userData);  // Convert Firestore document to UserModel
+        UserModel userModel ;
+        return UserModel.fromMap(userData); // Convert Firestore document to UserModel
       } else {
         MySnackBar.showError(message: 'User not found', context: context);
         return null;
@@ -134,6 +145,88 @@ print(hobbiesList);
       return null;
     }
   }
+
+
+  /// Fetch the current user's data, including liked profiles, and add user data for each liked profile
+  Future<OverallModel?> fetchUserById(String userId,BuildContext context) async {
+    // await printJson(context);
+
+    try {
+      User? currentUser = FirebaseAuth.instance.currentUser;
+      if (currentUser == null) {
+        MySnackBar.showError(message:"User is not authenticated", context: context);
+        return null;
+      }
+
+
+        // Fetch liked user data
+        DocumentSnapshot docSnapshot = await FirebaseFirestore.instance
+            .collection('Users')
+            .doc(userId)
+            .get();
+
+        if (docSnapshot.exists) {
+          Map<String, dynamic> userData = docSnapshot.data() as Map<String, dynamic>;
+
+          // // Add the user data to the liked profile
+          // likedProfile['userData'] = likedUserData;
+          Map<String, dynamic> jsonEncodableData = _convertToJsonEncodable(userData);
+
+          // print("--------------------------------------------");
+          // log("${jsonEncodableData}");
+          // print("--------------------------------------------");
+
+          OverallModel parsedLikedProfile = OverallModel.fromJson(jsonEncodableData);
+          return parsedLikedProfile;
+        }
+
+    } on FirebaseException catch (e) {
+      // Firebase-specific exceptions
+      if (e.code == 'permission-denied') {
+        MySnackBar.showError(message: 'Permission denied. You do not have access to this data.',context:context);
+      } else if (e.code == 'not-found') {
+        MySnackBar.showError(message: 'User data not found.', context: context);
+      } else {
+        MySnackBar.showError(message: 'An error occurred while fetching user data: ${e.message}', context: context);
+      }
+      return null;
+    } catch (e) {
+      // General exceptions
+      MySnackBar.showError(message: 'Unexpected error: $e', context: context);
+      return null;
+    }
+
+  }
+
+  /// Helper function to recursively convert Timestamp objects to DateTime strings
+  Map<String, dynamic> _convertToJsonEncodable(Map<String, dynamic> data) {
+    return data.map((key, value) {
+      if (value is Timestamp) {
+        // Convert Timestamp to ISO8601 string
+        return MapEntry(key, value.toDate().toIso8601String());
+      } else if (value is Map) {
+        // Cast value to Map<String, dynamic> before calling the function recursively
+        return MapEntry(key, _convertToJsonEncodable(value as Map<String, dynamic>));
+      } else if (value is List) {
+        // Handle list items that might contain Timestamp objects or other nested maps
+        return MapEntry(key, value.map((item) {
+          if (item is Timestamp) {
+            return item.toDate().toIso8601String();
+          } else if (item is Map) {
+            // Cast item to Map<String, dynamic> before calling recursively
+            return _convertToJsonEncodable(item as Map<String, dynamic>);
+          } else {
+            return item;
+          }
+        }).toList());
+      } else {
+        // Return the value as is if no conversion is needed
+        return MapEntry(key, value);
+      }
+    });
+  }
+
+
 
   // Function to save or update user data
   Future<void> saveUser(UserModel userModel, String userId,BuildContext context) async {

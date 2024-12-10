@@ -1,3 +1,4 @@
+import 'dart:developer';
 import 'dart:io';
 
 
@@ -5,6 +6,7 @@ import 'dart:io';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_storage/firebase_storage.dart';
+import 'package:roomate/core/snackBar/mySncakBar.dart';
 
 import '../commonModals/chatRoomModel.dart';
 
@@ -91,20 +93,24 @@ class ChatRepository {
   //     return null;
   //   }
   // }
+
   Future<ChatRoomModel?> createChatRoom(String secondUserId) async {
     try {
-      User? currentUser = FirebaseAuth.instance.currentUser;
+      User? currentUser = await FirebaseAuth.instance.currentUser;
       if (currentUser == null) {
-        throw Exception('No current user found.');
+
+        log('No current user found.');
+        return null;
       }
 
       String currentUserId = currentUser.uid;
 
       // Step 1: Fetch current user's chatRoomsIdList
       DocumentSnapshot currentUserDoc = await FirebaseFirestore.instance
-          .collection('users')
+          .collection('Users')
           .doc(currentUserId)
           .get();
+
 
       List<String> currentUserChatRooms =
           List<String>.from(currentUserDoc['chatRoomsIdList'] ?? []);
@@ -147,8 +153,6 @@ class ChatRepository {
         }
       }
 
-
-
       print("+++++++++++++++++++++++++++++++++Chat room created");
 
       // Step 3: If no chat room exists, create a new chat room
@@ -175,35 +179,35 @@ class ChatRepository {
       await FirebaseFirestore.instance
           .collection('users')
           .doc(currentUserId)
-          .update({
+          .set({
         'chatRoomsIdList': FieldValue.arrayUnion([chatRoomId])
-      });
+      }, SetOptions(merge: true));
 
       await FirebaseFirestore.instance
           .collection('users')
           .doc(secondUserId)
-          .update({
+          .set({
         'chatRoomsIdList': FieldValue.arrayUnion([chatRoomId])
-      });
+      }, SetOptions(merge: true));
 
       // Step 5: Remove the users from each other's matchedUserList
       await FirebaseFirestore.instance
           .collection('users')
           .doc(currentUserId)
-          .update({
+          .set({
         'matchedUserList': FieldValue.arrayRemove([secondUserId])
-      });
+      }, SetOptions(merge: true));
 
       await FirebaseFirestore.instance
           .collection('users')
           .doc(secondUserId)
-          .update({
+          .set({
         'matchedUserList': FieldValue.arrayRemove([currentUserId])
-      });
+      }, SetOptions(merge: true));
 
       return newChatRoom;
-    } catch (e) {
-      print('Error creating chat room: $e');
+    } catch (e, stackTrace) {
+      print('Error creating chat room: $e $stackTrace');
       return null;
     }
   }
@@ -330,6 +334,7 @@ class ChatRepository {
   //     return null;
   //   }
   // }
+
   Future<void> sendMessage({
     required String chatRoomId,
     required String textMessage,
@@ -340,9 +345,12 @@ class ChatRepository {
     // Optional audio file
   }) async {
     try {
+
       User? currentUser = FirebaseAuth.instance.currentUser;
+
       if (currentUser == null) {
-        throw Exception('No current user found.');
+        print('Current User not found');
+        return;
       }
       String currentUserId = currentUser.uid;
 
@@ -591,11 +599,35 @@ class ChatRepository {
     }
   }
 
+  // Stream<List<String>> getMatchedUserListStream() {
+  //   String? currentUserId = _auth.currentUser?.uid;
+  //   List<String> previousList = [];
+  //   return FirebaseFirestore.instance
+  //       .collection('users')
+  //       .doc(currentUserId)
+  //       .snapshots()
+  //       .map((snapshot) {
+  //     // Check if the snapshot exists and if 'matchedUserList' field exists
+  //     if (snapshot.exists && snapshot.data() != null) {
+  //       final data = snapshot.data() as Map<String, dynamic>;
+  //       if (data.containsKey('matchedUserList')) {
+  //         final currentList =
+  //             List<String>.from(data['matchedUserList'] as List<dynamic>);
+  //         if (currentList.toString() != previousList.toString()) {
+  //           previousList = currentList;
+  //           return currentList;
+  //         }
+  //       }
+  //     }
+  //     return <String>[]; // Return an empty list of strings if no data is available.
+  //   }).distinct(); // Ensures only distinct lists are emitted.
+  // }
+
   Stream<List<String>> getMatchedUserListStream() {
     String? currentUserId = _auth.currentUser?.uid;
     List<String> previousList = [];
     return FirebaseFirestore.instance
-        .collection('users')
+        .collection('Users')
         .doc(currentUserId)
         .snapshots()
         .map((snapshot) {

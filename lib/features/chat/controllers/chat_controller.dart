@@ -3,17 +3,25 @@ import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_rx/src/rx_types/rx_types.dart';
+import 'package:get/get_rx/src/rx_types/rx_types.dart';
+import 'package:get/get_rx/src/rx_types/rx_types.dart';
+import 'package:get/get_rx/src/rx_types/rx_types.dart';
 import 'package:get/get_state_manager/src/simple/get_controllers.dart';
 import 'package:intl/intl.dart';
+import 'package:roomate/core/common/controller/current_user_controller.dart';
 import 'package:roomate/core/routes/route_constant.dart';
 
 import '../../../commonModals/chatRoomModel.dart';
 import '../../../commonModals/user_model/userModel.dart';
+import '../../../data/models/overrall_model.dart';
 import '../../../repository/chatRepo.dart';
 import '../../../repository/userRepository.dart';
 
 class ChatController extends GetxController {
-  RxList<UserModel> newConnectionList = <UserModel>[].obs;
+
+  // RxList<UserModel> newConnectionList = <UserModel>[].obs;
+  RxList<OverallModel> newConnectionList = <OverallModel>[].obs;
+  CurrentUserController currentUserController = Get.put(CurrentUserController());
   RxBool isLoading = false.obs;
 
   Future getNewConnections(BuildContext context) async{
@@ -21,15 +29,19 @@ class ChatController extends GetxController {
     ChatRepository().getMatchedUserListStream().listen((matchesList) async {
       try {
         newConnectionList.clear();
+
         for (String matchedUserId in matchesList) {
-          UserModel? matchedUser = await UserRepository().getUserById(matchedUserId, context);
+          OverallModel? matchedUser = await UserRepository().fetchUserById(matchedUserId, context);
           if (matchedUser != null) {
             newConnectionList.value.add(matchedUser);
           }
         }
-        print('New connections list: ${newConnectionList.length} users found');
+        // newConnectionList.add(currentUserController.currentUserData.value!);
+
+        print('New connections list : ${newConnectionList.length} users found ');
+        newConnectionList.refresh();
         if (newConnectionList.isNotEmpty) {
-          print('First new connection: ${newConnectionList[0].name}');
+          print('First new connection: ${newConnectionList[0].tellUsAboutYourself.fullName}');
         }
       } catch (e) {
         print('Error fetching new connections: $e');
@@ -76,6 +88,7 @@ class ChatController extends GetxController {
   //   }
   // }
   // var oppositeUsers = <UserModel>[].obs;
+
   var chatsRoom = <ChatRoomModel>[].obs;
   final ChatRepository chatRepository = ChatRepository();
   final UserRepository userRepository = UserRepository();
@@ -100,8 +113,8 @@ class ChatController extends GetxController {
               (participant) => participant.userId != currentUser.uid);
 
           // Fetch the opposite user's details
-          UserModel? oppositeUser =
-              await userRepository.getUserById(oppositeParticipant.userId,context);
+          OverallModel? oppositeUser =
+              await userRepository.fetchUserById(oppositeParticipant.userId,context);
           if (oppositeUser != null) {
             // Calculate unread message count
             int unreadCount = await chatRepository.getUnreadMessageCount(
@@ -113,9 +126,9 @@ class ChatController extends GetxController {
 
             ChatRoomDisplayModel updatedChatDisplay = ChatRoomDisplayModel(
               chatRoom: chatRoom, // Passing the full ChatRoomModel
-              userName: oppositeUser.name,
-              userProfileUrl: oppositeUser.profilePhotoUrls.isNotEmpty
-                  ? oppositeUser.profilePhotoUrls.first
+              userName: oppositeUser.tellUsAboutYourself.fullName,
+              userProfileUrl: oppositeUser.tellUsAboutYourself.personalImages.isNotEmpty
+                  ? oppositeUser.tellUsAboutYourself.personalImages.first
                   : 'https://via.placeholder.com/150',
               unreadCount: unreadCount,
             );
@@ -259,10 +272,10 @@ class ChatController extends GetxController {
     try {
       ChatRepository().createChatRoom(userID).then((value) {
         print('Chat Room created successfully with ID: $value');
-        Get.toNamed(
-          RouteConstants.CHATE_DETAIL_SCREEN,
-          arguments: {'Value': value, 'UserName': UserName},
-        );
+        // Get.toNamed(
+        //   RouteConstants.CHATE_DETAIL_SCREEN,
+        //   arguments: {'Value': value, 'UserName': UserName},
+        // );
       }).catchError((e) {
         print('Error creating chat room with participants: $e');
       });
@@ -299,9 +312,10 @@ class ChatController extends GetxController {
     // If older than a week, show date in 'MM/dd/yyyy' format
     return DateFormat.yMMMd().format(messageDate); // Show date, e.g., Oct 3, 2024
   }
+
   @override
   void onInit() {
-    // TODO: implement onInit
+    // // TODO: implement onInit
     // super.onInit();
     // getNewConnections(context);
     // loadChatRoomsInRealTime(context);

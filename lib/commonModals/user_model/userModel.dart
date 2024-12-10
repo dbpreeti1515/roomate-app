@@ -483,7 +483,6 @@ class UserModel {
 //   }
 // }
 
-
 class UserModal {
   bool status;
   List<String> deviceToken;

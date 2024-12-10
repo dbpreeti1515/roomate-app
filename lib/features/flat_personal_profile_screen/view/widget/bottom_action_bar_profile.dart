@@ -36,8 +36,10 @@ class BottomActionBarProfile extends StatelessWidget {
               var user = currentUserController.currentUserData.value ;
               List<Profile>?  likedProfileList = user?.likedProfiles;
              if( likedProfileList != null ){
+
                likedProfileList.removeWhere((profile) => profile.uid == dislikedUid);
-               controller.updateDislikedProfile(context : context, likedProfileList : likedProfileList);
+               controller.updateLikedProfile(context : context, likedProfileList: likedProfileList,dislikedUid: dislikedUid );
+
              }
             },
             child: Obx(
@@ -64,8 +66,9 @@ class BottomActionBarProfile extends StatelessWidget {
 
          try{
            controller.isLikedSaved.value = true;
-
            await exploreRepo.addToLikedProfiles(likedUserId: likedProfileData.userData.userId, context: context) ;
+           await exploreRepo.addToMatchListProfiles(likedUserId: likedProfileData.userData.userId, context: context) ;
+
            MySnackBar.showSuccess(message: "Done...", context: context, durationInSeconds: 2);
            Navigator.pop(context);
          }catch(e){

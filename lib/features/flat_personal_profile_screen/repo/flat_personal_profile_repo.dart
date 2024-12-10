@@ -38,11 +38,11 @@ class FlatPersonalProfileRepo {
       } else {
         print("Lifestyle data saved without marking as saved.");
       }
-
-      // Navigate to the next screen after successful save
-      context.pushNamed(RouteConstants.what_are_you_looking_for_screen);
-
       print("Lifestyle data saved successfully!");
+      // Navigate to the next screen after successful save
+      context.pushReplacementNamed(RouteConstants.custom_bottom_bar);
+
+
     } catch (e) {
       print("Failed to save lifestyle data: $e");
       // throw Exception("Error saving lifestyle data: $e");
