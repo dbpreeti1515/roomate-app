@@ -34,7 +34,6 @@ bool filteredUser({required OverallModel user}) {
   double latA = double.parse(currentUserController.currentUserData.value!.tellUsAboutYourself.latitude);
   double lonA = double.parse(currentUserController.currentUserData.value!.tellUsAboutYourself.longitude);
 
-
   int userAge = int.parse(calculateAge(int.parse(user.tellUsAboutYourself.dayOfBirth),int.parse(user.tellUsAboutYourself.monthOfBirth),int.parse(user.tellUsAboutYourself.yearOfBirth)));
   String location = user.tellUsAboutYourself.location;
   int rent = int.parse(user.listYourFlat.rentPerPerson);

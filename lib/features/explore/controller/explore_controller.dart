@@ -111,8 +111,8 @@ class ExploreController extends GetxController {
       matchEngine = MatchEngine(swipeItems: swipeItems);
       update(); // Notify UI to rebuild
 
-    } catch (e) {
-      log("Error fetching user data: $e");
+    } catch (e, stackTrace) {
+      log("Error fetching user data: $e $stackTrace");
       print("------------------------catch-----------------------${isLoading.value}-----------------------------------------------");
     }finally{
       matchEngine = MatchEngine(swipeItems: swipeItems);

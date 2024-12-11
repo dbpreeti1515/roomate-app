@@ -143,6 +143,7 @@ class NewConnectionsSection extends GetView<ChatController> {
               ),
             ),
           ),
+
         ],
       ),
     );

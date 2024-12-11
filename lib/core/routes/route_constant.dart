@@ -39,6 +39,8 @@ class RouteConstants{
   static const String flat_personal_profile_screen = '/flat_personal_profile_screen';
   static const String otp_screen = '/otp_screen';
   static const String otp_user_exist_screen = '/otp_user_exist_screen';
+  static const String lifestyle_fit_update = '/lifestyle_fit_update';
+  static const String roomie_preferences_update = '/roomie_preferences_update';
 
 }
 
@@ -71,5 +73,7 @@ class AppRoutes {
  static const String flat_personal_profile_screen = '/flat_personal_profile_screen.dart';
  static const String otp_screen = '/otp_screen.dart';
  static const String otp_user_exist_screen = '/otp_user_exist_screen.dart';
+ static const String lifestyle_fit_update = '/lifestyle_fit_update.dart';
+ static const String roomie_preferences_update = '/roomie_preferences_update.dart';
 
 }

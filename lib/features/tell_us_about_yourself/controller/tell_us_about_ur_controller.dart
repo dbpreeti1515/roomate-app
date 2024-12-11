@@ -291,7 +291,7 @@ class TellMeAboutUrController extends GetxController {
         longitude: longitude.value,
         personalImages: imageUrls,
         selectedServiceTypes: selectedServiceTypes,
-        isSaved: isSaved.value
+        isSaved: isSaved.value,
       );
 
       CM.showSnackBar(

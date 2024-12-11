@@ -1,16 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:get/get.dart';
+import 'package:get/get_core/src/get_main.dart';
 import 'package:go_router/go_router.dart';
 import 'package:roomate/core/constant/app_images.dart';
 import 'package:roomate/core/constant/app_svg.dart';
 import 'package:roomate/core/snackBar/mySncakBar.dart';
 
+import '../../../../core/common/controller/current_user_controller.dart';
 import '../../../../core/routes/route_constant.dart';
 import '../../../../theme/theme_helper.dart';
 
 class ProfileScreen extends StatelessWidget {
-  const ProfileScreen({super.key});
-
+   ProfileScreen({super.key});
+  CurrentUserController currentUserController = Get.put(CurrentUserController());
   @override
   Widget build(BuildContext context) {
     final double screenHeight = MediaQuery.of(context).size.height;
@@ -51,7 +54,7 @@ class ProfileScreen extends StatelessWidget {
                     padding: const EdgeInsets.all(2.0), // Thickness of the gradient ring
                     child: CircleAvatar(
                       radius: screenHeight * 0.07,
-                      backgroundImage: AssetImage(AppImage.indian_girl), // Replace with your image path
+                      backgroundImage: NetworkImage(currentUserController.currentUserData.value!.tellUsAboutYourself.personalImages[0]), // Replace with your image path
                     ),
                   ),
                 ),
@@ -72,7 +75,7 @@ class ProfileScreen extends StatelessWidget {
             ),
             SizedBox(height: screenHeight * 0.02),
             Text(
-              'Kiara Shama',
+              currentUserController.currentUserData.value!.tellUsAboutYourself.fullName,
               style: theme.textTheme.bodyLarge?.copyWith(
                 fontSize: screenWidth * 0.045,
                 fontWeight: FontWeight.bold,
@@ -89,7 +92,7 @@ class ProfileScreen extends StatelessWidget {
                     SvgPicture.asset(AppSvg.location_circle, color: Colors.grey , height: screenHeight*0.025,),
                     SizedBox(height: 14),
                     Text(
-                      'Mumbai, Maharashtra',
+                      currentUserController.currentUserData.value!.tellUsAboutYourself.location,
                       style: theme.textTheme.bodyLarge?.copyWith(
                         fontSize: screenWidth * 0.036,
                         color: Colors.black,
@@ -137,7 +140,7 @@ class ProfileScreen extends StatelessWidget {
                     title: 'Lifestyle Fit',
                     context: context,
                     onTap: () {
-                      context.pushNamed(RouteConstants.lifestyle_fit_screen);
+                    context.pushNamed(RouteConstants.lifestyle_fit_update);
                     },
                   ),
                   SizedBox(height: screenHeight*0.0151,),
@@ -155,7 +158,7 @@ class ProfileScreen extends StatelessWidget {
                     title: 'Roomie Preferences',
                     context: context,
                     onTap: () {
-                      context.pushNamed(RouteConstants.room_preference_screen);
+                      context.pushNamed(RouteConstants.roomie_preferences_update);
                     },
                   ),
                   SizedBox(height: screenHeight*0.0151,),

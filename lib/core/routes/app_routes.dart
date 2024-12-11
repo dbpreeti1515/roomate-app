@@ -13,13 +13,15 @@ import 'package:roomate/features/otp_screen/view/otp_screen.dart';
 import 'package:roomate/features/profile_multi_screen/account_settings/view/screen/accounts_settings.dart';
 import 'package:roomate/features/profile_multi_screen/get_in_touch/view/get_in_touch_screen.dart';
 import 'package:roomate/features/profile_multi_screen/instagram_verification/view/screen/instagram_verification_screen.dart';
+import 'package:roomate/features/profile_multi_screen/lifestyle_fit_update/controller/lifestyle_fit_update_controller.dart';
 import 'package:roomate/features/profile_multi_screen/notifications/view/screen/notification_screen.dart';
 import 'package:roomate/features/profile_multi_screen/profile_details/view/screen/profile_detail_screen.dart';
 import 'package:roomate/features/profile_multi_screen/reset_password_screen/view/screen/reset_password_screen.dart';
+import 'package:roomate/features/profile_multi_screen/roomie_preferences_update/view/screen/roomie_preferences_update.dart';
 import 'package:roomate/features/profile_multi_screen/set_password/view/screen/set_new_password_screen.dart';
 import 'package:roomate/features/roomie_preference/view/roomie_preference_screen.dart';
 import 'package:roomate/features/sign_in/view/screen/otp_user_exist_screen.dart';
-import 'package:roomate/features/sign_up/controller/signup_controller.dart';
+
 import 'package:roomate/features/signup_contact/view/screen/signup_contact_screen.dart';
 import 'package:roomate/features/splash_screen/view/splash_screen.dart';
 import 'package:roomate/features/tell_us_about_yourself/view/screen/tell_us_about_ur_screen.dart';
@@ -28,6 +30,7 @@ import 'package:roomate/features/what_are_you_looking_for/view/what_are_you_look
 
 import '../../features/onboarding_screen/view/onboarding_screen.dart';
 import '../../features/profile_multi_screen/gallery/view/screen/gallery_screen.dart';
+import '../../features/profile_multi_screen/lifestyle_fit_update/screen/lifestyle_fit_update.dart';
 import '../../features/profile_multi_screen/list_your_flat/view/screen/list_your_flat_profile_screen.dart';
 import '../../features/sign_in/view/screen/signin_screen.dart';
 import '../../features/sign_up/view/screen/signup_screen.dart';
@@ -213,6 +216,18 @@ class AppRouter {
       name: RouteConstants.otp_user_exist_screen,
       path: AppRoutes.otp_user_exist_screen,
       builder: (context, state) => OtpUserExistScreen(),
+    ),
+
+    GoRoute(
+      name: RouteConstants.lifestyle_fit_update,
+      path: AppRoutes.lifestyle_fit_update,
+      builder: (context, state) => LifestyleFitUpdate(),
+    ),
+
+    GoRoute(
+      name: RouteConstants.roomie_preferences_update,
+      path: AppRoutes.roomie_preferences_update,
+      builder: (context, state) => RoomiePreferencesUpdate(),
     ),
 
 //     GoRoute(
