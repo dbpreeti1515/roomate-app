@@ -409,7 +409,9 @@ class _ProfileDetailScreenState extends State<ProfileDetailScreen> {
 
                 controller.isProfileComplete()  ?
                    controller.saveUserDataToFirebase(context)
-                    : MySnackBar.showError(message: "Please Fill all the details", context: context);},
+                    : MySnackBar.showError(message: "Please Fill all the details", context: context);
+
+                },
               child: controller.isSaved.value ?
 
                  CircularProgressIndicator(color: Colors.white,strokeWidth: 3,)

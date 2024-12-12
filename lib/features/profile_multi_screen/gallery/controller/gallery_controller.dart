@@ -1,5 +1,15 @@
+import 'dart:io';
+
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 import 'package:roomate/core/constant/app_images.dart';
+
+import '../../../../core/common/common_method.dart';
+import '../../../../data/firebase/firebase_storage/firebase_storage_setup.dart';
+import '../../../flat_personal_profile_screen/controller/video_uploader_controller.dart';
+import '../../profile_details/view/widget/profile_updated_dialog.dart';
 
 class GalleryController extends GetxController {
   // Form fields
@@ -8,10 +18,18 @@ class GalleryController extends GetxController {
   var gender = ''.obs;
   var bio = ''.obs;
   var location = ''.obs;
+  var isSaved = false.obs;
+  var isInitialised = false.obs;
   var personalImages = <String>[].obs; // Store image paths
-  var personalVideo = ''.obs; // Store image paths
+  var personalImagesUrls = <String>[].obs; // Store image paths
+  var personalFlatImages = <String>[].obs; // Store image paths
+  var personalFlatImagesUrls = <String>[].obs; // Store image paths
+
+  var personalFlatVideoUrl = ''.obs; // Store image paths
+  var personalFlatVideo = ''.obs; // Store image paths
 
   var selectedServiceTypes = <String>[].obs;
+  final FirebaseFirestore _firestore = FirebaseFirestore.instance;
 
   // Methods to update fields
   void updateFullName(String name) {
@@ -102,11 +120,272 @@ class GalleryController extends GetxController {
 
   ].obs;
 
+  // Method to check if the profile is complete
+  bool isProfileComplete() {
+    print('------1------${personalImages.length == 2 || personalImagesUrls.length==2}');
+    print('-----2-------${personalFlatImages.length == 2 || personalFlatImagesUrls.length==2}');
+    // print('------3------${personalFlatVideo.isNotEmpty || personalFlatVideoUrl.isNotEmpty}');
+    return (personalImages.length == 2 || personalImagesUrls.length==2)
+        &&  (personalFlatImages.length == 2 || personalFlatImagesUrls.length==2);
+     // &&  (personalFlatVideo.isNotEmpty || personalFlatVideoUrl.isNotEmpty);
+  }
 
 
+  // Save user data to Firebase
+  Future<void> saveUserDataToFirebasePersonal(BuildContext context) async
+  {
+    isSaved.value = true;
+    try {
+      // Get the current Firebase user
+      final FirebaseAuth _auth = FirebaseAuth.instance;
+      User? currentUser = _auth.currentUser;
+      if (currentUser == null) {
+        throw Exception('User not authenticated');
+      }
+
+      if (personalImages.length != 2 && personalImagesUrls.isEmpty) {
+        CM.showSnackBar(
+            message: 'Please upload exactly 2 images.', context: context);
+        return;
+      }
+
+      List<String> imageUrls = [];
+      if(personalImagesUrls.length ==2 ){
+
+        await saveUserDataProfilePersonalUpdate(
+            uid: currentUser.uid,
+            personalImages: imageUrls,
+            personalImagesUrls: personalImagesUrls,
+            isSaved: isSaved.value
+        );
+        return;
+      }
+
+      // Upload images and get URLs
+
+      for (String imagePath in personalImages) {
+
+        // print("----------------$imagePath -------------------");
+        File imageFile = File(imagePath);
+        // print("----------------$imageFile -------------------");
+
+        if (await imageFile.exists()) {
+          String? imageUrl = await FirebaseStorageSetup
+              .uploadUserPersonalImages(
+            currentUser.uid,
+            imageFile,
+          );
+          if (imageUrl != null) {
+            imageUrls.add(imageUrl);
+          } else {
+            throw Exception('Failed to upload image.');
+          }
+        } else {
+          throw Exception('Image file does not exist: $imagePath');
+        }
+      }
+
+      if (imageUrls.length != 2) {
+        throw Exception('Failed to upload one or more images.');
+      }
+
+      await saveUserDataProfilePersonalUpdate(
+          uid: currentUser.uid,
+          personalImages: imageUrls,
+          personalImagesUrls: personalImagesUrls,
+          isSaved: isSaved.value
+      );
+    } catch (e) {
+      print('Error saving user data: $e');
+      CM.showSnackBar(message: 'Error ${e.toString()}', context: context);
+    }
+  }
+
+  // Save user data to Firebase
+  Future<void> saveUserDataToFirebaseFlat(BuildContext context) async
+  {
+    isSaved.value = true;
+    try  {
+      // Get the current Firebase user
+      final FirebaseAuth _auth = FirebaseAuth.instance;
+      User? currentUser = _auth.currentUser;
+      if (currentUser == null) {
+        throw Exception('User not authenticated');
+      }
+
+      if (personalFlatImages.length != 2 && personalFlatImagesUrls.isEmpty)  {
+        CM.showSnackBar(message: 'Please upload exactly 2 images.', context: context);
+        return;
+      }
+      List<String> imageUrls = [];
+      if(personalFlatImagesUrls.length ==2 ){
+
+        await saveUserDataProfileFlatUpdate(
+            uid: currentUser.uid,
+            personalImages: imageUrls,
+            personalImagesUrls: personalFlatImagesUrls,
+            isSaved: isSaved.value
+        );
 
 
+        return;
+      }
+
+      // Upload images and get URLs
+
+      for (String imagePath in personalFlatImages) {
+
+        // print("----------------$imagePath -------------------");
+        File imageFile = File(imagePath);
+        // print("----------------$imageFile -------------------");
+
+        if (await imageFile.exists()) {
+          String? imageUrl = await FirebaseStorageSetup
+              .uploadUserPersonalImages(
+            currentUser.uid,
+            imageFile,
+          );
+          if (imageUrl != null) {
+            imageUrls.add(imageUrl);
+          } else {
+            throw Exception('Failed to upload image.');
+          }
+        } else {
+          throw Exception('Image file does not exist: $imagePath');
+        }
+      }
+
+      if (imageUrls.length != 2) {
+        throw Exception('Failed to upload one or more images.');
+      }
+
+      await saveUserDataProfileFlatUpdate(
+          uid: currentUser.uid,
+          personalImages: imageUrls,
+          personalImagesUrls: personalImagesUrls,
+          isSaved: isSaved.value
+      );
+
+      CM.showSnackBar(message: 'User data saved successfully!', context: context);
+
+    } catch (e) {
+      print('Error saving user data: $e');
+      CM.showSnackBar(message: 'Error ${e.toString()}', context: context);
+    }
+  }
+
+  // Save user data to Firebase
+  Future<void> saveUserDataToFirebaseFlatVideo(BuildContext context) async
+  {
+    VideoUploaderController upController = Get.put(VideoUploaderController(context: context));
+    isSaved.value = true;
+    try {
 
 
+      // Get the current Firebase user
+      final FirebaseAuth _auth = FirebaseAuth.instance;
+      User? currentUser = _auth.currentUser;
+      if (currentUser == null) {
+        throw Exception('User not authenticated');
+      }
+
+
+      if ( personalFlatVideo.isEmpty && personalFlatVideoUrl.isEmpty)  {
+        CM.showSnackBar(message: 'Please upload exactly 1 Video.', context: context);
+        return;
+      }
+
+      if(personalFlatVideoUrl.isEmpty ){
+
+        personalFlatVideo.value =await upController.uploadVideoToStorage(currentUser.uid) ?? 'null';
+        await saveUserDataVideoFlatUpdate(uid: currentUser.uid, videoLocal: personalFlatVideo.value, videoUrl: personalFlatVideoUrl.value ,isSaved: isSaved.value);
+        print(personalFlatVideo.value + '----------------------------');
+        return;
+      }
+
+      return;
+
+      } catch (e) {
+      print('Error saving user data: $e');
+      CM.showSnackBar(message: 'Error ${e.toString()}', context: context);
+    }
+  }
+
+
+  Future<void> saveUserDataProfilePersonalUpdate({
+    required List<String> personalImages,
+    required String uid,
+    required List<String> personalImagesUrls,
+    required bool isSaved,
+  }) async
+  {
+    try {
+      if(personalImagesUrls.isNotEmpty){
+        personalImages =personalImagesUrls;
+      }
+      // Construct user data
+      Map<String, dynamic> updateData = {
+        'tell_us_about_yourself.personalImages': personalImages,
+        'tell_us_about_yourself.createdAt': FieldValue.serverTimestamp(),
+      };
+
+      // Perform the Firestore update
+      await _firestore.collection('Users').doc(uid).update(updateData);
+
+      isSaved  = true;
+    } catch (e) {
+      print('Failed to save user data: $e');
+    }
+  }
+
+  Future<void> saveUserDataProfileFlatUpdate({
+    required List<String> personalImages,
+    required String uid,
+    required List<String> personalImagesUrls,
+    required bool isSaved,
+  }) async
+  {
+    try {
+      if(personalImagesUrls.isNotEmpty){
+        personalImages =personalImagesUrls;
+      }
+      // Construct user data
+      Map<String, dynamic> updateData = {
+        'list_your_flat.personalImages': personalImages,
+      };
+
+      // Perform the Firestore update
+      await _firestore.collection('Users').doc(uid).update(updateData);
+
+      isSaved  = true;
+    } catch (e) {
+      print('Failed to save user data: $e');
+    }
+  }
+
+  Future<void> saveUserDataVideoFlatUpdate({
+    required String uid,
+    required String videoLocal,
+    required String videoUrl,
+    required bool isSaved,
+  }) async
+  {
+    try {
+      if(videoUrl.isNotEmpty){
+        videoLocal = videoUrl;
+      }
+      // Construct user data
+      Map<String, dynamic> updateData = {
+        'list_your_flat.personalVideo': videoLocal,
+      };
+
+      // Perform the Firestore update
+      await _firestore.collection('Users').doc(uid).update(updateData);
+
+      isSaved  = true;
+    } catch (e) {
+      print('Failed to save user data: $e');
+    }
+  }
 
 }

@@ -110,7 +110,6 @@ class ListYourFlatController extends GetxController {
           throw Exception('Failed to upload one or more images.');
         }
 
-
       if (!isReadyToSubmit.value) {
         return MySnackBar.showError(message : 'Please complete all fields before submitting.', context : context);
       }

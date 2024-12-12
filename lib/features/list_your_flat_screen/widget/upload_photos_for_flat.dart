@@ -100,7 +100,7 @@ class Upload2PhotosFlatWidget extends StatelessWidget {
             children: [
               ListTile(
                 leading: Icon(Icons.delete, color: Colors.red),
-                title: Text('Remove Image'),
+                title: const Text('Remove Image'),
                 onTap: () {
                   personalImages.removeAt(index);
                   Navigator.of(context).pop();

@@ -6,21 +6,57 @@ import 'package:roomate/core/constant/app_svg.dart';
 import 'package:roomate/core/routes/route_constant.dart';
 import 'package:roomate/core/common/upload_2_photos.dart';
 import 'package:roomate/theme/theme_helper.dart';
+import '../../../../../core/common/controller/current_user_controller.dart';
 import '../../../../../core/components/appbar/inner_app_bar.dart';
 import '../../../../tell_us_about_yourself/view/widget/text_form_field.dart';
 import '../../../profile_details/view/widget/my_choice_clip_profile_detail.dart';
-import '../../../profile_details/view/widget/profile_updated_dialog.dart';
+import '../../../../../core/snackBar/mySncakBar.dart';
 import '../../../profile_details/view/widget/text_form_field_profile_detail.dart';
 import '../../controller/gallery_controller.dart';
+import '../../../../tell_us_about_yourself/view/widget/upload_personal_images_tell_us_widget.dart';
+import '../widget/video_player_update.dart';
 
+class GalleryScreen extends StatefulWidget {
+  @override
+  State<GalleryScreen> createState() => _GalleryScreenState();
+}
 
-class GalleryScreen extends StatelessWidget {
+class _GalleryScreenState extends State<GalleryScreen> {
+
   final GalleryController controller = Get.put(GalleryController());
+  final CurrentUserController currentUserController = Get.put(CurrentUserController());
+
+  @override
+  void initState() {
+    super.initState();
+    // Delay the execution until after the build is complete
+    try {
+
+      var tellUsList = currentUserController.currentUserData.value?.tellUsAboutYourself;
+      var listYourFlat = currentUserController.currentUserData.value?.listYourFlat;
+
+      if (tellUsList != null && listYourFlat!=null) {
+        controller.personalImagesUrls.value = tellUsList.personalImages ?? [];
+        controller.personalFlatImagesUrls.value = listYourFlat.personalImages ?? [];
+        controller.personalFlatVideoUrl.value = listYourFlat.personalVideo ?? '';
+        // print("-----------------${tellUsList.fullName} ${tellUsList.bio}");
+      } else {
+        print("tellUsList is not initialized or is null");
+      }
+    }catch(e){
+
+    }
+    finally{
+      controller.isInitialised.value = true;
+    }
+    }
+
 
   @override
   Widget build(BuildContext context) {
     final width = MediaQuery.of(context).size.width;
     final height = MediaQuery.of(context).size.height;
+    print('-------------------${controller.personalFlatVideoUrl.value}');
 
     return Scaffold(
       appBar: PreferredSize(
@@ -66,8 +102,8 @@ class GalleryScreen extends StatelessWidget {
                       Text('*Upload 2 Personal Photos',
                         style: theme.textTheme.bodySmall,),
                       SizedBox(height: height*0.01,),
-                      Upload2PhotosWidget(personalImages: controller.personalImages,),
-
+                      // Upload2PhotosWidget(personalImages: controller.personalImages,)
+                      Upload2PhotosProfileUpdateWidget(personalImages: controller.personalImages,personalImagesUrls : controller.personalImagesUrls),
                       SizedBox(height: height*0.05,),
 
                       Text('Upload Flat Images : ',
@@ -76,7 +112,7 @@ class GalleryScreen extends StatelessWidget {
                       Text('*Upload 2 Flat Photos',
                         style: theme.textTheme.bodySmall,),
                       SizedBox(height: height*0.01,),
-                      Upload2PhotosWidget(personalImages: controller.personalImages,),
+                      Upload2PhotosFlatUpdateWidget(personalImages: controller.personalFlatImages,personalImagesUrls : controller.personalFlatImagesUrls),
 
                       SizedBox(height: height*0.05,),
 
@@ -86,7 +122,7 @@ class GalleryScreen extends StatelessWidget {
                       Text('*Upload 1 Video',
                         style: theme.textTheme.bodySmall,),
                       SizedBox(height: height*0.01,),
-                      // Upload1VideoWidget(personalVideo: controller.personalVideo,),
+                      Upload1VideoWidgetUp(personalVideo: controller.personalFlatVideoUrl, personalVideoUrl: controller.personalFlatVideoUrl,),
                       SizedBox(height: height*0.01,),
                     ],
                   ),
@@ -110,15 +146,25 @@ class GalleryScreen extends StatelessWidget {
                 borderRadius: BorderRadius.circular(8), // Rounded corners
               ),
             ),
-            onPressed: () {
-              showProfileUpdatedDialog(context,"Media Gallery Updated !","Your media gallery has been update ! New Photos and videos will give potential roommates a better glimpse into your life and flat.");
+            onPressed: ()  async {
+
+              if(controller.isProfileComplete() && !controller.isSaved.value ){
+
+                await  controller.saveUserDataToFirebasePersonal(context);
+                await  controller.saveUserDataToFirebaseFlat(context);
+                await  controller.saveUserDataToFirebaseFlatVideo(context);
+
+              } else MySnackBar.showError(message: "Please Fill all the details", context: context);
+
             },
-            child: const Text(
-              'Save Changes',
-              style: TextStyle(
-                fontSize: 18,
-                color: Colors.white,
-                fontWeight: FontWeight.w400, // Optional, if you want bold text
+            child: Obx(
+                ()=> controller.isSaved.value ? const CircularProgressIndicator(color: Colors.white,) :  const Text(
+                'Save Changes',
+                style: TextStyle(
+                  fontSize: 18,
+                  color: Colors.white,
+                  fontWeight: FontWeight.w400, // Optional, if you want bold text
+                ),
               ),
             ),
           ),

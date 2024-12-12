@@ -12,8 +12,10 @@ import '../../../../core/routes/route_constant.dart';
 import '../../../../theme/theme_helper.dart';
 
 class ProfileScreen extends StatelessWidget {
-   ProfileScreen({super.key});
+
+  ProfileScreen({super.key});
   CurrentUserController currentUserController = Get.put(CurrentUserController());
+
   @override
   Widget build(BuildContext context) {
     final double screenHeight = MediaQuery.of(context).size.height;
