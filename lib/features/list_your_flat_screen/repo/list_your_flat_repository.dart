@@ -30,12 +30,21 @@ class AuthListYourFlatRepository {
       };
 
       // Firestore document path: Users -> uid -> ListYourFlat
-       _firestore
+      //  _firestore
+      //     .collection('Users')
+      //     .doc(currentUser.uid)
+      //     .update({
+      //   "list_your_flat": flatData, // Add to the list
+      // });
+
+      _firestore
           .collection('Users')
           .doc(currentUser.uid)
-          .update({
+          .collection('list_your_flats')
+          .doc()
+          .set({
         "list_your_flat": flatData, // Add to the list
-      });
+      },SetOptions(merge: true));
 
     } catch (e) {
       throw Exception('Failed to save flat data: $e');

@@ -22,10 +22,14 @@ class VideoUploaderController extends GetxController {
       final XFile? video = await picker.pickVideo(source: ImageSource.gallery);
 
       if (video != null) {
+
+        print("------------------ ${video.path} ------------------");
         videoPath.value = video.path;
+
+
       }
     } catch (e) {
-      Get.snackbar('Error', 'Failed to pick video: $e');
+      MySnackBar.showError(title: 'Error', message: 'Failed to pick video: $e', context: context);
     }
   }
 

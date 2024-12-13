@@ -13,8 +13,8 @@ class RoomiePreferenceUpdateController extends GetxController {
   // Use RxString for reactive values
   var drinking = ''.obs;
 
-  var minAgeValue = ''.obs;
-  var maxAgeValue =  ''.obs;
+  var minAgeValue = TextEditingController();
+  var maxAgeValue = TextEditingController();
   var smoking = ''.obs;
   var diet = ''.obs;
   var cleanliness = ''.obs;
@@ -28,20 +28,20 @@ class RoomiePreferenceUpdateController extends GetxController {
 
   void updateMinValue(String minValue) {
     if (minValue.length <= 2) {
-      minAgeValue.value = minValue;
+      minAgeValue.text = minValue;
     }
   }
 
   void updateMaxValue(String maxValue) {
     if (maxValue.length <= 2) {
-      maxAgeValue.value = maxValue;
+      maxAgeValue.text = maxValue;
     }
   }
 
   // Validation function
   bool validatePreferredAge() {
-    final minAge = int.tryParse(minAgeValue.value) ?? 0;
-    final maxAge = int.tryParse(maxAgeValue.value) ?? 0;
+    final minAge = int.tryParse(minAgeValue.text) ?? 0;
+    final maxAge = int.tryParse(maxAgeValue.text) ?? 0;
 
     if (minAge < 13 || maxAge > 99 || minAge > maxAge) {
       return false;
@@ -53,7 +53,7 @@ class RoomiePreferenceUpdateController extends GetxController {
   // Validation function
   bool validateForm() {
 
-    return lookingFor.isNotEmpty &&
+    return validatePreferredAge() && lookingFor.isNotEmpty &&
         drinking.isNotEmpty &&
         smoking.isNotEmpty &&
         diet.isNotEmpty &&
@@ -70,21 +70,21 @@ class RoomiePreferenceUpdateController extends GetxController {
     isSaved.value =true;
     if (!validatePreferredAge()) {
       MySnackBar.showError(message: "Please enter valid preferred age ", context: context);
-      print("111111111111111111111111111111111111111111111");
+
       isSaved.value = false;
       return;
     }
     if (!validateForm()) {
       MySnackBar.showError(message: "Please fill all the fields", context: context);
-      print("---------------------------------------------");
+      // print("---------------------------------------------");
       isSaved.value =false;
       return;
     }
 
     final preferences = {
       "lookingFor": lookingFor,
-      "minPreferredValue": minAgeValue.value,
-      "maxPreferredValue": maxAgeValue.value,
+      "minPreferredValue": minAgeValue.text,
+      "maxPreferredValue": maxAgeValue.text,
       "drinking": drinking.value,
       "smoking": smoking.value,
       "diet": diet.value,
@@ -95,7 +95,7 @@ class RoomiePreferenceUpdateController extends GetxController {
       "sleepingSchedule": sleepingSchedule.value,
       "spendingHabits": spendingHabits.value,
     };
-    await repository.saveRoomiePreferences(preferences: preferences, context: context, isSaved :isSaved);
+    await repository.saveRoomiePreferencesUpdate(preferences: preferences, context: context, isSaved :isSaved);
     isSaved.value =false;
   }
 

@@ -20,6 +20,7 @@ class CurrentUserController extends GetxController {
   RxList<Map<String, dynamic>> recentlyViewedProfiles = <Map<String, dynamic>>[].obs;
   RxBool isLoading = true.obs;
 
+
   /// Fetch the current user's data, including liked profiles, and add user data for each liked profile
   Future<void> fetchUserDataUid(BuildContext context) async {
     // await printJson(context);

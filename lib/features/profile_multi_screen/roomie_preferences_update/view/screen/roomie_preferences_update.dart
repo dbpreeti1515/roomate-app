@@ -6,11 +6,13 @@ import 'package:roomate/features/roomie_preference/view/widget/checkbox_roomie_p
 import 'package:roomate/features/roomie_preference/view/widget/radio_section_pref_widget.dart';
 import '../../../../../core/common/controller/current_user_controller.dart';
 import '../../../../../core/components/appbar/inner_app_bar.dart';
+import '../../../../../core/routes/route_constant.dart';
 import '../../../../../core/snackBar/mySncakBar.dart';
 import '../../../../../theme/theme_helper.dart';
 import '../../controller/roomie_preference_update_controller.dart';
 
 class RoomiePreferencesUpdate extends StatefulWidget {
+
   @override
   State<RoomiePreferencesUpdate> createState() => _RoomiePreferencesUpdateState();
 
@@ -30,8 +32,8 @@ class _RoomiePreferencesUpdateState extends State<RoomiePreferencesUpdate> {
 
       if (roomiePrefList != null) {
         controller.lookingFor.value = roomiePrefList.lookingFor ;
-        controller.minAgeValue.value = roomiePrefList.minPreferredValue ?? '';
-        controller.maxAgeValue.value = roomiePrefList.maxPreferredValue ?? '';
+        controller.minAgeValue.text = roomiePrefList.minPreferredValue ?? '';
+        controller.maxAgeValue.text = roomiePrefList.maxPreferredValue ?? '';
         controller.drinking.value = roomiePrefList.drinking ?? '';
         controller.smoking.value = roomiePrefList.smoking ?? '';
         controller.diet.value = roomiePrefList.diet ?? '';
@@ -43,7 +45,7 @@ class _RoomiePreferencesUpdateState extends State<RoomiePreferencesUpdate> {
         controller.spendingHabits.value = roomiePrefList.spendingHabits ?? '';
 
 
-        // print("-----------------${tellUsList.fullName} ${tellUsList.bio}");
+        print("-----------------${controller.minAgeValue.text} ${roomiePrefList.minPreferredValue}");
       } else {
         print("tellUsList is not initialized or is null");
       }
@@ -216,30 +218,63 @@ class _RoomiePreferencesUpdateState extends State<RoomiePreferencesUpdate> {
           );
         },
       ),
-      bottomNavigationBar: Container(
-        color: Colors.white,
-        height: height * 0.1,
-        child: Container(
-          margin: EdgeInsets.only(right: width * 0.05, bottom: width * 0.06),
-          child: Align(
-            alignment: Alignment.bottomRight,
-            child: InkWell(
-              onTap: (){
-                controller.savePreferences(context);
-              },
-              child: Obx(
-                    ()=> CircleAvatar(
-                  backgroundColor: controller.validateForm() && controller.validatePreferredAge() ? Theme.of(context).primaryColor : Colors.black45,
-                  radius: width * 0.06,
-                  child: controller.isSaved.value ?  const Padding(
-                    padding: EdgeInsets.all(12.0),
-                    child: CircularProgressIndicator(color : Colors.white,strokeWidth: 2,),
-                  ): const Icon(Icons.arrow_forward_ios, color: Colors.white) ,
+      // bottomNavigationBar: Container(
+      //   color: Colors.white,
+      //   height: height * 0.1,
+      //   child: Container(
+      //     margin: EdgeInsets.only(right: width * 0.05, bottom: width * 0.06),
+      //     child: Align(
+      //       alignment: Alignment.bottomRight,
+      //       child: InkWell(
+      //         onTap: (){
+      //           controller.savePreferences(context);
+      //         },
+      //         child: Obx(
+      //               ()=> CircleAvatar(
+      //             backgroundColor: controller.validateForm() && controller.validatePreferredAge() ? Theme.of(context).primaryColor : Colors.black45,
+      //             radius: width * 0.06,
+      //             child: controller.isSaved.value ?  const Padding(
+      //               padding: EdgeInsets.all(12.0),
+      //               child: CircularProgressIndicator(color : Colors.white,strokeWidth: 2,),
+      //             ): const Icon(Icons.arrow_forward_ios, color: Colors.white) ,
+      //           ),
+      //         ),
+      //       ),
+      //     ),
+      //   ),
+      // ),
+      bottomNavigationBar: Obx(
+            ()=>controller.isInitialised.value ? Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16.0), // Adjusts horizontal margin
+              child: ElevatedButton(
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: theme.primaryColor, // Replace with your preferred button color
+                  padding: EdgeInsets.symmetric(vertical: width*0.07), // Adjusts vertical padding
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(8), // Rounded corners
+                  ),
+                ),
+                onPressed: () {
+                  // print('--------- ------- ${controller.validateForm()}');
+                  controller.validateForm()  ?
+                  controller.savePreferences(context)
+                      : MySnackBar.showError(message: "Please Fill all the details", context: context);
+
+                },
+                child: controller.isSaved.value ?
+
+                CircularProgressIndicator(color: Colors.white,strokeWidth: 3,)
+                    :  const Text(
+                  'Save Changes',
+                  style: TextStyle(
+                    fontSize: 18,
+                    color: Colors.white,
+                    fontWeight: FontWeight.w400, // Optional, if you want bold text
+                  ),
+
                 ),
               ),
-            ),
-          ),
-        ),
+            ) : const SizedBox(),
       ),
     );
   }
@@ -369,6 +404,7 @@ class _RoomiePreferencesUpdateState extends State<RoomiePreferencesUpdate> {
                 focusNode: minAgeFocusNode,
                 keyboardType: TextInputType.number,
                 maxLength: 2,
+                controller: controller.minAgeValue,
                 decoration: InputDecoration(
                   counterText: '', // Remove length counter
                   hintText: '18',
@@ -407,6 +443,7 @@ class _RoomiePreferencesUpdateState extends State<RoomiePreferencesUpdate> {
               width: width * 0.11,
               height: height * 0.0451,
               child: TextFormField(
+                controller:controller.maxAgeValue ,
                 focusNode: maxAgeFocusNode,
                 keyboardType: TextInputType.number,
                 maxLength: 2,
@@ -428,7 +465,7 @@ class _RoomiePreferencesUpdateState extends State<RoomiePreferencesUpdate> {
                           context: context);
                       return;
                     }
-                    if (parsedValue < (int.tryParse(controller.minAgeValue.value) ?? 13)) {
+                    if (parsedValue < (int.tryParse(controller.minAgeValue.text) ?? 13)) {
                       MySnackBar.showError(
                           message: "Maximum age must be greater than or equal to minimum age.",
                           context: context);

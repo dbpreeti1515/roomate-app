@@ -20,8 +20,9 @@ class VideoUploaderUpdateController extends GetxController {
     try {
       final ImagePicker picker = ImagePicker();
       final XFile? video = await picker.pickVideo(source: ImageSource.gallery);
-
+      print('-------- $video -----------------');
       if (video != null) {
+        print('-------- $video -----------------');
         videoPath.value = video.path;
       }
     } catch (e) {

@@ -151,10 +151,11 @@ class _GalleryScreenState extends State<GalleryScreen> {
               if(controller.isProfileComplete() && !controller.isSaved.value ){
 
                 await  controller.saveUserDataToFirebasePersonal(context);
-                await  controller.saveUserDataToFirebaseFlat(context);
-                await  controller.saveUserDataToFirebaseFlatVideo(context);
 
-              } else MySnackBar.showError(message: "Please Fill all the details", context: context);
+
+              } else {
+                MySnackBar.showError(message: "Please Fill all the details", context: context);
+              }
 
             },
             child: Obx(

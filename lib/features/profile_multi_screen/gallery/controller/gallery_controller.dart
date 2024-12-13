@@ -5,6 +5,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 import 'package:roomate/core/constant/app_images.dart';
+import 'package:roomate/features/profile_multi_screen/gallery/controller/video_uploader_update_controller.dart';
 
 import '../../../../core/common/common_method.dart';
 import '../../../../data/firebase/firebase_storage/firebase_storage_setup.dart';
@@ -140,12 +141,14 @@ class GalleryController extends GetxController {
       final FirebaseAuth _auth = FirebaseAuth.instance;
       User? currentUser = _auth.currentUser;
       if (currentUser == null) {
+        isSaved.value = false;
         throw Exception('User not authenticated');
       }
 
       if (personalImages.length != 2 && personalImagesUrls.isEmpty) {
         CM.showSnackBar(
             message: 'Please upload exactly 2 images.', context: context);
+        isSaved.value = false;
         return;
       }
 
@@ -158,6 +161,8 @@ class GalleryController extends GetxController {
             personalImagesUrls: personalImagesUrls,
             isSaved: isSaved.value
         );
+        await  saveUserDataToFirebaseFlat(context);
+        isSaved.value = false;
         return;
       }
 
@@ -178,14 +183,17 @@ class GalleryController extends GetxController {
           if (imageUrl != null) {
             imageUrls.add(imageUrl);
           } else {
+            isSaved.value = false;
             throw Exception('Failed to upload image.');
           }
         } else {
+          isSaved.value = false;
           throw Exception('Image file does not exist: $imagePath');
         }
       }
 
       if (imageUrls.length != 2) {
+        isSaved.value = false;
         throw Exception('Failed to upload one or more images.');
       }
 
@@ -195,7 +203,10 @@ class GalleryController extends GetxController {
           personalImagesUrls: personalImagesUrls,
           isSaved: isSaved.value
       );
+      await  saveUserDataToFirebaseFlat(context);
+      isSaved.value = false;
     } catch (e) {
+      isSaved.value = false;
       print('Error saving user data: $e');
       CM.showSnackBar(message: 'Error ${e.toString()}', context: context);
     }
@@ -210,11 +221,13 @@ class GalleryController extends GetxController {
       final FirebaseAuth _auth = FirebaseAuth.instance;
       User? currentUser = _auth.currentUser;
       if (currentUser == null) {
+        isSaved.value = false;
         throw Exception('User not authenticated');
       }
 
       if (personalFlatImages.length != 2 && personalFlatImagesUrls.isEmpty)  {
         CM.showSnackBar(message: 'Please upload exactly 2 images.', context: context);
+        isSaved.value = false;
         return;
       }
       List<String> imageUrls = [];
@@ -227,7 +240,8 @@ class GalleryController extends GetxController {
             isSaved: isSaved.value
         );
 
-
+        await  saveUserDataToFirebaseFlatVideo(context);
+        isSaved.value = false;
         return;
       }
 
@@ -265,8 +279,9 @@ class GalleryController extends GetxController {
           personalImagesUrls: personalImagesUrls,
           isSaved: isSaved.value
       );
-
-      CM.showSnackBar(message: 'User data saved successfully!', context: context);
+      await  saveUserDataToFirebaseFlatVideo(context);
+      isSaved.value = false;
+      // CM.showSnackBar(message: 'User data saved successfully!', context: context);
 
     } catch (e) {
       print('Error saving user data: $e');
@@ -277,36 +292,37 @@ class GalleryController extends GetxController {
   // Save user data to Firebase
   Future<void> saveUserDataToFirebaseFlatVideo(BuildContext context) async
   {
-    VideoUploaderController upController = Get.put(VideoUploaderController(context: context));
+    VideoUploaderUpdateController upController = Get.put(VideoUploaderUpdateController(context: context));
     isSaved.value = true;
     try {
-
-
       // Get the current Firebase user
       final FirebaseAuth _auth = FirebaseAuth.instance;
       User? currentUser = _auth.currentUser;
       if (currentUser == null) {
+        isSaved.value = false;
         throw Exception('User not authenticated');
       }
 
-
-      if ( personalFlatVideo.isEmpty && personalFlatVideoUrl.isEmpty)  {
-        CM.showSnackBar(message: 'Please upload exactly 1 Video.', context: context);
+      if (  personalFlatVideoUrl.isNotEmpty)  {
+        CM.showSnackBar(message: 'Uploaded...', context: context);
+        isSaved.value = false;
         return;
       }
 
       if(personalFlatVideoUrl.isEmpty ){
 
-        personalFlatVideo.value =await upController.uploadVideoToStorage(currentUser.uid) ?? 'null';
+        personalFlatVideo.value = await upController.uploadVideoToStorage(currentUser.uid) ?? 'null';
         await saveUserDataVideoFlatUpdate(uid: currentUser.uid, videoLocal: personalFlatVideo.value, videoUrl: personalFlatVideoUrl.value ,isSaved: isSaved.value);
-        print(personalFlatVideo.value + '----------------------------');
+        print('${personalFlatVideo.value}---------xyz-------------------');
+        isSaved.value = false;
         return;
       }
-
+      isSaved.value = false;
       return;
 
       } catch (e) {
       print('Error saving user data: $e');
+      isSaved.value = false;
       CM.showSnackBar(message: 'Error ${e.toString()}', context: context);
     }
   }

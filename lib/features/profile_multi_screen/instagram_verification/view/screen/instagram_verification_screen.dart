@@ -16,7 +16,7 @@ class InstagramVerificationScreen extends StatelessWidget {
       appBar: PreferredSize(
         preferredSize: Size.fromHeight(screenHeight * 0.08),
         child: AppBar(
-          title: Text(
+          title: const Text(
             'Instagram Verification',
             style: TextStyle(color: Colors.black),
           ),
@@ -34,7 +34,7 @@ class InstagramVerificationScreen extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.start,
           children: [
-            Text(
+            const Text(
               'Connect your Instagram to verify your profile.',
               style: TextStyle(
                 fontSize: 14,

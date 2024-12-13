@@ -427,7 +427,7 @@ class _ProfileDetailScreenState extends State<ProfileDetailScreen> {
             ),
           )
           ,
-        ) : SizedBox(),
+        ) : const SizedBox(),
       ),
 
     );
