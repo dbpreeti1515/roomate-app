@@ -1,10 +1,29 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:roomate/core/snackBar/mySncakBar.dart';
+import 'package:url_launcher/url_launcher.dart'; // Import the url_launcher package
 
 import '../../../../core/components/appbar/inner_app_bar.dart';
 import '../../../../core/constant/app_svg.dart';
 
 class GetInTouchScreen extends StatelessWidget {
+  // Function to launch the email app
+  Future<void> sendEmail(BuildContext context) async {
+    final Uri emailUri = Uri(
+      scheme: 'mailto',
+      path: 'info@roomies.com',
+      queryParameters: {
+        'subject': 'Inquiry from Roomies App', // Optional subject line
+      },
+    );
+
+    if (await canLaunchUrl(emailUri)) {
+      await launchUrl(emailUri);
+    } else {
+      MySnackBar.showError(message: "Could not launch $emailUri", context: context);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -31,7 +50,6 @@ class GetInTouchScreen extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-
             SizedBox(height: screenHeight * 0.01),
             Text(
               "We value your feedback, inquiries, and suggestions. Our team is here to assist you.",
@@ -48,11 +66,10 @@ class GetInTouchScreen extends StatelessWidget {
             ),
             SizedBox(height: screenHeight * 0.05),
             GestureDetector(
-              onTap: () {
-                // Add email functionality
-              },
+              onTap: ()=> sendEmail(context), // Call the email function on tap
               child: Container(
-                padding: EdgeInsets.symmetric(vertical: screenHeight * 0.02,horizontal: screenWidth*0.04),
+                padding: EdgeInsets.symmetric(
+                    vertical: screenHeight * 0.02, horizontal: screenWidth * 0.04),
                 decoration: BoxDecoration(
                   color: theme.primaryColor,
                   borderRadius: BorderRadius.circular(8),
@@ -68,13 +85,13 @@ class GetInTouchScreen extends StatelessWidget {
                         height: screenHeight * 0.04,
                       ),
                     ),
-                    SizedBox(width: screenWidth*0.005,),
+                    SizedBox(width: screenWidth * 0.005),
                     Container(
-                      width: screenWidth*0.0051,
-                      height: screenHeight*0.051,
+                      width: screenWidth * 0.0051,
+                      height: screenHeight * 0.051,
                       color: Colors.white,
                     ),
-                    SizedBox(width: screenWidth*0.05,),
+                    SizedBox(width: screenWidth * 0.05),
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
@@ -86,7 +103,7 @@ class GetInTouchScreen extends StatelessWidget {
                             fontSize: screenWidth * 0.045,
                           ),
                         ),
-                         SizedBox(height: 4),
+                        SizedBox(height: 4),
                         Text(
                           "info@roomies.com",
                           style: theme.textTheme.bodyLarge?.copyWith(

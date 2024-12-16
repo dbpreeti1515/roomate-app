@@ -127,6 +127,7 @@ class ListYourFlatScreen extends StatelessWidget {
                     spacing: 10,  // Adjust the spacing between items
                     runSpacing: 10,  // Adjust the spacing between rows
                     children: [
+
                       buildAmenityIcon('Parking', AppSvg.parking, context),
                       buildAmenityIcon('Lift', AppSvg.lift, context),
                       buildAmenityIcon('Balcony', AppSvg.balcony, context),
@@ -139,6 +140,7 @@ class ListYourFlatScreen extends StatelessWidget {
                       buildAmenityIcon('Pet Friendly', AppSvg.pet_friendly, context),
                       buildAmenityIcon('Air Conditioner', AppSvg.air_conditioner, context),
                       buildAmenityIcon('Safety and Security', AppSvg.safety_and_security, context),
+
                     ],
                   ),
 

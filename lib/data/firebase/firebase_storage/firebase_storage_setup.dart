@@ -50,6 +50,37 @@ class FirebaseStorageSetup extends GetxController {
     }
   }
 
+  static Future<String?> uploadUserFlatImages(String uid, File imageFile) async {
+    try {
+      // Create a reference to the Firebase Storage path
+      String fileName = imageFile.path.split('/').last;
+
+      // print("-------------------------");
+      // print(fileName);
+
+      Reference storageRef = FirebaseStorage.instance
+          .ref()
+          .child('$uid/flatImages/$fileName');
+
+      print("-------------------------Storage full path ---------------");
+      print(storageRef.fullPath);
+
+      // Upload the file to Firebase Storage
+      UploadTask uploadTask = storageRef.putFile(imageFile);
+
+      // Wait for the upload to complete
+      TaskSnapshot snapshot = await uploadTask.whenComplete(() => {});
+
+      // Get the download URL
+      String downloadUrl = await snapshot.ref.getDownloadURL();
+
+      return downloadUrl;
+    } catch (e) {
+      print('Error uploading image: $e');
+      return null;
+    }
+  }
+
   static Future<String?> uploadProfileImage(String uid, File imageFile) async {
     try {
       // Create a reference to the Firebase Storage path

@@ -14,6 +14,7 @@ import 'package:roomate/features/profile_multi_screen/account_settings/view/scre
 import 'package:roomate/features/profile_multi_screen/get_in_touch/view/get_in_touch_screen.dart';
 import 'package:roomate/features/profile_multi_screen/instagram_verification/view/screen/instagram_verification_screen.dart';
 import 'package:roomate/features/profile_multi_screen/lifestyle_fit_update/controller/lifestyle_fit_update_controller.dart';
+import 'package:roomate/features/profile_multi_screen/list_your_flat/view/screen/new_list_your_flat_screen.dart';
 import 'package:roomate/features/profile_multi_screen/notifications/view/screen/notification_screen.dart';
 import 'package:roomate/features/profile_multi_screen/profile_details/view/screen/profile_detail_screen.dart';
 import 'package:roomate/features/profile_multi_screen/reset_password_screen/view/screen/reset_password_screen.dart';
@@ -32,6 +33,7 @@ import '../../features/onboarding_screen/view/onboarding_screen.dart';
 import '../../features/profile_multi_screen/gallery/view/screen/gallery_screen.dart';
 import '../../features/profile_multi_screen/lifestyle_fit_update/screen/lifestyle_fit_update.dart';
 import '../../features/profile_multi_screen/list_your_flat/view/screen/list_your_flat_profile_screen.dart';
+import '../../features/profile_multi_screen/list_your_flat/view/screen/list_your_flat_update.dart';
 import '../../features/sign_in/view/screen/signin_screen.dart';
 import '../../features/sign_up/view/screen/signup_screen.dart';
 
@@ -230,7 +232,22 @@ class AppRouter {
       builder: (context, state) => RoomiePreferencesUpdate(),
     ),
 
-//     GoRoute(
+    GoRoute(
+      path: AppRoutes.list_your_flat_update,
+      name: RouteConstants.list_your_flat_update,
+      builder: (context, state) {
+        final docId = state.extra as String;
+        return ListYourFlatUpdateScreen(docId: docId);
+      },
+    ),
+
+    GoRoute(
+      name: RouteConstants.new_list_your_flat_screen,
+      path: AppRoutes.new_list_your_flat_screen,
+      builder: (context, state) => NewListYourFlatScreen(),
+    ),
+
+   //     GoRoute(
 //       name: RouteConstants.login,
 //       path: AppRoutes.login,
 //       builder: (context, state) => LoginScreen(),
@@ -376,5 +393,7 @@ class AppRouter {
 //       path: AppRoutes.requestQuoteScreen,
 //       builder: (context, state) =>  RequestQuoteScreen(),
 //     ),
+
+
   ]);
 }

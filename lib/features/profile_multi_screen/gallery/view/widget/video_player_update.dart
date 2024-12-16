@@ -192,8 +192,6 @@ import '../../controller/video_uploader_update_controller.dart';
 //   }
 // }
 
-
-
 class Upload1VideoWidgetUp extends StatelessWidget {
   final RxString personalVideo; // Accept RxString
    RxString personalVideoUrl; // Accept RxString

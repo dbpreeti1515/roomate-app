@@ -123,8 +123,8 @@ class GalleryController extends GetxController {
 
   // Method to check if the profile is complete
   bool isProfileComplete() {
-    print('------1------${personalImages.length == 2 || personalImagesUrls.length==2}');
-    print('-----2-------${personalFlatImages.length == 2 || personalFlatImagesUrls.length==2}');
+    // print('------1------${personalImages.length == 2 || personalImagesUrls.length==2}');
+    // print('-----2-------${personalFlatImages.length == 2 || personalFlatImagesUrls.length==2}');
     // print('------3------${personalFlatVideo.isNotEmpty || personalFlatVideoUrl.isNotEmpty}');
     return (personalImages.length == 2 || personalImagesUrls.length==2)
         &&  (personalFlatImages.length == 2 || personalFlatImagesUrls.length==2);

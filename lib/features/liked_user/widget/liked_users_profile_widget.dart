@@ -96,6 +96,7 @@ class LikedUserProfileWidget extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
+
                     // Name and Age
                     Text(
                       '${likedOverallModel.tellUsAboutYourself.fullName}, ${calculateAge(int.parse(likedOverallModel.tellUsAboutYourself.dayOfBirth),int.parse(likedOverallModel.tellUsAboutYourself.monthOfBirth),int.parse(likedOverallModel.tellUsAboutYourself.yearOfBirth))}',

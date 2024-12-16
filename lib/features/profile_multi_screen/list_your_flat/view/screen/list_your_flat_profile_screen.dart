@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
@@ -5,15 +7,8 @@ import 'package:roomate/core/common/controller/current_user_controller.dart';
 import 'package:roomate/core/constant/app_svg.dart';
 import 'package:roomate/core/routes/route_constant.dart';
 import 'package:roomate/theme/theme_helper.dart';
-
-
-import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:get/get.dart';
-import 'package:roomate/core/constant/app_svg.dart';
-import 'package:roomate/core/routes/route_constant.dart';
-import 'package:roomate/theme/theme_helper.dart';
 
 class ListYourFlatProfileScreen extends StatefulWidget {
   const ListYourFlatProfileScreen({super.key});
@@ -24,7 +19,7 @@ class ListYourFlatProfileScreen extends StatefulWidget {
 }
 
 class _ListYourFlatProfileScreenState extends State<ListYourFlatProfileScreen> {
-  final List<String> listings = [];
+  final List<Map<String, String>> listings = [];
   final TextEditingController textEditingController = TextEditingController();
   bool isCreateEnabled = false;
   bool isClearEnabled = false;
@@ -37,10 +32,10 @@ class _ListYourFlatProfileScreenState extends State<ListYourFlatProfileScreen> {
 
   Future<void> fetchFlatTypes() async {
     try {
-      // Replace 'yourUserId' with the actual user's ID
       var curUserController = Get.put(CurrentUserController());
-      if(curUserController == null) return;
-      String? userId = curUserController.currentUserData.value?.userData.userId;
+      if (curUserController == null) return;
+
+      String? userId = await curUserController.currentUserData.value?.userData.userId;
 
       // Fetch the documents under the 'list_your_flats' subcollection
       QuerySnapshot snapshot = await FirebaseFirestore.instance
@@ -49,20 +44,21 @@ class _ListYourFlatProfileScreenState extends State<ListYourFlatProfileScreen> {
           .collection('list_your_flats')
           .get();
 
-      // Extract 'flatType' from each document and update the listings
-      List<String> fetchedListings = snapshot.docs.map((doc) {
-        return doc['flatType'] as String;
+      // Extract 'flatType' and 'docId' from each document and update the listings
+      List<Map<String, String>> fetchedListings = snapshot.docs.map((doc) {
+        return {
+          'flatType': doc['flatType'] as String,
+          'docId': doc.id,
+        };
       }).toList();
 
       setState(() {
         listings.addAll(fetchedListings);
       });
 
+      log("Fetched Listings: $fetchedListings");
     } catch (e) {
       print('Error fetching flat types: $e');
-    }
-    finally{
-
     }
   }
 
@@ -143,7 +139,10 @@ class _ListYourFlatProfileScreenState extends State<ListYourFlatProfileScreen> {
                         onPressed: isCreateEnabled
                             ? () {
                           setState(() {
-                            listings.add(textEditingController.text);
+                            listings.add({
+                              'flatType': textEditingController.text,
+                              'docId': DateTime.now().millisecondsSinceEpoch.toString(), // Temporary docId
+                            });
                           });
                           textEditingController.clear();
                           Navigator.pop(context);
@@ -163,9 +162,7 @@ class _ListYourFlatProfileScreenState extends State<ListYourFlatProfileScreen> {
                         child: Text(
                           "Create",
                           style: theme.textTheme.bodyMedium?.copyWith(
-                            color: isCreateEnabled
-                                ? Colors.white
-                                : theme.primaryColor,
+                            color: isCreateEnabled ? Colors.white : theme.primaryColor,
                           ),
                         ),
                       ),
@@ -204,20 +201,26 @@ class _ListYourFlatProfileScreenState extends State<ListYourFlatProfileScreen> {
                     padding: const EdgeInsets.only(bottom: 12.0),
                     child: _buildProfileOption(
                       svgIcon: AppSvg.listYourFlat,
-                      title: listings[index],
+                      title: listings[index]['flatType'] ?? '',
                       onTap: () {
-                        context.pushNamed(RouteConstants.list_your_flat_screen);
+                        String docId = listings[index]['docId']!;
+                        context.pushNamed(
+                          RouteConstants.list_your_flat_update,
+                          extra: docId,
+                        );
                       },
                     ),
                   );
                 },
               ),
             ),
+
           ],
         ),
       ),
-      bottomNavigationBar: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16.0),
+      bottomNavigationBar: Container(
+        margin: EdgeInsets.symmetric(vertical: 10 , horizontal: 10),
+
         child: ElevatedButton(
           style: ElevatedButton.styleFrom(
             backgroundColor: theme.primaryColor,
@@ -226,13 +229,17 @@ class _ListYourFlatProfileScreenState extends State<ListYourFlatProfileScreen> {
               borderRadius: BorderRadius.circular(8),
             ),
           ),
-          onPressed: () => _showBottomSheet(context),
-          child: const Text(
-            'New Listing',
-            style: TextStyle(
-              fontSize: 18,
-              color: Colors.white,
-              fontWeight: FontWeight.w400,
+          // onPressed: () => _showBottomSheet(context),
+          onPressed: () => context.pushNamed(RouteConstants.new_list_your_flat_screen),
+          child: Padding(
+            padding : EdgeInsets.symmetric(horizontal: 16.0, vertical: 16),
+            child: const Text(
+              'New Listing',
+              style: TextStyle(
+                fontSize: 18,
+                color: Colors.white,
+                fontWeight: FontWeight.w400,
+              ),
             ),
           ),
         ),
@@ -263,7 +270,6 @@ class _ListYourFlatProfileScreenState extends State<ListYourFlatProfileScreen> {
     );
   }
 }
-
 
 
 //
@@ -492,3 +498,4 @@ class _ListYourFlatProfileScreenState extends State<ListYourFlatProfileScreen> {
 //     );
 //   }
 // }
+

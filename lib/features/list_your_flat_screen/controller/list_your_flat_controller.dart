@@ -20,10 +20,13 @@ class ListYourFlatController extends GetxController {
   var rentPerPerson = ''.obs;
   var selectedAmenities = <String>[].obs;
   var personalImages = <String>[].obs;
-  RxString personalVideo = 'null'.obs;
+  var personalImagesUrls = <String>[].obs;
+  RxString personalVideo = ''.obs;
+  RxString personalVideoUrl = ''.obs;
   final TextEditingController rentPerPersonController = TextEditingController() ;
   var isReadyToSubmit = false.obs;
   var isSaved = false.obs;
+  var isInitialized = false.obs;
 
   void updateFlatType(String value) {
     selectedFlatType.value = value;
@@ -92,7 +95,7 @@ class ListYourFlatController extends GetxController {
 
           if (await imageFile.exists()) {
             String? imageUrl = await FirebaseStorageSetup
-                .uploadUserPersonalImages(
+                .uploadUserFlatImages(
               currentUser.uid,
               imageFile,
             );
