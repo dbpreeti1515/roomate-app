@@ -16,6 +16,8 @@ class OverallModel {
     this.viewedProfiles,
     this.likedProfiles,
     this.dislikedProfiles,
+    this.likedByOther,
+    this.blockedUsers,
   });
 
   late final ListYourFlat listYourFlat;
@@ -78,6 +80,42 @@ class OverallModel {
     _data['blockedUsers'] = blockedUsers?.map((e) => e.toJson()).toList();
     return _data;
   }
+
+  // CopyWith method for OverallModel
+  OverallModel copyWith({
+    ListYourFlat? listYourFlat,
+    TellUsAboutYourself? tellUsAboutYourself,
+    List<dynamic>? deviceToken,
+    RoomiePreference? roomiePreference,
+    String? whatAreYouLookingFor,
+    LifestyleFit? lifestyleFit,
+    UserData? userData,
+    bool? status,
+    String? updatedAt,
+    List<Profile>? viewedProfiles,
+    List<Profile>? likedProfiles,
+    List<Profile>? likedByOther,
+    List<Profile>? dislikedProfiles,
+    List<BlockUserModel>? blockedUsers,
+  }) {
+    return OverallModel(
+      listYourFlat: listYourFlat ?? this.listYourFlat,
+      tellUsAboutYourself: tellUsAboutYourself ?? this.tellUsAboutYourself,
+      deviceToken: deviceToken ?? this.deviceToken,
+      roomiePreference: roomiePreference ?? this.roomiePreference,
+      whatAreYouLookingFor: whatAreYouLookingFor ?? this.whatAreYouLookingFor,
+      lifestyleFit: lifestyleFit ?? this.lifestyleFit,
+      userData: userData ?? this.userData,
+      status: status ?? this.status,
+      updatedAt: updatedAt ?? this.updatedAt,
+      viewedProfiles: viewedProfiles ?? this.viewedProfiles,
+      likedProfiles: likedProfiles ?? this.likedProfiles,
+      dislikedProfiles: dislikedProfiles ?? this.dislikedProfiles,
+      likedByOther: likedByOther ?? this.likedByOther,
+      blockedUsers: blockedUsers ?? this.blockedUsers,
+    );
+  }
+
 }
 
 // class OverallModel {

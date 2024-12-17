@@ -68,18 +68,18 @@ class UserRepository {
     }
   }
 
-  Future<UserModel?> getCurrentUser(BuildContext context) async {
+  Future<OverallModel?> getCurrentUser(BuildContext context) async {
     try {
       String? currentUserId = _auth.currentUser?.uid;
       if (currentUserId == null) {
-        // MySnackBar.showError(message: 'No user is currently logged in.');
+        MySnackBar.showError(message: 'No user is currently logged in.', context: context);
         return null;
       }
       // Fetch the user data by userId using the existing getUserById function
-      // return await getUserById(currentUserId, context);
+      return await fetchUserById(currentUserId, context);
       return null;
     } catch (e) {
-      // MySnackBar.showError(message: 'Error fetching current user: $e');
+      MySnackBar.showError(message: 'Error fetching current user: $e', context: context);
       return null;
     }
   }
@@ -116,35 +116,35 @@ print(hobbiesList);
     return hobbiesList;
   }
 
-  // Function to fetch user data by userId and map it to UserModel
-  Future<UserModel?> getUserById(String userId,BuildContext context) async {
-    try {
-      DocumentSnapshot userDoc = await _firestore.collection('users').doc(userId).get();
-
-      if (userDoc.exists) {
-        Map<String, dynamic> userData = userDoc.data() as Map<String, dynamic>;
-        UserModel userModel ;
-        return UserModel.fromMap(userData); // Convert Firestore document to UserModel
-      } else {
-        MySnackBar.showError(message: 'User not found', context: context);
-        return null;
-      }
-    } on FirebaseException catch (e) {
-      // Firebase-specific exceptions
-      if (e.code == 'permission-denied') {
-        MySnackBar.showError(message: 'Permission denied. You do not have access to this data.',context:context);
-      } else if (e.code == 'not-found') {
-        MySnackBar.showError(message: 'User data not found.', context: context);
-      } else {
-        MySnackBar.showError(message: 'An error occurred while fetching user data: ${e.message}', context: context);
-      }
-      return null;
-    } catch (e) {
-      // General exceptions
-      MySnackBar.showError(message: 'Unexpected error: $e', context: context);
-      return null;
-    }
-  }
+  // // Function to fetch user data by userId and map it to UserModel
+  // Future<UserModel?> getUserById(String userId,BuildContext context) async {
+  //   try {
+  //     DocumentSnapshot userDoc = await _firestore.collection('Users').doc(userId).get();
+  //
+  //     if (userDoc.exists) {
+  //       Map<String, dynamic> userData = userDoc.data() as Map<String, dynamic>;
+  //       UserModel userModel ;
+  //       return UserModel.fromMap(userData); // Convert Firestore document to UserModel
+  //     } else {
+  //       MySnackBar.showError(message: 'User not found', context: context);
+  //       return null;
+  //     }
+  //   } on FirebaseException catch (e) {
+  //     // Firebase-specific exceptions
+  //     if (e.code == 'permission-denied') {
+  //       MySnackBar.showError(message: 'Permission denied. You do not have access to this data.',context:context);
+  //     } else if (e.code == 'not-found') {
+  //       MySnackBar.showError(message: 'User data not found.', context: context);
+  //     } else {
+  //       MySnackBar.showError(message: 'An error occurred while fetching user data: ${e.message}', context: context);
+  //     }
+  //     return null;
+  //   } catch (e) {
+  //     // General exceptions
+  //     MySnackBar.showError(message: 'Unexpected error: $e', context: context);
+  //     return null;
+  //   }
+  // }
 
 
   /// Fetch the current user's data, including liked profiles, and add user data for each liked profile

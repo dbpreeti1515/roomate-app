@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
+import 'package:roomate/core/common/controller/current_user_controller.dart';
 import 'package:roomate/core/routes/route_constant.dart';
 
 import '../../../../core/components/text/my_textfont.dart';
@@ -24,15 +26,27 @@ class ChatList extends GetView<ChatController> {
 
         return InkWell(
           onTap: () {
-            Get.toNamed(
-              RouteConstants.CHATE_DETAIL_SCREEN,
-              arguments: {
-                'Value':
-                controller.chatRoomDisplayList.value[index].chatRoom,
-                'UserName':
-                controller.chatRoomDisplayList.value[index].userName,
-              },
+
+            // Get.toNamed(
+            //   RouteConstants.CHATE_DETAIL_SCREEN,
+            //   arguments: {
+            //     'Value':
+            //     controller.chatRoomDisplayList.value[index].chatRoom,
+            //     'UserName':
+            //     controller.chatRoomDisplayList.value[index].userName,
+            //   },
+            // );
+
+            context.pushNamed(
+                RouteConstants.chate_detail_screen_view,
+                extra: {
+                  'Value':
+                  controller.chatRoomDisplayList.value[index].chatRoom,
+                  'UserName':
+                  controller.chatRoomDisplayList.value[index].userName,
+                },
             );
+
             ChatRepository().markMessagesAsSeen(controller
                 .chatRoomDisplayList.value[index].chatRoom.chatRoomId!);
           },

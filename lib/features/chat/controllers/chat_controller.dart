@@ -23,7 +23,6 @@ class ChatController extends GetxController {
   RxList<OverallModel> newConnectionList = <OverallModel>[].obs;
   CurrentUserController currentUserController = Get.put(CurrentUserController());
   RxBool isLoading = false.obs;
-
   Future getNewConnections(BuildContext context) async{
     isLoading.value = true;
     ChatRepository().getMatchedUserListStream().listen((matchesList) async {
@@ -96,12 +95,15 @@ class ChatController extends GetxController {
       <ChatRoomDisplayModel>[].obs;
 
   void loadChatRoomsInRealTime(BuildContext context) {
+
     try {
       chatRepository
           .streamChatRoomsForCurrentUser()
           .listen((fetchedChats) async {
-            print(fetchedChats.length);
-        UserModel? currentUser = await userRepository.getCurrentUser(context);
+            // print("-----..--- ${fetchedChats.length} ----");
+        // UserModel? currentUser = await userRepository.getCurrentUser(context);
+        OverallModel? currentUser =  currentUserController.currentUserData.value;
+
         if (currentUser == null) {
           print('Current user is null');
           return;
@@ -110,7 +112,7 @@ class ChatController extends GetxController {
         for (var chatRoom in fetchedChats) {
           // Find the opposite participant
           var oppositeParticipant = chatRoom.participants!.firstWhere(
-              (participant) => participant.userId != currentUser.uid);
+              (participant) => participant.userId != currentUser.userData.userId);
 
           // Fetch the opposite user's details
           OverallModel? oppositeUser =
@@ -118,7 +120,7 @@ class ChatController extends GetxController {
           if (oppositeUser != null) {
             // Calculate unread message count
             int unreadCount = await chatRepository.getUnreadMessageCount(
-                chatRoom.chatRoomId!, currentUser.uid);
+                chatRoom.chatRoomId!, currentUser.userData.userId);
 
             // Check if the chat room already exists in the display list
             int existingIndex = chatRoomDisplayList.indexWhere((display) =>

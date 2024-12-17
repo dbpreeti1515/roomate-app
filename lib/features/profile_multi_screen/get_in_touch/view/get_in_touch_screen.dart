@@ -9,18 +9,15 @@ import '../../../../core/constant/app_svg.dart';
 class GetInTouchScreen extends StatelessWidget {
   // Function to launch the email app
   Future<void> sendEmail(BuildContext context) async {
-    final Uri emailUri = Uri(
-      scheme: 'mailto',
-      path: 'info@roomies.com',
-      queryParameters: {
-        'subject': 'Inquiry from Roomies App', // Optional subject line
-      },
-    );
-
-    if (await canLaunchUrl(emailUri)) {
-      await launchUrl(emailUri);
-    } else {
-      MySnackBar.showError(message: "Could not launch $emailUri", context: context);
+    const String email = 'info@roomies.com';
+    final String subject = Uri.encodeComponent('Help & Support Request');
+    final String body = Uri.encodeComponent('Hello, I need assistance with...');
+    final Uri emailUri = Uri.parse('mailto:$email?subject=$subject&body=$body');
+    try {
+        await launchUrl(emailUri, mode: LaunchMode.externalApplication);
+    } catch (e) {
+      // Catch any other errors
+      MySnackBar.showError(message: "An error occurred: $e", context: context);
     }
   }
 
@@ -66,7 +63,7 @@ class GetInTouchScreen extends StatelessWidget {
             ),
             SizedBox(height: screenHeight * 0.05),
             GestureDetector(
-              onTap: ()=> sendEmail(context), // Call the email function on tap
+              onTap: () => sendEmail(context), // Call the email function on tap
               child: Container(
                 padding: EdgeInsets.symmetric(
                     vertical: screenHeight * 0.02, horizontal: screenWidth * 0.04),

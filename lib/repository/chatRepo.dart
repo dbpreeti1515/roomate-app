@@ -6,15 +6,14 @@ import 'dart:io';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_storage/firebase_storage.dart';
-import 'package:roomate/core/snackBar/mySncakBar.dart';
-
 import '../commonModals/chatRoomModel.dart';
 
 class ChatRepository {
   final FirebaseFirestore _firestore = FirebaseFirestore.instance;
   final FirebaseAuth _auth = FirebaseAuth.instance;
 
-  // Future<ChatRoomModel?> createChatRoom(String secondUserId) async {
+
+   // Future<ChatRoomModel?> createChatRoom(String secondUserId) async {
   //   try {
   //     User? currentUser = FirebaseAuth.instance.currentUser;
   //     if (currentUser == null) {
@@ -121,13 +120,11 @@ class ChatRepository {
             .collection('chatRooms')
             .doc(chatRoomId)
             .get();
-
         if (chatRoomDoc.exists) {
           Map<String, dynamic> chatRoomData =
               chatRoomDoc.data() as Map<String, dynamic>;
           List<Map<String, dynamic>> participants =
               List<Map<String, dynamic>>.from(chatRoomData['participants']);
-
           bool isSecondUserInRoom = participants
               .any((participant) => participant['userId'] == secondUserId);
           bool isCurrentUserInRoom = participants
@@ -136,13 +133,13 @@ class ChatRepository {
           // If both users are in the room, return the existing chat room
           if (isSecondUserInRoom && isCurrentUserInRoom) {
             await FirebaseFirestore.instance
-                .collection('users')
+                .collection('Users')
                 .doc(currentUserId)
                 .update({
               'matchedUserList': FieldValue.arrayRemove([secondUserId])
             });
             await FirebaseFirestore.instance
-                .collection('users')
+                .collection('Users')
                 .doc(secondUserId)
                 .update({
               'matchedUserList': FieldValue.arrayRemove([currentUserId])
@@ -177,14 +174,14 @@ class ChatRepository {
 
       // Step 4: Update both users' chatRoomsIdList
       await FirebaseFirestore.instance
-          .collection('users')
+          .collection('Users')
           .doc(currentUserId)
           .set({
         'chatRoomsIdList': FieldValue.arrayUnion([chatRoomId])
       }, SetOptions(merge: true));
 
       await FirebaseFirestore.instance
-          .collection('users')
+          .collection('Users')
           .doc(secondUserId)
           .set({
         'chatRoomsIdList': FieldValue.arrayUnion([chatRoomId])
@@ -192,14 +189,14 @@ class ChatRepository {
 
       // Step 5: Remove the users from each other's matchedUserList
       await FirebaseFirestore.instance
-          .collection('users')
+          .collection('Users')
           .doc(currentUserId)
           .set({
         'matchedUserList': FieldValue.arrayRemove([secondUserId])
       }, SetOptions(merge: true));
 
       await FirebaseFirestore.instance
-          .collection('users')
+          .collection('Users')
           .doc(secondUserId)
           .set({
         'matchedUserList': FieldValue.arrayRemove([currentUserId])
@@ -580,6 +577,7 @@ class ChatRepository {
   //   }
   // }
   // Update the last message field when the user exits the chat detail screen
+
   Future<void> updateLastMessage(
       String chatRoomId, MessageModel lastMessage) async {
     try {

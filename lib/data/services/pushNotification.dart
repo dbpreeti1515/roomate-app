@@ -6,6 +6,7 @@ import 'package:get/get.dart';
 // import 'package:vibration/vibration.dart';
 // import 'package:just_audio/just_audio.dart';
 import 'package:awesome_notifications/awesome_notifications.dart';
+import 'package:roomate/data/models/overrall_model.dart';
 
 import '../../commonModals/user_model/userModel.dart';
 import '../../repository/userRepository.dart';
@@ -14,7 +15,7 @@ class NotificationServices {
   FirebaseMessaging messaging = FirebaseMessaging.instance;
   bool _isInitialized = false;
   // final AudioPlayer player = AudioPlayer();
-  Rxn<UserModel?> user = Rxn<UserModel?>();
+  Rxn<OverallModel?> user = Rxn<OverallModel?>();
 
   // Initialize Awesome Notifications and Firebase Messaging
   Future<void> initNotifications(BuildContext context) async {
@@ -213,7 +214,7 @@ class NotificationServices {
     try {
       print(
           "+++++++++++++++++++++++ Fetching Opponent User Data for ID: $userId");
-      UserModel? fetchedUser = await UserRepository().getUserById(userId,context);
+      OverallModel? fetchedUser = await UserRepository().fetchUserById(userId,context);
       user.value = fetchedUser;
       if (user.value != null) {
         print(
@@ -247,12 +248,12 @@ class NotificationServices {
     await getOppUser(callerId,context);
 
     String callType = message['callType'] ?? 'audio';
-    String callTitle = user.value?.name ?? 'Unknown Caller';
+    String callTitle = user.value?.tellUsAboutYourself.fullName ?? 'Unknown Caller';
     String callBody =
         callType == 'video' ? 'Incoming Video Call' : 'Incoming Audio Call';
 
     // Customization: Profile picture and caller's details
-    String? profileImageUrl = user.value?.profilePhotoUrls[0] ??
+    String? profileImageUrl = user.value?.tellUsAboutYourself.personalImages[0] ??
         'https://your-default-image-url.com/default_avatar.png';
 
 
@@ -295,7 +296,7 @@ if(!isOnCall) {
   //   //   'roomId': roomId!,  // If joining an existing room
   //   // },
   // );
-  await UserRepository().updateIsOnCall(user.value!.uid, true);
+  await UserRepository().updateIsOnCall(user.value!.userData.userId, true);
 }
 else{
   await _createCallNotification(
@@ -562,7 +563,7 @@ Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
 //   FirebaseMessaging messaging = FirebaseMessaging.instance;
 //   bool _isInitialized = false;
 //   final AudioPlayer player = AudioPlayer();
-//   Rxn<UserModel?> user = Rxn<UserModel?>(); // Reactive variable for user
+//   Rxn<OverallModel?> user = Rxn<OverallModel?>(); // Reactive variable for user
 //
 //   // Initialize notifications
 //   Future<void> initLocalNotifications(BuildContext context) async {
@@ -624,7 +625,7 @@ Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
 //   // Fetch user from Firestore and update the observable
 //   Future<void> getOppUser(String userId) async {
 //     print("Fetching Opponent User Data: $userId");
-//     UserModel? fetchedUser = await UserRepository().getUserById(userId);
+//     OverallModel? fetchedUser = await UserRepository().getUserById(userId);
 //     user.value = fetchedUser;
 //     print("Opponent User Data Fetched: ${user.value}");
 //   }
@@ -904,12 +905,12 @@ Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
 //   }
 //
 //
-//   Rxn<UserModel?> user = Rxn<UserModel?>();
+//   Rxn<OverallModel?> user = Rxn<OverallModel?>();
 //
 //   // Fetch user from Firestore and update the observable
 //   Future<void> getOppUser(String userId) async {
 //     print("{{{{{{{{{{{{{{{{{{{{{{{{{{{{ Fetching Opponent User Data: $userId");
-//     UserModel? fetchedUser = await UserRepository().getUserById(userId);
+//     OverallModel? fetchedUser = await UserRepository().getUserById(userId);
 //     user.value = fetchedUser;
 //     print("{{{{{{{{{{{{{{{{{{{{{{{{{{{{ Opponent User Data Fetched: ${user.value}");
 //   }
@@ -995,7 +996,7 @@ Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
 // }
 
 // import 'package:ability_amore/app/modules/chateDetailScreen/views/calling_page.dart';
-// import 'package:ability_amore/app/modules/signUpScreen/model/userModel.dart';
+// import 'package:ability_amore/app/modules/signUpScreen/model/OverallModel.dart';
 // import 'package:ability_amore/app/repository/userRepository.dart';
 // import 'package:ability_amore/app/utils/constants/enums.dart';
 // import 'package:flutter/material.dart';
@@ -1160,11 +1161,11 @@ Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
 //       }),
 //     );
 //   }
-//   Rxn<UserModel?> user = Rxn<UserModel?>();
+//   Rxn<OverallModel?> user = Rxn<OverallModel?>();
 //
 //   // Fetch user from Firestore and update the observable
 //   Future<void> getOppUser(String userId) async {
-//     UserModel? fetchedUser = await UserRepository().getUserById(userId);
+//     OverallModel? fetchedUser = await UserRepository().getUserById(userId);
 //     user.value = fetchedUser;
 //   }
 //

@@ -163,8 +163,9 @@ class FirebaseAuthService {
   Future<void> updateFcmToken(String userId) async {
     await getDeviceToken();
     try {
+
       // Reference to the user document in Firestore
-      DocumentReference userRef = _firestore.collection('users').doc(userId);
+      DocumentReference userRef = _firestore.collection('Users').doc(userId);
 
       // Update the FCM token field in the document
       await userRef.update({
@@ -188,7 +189,7 @@ class FirebaseAuthService {
       if (user != null) {
         sendEmailVerificationAndCheck().then((value) async {
           DocumentSnapshot userDoc = await FirebaseFirestore.instance
-              .collection('users')
+              .collection('Users')
               .doc(user.uid)
               .get();
           if (userDoc.exists) {
@@ -338,7 +339,7 @@ class FirebaseAuthService {
         profileComplete: false,
       );
       await FirebaseFirestore.instance
-          .collection('users')
+          .collection('Users')
           .doc(user.uid)
           .set(userModel.toMap()); // Save user data
       await FirebaseFirestore.instance

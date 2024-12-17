@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:roomate/features/profile_multi_screen/set_password/view/widget/account_delete_popup.dart';
 
 import '../../../../../core/common/my_popups/title_description_emoji_popup.dart';
 import '../../../../../core/components/appbar/inner_app_bar.dart';
@@ -63,7 +64,7 @@ class AccountSettingsScreen extends StatelessWidget {
               titleColor: Colors.red,
               subtitle: 'Permanently remove your profile and data from the app.',
               onTap: () {
-                showDeactivateAccountDialog(context, title :"Account Delete !" , subtitle: 'Are you sure you want to delete your profile?', description: 'This action is irreversible and will permanently remove all your data from our platform' , onDelete: (){  titleDescriptionEmojiPopup(context,title: 'Account Deleted !', description: 'Your Profile has been successfully deleted. We are sorry to see you go!', emoji_path: AppSvg.sad_emoji, );
+                showDeleteAccountDialog(context, title :"Account Delete !" , subtitle: 'Are you sure you want to delete your profile?', description: 'This action is irreversible and will permanently remove all your data from our platform' , onDelete: (){  titleDescriptionEmojiPopup(context,title: 'Account Deleted !', description: 'Your Profile has been successfully deleted. We are sorry to see you go!', emoji_path: AppSvg.sad_emoji, );
                 } );
               },
             ),
@@ -110,7 +111,7 @@ class AccountSettingsScreen extends StatelessWidget {
               Icon(Icons.arrow_forward_ios, size: screenWidth * 0.04),
             ],
           ),
-          if (subtitle != null) ...[
+          if (subtitle != null)...[
             SizedBox(height: screenWidth * 0.02),
             Padding(
               padding:  EdgeInsets.only(right: 15),

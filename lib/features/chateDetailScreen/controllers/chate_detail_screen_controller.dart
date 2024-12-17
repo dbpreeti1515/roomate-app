@@ -10,12 +10,14 @@ import 'package:get/get.dart';
 
 import 'package:path_provider/path_provider.dart';
 import 'package:permission_handler/permission_handler.dart';
+import 'package:roomate/data/models/overrall_model.dart';
 import '../../../commonModals/chatRoomModel.dart' as chatModel ;
 import '../../../commonModals/chatRoomModel.dart';
 import '../../../commonModals/user_model/userModel.dart';
 import '../../../global_user_controller/globalUserController.dart';
 import '../../../repository/chatRepo.dart';
 import '../../../repository/userRepository.dart';
+import '../../flat_personal_profile_screen/model/blocked_user_model.dart';
 
 class ChateDetailScreenController extends GetxController {
   Rx<ChatRoomModel> chatRoomData = ChatRoomModel().obs;
@@ -25,7 +27,7 @@ class ChateDetailScreenController extends GetxController {
   var selectedImage = Rxn<File>(); // Use Rxn for nullable reactive
   var isUploading = false.obs; // Observing upload status
   final ChatRepository chatRepository = ChatRepository();
-  UserModel? currentUser;
+  OverallModel? currentUser;
   final textController = TextEditingController().obs;
   RxString messageText = ''.obs;
 
@@ -47,8 +49,9 @@ class ChateDetailScreenController extends GetxController {
 
   RxString playingUrl = ''.obs;
 
-  GlobalUserController userController = Get.find<GlobalUserController>();
-  Rx<UserModel?> userData = Rx<UserModel?>(null); // Observable UserModel
+  // GlobalUserController userController = Get.put(GlobalUserController());
+  GlobalUserController userController = Get.put(GlobalUserController());
+  Rx<OverallModel?> userData = Rx<OverallModel?>(null); // Observable UserModel
 
 
   void bindCurrentUser() {
@@ -303,7 +306,7 @@ class ChateDetailScreenController extends GetxController {
     }
   }
 
-  Rxn<UserModel?> oppositeUser = Rxn<UserModel?>();
+  Rxn<OverallModel?> oppositeUser = Rxn<OverallModel?>();
 
   Future<void> getOppUser(BuildContext context) async {
     try {
@@ -312,8 +315,8 @@ class ChateDetailScreenController extends GetxController {
               (participant) =>
           participant.userId != FirebaseAuth.instance.currentUser!.uid);
 
-      UserModel? fetchedUser =
-      await UserRepository().getUserById(oppositeParticipant.userId, context);
+      OverallModel? fetchedUser =
+      await UserRepository().fetchUserById(oppositeParticipant.userId, context);
       oppositeUser.value = fetchedUser; // Set the opposite user
 
       // Initialize block status once opposite user is fetched
@@ -347,8 +350,8 @@ class ChateDetailScreenController extends GetxController {
 
 
     if (oppositeUser.value != null && currentUser != null) {
-      String oppositeUserId = oppositeUser.value!.uid;
-      String currentUserId = currentUser!.uid;
+      String oppositeUserId = oppositeUser.value!.userData.userId;
+      String currentUserId = currentUser!.userData.userId;
 
       // Find the `isUserBlock` status for both current user and opposite user
       isBlocked.value = chatRoomData.value.participants!
@@ -406,7 +409,7 @@ class ChateDetailScreenController extends GetxController {
       // Reference the current user's document in Firestore
       DocumentReference currentUserRef = FirebaseFirestore.instance
           .collection('users')
-          .doc(userData.value!.uid);
+          .doc(userData.value!.userData.userId);
 
       // Update the block status in the chat room participants list
       List<Participant> updatedParticipants = chatRoomData.value.participants!.map((participant) {
@@ -425,22 +428,33 @@ class ChateDetailScreenController extends GetxController {
       });
 
       // Update the current user's blockedUsers list in userData
-      List<String> updatedBlockedUsers = List.from(userData.value!.blockedUsers);
+      List<BlockUserModel> updatedBlockedUsers = userData.value!.blockedUsers ?? [];
+
+// Create a BlockUserModel instance
+      BlockUserModel newBlock = BlockUserModel(
+        blockedUserUid: userId, // The user to be blocked or unblocked
+        message: blockStatus ? 'User has been blocked' : 'User has been unblocked',
+        timeStamp: DateTime.now().toIso8601String(), // Current timestamp
+      );
 
       if (blockStatus) {
-        // Add userId to blockedUsers if it's not already there
-        if (!updatedBlockedUsers.contains(userId)) {
-          updatedBlockedUsers.add(userId);
+        // Block the user by adding to the list if not already added
+        if (!updatedBlockedUsers.any((user) => user.blockedUserUid == userId)) {
+          updatedBlockedUsers.add(newBlock);
         }
       } else {
-        // Remove userId from blockedUsers if it exists
-        updatedBlockedUsers.remove(userId);
+        // Unblock the user by removing from the list if exists
+        updatedBlockedUsers.removeWhere((user) => user.blockedUserUid == userId);
       }
 
-      // Update Firestore with the modified blockedUsers list for currentUser
-      await currentUserRef.update({
-        'blockedUsers': updatedBlockedUsers,
-      });
+// Update Firestore with the modified blockedUsers list for the currentUser
+      try {
+        await currentUserRef.update({
+          'blockedUsers': updatedBlockedUsers.map((blockUser) => blockUser.toJson()).toList(),
+        });
+      } catch (e) {
+        print('Error updating blocked users: $e');
+      }
 
       // Update local model to reflect the changes
       userData.value = userData.value!.copyWith(blockedUsers: updatedBlockedUsers);

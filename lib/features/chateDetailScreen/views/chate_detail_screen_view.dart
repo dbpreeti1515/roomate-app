@@ -1,6 +1,5 @@
 import 'dart:io';
 
-
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/foundation.dart';
@@ -26,17 +25,28 @@ class ChateDetailScreenView extends GetView<ChateDetailScreenController> {
   final ScrollController _scrollController = ScrollController();
   final ImagePicker _imagePicker = ImagePicker(); // Image picker instance
 
-  ChateDetailScreenView({super.key});
+  ChateDetailScreenView({super.key, required this.chatRoom, required this.userName});
+
+  ChatRoomModel chatRoom;
+  String userName;
 
   @override
   Widget build(BuildContext context) {
-    // final controller = Get.put(ChateDetailScreenController());
+
+    final controller = Get.put(ChateDetailScreenController());
+
+    Future.delayed(Duration(seconds: 1), (){
+      controller.chatRoomData.value = chatRoom;
+    });
+
     var oppositeParticipant = controller.chatRoomData.value.participants!
         .firstWhere((participant) =>
             participant.userId != FirebaseAuth.instance.currentUser!.uid);
+
     print(oppositeParticipant.userId);
     print(FirebaseAuth.instance.currentUser!.uid);
     print('+++++++++++++++++++++++++++++++++++++++++++++++++');
+
     var width = MediaQuery.of(context).size.width;
     var height = MediaQuery.of(context).size.height;
     // controller.getOppUser(oppositeParticipant.userId);
@@ -45,7 +55,7 @@ class ChateDetailScreenView extends GetView<ChateDetailScreenController> {
       appBar: AppBar(
         leading: IconButton(
           icon: Icon(Icons.arrow_back_ios_new, size: width * 0.05),
-          onPressed: () => Get.back(),
+          onPressed: () => Navigator.pop(context),
         ),
         title: Obx(
           () => Column(
@@ -53,6 +63,7 @@ class ChateDetailScreenView extends GetView<ChateDetailScreenController> {
             children: [
               Text(controller.userName.value,
                   style: TextStyle(
+                    color: Colors.black,
                       fontWeight: FontWeight.bold, fontSize: width * 0.045)),
               Text('Today', style: TextStyle(fontSize: width * 0.03)),
             ],
@@ -739,7 +750,6 @@ class ChateDetailScreenView extends GetView<ChateDetailScreenController> {
                                         );
                                       }
                                     },
-
                                     child: Container(
                                       width: width * 0.13,
                                       height: height * 0.1,
