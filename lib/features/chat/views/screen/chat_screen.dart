@@ -11,14 +11,14 @@ import '../widgets/new_connection.dart';
 class ChatScreen extends GetView<ChatController> {
   ChatScreen({super.key});
 
-  @override
-  final controller = Get.put(ChatController());
+
 
   @override
   Widget build(BuildContext context) {
 
-    controller.getNewConnections(context);
-    controller.loadChatRoomsInRealTime(context);
+    @override
+    final controller = Get.put(ChatController(context));
+
 
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
@@ -40,7 +40,7 @@ class ChatScreen extends GetView<ChatController> {
         ),
       ),
       body: Obx(
-        () => Column(
+        () => controller.isInitilized.value ? Column(
           children: [
             controller.newConnectionList.value.isNotEmpty
                 ? NewConnectionsSection()
@@ -72,7 +72,7 @@ class ChatScreen extends GetView<ChatController> {
                   ),
                 ),
           ],
-        ),
+        ) : Center(child: CircularProgressIndicator()),
       ),
     );
   }

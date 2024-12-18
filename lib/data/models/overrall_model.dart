@@ -9,7 +9,7 @@ class OverallModel {
     required this.deviceToken,
     required this.roomiePreference,
     required this.whatAreYouLookingFor,
-    required this.lifestyleFit,
+     this.lifestyleFit,
     required this.userData,
     required this.status,
     required this.updatedAt,
@@ -25,7 +25,7 @@ class OverallModel {
   late final List<dynamic> deviceToken;
   late final RoomiePreference roomiePreference;
   late final String whatAreYouLookingFor;
-  late final LifestyleFit lifestyleFit;
+    LifestyleFit? lifestyleFit;
   late final UserData userData;
   late final bool status;
   late final String updatedAt;
@@ -69,7 +69,7 @@ class OverallModel {
     _data['device_token'] = deviceToken;
     _data['roomie_preference'] = roomiePreference.toJson();
     _data['whatAreYouLookingFor'] = whatAreYouLookingFor;
-    _data['lifestyle_fit'] = lifestyleFit.toJson();
+    _data['lifestyle_fit'] = lifestyleFit?.toJson();
     _data['user_data'] = userData.toJson();
     _data['status'] = status;
     _data['updatedAt'] = updatedAt;

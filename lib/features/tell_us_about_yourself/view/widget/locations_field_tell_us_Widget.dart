@@ -5,6 +5,7 @@ import 'package:geolocator/geolocator.dart';
 import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:roomate/core/constant/app_colors.dart';
+import 'package:roomate/data/services/location_rk/address_pickup_screen.dart';
 import 'package:roomate/features/tell_us_about_yourself/controller/tell_us_about_ur_controller.dart';
 import 'package:roomate/features/tell_us_about_yourself/view/widget/text_form_field.dart';
 
@@ -82,39 +83,51 @@ class LocationsFieldTellUsWidget extends StatelessWidget {
               child: InkWell(
                 onTap: () async {
 
-                    Map<String, String> map = await LocationService.getCurrentLocation(context);
-                    String locality = map['locality'] ?? "Unknown" ;
-                    String city = map['city'] ?? "Unknown";
-                    String error = map['error'] ?? "error";
+                  // Map<String, String> map = await LocationService.getCurrentLocation(context);
+                    // String locality = map['locality'] ?? "Unknown" ;
+                    // String city = map['city'] ?? "Unknown";
+                    // String error = map['error'] ?? "error";
+                    //
+                    //
+                    // Position position = await Geolocator.getCurrentPosition(desiredAccuracy: LocationAccuracy.low);
+                    // print(position.latitude);
+                    // print(position.longitude);
+                    // String latitude = position.latitude.toString() ?? "Unknown";
+                    // String longitude = position.longitude.toString() ?? "Unknown";
+                    //
+                    //
+                    // // print("___________________________");
+                    // // print("${position.latitude}  ${position.longitude}");
+                    // // print("___________________________");
+                    // // print("$city  $locality");
+                    //
+                    // if(controller.location.value != 'Location'){
+                    //
+                    // }else{
+                    //   controller.location.value = "$locality $city" ;
+                    //   controller.latitude.value = latitude ;
+                    //   controller.longitude.value = longitude ;
+                    // }
 
-
-                    Position position = await Geolocator.getCurrentPosition(desiredAccuracy: LocationAccuracy.low);
-                    print(position.latitude);
-                    print(position.longitude);
-                    String latitude = position.latitude.toString() ?? "Unknown";
-                    String longitude = position.longitude.toString() ?? "Unknown";
-
-
-                    // print("___________________________");
-                    // print("${position.latitude}  ${position.longitude}");
-                    // print("___________________________");
-                    // print("$city  $locality");
-
-                    if(controller.location.value != 'Location'){
-
-                    }else{
-                      controller.location.value = "$locality $city" ;
-                      controller.latitude.value = latitude ;
-                      controller.longitude.value = longitude ;
-                    }
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => AddressPickupScreen(
+                        onTap: () {},
+                        selectedAddress: '',
+                      ),
+                    ),
+                  );
 
                 },
+
                 child: Text(
                   controller.location.value.isNotEmpty ? controller.location.value : hintText,
                   style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                     color: locationText.isNotEmpty ? Colors.black : AppColor.grey,
                   ),
                 ),
+
               ),
             ),
           ),

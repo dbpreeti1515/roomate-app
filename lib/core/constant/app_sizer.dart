@@ -66,7 +66,8 @@ class AppSizer {
   static const double buttonElevation = 4.0;
 
   // AppBar height
-  static double appBarHeight = Get.height * 0.1;
+  // static double appBarHeight = Get.height * 0.1;
+  static double appBarHeight = 20;
 
   // Image AppSizer
   static const double imageThumbSize = 80.0;

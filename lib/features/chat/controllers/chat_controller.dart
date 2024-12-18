@@ -18,11 +18,14 @@ import '../../../repository/chatRepo.dart';
 import '../../../repository/userRepository.dart';
 
 class ChatController extends GetxController {
+  BuildContext context ;
+  ChatController(this.context);
 
   // RxList<UserModel> newConnectionList = <UserModel>[].obs;
   RxList<OverallModel> newConnectionList = <OverallModel>[].obs;
   CurrentUserController currentUserController = Get.put(CurrentUserController());
   RxBool isLoading = false.obs;
+  RxBool isInitilized = false.obs;
   Future getNewConnections(BuildContext context) async{
     isLoading.value = true;
     ChatRepository().getMatchedUserListStream().listen((matchesList) async {
@@ -108,6 +111,7 @@ class ChatController extends GetxController {
           print('Current user is null');
           return;
         }
+
         // Process each chat room in the stream
         for (var chatRoom in fetchedChats) {
           // Find the opposite participant
@@ -316,13 +320,11 @@ class ChatController extends GetxController {
   }
 
   @override
-  void onInit() {
-    // // TODO: implement onInit
-    // super.onInit();
-    // getNewConnections(context);
-    // loadChatRoomsInRealTime(context);
-    // print('}}}}}}}}}}}}}}}}}}}}}');
-
+  Future<void> onInit() async {
+    super.onInit();
+    await getNewConnections(context);
+     loadChatRoomsInRealTime(context);
+     isInitilized.value = true;
   }
 
   //final instance = Get.find<ChatController>();

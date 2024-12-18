@@ -43,6 +43,7 @@ class RouteConstants{
   static const String roomie_preferences_update = '/roomie_preferences_update';
   static const String list_your_flat_update = '/list_your_flat_update';
   static const String new_list_your_flat_screen = '/new_list_your_flat_screen';
+  static const String address_pickup_screen = '/address_pickup_screen';
 
 }
 
@@ -70,14 +71,15 @@ class AppRoutes {
   static const String account_settings = '/account_settings.dart';
   static const String reset_password_screen = '/reset_password_screen.dart';
   static const String set_new_password_screen = '/set_new_password_screen.dart';
- static const String get_in_touch_screen = '/get_in_touch_screen.dart';
- static const String instagram_verification_screen = '/instagram_verification_screen.dart';
- static const String flat_personal_profile_screen = '/flat_personal_profile_screen.dart';
- static const String otp_screen = '/otp_screen.dart';
- static const String otp_user_exist_screen = '/otp_user_exist_screen.dart';
- static const String lifestyle_fit_update = '/lifestyle_fit_update.dart';
- static const String roomie_preferences_update = '/roomie_preferences_update.dart';
- static const String list_your_flat_update = '/list_your_flat_update.dart';
- static const String new_list_your_flat_screen = '/new_list_your_flat_screen.dart';
+  static const String get_in_touch_screen = '/get_in_touch_screen.dart';
+  static const String instagram_verification_screen = '/instagram_verification_screen.dart';
+  static const String flat_personal_profile_screen = '/flat_personal_profile_screen.dart';
+  static const String otp_screen = '/otp_screen.dart';
+  static const String otp_user_exist_screen = '/otp_user_exist_screen.dart';
+  static const String lifestyle_fit_update = '/lifestyle_fit_update.dart';
+  static const String roomie_preferences_update = '/roomie_preferences_update.dart';
+  static const String list_your_flat_update = '/list_your_flat_update.dart';
+  static const String new_list_your_flat_screen = '/new_list_your_flat_screen.dart';
+  static const String address_pickup_screen = '/address_pickup_screen.dart';
 
 }

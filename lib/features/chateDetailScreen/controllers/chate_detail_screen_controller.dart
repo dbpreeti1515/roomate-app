@@ -30,6 +30,7 @@ class ChateDetailScreenController extends GetxController {
   OverallModel? currentUser;
   final textController = TextEditingController().obs;
   RxString messageText = ''.obs;
+  RxBool isInitilized = false.obs;
 
   // UserModel? oppositeUser;
   RxString audioDuration = '00:00'.obs;

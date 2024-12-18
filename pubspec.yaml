@@ -78,9 +78,14 @@ dependencies:
   geolocator: ^13.0.1
   geocoding: ^3.0.0
 
+  # Address
+  uuid: ^4.5.1
+
   #swipe card
   card_swiper: any
   firebase_app_check: ^0.3.1+6
+
+
 
 
 
@@ -111,9 +116,10 @@ flutter:
     - assets/svg/profile_screen/
     - assets/lottie/
     - assets/svg/icons/
+    - assets/svg/icons/chatDetailScreen/
 
-#    - assets/svg/service/
-#    - assets/gifs/
+    #    - assets/svg/service/
+    #    - assets/gifs/
     - assets/fonts/
   #   - images/a_dot_ham.jpeg
 

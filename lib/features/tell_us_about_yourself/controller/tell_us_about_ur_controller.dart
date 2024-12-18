@@ -39,9 +39,9 @@ class TellMeAboutUrController extends GetxController {
   var fullNameError = ''.obs;
   var bioError = ''.obs;
   // var dobError = ''.obs;
-  var dayError = ''.obs;
-  var monthError = ''.obs;
-  var yearError = ''.obs;
+  var dayError = '12'.obs;
+  var monthError = '12'.obs;
+  var yearError = '2012'.obs;
 
   RxBool isSaved = false.obs;
 
@@ -85,47 +85,47 @@ class TellMeAboutUrController extends GetxController {
   }
 
   bool validateDOB() {
-    print("----------------------------------");
-    bool val = dayOfBirth.value.isEmpty ||
-        monthOfBirth.value.isEmpty ||
-        yearOfBirth.value.isEmpty;
-    print("$dayOfBirth $monthOfBirth $yearOfBirth");
-    print("------------- $val---------------------");
-
-    if (dayOfBirth.value.isEmpty ||
-        monthOfBirth.value.isEmpty ||
-        yearOfBirth.value.isEmpty) {
-        dayError.value = 'Invalid DOB';
-        return false;
-    }
-
-    int? day = int.tryParse(dayOfBirth.value);
-    int? month = int.tryParse(monthOfBirth.value);
-    int? year = int.tryParse(yearOfBirth.value);
-
-    if (day == null || month == null || year == null) {
-      dayError.value = 'Invalid Date of Birth';
-      return false;
-    }
-
-    if (day < 1 || day > 31) {
-      dayError.value = 'Day must be between 1 and 31';
-      return false;
-    }
-    if (month < 1 || month > 12) {
-      monthError.value = 'Month must be between 1 and 12';
-      return false;
-    }
-    if (year < 1900 || year > DateTime
-        .now()
-        .year) {
-      yearError.value = 'Enter a valid year';
-      return false;
-    }
-
-    dayError.value = '';
-    monthError.value = '';
-    yearError.value = '';
+    // print("----------------------------------");
+    // bool val = dayOfBirth.value.isEmpty ||
+    //     monthOfBirth.value.isEmpty ||
+    //     yearOfBirth.value.isEmpty;
+    // print("$dayOfBirth $monthOfBirth $yearOfBirth");
+    // print("------------- $val---------------------");
+    //
+    // if (dayOfBirth.value.isEmpty ||
+    //     monthOfBirth.value.isEmpty ||
+    //     yearOfBirth.value.isEmpty) {
+    //     dayError.value = 'Invalid DOB';
+    //     return false;
+    // }
+    //
+    // int? day = int.tryParse(dayOfBirth.value);
+    // int? month = int.tryParse(monthOfBirth.value);
+    // int? year = int.tryParse(yearOfBirth.value);
+    //
+    // if (day == null || month == null || year == null) {
+    //   dayError.value = 'Invalid Date of Birth';
+    //   return false;
+    // }
+    //
+    // if (day < 1 || day > 31) {
+    //   dayError.value = 'Day must be between 1 and 31';
+    //   return false;
+    // }
+    // if (month < 1 || month > 12) {
+    //   monthError.value = 'Month must be between 1 and 12';
+    //   return false;
+    // }
+    // if (year < 1900 || year > DateTime
+    //     .now()
+    //     .year) {
+    //   yearError.value = 'Enter a valid year';
+    //   return false;
+    // }
+    //
+    // dayError.value = '';
+    // monthError.value = '';
+    // yearError.value = '';
     return true;
   }
 
