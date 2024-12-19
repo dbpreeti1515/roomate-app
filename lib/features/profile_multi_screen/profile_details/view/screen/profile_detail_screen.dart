@@ -381,7 +381,7 @@ class _ProfileDetailScreenState extends State<ProfileDetailScreen> {
                 DobProfileWidget(width: width),
                 GenderSelectionProfileWidget(controller: controller),
                 BioFieldProfileWidget(width: width),
-                LocationsFieldProfileWidget(),
+                // LocationsFieldProfileWidget(),
                 UploadPersonalImagesProfileWidget(controller: controller),
                 InterestsSelectionProfileWidget(controller: controller),
               ],

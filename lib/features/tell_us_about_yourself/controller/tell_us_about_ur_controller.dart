@@ -14,6 +14,7 @@ import '../../../core/routes/route_constant.dart';
 import '../../../data/firebase/firebase_storage/firebase_storage_setup.dart';
 
 class TellMeAboutUrController extends GetxController {
+  static TellMeAboutUrController get instance => Get.find();
 
   // Form fields
   var fullName = ''.obs;
@@ -39,11 +40,12 @@ class TellMeAboutUrController extends GetxController {
   var fullNameError = ''.obs;
   var bioError = ''.obs;
   // var dobError = ''.obs;
-  var dayError = '12'.obs;
-  var monthError = '12'.obs;
-  var yearError = '2012'.obs;
+  var dayError = ''.obs;
+  var monthError = ''.obs;
+  var yearError = ''.obs;
 
   RxBool isSaved = false.obs;
+  RxBool isInitialized = false.obs;
 
   TextEditingController fullNameController = TextEditingController();
 
@@ -139,13 +141,25 @@ class TellMeAboutUrController extends GetxController {
     gender.value = selectedGender;
   }
 
+  // Method to update location, latitude, and longitude
+  void updateLocation({
+    required String locality,
+    required String city,
+    required String lat,
+    required String lng,
+  }) {
+
+    location.value = "$locality";
+    latitude.value = lat;
+    longitude.value = lng;
+
+    // log('----------ff----------- ${location.value}');
+
+  }
+
   void updateBio(String bioText) {
     bio.value = bioText;
     validateBio();
-  }
-
-  void updateLocation(String loc) {
-    location.value = loc;
   }
 
   void updateDayOfBirth(String day) {
@@ -203,7 +217,7 @@ class TellMeAboutUrController extends GetxController {
   ].obs;
 
   // Method to check if the profile is complete
-  bool isProfileComplete() {
+  bool isProfileComplete()  {
     // print("---------  1--------- $validateFullName() ----------------");
     // print("---------- 2-------- $validateBio() ----------------");
     // print("---------- 3-------- ${gender.isNotEmpty} ----------------");
@@ -211,14 +225,16 @@ class TellMeAboutUrController extends GetxController {
     // print("-----------5------- ${personalImages.isNotEmpty} ----------------");
     // print("-----------6------- ${selectedServiceTypes.isNotEmpty} ----------------");
     //
-
-    return validateFullName() &&
-        validateBio() &&
-        validateDOB() &&
-        gender.isNotEmpty &&
-        // location.isNotEmpty &&
-        personalImages.length == 2 &&
-        selectedServiceTypes.isNotEmpty;
+     var isValidDob =  validateDOB();
+     var ans = validateFullName() &&
+         validateBio() &&
+         isValidDob  &&
+         gender.isNotEmpty &&
+         // location.isNotEmpty &&
+         personalImages.length == 2 &&
+         selectedServiceTypes.isNotEmpty;
+     isInitialized.value = true;
+    return ans;
   }
 
   void addImage(String imagePath) {

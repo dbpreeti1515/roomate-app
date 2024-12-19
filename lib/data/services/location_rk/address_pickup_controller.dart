@@ -1,7 +1,11 @@
+
+import 'dart:developer';
+
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
+import 'package:roomate/features/tell_us_about_yourself/controller/tell_us_about_ur_controller.dart';
 import 'package:uuid/uuid.dart';
 
 import '../../../core/utils/utils.dart';
@@ -17,6 +21,8 @@ class AddressPickupController extends GetxController {
   final RxList _addressList = [].obs;
   final Rx<String> _selectedAddress = ''.obs;
   final RxInt _selectedIndex = 0.obs;
+
+
   // -- Getters
   RxList get addressList => _addressList;
   Rx get selectedAddress => _selectedAddress;
@@ -42,6 +48,8 @@ class AddressPickupController extends GetxController {
   void setSelectedAdress(BuildContext context, String address) {
     _selectedAddress.value = address;
     addressController.text = address;
+    setLocationInTellMeAbout(address);
+    
   }
   void clearSelectedAddress() {
     _selectedAddress.value = "";
@@ -75,4 +83,12 @@ class AddressPickupController extends GetxController {
     addressController.clear();
     _selectedAddress.value = '';
   }
+
+  // -- Set Location to TellMeAbout Controller
+void setLocationInTellMeAbout(String location)async{
+    final cordinates = await Utils.getCordinates(location);
+  TellMeAboutUrController.instance.updateLocation(locality: location, city: '' , lat: cordinates.first.latitude.toString(), lng: cordinates.first.longitude.toString(),);
+    log('-----------latitude---------- ${cordinates.first.latitude.toString()}');
+
+}
 }

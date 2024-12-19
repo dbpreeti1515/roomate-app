@@ -42,7 +42,7 @@ class BottomNavTellUsWidget extends StatelessWidget {
             alignment: Alignment.bottomRight,
             child: Obx(
                   ()=> CircleAvatar(
-                backgroundColor: controller.isProfileComplete() ? theme.primaryColor : Colors.black87,
+                backgroundColor:  controller.isProfileComplete() ? theme.primaryColor : Colors.black87,
                 radius: width * 0.06,
                 child: controller.isSaved.value ?  const Padding(
                   padding: EdgeInsets.all(12.0),

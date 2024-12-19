@@ -24,6 +24,8 @@ class TextFormFieldWithContainer{
     String? Function(String?)? validator,
     int? maxLine,
     required ValueChanged<String>? onChanged,
+     VoidCallback? onEditingComplete,
+
     TextEditingController? controller,
   }) {
     final screenWidth = MediaQuery.of(context).size.width;
@@ -58,6 +60,7 @@ class TextFormFieldWithContainer{
             controller: controller ?? TextEditingController(),
             cursorHeight: screenWidth * 0.046,
             textAlign: TextAlign.start,
+            onEditingComplete: onEditingComplete ?? (){},
             keyboardType: isKeyboardNum ?? false
                 ? TextInputType.number
                 : TextInputType.text,

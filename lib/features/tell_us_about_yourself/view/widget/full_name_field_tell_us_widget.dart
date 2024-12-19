@@ -23,6 +23,7 @@ class FullNameFieldTellUsWidget extends StatelessWidget {
           style: theme.textTheme.bodyLarge,
           controller: controller.fullNameController,
           onChanged: controller.updateFullName,
+
           validator: (value) {
             // Validate full name field
             if (controller.fullName.value.trim().isEmpty) {
@@ -65,6 +66,9 @@ class FullNameFieldProfileWidget extends StatelessWidget {
           style: theme.textTheme.bodyLarge,
           controller: controller.fullNameController,
           onChanged: controller.updateFullName,
+          onEditingComplete: (){
+            controller.validateFullName();
+          },
           validator: (value) {
             // Validate full name field
             if (controller.fullNameController.text.trim().isEmpty) {

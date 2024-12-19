@@ -13,8 +13,26 @@ import 'package:roomate/features/tell_us_about_yourself/view/widget/profile_comp
 import 'package:roomate/features/tell_us_about_yourself/view/widget/upload_personal_images_tell_us_widget.dart';
 import '../../controller/tell_us_about_ur_controller.dart';
 
-class TellMeAboutUrScreen extends StatelessWidget {
+class TellMeAboutUrScreen extends StatefulWidget {
+  @override
+  State<TellMeAboutUrScreen> createState() => _TellMeAboutUrScreenState();
+}
+
+class _TellMeAboutUrScreenState extends State<TellMeAboutUrScreen> {
   final TellMeAboutUrController controller = Get.put(TellMeAboutUrController());
+
+  @override
+  void initState() {
+
+    // Execute initialization code after the first frame is built
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      controller.isProfileComplete();
+      controller.isInitialized.value = true;
+    });
+
+    super.initState();
+
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -42,7 +60,7 @@ class TellMeAboutUrScreen extends StatelessWidget {
           ),
         ),
       ),
-      bottomNavigationBar: BottomNavTellUsWidget(width: width, height: height),
+      bottomNavigationBar: controller.isInitialized.value ? BottomNavTellUsWidget(width: width, height: height): SizedBox(),
     );
 
   }
