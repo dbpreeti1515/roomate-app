@@ -1,13 +1,13 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/cupertino.dart';
-import 'package:go_router/go_router.dart';
-import '../../../core/routes/route_constant.dart';
+// import 'package:go_router/go_router.dart';
+// import '../../../core/routes/route_constant.dart';
 
 class WhatAreYouLookingForRepository {
   final FirebaseFirestore _firestore = FirebaseFirestore.instance;
 
-  Future<void> saveWhatAreYouLookingFor(String selectedOption, BuildContext context) async {
+  Future<void> saveWhatAreYouLookingFor(String selectedOption,bool hasFlat, BuildContext context) async {
     try {
       // Get the current Firebase user
       final User? currentUser = FirebaseAuth.instance.currentUser;
@@ -21,16 +21,18 @@ class WhatAreYouLookingForRepository {
       // Save data to the `whatAreYouLookingFor` field inside the main user document
       await docRef.update({
         'whatAreYouLookingFor': selectedOption,
+        'hasFlat': hasFlat,
         'updatedAt': FieldValue.serverTimestamp(), // Add timestamp for tracking
       }).catchError((error) async {
         // Handle case where the document might not exist
         await docRef.set({
           'whatAreYouLookingFor': selectedOption,
+          'hasFlat': hasFlat,
           'updatedAt': FieldValue.serverTimestamp(),
         });
       });
-
-      context.pushNamed(RouteConstants.list_your_flat_screen);
+      // commented by tushar
+      // context.pushNamed(RouteConstants.list_your_flat_screen);
     } catch (e) {
       throw Exception('Failed to save data to Firestore: $e');
     }
