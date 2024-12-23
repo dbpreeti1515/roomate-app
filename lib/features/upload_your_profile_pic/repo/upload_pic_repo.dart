@@ -11,24 +11,16 @@ class UploadPicRepo {
     required bool isSaved
   }) async {
     try {
-
-      // Construct user data
-      Map<String, dynamic> userData = {
-        'profilePic': profilePic,
-        'createdAt': FieldValue.serverTimestamp(),
-      };
-
       // Save to Firestore under Users -> uid -> user_detail
       await _firestore
           .collection('Users')
           .doc(uid) // Use UID to identify the user
           .update({
-        "profile_pic": userData, // Add to the list
-        "updatedAt": FieldValue.serverTimestamp(), // Optional: track the latest update timestamp
-      });
+        'profilePic': profilePic});
       isSaved  = true;
     } catch (e) {
       print('Failed to save user data: $e');
     }
+
   }
 }

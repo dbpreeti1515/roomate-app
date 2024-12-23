@@ -152,14 +152,17 @@ class UploadYourProfilePictureScreen extends StatelessWidget {
                     File(controller.personalImage.value),
                     width: width * 0.56,
                     height: width * 0.56,
-                    fit: BoxFit.cover,
+                    fit: BoxFit.fill,
                   );
                 } else {
-                  return Image.asset(
-                    AppImage.user, // Default placeholder image
-                    width: width * 0.56,
-                    height: width * 0.56,
-                    fit: BoxFit.cover,
+                  return Padding(
+                    padding: const EdgeInsets.all(18.0),
+                    child: Image.asset(
+                      AppImage.user, // Default placeholder image
+                      width: width * 0.56,
+                      height: width * 0.56,
+                      fit: BoxFit.cover,
+                    ),
                   );
                 }
               }),

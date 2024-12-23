@@ -77,8 +77,8 @@ class ExploreController extends GetxController {
 
         // print("------------user ${user.userData.userId} ----------------");
 
-         log("------------likedUser---------------- ${user.likedProfiles?.length}");
-         log("------------filteredUser---------------- ${filteredUser(user: user)}");
+         // log("------------likedUser---------------- ${user.likedProfiles?.length}");
+         // log("------------filteredUser---------------- ${filteredUser(user: user)}");
 
      // filteredUser(user: user);
 

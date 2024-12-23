@@ -29,7 +29,9 @@ class FilterExploreController extends GetxController {
   RxBool isMaleSelected = false.obs;
   RxBool isFemaleSelected = false.obs;
   RxBool isNonBinarySelected = false.obs;
-  RxBool appliedFilter = false.obs;
+  // RxBool appliedFilter = false.obs;
+  RxBool isFilterRequired = false.obs;
+
   // Form fields
   var fullName = ''.obs;
   var dateOfBirth = DateTime.now().obs;
@@ -153,14 +155,9 @@ class FilterExploreScreen extends StatelessWidget {
           icon: Icon(Icons.arrow_back_ios, color: Colors.black, size: width * 0.05),
           onPressed: () => Navigator.of(context).pop(),
         ),
-        title: InkWell(
-          onTap: (){
-            controller.clearAllFilters();
-          },
-          child: Text(
-            'Filters',
-            style: theme.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w500),
-          ),
+        title: Text(
+          'Filters',
+          style: theme.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w500),
         ),
         actions: [
           Padding(
@@ -320,7 +317,8 @@ class FilterExploreScreen extends StatelessWidget {
       bottomNavigationBar: InkWell(
         onTap: () async {
           ExploreController exploreController = Get.put(ExploreController());
-          controller.appliedFilter.value = true ;
+          // controller.appliedFilter.value = true ;
+          controller.isFilterRequired.value = true ;
 
           exploreController.isLoading = true.obs ;
           context.pushReplacementNamed(RouteConstants.custom_bottom_bar);

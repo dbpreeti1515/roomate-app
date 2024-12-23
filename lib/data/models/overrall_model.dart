@@ -13,7 +13,9 @@ class OverallModel {
     required this.userData,
     required this.status,
     required this.updatedAt,
+    this.hasFlat,
     this.viewedProfiles,
+    this.profilePic,
     this.likedProfiles,
     this.dislikedProfiles,
     this.likedByOther,
@@ -35,6 +37,10 @@ class OverallModel {
   List<Profile>? dislikedProfiles;
   List<BlockUserModel>? blockedUsers;
 
+  String? profilePic;
+  bool? hasFlat;
+
+
   OverallModel.fromJson(Map<String, dynamic> json) {
     listYourFlat = ListYourFlat.fromJson(json['list_your_flat']);
     tellUsAboutYourself = TellUsAboutYourself.fromJson(json['tell_us_about_yourself']);
@@ -44,6 +50,8 @@ class OverallModel {
     lifestyleFit = LifestyleFit.fromJson(json['lifestyle_fit']);
     userData = UserData.fromJson(json['user_data']);
     status = json['status'];
+    hasFlat = json['hasFlat'];
+    profilePic = json['profilePic'];
     updatedAt = json['updatedAt'];
     viewedProfiles = (json['viewedProfiles'] as List?)
         ?.map((e) => Profile.fromJson(e as Map<String, dynamic>))
@@ -72,6 +80,8 @@ class OverallModel {
     _data['lifestyle_fit'] = lifestyleFit?.toJson();
     _data['user_data'] = userData.toJson();
     _data['status'] = status;
+    _data['hasFlat'] = hasFlat;
+    _data['profilePic'] = profilePic;
     _data['updatedAt'] = updatedAt;
     _data['viewedProfiles'] = viewedProfiles?.map((e) => e.toJson()).toList();
     _data['likedProfiles'] = likedProfiles?.map((e) => e.toJson()).toList();
@@ -91,6 +101,8 @@ class OverallModel {
     LifestyleFit? lifestyleFit,
     UserData? userData,
     bool? status,
+    bool? hasFlat,
+    String? profilePic,
     String? updatedAt,
     List<Profile>? viewedProfiles,
     List<Profile>? likedProfiles,
@@ -107,6 +119,8 @@ class OverallModel {
       lifestyleFit: lifestyleFit ?? this.lifestyleFit,
       userData: userData ?? this.userData,
       status: status ?? this.status,
+      hasFlat: hasFlat ?? this.hasFlat,
+      profilePic: profilePic ?? this.profilePic,
       updatedAt: updatedAt ?? this.updatedAt,
       viewedProfiles: viewedProfiles ?? this.viewedProfiles,
       likedProfiles: likedProfiles ?? this.likedProfiles,
