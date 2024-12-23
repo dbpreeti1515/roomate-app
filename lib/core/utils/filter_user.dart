@@ -55,38 +55,39 @@ bool filteredUser({required OverallModel user}) {
     // log("----------01--minRent $minRent rent $rent maxRent $maxRent------ minAge---------$result--->-----------------------");
   }
   // log("----------01-- $minRent $maxRent------ $result ----------->----------");
+  //
+  // if(result &&  minAge != 0 && maxAge != 0){
+  //   result = userAge >= minAge && userAge <= maxAge  ;
+  //   // log("----------01--$minAge userAge $userAge  maxAge $maxAge -------$result----->-----------------------");
+  // }
+  //
+  // // log("-----------isInRange ----------------- $result");
+  // // log("----------02-- $minAge $maxAge------ $result ----------->----------");
+  //
+  // if(result && genders.isNotEmpty ){
+  //   result = genders.contains(userGender)  ;
+  //   // log("----------01--result = genders.contains(userGender) $result------------>-----------------------");
+  // }
+  // // log("----------03----${genders.toString()}---- $result -----------.>----------");
+  // if(result && interests.isNotEmpty){
+  //   for(String e in interests){
+  //     bool checker =  userInterests.contains(e);
+  //     if(checker == false){
+  //       result =  false;
+  //       // log("----------interests----${interests.toString()}---- $result-------------.>--------");
+  //       break;
+  //     }
+  //   }
+  // }
+  //
+  // if(result){
+  //   result = isInRange(latA: latA, lonA: lonA, latB: latB, lonB: lonB, minDistance: minArea, maxDistance: maxArea);
+  //   // log("-----------InisInRange ----------------- $result");
+  // }
 
-  if(result &&  minAge != 0 && maxAge != 0){
-    result = userAge >= minAge && userAge <= maxAge  ;
-    // log("----------01--$minAge userAge $userAge  maxAge $maxAge -------$result----->-----------------------");
-  }
+  log("");
 
-  // log("-----------isInRange ----------------- $result");
-  // log("----------02-- $minAge $maxAge------ $result ----------->----------");
-
-  if(result && genders.isNotEmpty ){
-    result = genders.contains(userGender)  ;
-    log("----------01--result = genders.contains(userGender) $result------------>-----------------------");
-  }
-  // log("----------03----${genders.toString()}---- $result -----------.>----------");
-  if(result && interests.isNotEmpty){
-    for(String e in interests){
-      bool checker =  userInterests.contains(e);
-      if(checker == false){
-        result =  false;
-        // log("----------interests----${interests.toString()}---- $result-------------.>--------");
-        break;
-      }
-    }
-  }
-
-  if(result){
-    result = isInRange(latA: latA, lonA: lonA, latB: latB, lonB: lonB, minDistance: minArea, maxDistance: maxArea);
-    // log("-----------InisInRange ----------------- $result");
-  }
-
-  // log("");
-  // log("");
+  log("---------FILTERED USER : ${ user.userData.userId } : isInRange $result");
   return result;
 
 }

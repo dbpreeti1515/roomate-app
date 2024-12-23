@@ -23,7 +23,7 @@ class CurrentUserController extends GetxController {
   @override
   void onInit(){
     super.onInit();
-    fetchUserDataUid(Get.context!);
+    // fetchUserDataUid(context);
   }
 
 

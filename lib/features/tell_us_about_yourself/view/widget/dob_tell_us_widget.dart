@@ -111,23 +111,60 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 
-class DobTellUsWidget extends StatelessWidget {
+import 'package:get/get.dart';
+
+class DobTellUsWidget extends StatefulWidget {
   final double width;
 
-  const DobTellUsWidget({required this.width, Key? key}) : super(key: key);
+  const DobTellUsWidget({required this.width, super.key});
+
+  @override
+  State<DobTellUsWidget> createState() => _DobTellUsWidgetState();
+}
+
+class _DobTellUsWidgetState extends State<DobTellUsWidget> {
+  // Controllers for text fields
+  late TextEditingController dayController;
+  late TextEditingController monthController;
+  late TextEditingController yearController;
+
+  // Focus nodes for text fields
+  late FocusNode dayFocusNode;
+  late FocusNode monthFocusNode;
+  late FocusNode yearFocusNode;
+
+  @override
+  void initState() {
+    super.initState();
+
+    // Initialize controllers with existing values from the controller
+    final TellMeAboutUrController controller = Get.find();
+    dayController = TextEditingController(text: controller.dayOfBirth.value);
+    monthController =
+        TextEditingController(text: controller.monthOfBirth.value);
+    yearController = TextEditingController(text: controller.yearOfBirth.value);
+
+    // Initialize focus nodes
+    dayFocusNode = FocusNode();
+    monthFocusNode = FocusNode();
+    yearFocusNode = FocusNode();
+  }
 
   @override
   Widget build(BuildContext context) {
     final TellMeAboutUrController controller = Get.find();
 
-    // Define controllers and focus nodes
-    final TextEditingController dayController = TextEditingController(text: controller.dayOfBirth.value);
-    final TextEditingController monthController = TextEditingController(text: controller.monthOfBirth.value);
-    final TextEditingController yearController = TextEditingController(text: controller.yearOfBirth.value);
-
-    final FocusNode dayFocusNode = FocusNode();
-    final FocusNode monthFocusNode = FocusNode();
-    final FocusNode yearFocusNode = FocusNode();
+    // // Define controllers and focus nodes
+    // final TextEditingController dayController =
+    //     TextEditingController(text: controller.dayOfBirth.value);
+    // final TextEditingController monthController =
+    //     TextEditingController(text: controller.monthOfBirth.value);
+    // final TextEditingController yearController =
+    //     TextEditingController(text: controller.yearOfBirth.value);
+    //
+    // final FocusNode dayFocusNode = FocusNode();
+    // final FocusNode monthFocusNode = FocusNode();
+    // final FocusNode yearFocusNode = FocusNode();
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -135,7 +172,8 @@ class DobTellUsWidget extends StatelessWidget {
         SizedBox(height: 16),
         Text(
           'Date Of Birth : ',
-          style: theme.textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.w500),
+          style:
+          theme.textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.w500),
         ),
         SizedBox(height: 8),
         Row(
@@ -157,17 +195,18 @@ class DobTellUsWidget extends StatelessWidget {
                       FocusScope.of(context).requestFocus(monthFocusNode);
                     }
                   },
-                  screenSize: width * 0.125,
+                  screenSize: widget.width * 0.125,
                   style: theme.textTheme.bodyLarge,
                   validator: (value) {
-                  // Validate full name field
-                  if (controller.dayOfBirth.value.trim().isEmpty) {
-                    return 'Day required';
-                  } else if (int.parse(controller.dayOfBirth.value)<=31) {
-                    return 'Enter valid day';
-                  }
-                  return null;
-                },
+                    // Validate full name field
+                    if (controller.dayOfBirth.value.trim().isEmpty) {
+                      return 'Day required';
+                    } else if (int.parse(controller.dayOfBirth.value) > 31) {
+                      //int.parse(controller.dayOfBirth.value) <= 31
+                      return 'Enter valid day';
+                    }
+                    return null;
+                  },
                 ),
                 Obx(() {
                   return controller.dayError.value.isNotEmpty
@@ -181,7 +220,7 @@ class DobTellUsWidget extends StatelessWidget {
                 }),
               ],
             ),
-            SizedBox(width: width * 0.02),
+            SizedBox(width: widget.width * 0.02),
             // Month Field
             Column(
               children: [
@@ -199,13 +238,14 @@ class DobTellUsWidget extends StatelessWidget {
                       FocusScope.of(context).requestFocus(yearFocusNode);
                     }
                   },
-                  screenSize: width * 0.125,
+                  screenSize: widget.width * 0.125,
                   style: theme.textTheme.bodyLarge,
                   validator: (value) {
                     // Validate full name field
                     if (controller.monthOfBirth.value.trim().isEmpty) {
                       return 'Month required';
-                    } else if (int.parse(controller.monthOfBirth.value)<=12) {
+                    } else if (int.parse(controller.monthOfBirth.value) > 12) {
+                      //int.parse(controller.monthOfBirth.value) <= 12
                       return 'Enter valid Month';
                     }
                     return null;
@@ -223,7 +263,7 @@ class DobTellUsWidget extends StatelessWidget {
                 }),
               ],
             ),
-            SizedBox(width: width * 0.02),
+            SizedBox(width: widget.width * 0.02),
             // Year Field
             Column(
               children: [
@@ -238,12 +278,12 @@ class DobTellUsWidget extends StatelessWidget {
                   onChanged: (value) {
                     controller.updateYearOfBirth(value);
                   },
-                  screenSize: width * 0.165,
+                  screenSize: widget.width * 0.165,
                   validator: (value) {
                     // Validate full name field
                     if (controller.yearOfBirth.value.trim().isEmpty) {
                       return 'Year required';
-                    } else if (controller.yearOfBirth.value.length!=4) {
+                    } else if (controller.yearOfBirth.value.length != 4) {
                       return 'Enter valid Year';
                     }
                     return null;
@@ -261,7 +301,6 @@ class DobTellUsWidget extends StatelessWidget {
                 }),
               ],
             ),
-
           ],
         ),
       ],
