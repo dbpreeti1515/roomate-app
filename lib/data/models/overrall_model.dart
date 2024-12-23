@@ -17,9 +17,11 @@ class OverallModel {
     this.viewedProfiles,
     this.profilePic,
     this.likedProfiles,
+    this.ignoredList,
     this.dislikedProfiles,
     this.likedByOther,
     this.blockedUsers,
+
   });
 
   late final ListYourFlat listYourFlat;
@@ -34,6 +36,7 @@ class OverallModel {
   List<Profile>? viewedProfiles;
   List<Profile>? likedProfiles;
   List<Profile>? likedByOther;
+  List<Profile>? ignoredList;
   List<Profile>? dislikedProfiles;
   List<BlockUserModel>? blockedUsers;
 
@@ -57,6 +60,9 @@ class OverallModel {
         ?.map((e) => Profile.fromJson(e as Map<String, dynamic>))
         .toList();
     likedProfiles = (json['likedProfiles'] as List?)
+        ?.map((e) => Profile.fromJson(e as Map<String, dynamic>))
+        .toList();
+    ignoredList = (json['ignoredList'] as List?)
         ?.map((e) => Profile.fromJson(e as Map<String, dynamic>))
         .toList();
     likedByOther = (json['likedByOther'] as List?)
@@ -85,6 +91,7 @@ class OverallModel {
     _data['updatedAt'] = updatedAt;
     _data['viewedProfiles'] = viewedProfiles?.map((e) => e.toJson()).toList();
     _data['likedProfiles'] = likedProfiles?.map((e) => e.toJson()).toList();
+    _data['ignoredList'] = ignoredList?.map((e) => e.toJson()).toList();
     _data['likedByOther'] = likedByOther?.map((e) => e.toJson()).toList();
     _data['dislikedProfiles'] = dislikedProfiles?.map((e) => e.toJson()).toList();
     _data['blockedUsers'] = blockedUsers?.map((e) => e.toJson()).toList();
@@ -106,6 +113,7 @@ class OverallModel {
     String? updatedAt,
     List<Profile>? viewedProfiles,
     List<Profile>? likedProfiles,
+    List<Profile>? ignoredList,
     List<Profile>? likedByOther,
     List<Profile>? dislikedProfiles,
     List<BlockUserModel>? blockedUsers,
@@ -124,6 +132,7 @@ class OverallModel {
       updatedAt: updatedAt ?? this.updatedAt,
       viewedProfiles: viewedProfiles ?? this.viewedProfiles,
       likedProfiles: likedProfiles ?? this.likedProfiles,
+      ignoredList: ignoredList ?? this.ignoredList,
       dislikedProfiles: dislikedProfiles ?? this.dislikedProfiles,
       likedByOther: likedByOther ?? this.likedByOther,
       blockedUsers: blockedUsers ?? this.blockedUsers,

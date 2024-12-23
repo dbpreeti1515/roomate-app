@@ -121,7 +121,9 @@ class LikedUserProfileWidget extends StatelessWidget {
                     const SizedBox(height: 4),
 
                     // Details
-                    Text( "${likedOverallModel.listYourFlat.flatType} , ${likedOverallModel.listYourFlat.rentPerPerson} / month" ,
+                    Text(  likedOverallModel.hasFlat == null ? 'Detail : Unavailable' : likedOverallModel.hasFlat! ?
+    "${likedOverallModel.listYourFlat.flatType} , ${likedOverallModel.listYourFlat.rentPerPerson} / month" : 'Also looking for a flat',
+
 
                       // controller.profiles[0]['details']?.toString() ?? '',
                       style: theme.textTheme.bodySmall?.copyWith(

@@ -25,6 +25,9 @@ class FilterExploreController extends GetxController {
   TextEditingController rentMaxController = TextEditingController();
   TextEditingController minAgeController = TextEditingController();
   TextEditingController maxAgeController = TextEditingController();
+
+
+
   // Reactive variables for gender checkboxes
   RxBool isMaleSelected = false.obs;
   RxBool isFemaleSelected = false.obs;

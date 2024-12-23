@@ -46,9 +46,7 @@ class ExploreController extends GetxController {
   }
 
   Future<void> fetchUserData(BuildContext context) async {
-
     try {
-
       // Fetch the user document from Firestore
       QuerySnapshot usersSnapshot = await FirebaseFirestore.instance
           .collection('Users')
@@ -62,6 +60,7 @@ class ExploreController extends GetxController {
         Map<String, dynamic>? userData = doc.data() as Map<String, dynamic>?;
         if (userData != null) {
         Map<String, dynamic> jsonEncodableData = _convertToJsonEncodable(userData);
+
         //
         // print("--------------------------------------------");
         // log("${jsonEncodableData}");
@@ -145,7 +144,6 @@ class ExploreController extends GetxController {
     matchEngine = MatchEngine(swipeItems: swipeItems);
 
   }
-
 }
 
   /// Helper function to recursively convert Timestamp objects to DateTime strings

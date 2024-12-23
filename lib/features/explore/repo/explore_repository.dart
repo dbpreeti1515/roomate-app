@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/cupertino.dart';
@@ -18,6 +20,9 @@ class ExploreRepository {
       context: context,
     );
     await _updateOtherUserData(key: 'likedByOther', userId: likedUserId, context: context);
+    await _updateUserProfiles(key: 'ignoredList', userId: likedUserId, context: context);
+
+
   }
 
   /// Add a profile to the user's viewed profiles list
@@ -42,6 +47,8 @@ class ExploreRepository {
       userId: dislikedUserId,
       context: context,
     );
+    await _updateUserProfiles(key: 'ignoredList', userId: dislikedUserId, context: context);
+    log("---------------------------- ignoredList ${dislikedUserId}");
   }
 
   /// Add a profile to the user's disliked profiles list
@@ -54,6 +61,7 @@ class ExploreRepository {
       userId: likedUserId,
       context: context,
     );
+    await _updateUserProfiles(key: 'ignoredList', userId: likedUserId, context: context);
   }
 
   /// Internal method to update the Firestore document for the user's profile lists
@@ -88,6 +96,76 @@ class ExploreRepository {
 
     }
   }
+
+  // Future<void> _updateUserProfiles({
+  //   required String key,
+  //   required String userId,
+  //   required BuildContext context,
+  // }) async {
+  //   try {
+  //     final FirebaseAuth _auth = FirebaseAuth.instance;
+  //     User? currentUser = _auth.currentUser;
+  //
+  //     if (currentUser == null) {
+  //       MySnackBar.showError(
+  //         message: "Error: User does not exist",
+  //         context: context,
+  //         durationInSeconds: 2,
+  //       );
+  //       return; // Exit the method
+  //     }
+  //
+  //     // Create a map for the new or updated profile data
+  //     Map<String, dynamic> newProfileData = {
+  //       'uid': userId,
+  //       'timestamp': DateTime.now(), // Timestamp of when the user was added/updated
+  //     };
+  //
+  //     // Reference to the Firestore document
+  //     DocumentReference userDocRef = _firestore.collection('Users').doc(currentUser.uid);
+  //
+  //     // Use Firestore's `set` method with merge: true
+  //     await _firestore.runTransaction((transaction) async {
+  //       DocumentSnapshot userDoc = await transaction.get(userDocRef);
+  //
+  //       List<dynamic> currentProfiles = [];
+  //       if (userDoc.exists && userDoc.data() != null) {
+  //         currentProfiles = (userDoc.get(key) as List<dynamic>?) ?? [];
+  //       }
+  //
+  //       // Check if the UID exists and update or add it
+  //       bool isUpdated = false;
+  //       for (var profile in currentProfiles) {
+  //         if (profile['uid'] == userId) {
+  //           profile['timestamp'] = DateTime.now(); // Update the timestamp
+  //           isUpdated = true;
+  //           break;
+  //         }
+  //       }
+  //
+  //       if (!isUpdated) {
+  //         // Add the new profile if UID doesn't exist
+  //         currentProfiles.add(newProfileData);
+  //       }
+  //
+  //       // Use `set` with merge to ensure the key is created if it doesn't exist
+  //       transaction.set(
+  //         userDocRef,
+  //         {
+  //           key: currentProfiles,
+  //           "updatedAt": FieldValue.serverTimestamp(),
+  //         },
+  //         SetOptions(merge: true),
+  //       );
+  //     });
+  //   } catch (e) {
+  //     MySnackBar.showError(
+  //       message: "Error: $e",
+  //       context: context,
+  //       durationInSeconds: 2,
+  //     );
+  //   }
+  // }
 
   /// Internal method to update the Firestore document for the user's profile lists
   Future<void> _updateOtherUserData({
