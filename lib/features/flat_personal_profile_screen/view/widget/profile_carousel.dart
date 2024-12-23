@@ -21,6 +21,7 @@ class _ProfileCarouselState extends State<ProfileCarousel> {
   late final List<Widget> itemsPersonal;
    @override
   void initState() {
+    super.initState();
 
      itemsFlat =  [
        VideoPlayerWidget(url: currentUserController.currentUserData.value!.listYourFlat.personalVideo),

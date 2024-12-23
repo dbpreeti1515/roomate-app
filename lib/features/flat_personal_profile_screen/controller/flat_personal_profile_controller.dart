@@ -89,6 +89,10 @@ class FlatPersonalProfileController extends GetxController {
     isExpanded.value = !isExpanded.value;
   }
 
+  void initializeFlatDetails(String description) {
+    showFlatDetails.value = description.length > 70;
+  }
+
   Future<void> updateLikedProfile({
     required List<Profile>? likedProfileList,
     required BuildContext context,

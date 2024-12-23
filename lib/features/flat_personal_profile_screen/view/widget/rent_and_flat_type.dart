@@ -6,7 +6,7 @@ class RentAndFlatType extends StatelessWidget {
   final double screenWidth;
   final OverallModel overallModel;
 
-  RentAndFlatType({required this.screenWidth,required this.overallModel,});
+  const RentAndFlatType({super.key, required this.screenWidth,required this.overallModel,});
 
   @override
   Widget build(BuildContext context) {
@@ -18,7 +18,7 @@ class RentAndFlatType extends StatelessWidget {
             Text("Rent:", style: Theme.of(context).textTheme.bodyLarge?.copyWith(fontSize: screenWidth * 0.045, fontWeight: FontWeight.w500)),
             SizedBox(height: 5),
             Container(
-              padding: EdgeInsets.all(screenWidth * 0.031),
+              padding: EdgeInsets.all(screenWidth * 0.020),
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(4),
                 border: Border.all(color: Colors.black),
@@ -26,7 +26,7 @@ class RentAndFlatType extends StatelessWidget {
               child: Row(
                 children: [
                   Icon(Icons.currency_rupee, size: screenWidth * 0.06, color: Colors.black),
-                  SizedBox(width: 8),
+                  SizedBox(width: 5),
                   Text('${overallModel.listYourFlat.rentPerPerson} / month per person', style: Theme.of(context).textTheme.bodyLarge),
                 ],
               ),
@@ -40,7 +40,7 @@ class RentAndFlatType extends StatelessWidget {
             Text("Flat:", style: Theme.of(context).textTheme.bodyLarge?.copyWith(fontSize: screenWidth * 0.045, fontWeight: FontWeight.w500)),
             SizedBox(height: 5),
             Container(
-              padding: EdgeInsets.all(screenWidth * 0.031),
+              padding: EdgeInsets.all(screenWidth * 0.020),
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(4),
                 border: Border.all(color: Colors.black),
