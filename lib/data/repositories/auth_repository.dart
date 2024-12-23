@@ -10,7 +10,6 @@ import 'package:get_storage/get_storage.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:roomate/data/repositories/user_repository.dart';
-
 import '../../commonModals/user_model/userModel.dart';
 import '../../core/routes/route_constant.dart';
 import '../../features/sign_in/view/controller/signin_controller.dart';

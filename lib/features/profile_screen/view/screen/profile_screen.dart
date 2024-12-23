@@ -12,9 +12,9 @@ import '../../../../core/routes/route_constant.dart';
 import '../../../../theme/theme_helper.dart';
 
 class ProfileScreen extends StatelessWidget {
-
   ProfileScreen({super.key});
-  CurrentUserController currentUserController = Get.put(CurrentUserController());
+  CurrentUserController currentUserController =
+      Get.put(CurrentUserController());
 
   @override
   Widget build(BuildContext context) {
@@ -23,14 +23,12 @@ class ProfileScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-
         elevation: 0,
         backgroundColor: Colors.white,
         automaticallyImplyLeading: false,
         foregroundColor: Colors.white,
         shadowColor: Colors.transparent,
         surfaceTintColor: Colors.white,
-
       ),
       backgroundColor: Colors.white,
       body: Padding(
@@ -42,7 +40,8 @@ class ProfileScreen extends StatelessWidget {
               alignment: Alignment.center,
               children: [
                 Container(
-                  width: screenHeight * 0.15, // Outer circle size (adjust as needed)
+                  width: screenHeight *
+                      0.15, // Outer circle size (adjust as needed)
                   height: screenHeight * 0.15,
                   decoration: const BoxDecoration(
                     shape: BoxShape.circle,
@@ -53,10 +52,23 @@ class ProfileScreen extends StatelessWidget {
                     ),
                   ),
                   child: Padding(
-                    padding: const EdgeInsets.all(2.0), // Thickness of the gradient ring
+                    padding: const EdgeInsets.all(
+                        2.0), // Thickness of the gradient ring
+                    //--- I update here------
                     child: CircleAvatar(
                       radius: screenHeight * 0.07,
-                      backgroundImage: NetworkImage(currentUserController.currentUserData.value!.tellUsAboutYourself.personalImages[0]), // Replace with your image path
+                      backgroundImage: currentUserController
+                                      .currentUserData
+                                      .value
+                                      ?.tellUsAboutYourself
+                                      .personalImages !=
+                                  null &&
+                              currentUserController.currentUserData.value!
+                                  .tellUsAboutYourself.personalImages.isNotEmpty
+                          ? NetworkImage(currentUserController.currentUserData
+                              .value!.tellUsAboutYourself.personalImages[0])
+                          : AssetImage(AppImage.indian_girl)
+                              as ImageProvider, // Use a placeholder image
                     ),
                   ),
                 ),
@@ -77,7 +89,9 @@ class ProfileScreen extends StatelessWidget {
             ),
             SizedBox(height: screenHeight * 0.02),
             Text(
-              currentUserController.currentUserData.value!.tellUsAboutYourself.fullName,
+              currentUserController
+                      .currentUserData.value?.tellUsAboutYourself.fullName ??
+                  'Unknown User',
               style: theme.textTheme.bodyLarge?.copyWith(
                 fontSize: screenWidth * 0.045,
                 fontWeight: FontWeight.bold,
@@ -91,10 +105,16 @@ class ProfileScreen extends StatelessWidget {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    SvgPicture.asset(AppSvg.location_circle, color: Colors.grey , height: screenHeight*0.025,),
+                    SvgPicture.asset(
+                      AppSvg.location_circle,
+                      color: Colors.grey,
+                      height: screenHeight * 0.025,
+                    ),
                     SizedBox(height: 14),
                     Text(
-                      currentUserController.currentUserData.value!.tellUsAboutYourself.location,
+                      currentUserController.currentUserData.value
+                              ?.tellUsAboutYourself.location ??
+                          'Unknown Location',
                       style: theme.textTheme.bodyLarge?.copyWith(
                         fontSize: screenWidth * 0.036,
                         color: Colors.black,
@@ -109,7 +129,8 @@ class ProfileScreen extends StatelessWidget {
                     Icon(Icons.verified, size: 16, color: Colors.pink),
                     Text(
                       ' Instagram Verified',
-                      style: TextStyle(fontSize: screenWidth * 0.035, color: Colors.black),
+                      style: TextStyle(
+                          fontSize: screenWidth * 0.035, color: Colors.black),
                     ),
                   ],
                 ),
@@ -127,7 +148,9 @@ class ProfileScreen extends StatelessWidget {
                       context.pushNamed(RouteConstants.profile_detail_screen);
                     },
                   ),
-                  SizedBox(height: screenHeight*0.0151,),
+                  SizedBox(
+                    height: screenHeight * 0.0151,
+                  ),
                   _buildProfileOption(
                     svgIcon: AppSvg.gallery,
                     title: 'Gallery',
@@ -136,34 +159,44 @@ class ProfileScreen extends StatelessWidget {
                       context.pushNamed(RouteConstants.gallery_screen);
                     },
                   ),
-                  SizedBox(height: screenHeight*0.0151,),
+                  SizedBox(
+                    height: screenHeight * 0.0151,
+                  ),
                   _buildProfileOption(
                     svgIcon: AppSvg.lifestyleFit,
                     title: 'Lifestyle Fit',
                     context: context,
                     onTap: () {
-                    context.pushNamed(RouteConstants.lifestyle_fit_update);
+                      context.pushNamed(RouteConstants.lifestyle_fit_update);
                     },
                   ),
-                  SizedBox(height: screenHeight*0.0151,),
+                  SizedBox(
+                    height: screenHeight * 0.0151,
+                  ),
                   _buildProfileOption(
                     svgIcon: AppSvg.listYourFlat,
                     title: 'List Your Flat',
                     context: context,
                     onTap: () {
-                      context.pushNamed(RouteConstants.list_your_flat_profile_screen);
+                      context.pushNamed(
+                          RouteConstants.list_your_flat_profile_screen);
                     },
                   ),
-                  SizedBox(height: screenHeight*0.0151,),
+                  SizedBox(
+                    height: screenHeight * 0.0151,
+                  ),
                   _buildProfileOption(
                     svgIcon: AppSvg.roomiePreferences,
                     title: 'Roomie Preferences',
                     context: context,
                     onTap: () {
-                      context.pushNamed(RouteConstants.roomie_preferences_update);
+                      context
+                          .pushNamed(RouteConstants.roomie_preferences_update);
                     },
                   ),
-                  SizedBox(height: screenHeight*0.0151,),
+                  SizedBox(
+                    height: screenHeight * 0.0151,
+                  ),
                   _buildProfileOption(
                     svgIcon: AppSvg.notifications,
                     title: 'Notifications',
@@ -172,7 +205,9 @@ class ProfileScreen extends StatelessWidget {
                       context.pushNamed(RouteConstants.notification_screen);
                     },
                   ),
-                  SizedBox(height: screenHeight*0.0151,),
+                  SizedBox(
+                    height: screenHeight * 0.0151,
+                  ),
                   _buildProfileOption(
                     svgIcon: AppSvg.accountSettings,
                     title: 'Account Settings',
@@ -181,43 +216,57 @@ class ProfileScreen extends StatelessWidget {
                       context.pushNamed(RouteConstants.account_settings);
                     },
                   ),
-                  SizedBox(height: screenHeight*0.0151,),
+                  SizedBox(
+                    height: screenHeight * 0.0151,
+                  ),
                   _buildProfileOption(
                     svgIcon: AppSvg.instagramVerification,
                     title: 'Instagram Verification',
                     context: context,
                     onTap: () {
-                      context.pushNamed(RouteConstants.instagram_verification_screen);
+                      context.pushNamed(
+                          RouteConstants.instagram_verification_screen);
                     },
                   ),
-                  SizedBox(height: screenHeight*0.0151,),
+                  SizedBox(
+                    height: screenHeight * 0.0151,
+                  ),
                   _buildProfileOption(
                     svgIcon: AppSvg.privacyPolicy,
                     title: 'Privacy Policy',
                     context: context,
                     onTap: () {},
                   ),
-                  SizedBox(height: screenHeight*0.0151,),
+                  SizedBox(
+                    height: screenHeight * 0.0151,
+                  ),
                   _buildProfileOption(
                     svgIcon: AppSvg.termsOfService,
                     title: 'Terms of Service',
                     context: context,
                     onTap: () {},
                   ),
-                  SizedBox(height: screenHeight*0.0151,),
+                  SizedBox(
+                    height: screenHeight * 0.0151,
+                  ),
                   Align(
                     alignment: Alignment.bottomLeft,
                     child: Container(
-                      padding: EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                      padding:
+                          EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                       decoration: BoxDecoration(
-                        border: Border.all(color: theme.primaryColor), // Outline color
-                        borderRadius: BorderRadius.circular(8), // Rounded corners
+                        border: Border.all(
+                            color: theme.primaryColor), // Outline color
+                        borderRadius:
+                            BorderRadius.circular(8), // Rounded corners
                       ),
                       child: Row(
-                        mainAxisSize: MainAxisSize.min, // Row takes only as much space as needed
+                        mainAxisSize: MainAxisSize
+                            .min, // Row takes only as much space as needed
                         children: [
                           Icon(
-                            Icons.logout, // Replace with your preferred logout icon
+                            Icons
+                                .logout, // Replace with your preferred logout icon
                             color: theme.primaryColor,
                           ),
                           SizedBox(width: 8), // Space between icon and text
@@ -233,9 +282,10 @@ class ProfileScreen extends StatelessWidget {
                       ),
                     ),
                   ),
-                  SizedBox(height: screenHeight*0.0351,),
-
-                ] ,
+                  SizedBox(
+                    height: screenHeight * 0.0351,
+                  ),
+                ],
               ),
             ),
           ],
@@ -244,10 +294,13 @@ class ProfileScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildProfileOption({required String svgIcon, required String title, required VoidCallback onTap,required BuildContext context}) {
+  Widget _buildProfileOption(
+      {required String svgIcon,
+      required String title,
+      required VoidCallback onTap,
+      required BuildContext context}) {
     final screenWidth = MediaQuery.of(context).size.width;
     return Container(
-
       decoration: BoxDecoration(
         color: Colors.white,
         border: Border.all(color: Colors.grey.shade300), // Border color
@@ -255,7 +308,7 @@ class ProfileScreen extends StatelessWidget {
         // Rounded corners
       ),
       child: ListTile(
-        contentPadding: EdgeInsets.symmetric(horizontal: screenWidth*0.022),
+        contentPadding: EdgeInsets.symmetric(horizontal: screenWidth * 0.022),
         leading: SvgPicture.asset(
           svgIcon,
           height: 24,
@@ -270,5 +323,4 @@ class ProfileScreen extends StatelessWidget {
       ),
     );
   }
-
 }

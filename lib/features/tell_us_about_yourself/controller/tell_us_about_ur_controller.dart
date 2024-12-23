@@ -134,6 +134,8 @@ class TellMeAboutUrController extends GetxController {
   // Methods to update fields
   void updateFullName(String name) {
     fullName.value = name;
+
+    print("-----fullname--- $fullName");
     validateFullName();
   }
 

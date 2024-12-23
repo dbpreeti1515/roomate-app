@@ -22,6 +22,14 @@
           }
         },
         {
+          "client_id": "141501828910-vvdl1v44dd8m0j4c532avl97ubk8idue.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.roomate",
+            "certificate_hash": "f3711219b342db9921af048841f673b249d2b98f"
+          }
+        },
+        {
           "client_id": "141501828910-mvgt4u38jigijbhovc480nivesut6kpm.apps.googleusercontent.com",
           "client_type": 3
         }
