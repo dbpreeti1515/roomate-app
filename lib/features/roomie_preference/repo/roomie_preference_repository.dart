@@ -33,7 +33,7 @@ class RoomiePreferenceRepository {
       });
 
       // Navigate to the next screen
-      context.pushNamed(RouteConstants.custom_bottom_bar);
+      context.goNamed(RouteConstants.custom_bottom_bar);
     } catch (e, stackT) {
       log('---------------/- $e $stackT');
       MySnackBar.showError(message: "Error : $e ", context: context);

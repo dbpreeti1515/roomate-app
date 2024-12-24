@@ -1,20 +1,23 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
 import 'package:go_router/go_router.dart';
 import 'package:roomate/core/constant/app_images.dart';
 import 'package:roomate/core/constant/app_svg.dart';
-import 'package:roomate/core/snackBar/mySncakBar.dart';
-
 import '../../../../core/common/controller/current_user_controller.dart';
 import '../../../../core/routes/route_constant.dart';
+import '../../../../data/services/image_picker/file_picker.dart';
 import '../../../../theme/theme_helper.dart';
+import '../../../upload_your_profile_pic/controller/upload_pic_controller.dart';
 
 class ProfileScreen extends StatelessWidget {
   ProfileScreen({super.key});
-  CurrentUserController currentUserController =
+
+  final CurrentUserController currentUserController =
       Get.put(CurrentUserController());
+  final ProfileImageController profilePicController =
+      Get.put(ProfileImageController());
+  final UploadPicController controller = Get.put(UploadPicController());
 
   @override
   Widget build(BuildContext context) {
@@ -36,56 +39,73 @@ class ProfileScreen extends StatelessWidget {
         child: Column(
           children: [
             SizedBox(height: screenHeight * 0.02),
-            Stack(
-              alignment: Alignment.center,
-              children: [
-                Container(
-                  width: screenHeight *
-                      0.15, // Outer circle size (adjust as needed)
-                  height: screenHeight * 0.15,
-                  decoration: const BoxDecoration(
-                    shape: BoxShape.circle,
-                    gradient: LinearGradient(
-                      colors: [Colors.pink, Colors.purple, Colors.blue],
-                      begin: Alignment.topLeft,
-                      end: Alignment.bottomRight,
+            GestureDetector(
+              onTap: () async {
+                await profilePicController.pickImage();
+                if (profilePicController.image != null) {
+                  controller.personalImage.value =
+                      profilePicController.image!.path;
+
+                  await controller.saveUserDataToFirebase(context, onComplete: () {  });
+                  print('---------data saved ${controller.personalImage.value}');
+                  await currentUserController.fetchUserDataUid(context);
+
+                }
+              },
+              child: Stack(
+                alignment: Alignment.center,
+                children: [
+                  Container(
+                    width: screenHeight * 0.15,
+                    height: screenHeight * 0.15,
+                    decoration: const BoxDecoration(
+                      shape: BoxShape.circle,
+                      gradient: LinearGradient(
+                        colors: [Colors.pink, Colors.purple, Colors.blue],
+                        begin: Alignment.topLeft,
+                        end: Alignment.bottomRight,
+                      ),
+                    ),
+                    child: Padding(
+                      padding: const EdgeInsets.all(
+                          2.0), // Thickness of the gradient ring
+                      //--- I update here------
+                      child: CircleAvatar(
+                        radius: screenHeight * 0.07,
+                        backgroundImage: currentUserController
+                                        .currentUserData
+                                        .value
+                                        ?.tellUsAboutYourself
+                                        .personalImages !=
+                                    null &&
+                                currentUserController
+                                    .currentUserData
+                                    .value!
+                                    .tellUsAboutYourself
+                                    .personalImages
+                                    .isNotEmpty
+                            ? NetworkImage(currentUserController.currentUserData
+                                .value!.tellUsAboutYourself.personalImages[0])
+                            : AssetImage(AppImage.user)
+                                as ImageProvider, // Use a placeholder image
+                      ),
                     ),
                   ),
-                  child: Padding(
-                    padding: const EdgeInsets.all(
-                        2.0), // Thickness of the gradient ring
-                    //--- I update here------
+                  const Positioned(
+                    bottom: 0,
+                    right: 4,
                     child: CircleAvatar(
-                      radius: screenHeight * 0.07,
-                      backgroundImage: currentUserController
-                                      .currentUserData
-                                      .value
-                                      ?.tellUsAboutYourself
-                                      .personalImages !=
-                                  null &&
-                              currentUserController.currentUserData.value!
-                                  .tellUsAboutYourself.personalImages.isNotEmpty
-                          ? NetworkImage(currentUserController.currentUserData
-                              .value!.tellUsAboutYourself.personalImages[0])
-                          : AssetImage(AppImage.indian_girl)
-                              as ImageProvider, // Use a placeholder image
+                      radius: 12,
+                      backgroundColor: Colors.white,
+                      child: Icon(
+                        Icons.edit,
+                        size: 16,
+                        color: Colors.black,
+                      ),
                     ),
                   ),
-                ),
-                const Positioned(
-                  bottom: 0,
-                  right: 4,
-                  child: CircleAvatar(
-                    radius: 12,
-                    backgroundColor: Colors.white,
-                    child: Icon(
-                      Icons.edit,
-                      size: 16,
-                      color: Colors.black,
-                    ),
-                  ),
-                ),
-              ],
+                ],
+              ),
             ),
             SizedBox(height: screenHeight * 0.02),
             Text(
@@ -115,6 +135,7 @@ class ProfileScreen extends StatelessWidget {
                       currentUserController.currentUserData.value
                               ?.tellUsAboutYourself.location ??
                           'Unknown Location',
+                      maxLines: 2,
                       style: theme.textTheme.bodyLarge?.copyWith(
                         fontSize: screenWidth * 0.036,
                         color: Colors.black,

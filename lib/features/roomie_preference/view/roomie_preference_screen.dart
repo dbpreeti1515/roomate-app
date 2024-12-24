@@ -1,17 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:go_router/go_router.dart';
-import 'package:roomate/features/roomie_preference/view/widget/age_range_pref_widget.dart';
-import 'package:roomate/features/roomie_preference/view/widget/checkbox_roomie_pref_widget.dart';
-import 'package:roomate/features/roomie_preference/view/widget/radio_section_pref_widget.dart';
 import '../../../core/components/appbar/inner_app_bar.dart';
-import '../../../core/routes/route_constant.dart';
 import '../../../core/snackBar/mySncakBar.dart';
 import '../../../theme/theme_helper.dart';
 import '../controller/roomie_preference_controller.dart';
 
 class RoomiePreferenceScreen extends StatelessWidget {
   final RoomiePreferenceController controller = Get.put(RoomiePreferenceController());
+
+   RoomiePreferenceScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -20,7 +17,7 @@ class RoomiePreferenceScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: PreferredSize(
-        preferredSize: Size.fromHeight(height * 0.095),
+        preferredSize: Size.fromHeight(height * 0.09),
         child: Column(
           children: [
             InnerAppBar(
@@ -213,7 +210,7 @@ class RoomiePreferenceScreen extends StatelessWidget {
         // Section title
         Text(
           title,
-          style: theme.textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.w500),
+          style: theme.textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.w600),
         ),
         SizedBox(height: 8),
 
@@ -320,7 +317,7 @@ class RoomiePreferenceScreen extends StatelessWidget {
           children: [
             // Minimum age input
             Container(
-              width: width * 0.11,
+              width: width * 0.12,
               height: height * 0.0451,
               child: TextFormField(
                 focusNode: minAgeFocusNode,
@@ -361,7 +358,7 @@ class RoomiePreferenceScreen extends StatelessWidget {
 
             // Maximum age input
             Container(
-              width: width * 0.11,
+              width: width * 0.12,
               height: height * 0.0451,
               child: TextFormField(
                 focusNode: maxAgeFocusNode,

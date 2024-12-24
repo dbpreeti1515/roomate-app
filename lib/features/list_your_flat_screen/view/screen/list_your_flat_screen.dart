@@ -23,7 +23,7 @@ class ListYourFlatScreen extends StatelessWidget {
         TextEditingController(text: controller.flatDescription.value);
     return Scaffold(
       appBar: PreferredSize(
-        preferredSize: Size.fromHeight(height * 0.088),
+        preferredSize: Size.fromHeight(height * 0.090),
         child: Column(
           children: [
             InnerAppBar(

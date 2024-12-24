@@ -66,7 +66,7 @@ class _RoomiePreferencesUpdateState extends State<RoomiePreferencesUpdate> {
 
     return Scaffold(
       appBar: PreferredSize(
-        preferredSize: Size.fromHeight(height * 0.095),
+        preferredSize: Size.fromHeight(height * 0.09),
         child: Column(
           children: [
             InnerAppBar(
@@ -292,7 +292,7 @@ class _RoomiePreferencesUpdateState extends State<RoomiePreferencesUpdate> {
         // Section title
         Text(
           title,
-          style: theme.textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.w500),
+          style: theme.textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.w600),
         ),
         SizedBox(height: 8),
 
@@ -398,7 +398,7 @@ class _RoomiePreferencesUpdateState extends State<RoomiePreferencesUpdate> {
           children: [
             // Minimum age input
             Container(
-              width: width * 0.11,
+              width: width * 0.12,
               height: height * 0.0451,
               child: TextFormField(
                 focusNode: minAgeFocusNode,
@@ -440,7 +440,7 @@ class _RoomiePreferencesUpdateState extends State<RoomiePreferencesUpdate> {
 
             // Maximum age input
             Container(
-              width: width * 0.11,
+              width: width * 0.12,
               height: height * 0.0451,
               child: TextFormField(
                 controller:controller.maxAgeValue ,

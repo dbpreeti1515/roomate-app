@@ -15,26 +15,17 @@ import '../../../core/routes/route_constant.dart';
 import '../../../data/firebase/firebase_storage/firebase_storage_setup.dart';
 
 class UploadPicController extends GetxController {
-
-
   var personalImage = ''.obs; // Store image paths
 
   var selectedServiceTypes = <String>[].obs;
 
-
   RxBool isSaved = false.obs;
-
 
   // Firebase Auth instance to get current user's UID
   final UploadPicRepo _repository = UploadPicRepo();
 
-
-
-
-
-
   void addImage(String imagePath) {
-    personalImage.value =imagePath ;
+    personalImage.value = imagePath;
   }
 
   void removeImage(int index) {
@@ -42,7 +33,8 @@ class UploadPicController extends GetxController {
   }
 
   // Save user data to Firebase
-  Future<void> saveUserDataToFirebase(BuildContext context) async {
+  Future<void> saveUserDataToFirebase(BuildContext context,
+      {required VoidCallback onComplete}) async {
     isSaved.value = true;
     try {
       // Get the current Firebase user
@@ -55,42 +47,44 @@ class UploadPicController extends GetxController {
       // Upload images and get URLs
       String imageUrls = '';
 
-        File imageFile = File(personalImage.value);
+      File imageFile = File(personalImage.value);
 
-        if (await imageFile.exists()) {
-          String? imageUrl = await FirebaseStorageSetup
-              .uploadProfileImage(
-            currentUser.uid,
-            imageFile,
-          );
-          if (imageUrl != null) {
-            imageUrls =imageUrl;
-          } else {
-            throw Exception('Failed to upload image.');
-          }
+      if (await imageFile.exists()) {
+        String? imageUrl = await FirebaseStorageSetup.uploadProfileImage(
+          currentUser.uid,
+          imageFile,
+        );
+        if (imageUrl != null) {
+          imageUrls = imageUrl;
+          personalImage.value = imageUrl;
         } else {
-          throw Exception('Image file does not exist: $personalImage');
+          throw Exception('Failed to upload image.');
         }
-
+      } else {
+        throw Exception('Image file does not exist: $personalImage');
+      }
 
       await _repository.saveUserData(
-          uid: currentUser.uid,
-          profilePic : imageUrls,
-          isSaved: isSaved.value
-      );
+          uid: currentUser.uid, profilePic: imageUrls, isSaved: isSaved.value);
 
       CM.showSnackBar(
           message: 'User data saved successfully!', context: context);
 
-      context.pushNamed(RouteConstants.lifestyle_fit_screen);
+      // comment by me
+      // context.pushNamed(RouteConstants.lifestyle_fit_screen);
 
+      //added by me
+      onComplete();
+
+      // can try this----
+      // if (onComplete != null) {
+      //   onComplete();
+      // }
     } catch (e) {
       print('Error saving user data: $e');
       CM.showSnackBar(message: 'Error ${e.toString()}', context: context);
-    } finally{
+    } finally {
       isSaved.value = false;
     }
   }
-
-
 }

@@ -3,11 +3,14 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 import 'package:roomate/core/constant/app_images.dart';
 import 'package:roomate/core/constant/app_svg.dart';
 import 'package:roomate/data/services/image_picker/file_picker.dart';
 import 'package:roomate/theme/theme_helper.dart';
+import '../../../../core/common/common_method.dart';
 import '../../../../core/components/appbar/inner_app_bar.dart';
+import '../../../../core/routes/route_constant.dart';
 import '../../controller/upload_pic_controller.dart';
 
 class UploadYourProfilePictureScreen extends StatelessWidget {
@@ -100,11 +103,30 @@ class UploadYourProfilePictureScreen extends StatelessWidget {
         ],
       ),
       bottomNavigationBar: InkWell(
+        // comment by me
+        // onTap: () {
+        //   if (controller.personalImage.value.isNotEmpty) {
+        //     controller.saveUserDataToFirebase(context);
+        //   }
+        // },
+        // update by me
         onTap: () {
           if (controller.personalImage.value.isNotEmpty) {
-            controller.saveUserDataToFirebase(context);
+            controller.saveUserDataToFirebase(
+              context,
+              onComplete: () {
+                // Navigate to the next screen only after the save operation is complete
+                context.pushNamed(RouteConstants.lifestyle_fit_screen);
+              },
+            );
+          } else {
+            CM.showSnackBar(
+              message: 'Please select an image before proceeding!',
+              context: context,
+            );
           }
         },
+
         child: Container(
           color: Colors.white,
           height: height * 0.1,

@@ -9,11 +9,12 @@ import '../constant/app_svg.dart';
 class Upload1VideoWidget extends StatelessWidget {
   // final RxString personalVideo; // Accept RxString
 
-  Upload1VideoWidget({super.key});
+  const Upload1VideoWidget({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final VideoUploaderController upController = Get.put(VideoUploaderController(context: context));
+    final VideoUploaderController upController =
+        Get.put(VideoUploaderController(context: context));
     final width = MediaQuery.of(context).size.width;
     final height = MediaQuery.of(context).size.height;
 
@@ -26,8 +27,8 @@ class Upload1VideoWidget extends StatelessWidget {
         child: Card(
           elevation: 2,
           child: Container(
-            height: height * 0.2,
-            width: width * 0.82,
+            height: height * 0.25,
+            width: width * 0.90,
             decoration: BoxDecoration(
               color: Colors.grey.withOpacity(0.1),
               border: Border.all(color: Colors.white),
@@ -35,25 +36,27 @@ class Upload1VideoWidget extends StatelessWidget {
             ),
             child: upController.videoPath.value.isNotEmpty
                 ? Stack(
-              children: [
-                // Display the video using VideoPlayer
-                VideoPlayerWidget(videoPath: upController.videoPath.value),
-                Align(
-                  alignment: Alignment.topRight,
-                  child: IconButton(
-                    icon: Icon(Icons.close, color: Colors.red),
-                    onPressed: () {
-                      upController.videoPath.value = ''; // Clear the video path
-                    },
-                  ),
-                ),
-              ],
-            )
+                    children: [
+                      // Display the video using VideoPlayer
+                      VideoPlayerWidget(
+                          videoPath: upController.videoPath.value),
+                      Align(
+                        alignment: Alignment.topRight,
+                        child: IconButton(
+                          icon: Icon(Icons.close, color: Colors.red),
+                          onPressed: () {
+                            upController.videoPath.value =
+                                ''; // Clear the video path
+                          },
+                        ),
+                      ),
+                    ],
+                  )
                 : Padding(
-              padding: EdgeInsets.symmetric(
-                  horizontal: width * 0.25, vertical: width * 0.163),
-              child: SvgPicture.asset(AppSvg.upload_videos),
-            ),
+                    padding: EdgeInsets.symmetric(
+                        horizontal: width * 0.25, vertical: width * 0.163),
+                    child: SvgPicture.asset(AppSvg.upload_videos),
+                  ),
           ),
         ),
       );
@@ -64,10 +67,10 @@ class Upload1VideoWidget extends StatelessWidget {
 class VideoPlayerWidget extends StatefulWidget {
   final String videoPath; // Path of the local video
 
-  VideoPlayerWidget({required this.videoPath});
+  const VideoPlayerWidget({super.key, required this.videoPath});
 
   @override
-  _VideoPlayerWidgetState createState() => _VideoPlayerWidgetState();
+  State<VideoPlayerWidget> createState() => _VideoPlayerWidgetState();
 }
 
 class _VideoPlayerWidgetState extends State<VideoPlayerWidget> {
@@ -92,37 +95,45 @@ class _VideoPlayerWidgetState extends State<VideoPlayerWidget> {
   @override
   Widget build(BuildContext context) {
     return _controller.value.isInitialized
-        ? Stack(
-      children: [
-        // Video player that plays the local video file
-        VideoPlayer(_controller),
-        Align(
-          alignment: Alignment.bottomCenter,
-          child: IconButton(
-            icon: Icon(
-              _isPlaying ? Icons.pause : Icons.play_arrow,
-              color: Colors.white,
-              size: 30,
+        ? ClipRRect(
+            borderRadius: BorderRadius.circular(8),
+            child: Stack(
+              children: [
+                // Video player that plays the local video file
+                FittedBox(
+                  fit: BoxFit.contain, // Ensures the video fits within the card
+                  child: SizedBox(
+                    width: _controller.value.size.width,
+                    height: _controller.value.size.height,
+                    child: VideoPlayer(_controller),
+                  ),
+                ),
+                Align(
+                  alignment: Alignment.bottomCenter,
+                  child: IconButton(
+                    icon: Icon(
+                      _isPlaying ? Icons.pause : Icons.play_arrow,
+                      color: Colors.white,
+                      size: 30,
+                    ),
+                    onPressed: () {
+                      setState(() {
+                        if (_isPlaying) {
+                          _controller.pause();
+                        } else {
+                          _controller.play();
+                        }
+                        _isPlaying = !_isPlaying;
+                      });
+                    },
+                  ),
+                ),
+              ],
             ),
-            onPressed: () {
-              setState(() {
-                if (_isPlaying) {
-                  _controller.pause();
-                } else {
-                  _controller.play();
-                }
-                _isPlaying = !_isPlaying;
-              });
-            },
-          ),
-        ),
-      ],
-    )
+          )
         : Center(child: CircularProgressIndicator());
   }
 }
-
-
 
 // import 'package:flutter/material.dart';
 // import 'package:flutter_svg/flutter_svg.dart';
@@ -230,4 +241,3 @@ class _VideoPlayerWidgetState extends State<VideoPlayerWidget> {
 //     });
 //   }
 // }
-

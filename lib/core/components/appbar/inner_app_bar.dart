@@ -72,8 +72,8 @@ class InnerAppBar extends StatelessWidget {
             color: Colors.black,
             fontWeight: FontWeight.w500,
           ),
-          maxLines: 2, // Allow unlimited lines
-          overflow: TextOverflow.visible, // Ensure text wraps to the next line
+          maxLines: 2,
+          overflow: TextOverflow.visible,
         )
       ),
     );
@@ -174,7 +174,7 @@ class InnerAppBar2Liner extends StatelessWidget {
               icon: Icon(
                 Icons.arrow_back_ios,
                 color: arrowColor ?? theme.primaryColor,
-                size: height * 0.02,
+                size: height * 0.03,
               ),
               onPressed: onTap ??
                       () {
@@ -188,7 +188,7 @@ class InnerAppBar2Liner extends StatelessWidget {
                 title,
                 style: theme.textTheme.headlineMedium!.copyWith(
                   color: Colors.black,
-                  fontWeight: FontWeight.w600,
+                  fontWeight: FontWeight.w500,
                 ),
                 maxLines: 2, // Allows the text to wrap up to two lines
                 overflow: TextOverflow.ellipsis, // Adds ellipsis if text overflows after two lines
