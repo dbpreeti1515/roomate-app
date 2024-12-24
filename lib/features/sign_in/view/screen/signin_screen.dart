@@ -84,7 +84,7 @@ class SigninScreen extends StatelessWidget  {
                     prefixIcon: Padding(
                       padding: EdgeInsets.all(width * 0.03),
                       child: SizedBox(
-                        width: width * 0.075,
+                        width: width * 0.080,
                         child: Row(
                           children: [
                             SvgPicture.asset(

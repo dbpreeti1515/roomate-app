@@ -2,8 +2,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
-import 'package:get/get_rx/src/rx_types/rx_types.dart';
-import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
 import 'package:roomate/features/sign_up/controller/signup_controller.dart';
 
 class SideOutlineButton extends StatelessWidget {
@@ -36,16 +34,14 @@ class SideOutlineButton extends StatelessWidget {
       child: OutlinedButton(
           style: OutlinedButton.styleFrom(
             padding: EdgeInsets.symmetric(
-                horizontal: buttonWidth ?? width * 0.035,
-                vertical: buttonHeight ?? height * 0.025),
+                horizontal: buttonWidth ?? width * 0.040,
+                vertical: buttonHeight ?? height * 0.030),
             minimumSize: Size(0, 0),
             tapTargetSize: MaterialTapTargetSize.shrinkWrap,
             side: BorderSide(color: Colors.grey.withOpacity(0.4), width: 1.3),
           ),
           onPressed: onPressed,
-          child:    Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            mainAxisSize: MainAxisSize.min,
+          child: Row(
             children: [
               if (iconpath != null)
                 SvgPicture.asset(

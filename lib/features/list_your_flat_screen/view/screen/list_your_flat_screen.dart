@@ -1,30 +1,28 @@
-
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
-import 'package:go_router/go_router.dart';
-import 'package:roomate/core/common/upload_2_photos.dart';
 import 'package:roomate/features/list_your_flat_screen/widget/upload_photos_for_flat.dart';
 import 'package:roomate/features/tell_us_about_yourself/view/widget/text_form_field.dart';
 import '../../../../core/common/upload_1_video.dart';
 import '../../../../core/components/appbar/inner_app_bar.dart';
 import '../../../../core/constant/app_colors.dart';
 import '../../../../core/constant/app_svg.dart';
-import '../../../../core/routes/route_constant.dart';
 import '../../../../theme/theme_helper.dart';
 import '../../controller/list_your_flat_controller.dart';
 import '../sub_widget/rent_per_person.dart';
 
 class ListYourFlatScreen extends StatelessWidget {
   final ListYourFlatController controller = Get.put(ListYourFlatController());
+
+  ListYourFlatScreen({super.key});
   @override
   Widget build(BuildContext context) {
     final width = MediaQuery.of(context).size.width;
     final height = MediaQuery.of(context).size.height;
     final TextEditingController bioController =
-    TextEditingController(text: controller.flatDescription.value);
+        TextEditingController(text: controller.flatDescription.value);
     return Scaffold(
-      appBar:  PreferredSize(
+      appBar: PreferredSize(
         preferredSize: Size.fromHeight(height * 0.088),
         child: Column(
           children: [
@@ -34,30 +32,30 @@ class ListYourFlatScreen extends StatelessWidget {
               isBack: true,
               centerTitle: true,
               onTap: () => Navigator.pop(context),
-
             ),
           ],
         ),
       ),
       body: SingleChildScrollView(
         child: Padding(
-          padding: EdgeInsets.symmetric(vertical : height * 0.01, horizontal: width * 0.05 ),
-          child:Column(
+          padding: EdgeInsets.symmetric( vertical: height * 0.01, horizontal: width * 0.05),
+          child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Container(
-                margin: EdgeInsets.symmetric(horizontal: width*0.14),
+                margin: EdgeInsets.symmetric(horizontal: width * 0.14),
                 child: Text(
                   'Specify the key features of your flat.',
-                  style: theme.textTheme.bodyMedium?.copyWith(
-                    color: AppColor.grey.withOpacity(0.9)
-                  ),
+                  style: theme.textTheme.bodyMedium
+                      ?.copyWith(color: AppColor.grey.withOpacity(0.9)),
                   textAlign: TextAlign.center,
                 ),
               ),
               SizedBox(height: height * 0.03),
 
-              Text('Flat Description', style: theme.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.bold)),
+              Text('Flat Description',
+                  style: theme.textTheme.headlineSmall
+                      ?.copyWith(fontWeight: FontWeight.bold)),
               SizedBox(height: 8),
               // Flat Type Dropdown
               Column(
@@ -66,40 +64,48 @@ class ListYourFlatScreen extends StatelessWidget {
                   Text('Flat Type', style: theme.textTheme.bodyLarge),
                   SizedBox(height: 8),
                   Obx(() => Container(
-                    padding: EdgeInsets.symmetric(horizontal: 10),
-                    decoration: BoxDecoration(
-                      border: Border.all(color: AppColor.grey.withOpacity(0.5)), // Grey border
-                      borderRadius: BorderRadius.circular(10), // Rounded corners
-                    ),
-                    child: DropdownButton<String>(
-                      isExpanded: true,
-                      value: controller.selectedFlatType.value == '' ? null : controller.selectedFlatType.value,
-                      hint: Text('Flat Type',style: theme.textTheme.bodyLarge ,),
-                      underline: SizedBox(),
-                      items: ['1 RK', '1 BHK', '2 BHK', '3 BHK'].map((String type) {
-                        return DropdownMenuItem<String>(
-                          value: type,
-                          child: Text(type),
-                        );
-                      }).toList(),
-                      borderRadius:BorderRadius.circular(10),
-                      onChanged: (value) {
-                        controller.updateIsReadyToSubmit();
-                        controller.updateFlatType(value!);
-                        controller.updateIsReadyToSubmit();
-                      },
-                    ),
-                  )),
+                        padding: EdgeInsets.symmetric(horizontal: 10),
+                        decoration: BoxDecoration(
+                          border: Border.all(
+                              color: AppColor.grey
+                                  .withOpacity(0.5)), // Grey border
+                          borderRadius:
+                              BorderRadius.circular(10), // Rounded corners
+                        ),
+                        child: DropdownButton<String>(
+                          isExpanded: true,
+                          value: controller.selectedFlatType.value == ''
+                              ? null
+                              : controller.selectedFlatType.value,
+                          hint: Text(
+                            'Flat Type',
+                            style: theme.textTheme.bodyLarge,
+                          ),
+                          underline: SizedBox(),
+                          items: ['1 RK', '1 BHK', '2 BHK', '3 BHK']
+                              .map((String type) {
+                            return DropdownMenuItem<String>(
+                              value: type,
+                              child: Text(type),
+                            );
+                          }).toList(),
+                          borderRadius: BorderRadius.circular(10),
+                          onChanged: (value) {
+                            controller.updateIsReadyToSubmit();
+                            controller.updateFlatType(value!);
+                            controller.updateIsReadyToSubmit();
+                          },
+                        ),
+                      )),
                   SizedBox(height: height * 0.03),
 
                   // Flat Description
                   Text('Flat Description', style: theme.textTheme.bodyLarge),
-                  SizedBox(height: width*0.001),
+                  SizedBox(height: width * 0.001),
                   Text(
                     'Briefly describe your flat in 300 characters.',
-                    style: theme.textTheme.bodyMedium?.copyWith(
-                        color: AppColor.grey.withOpacity(0.9)
-                    ),
+                    style: theme.textTheme.bodyMedium
+                        ?.copyWith(color: AppColor.grey.withOpacity(0.9)),
                   ),
                   SizedBox(height: 8),
                   TextFormFieldWithContainer.buildTextFieldDescription(
@@ -109,25 +115,31 @@ class ListYourFlatScreen extends StatelessWidget {
                     onChanged: (value) {
                       controller.updateFlatDescription(value);
                       controller.updateIsReadyToSubmit();
-                    }, controller: bioController,
+                    },
+                    controller: bioController,
                   ),
                   SizedBox(height: height * 0.03),
 
                   // Monthly Rent Per Person
-                  Text('Monthly Rent Per Person:',  style: theme.textTheme.bodyLarge),
+                  Text('Monthly Rent Per Person:',
+                      style: theme.textTheme.bodyLarge),
                   SizedBox(height: 8),
-                  RentPerPerson(controller: controller.rentPerPersonController, onChanged: (value){ controller.updateIsReadyToSubmit();},),
+                  RentPerPerson(
+                    controller: controller.rentPerPersonController,
+                    onChanged: (value) {
+                      controller.updateIsReadyToSubmit();
+                    },
+                  ),
                   SizedBox(height: height * 0.03),
 
                   // Amenities Section
-                  Text('Amenities',  style: theme.textTheme.bodyLarge),
+                  Text('Amenities', style: theme.textTheme.bodyLarge),
                   SizedBox(height: height * 0.01),
                   Wrap(
                     crossAxisAlignment: WrapCrossAlignment.center,
-                    spacing: 10,  // Adjust the spacing between items
-                    runSpacing: 10,  // Adjust the spacing between rows
+                    spacing: 10, // Adjust the spacing between items
+                    runSpacing: 10, // Adjust the spacing between rows
                     children: [
-
                       buildAmenityIcon('Parking', AppSvg.parking, context),
                       buildAmenityIcon('Lift', AppSvg.lift, context),
                       buildAmenityIcon('Balcony', AppSvg.balcony, context),
@@ -136,21 +148,31 @@ class ListYourFlatScreen extends StatelessWidget {
                       buildAmenityIcon('Furniture', AppSvg.furniture, context),
                       buildAmenityIcon('Gym', AppSvg.gym, context),
                       buildAmenityIcon('Internet', AppSvg.internet, context),
-                      buildAmenityIcon('Swimming', AppSvg.swimming_pool, context),
-                      buildAmenityIcon('Pet Friendly', AppSvg.pet_friendly, context),
-                      buildAmenityIcon('Air Conditioner', AppSvg.air_conditioner, context),
-                      buildAmenityIcon('Safety and Security', AppSvg.safety_and_security, context),
-
+                      buildAmenityIcon(
+                          'Swimming', AppSvg.swimming_pool, context),
+                      buildAmenityIcon(
+                          'Pet Friendly', AppSvg.pet_friendly, context),
+                      buildAmenityIcon(
+                          'Air Conditioner', AppSvg.air_conditioner, context),
+                      buildAmenityIcon('Safety and Security',
+                          AppSvg.safety_and_security, context),
                     ],
                   ),
 
                   SizedBox(height: height * 0.02),
-                  Text('Upload Personal Images : ',
-                    style: theme.textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.w400),),
+                  Text(
+                    'Upload Personal Images : ',
+                    style: theme.textTheme.bodyLarge
+                        ?.copyWith(fontWeight: FontWeight.w400),
+                  ),
                   SizedBox(height: height * 0.005),
-                  Text('*Upload 2 Personal Photos',
-                    style: theme.textTheme.bodySmall,),
-                  SizedBox(height: height*0.01,),
+                  Text(
+                    '*Upload 2 Personal Photos',
+                    style: theme.textTheme.bodySmall,
+                  ),
+                  SizedBox(
+                    height: height * 0.01,
+                  ),
 
                   // Obx(() => Row(
                   //   children: List.generate(
@@ -190,16 +212,25 @@ class ListYourFlatScreen extends StatelessWidget {
                   //   ),
                   // )),
 
-                  Upload2PhotosFlatWidget(personalImages: controller.personalImages,),
+                  Upload2PhotosFlatWidget(
+                    personalImages: controller.personalImages,
+                  ),
 
                   SizedBox(height: height * 0.02),
 
-                  Text('Upload Flat Video : ',
-                    style: theme.textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.w400),),
+                  Text(
+                    'Upload Flat Video : ',
+                    style: theme.textTheme.bodyLarge
+                        ?.copyWith(fontWeight: FontWeight.w400),
+                  ),
                   SizedBox(height: height * 0.005),
-                  Text('*Upload 1 Video',
-                    style: theme.textTheme.bodySmall,),
-                  SizedBox(height: height*0.01,),
+                  Text(
+                    '*Upload 1 Video',
+                    style: theme.textTheme.bodySmall,
+                  ),
+                  SizedBox(
+                    height: height * 0.01,
+                  ),
 
                   // Obx(() => Row(
                   //   children: List.generate(
@@ -242,13 +273,10 @@ class ListYourFlatScreen extends StatelessWidget {
                   Upload1VideoWidget(),
 
                   SizedBox(height: height * 0.02),
-
-
                 ],
               ),
             ],
           ),
-
         ),
       ),
       bottomNavigationBar: Obx(() {
@@ -259,33 +287,38 @@ class ListYourFlatScreen extends StatelessWidget {
             child: Align(
               alignment: Alignment.bottomRight,
               child: InkWell(
-
                 onTap: controller.isReadyToSubmit.value
                     ? () async {
-
-                  try {
-                    await controller.saveFlatData(context);
-
-                  } catch (e) {
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(content: Text(e.toString())),
-                    );
-                  }
-                }  : (){  },
+                        try {
+                          await controller.saveFlatData(context);
+                        } catch (e) {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(content: Text(e.toString())),
+                          );
+                        }
+                      }
+                    : () {},
                 child: CircleAvatar(
-                  backgroundColor: controller.isReadyToSubmit.value ? theme.primaryColor : Colors.grey,
+                  backgroundColor: controller.isReadyToSubmit.value
+                      ? theme.primaryColor
+                      : Colors.grey,
                   radius: width * 0.06,
-                  child: controller.isSaved.value ?  const Padding(
-                    padding: EdgeInsets.all(12.0),
-                    child: CircularProgressIndicator(color : Colors.white,strokeWidth: 2,),
-                  ): const Icon(Icons.arrow_forward_ios, color: Colors.white) ,
+                  child: controller.isSaved.value
+                      ? const Padding(
+                          padding: EdgeInsets.all(12.0),
+                          child: CircularProgressIndicator(
+                            color: Colors.white,
+                            strokeWidth: 2,
+                          ),
+                        )
+                      : const Icon(Icons.arrow_forward_ios,
+                          color: Colors.white),
                 ),
               ),
             ),
           ),
         );
       }),
-
     );
   }
 
@@ -299,26 +332,34 @@ class ListYourFlatScreen extends StatelessWidget {
         controller.updateIsReadyToSubmit();
       },
       child: Obx(() => Container(
-        width: width*0.2,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.center,
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            SvgPicture.asset(
-              icon,
-              width: width*0.15,
-              height: height*0.07,
-              color: controller.selectedAmenities.contains(amenity) ? theme.primaryColor : Colors.black,
+            width: width * 0.2,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                SvgPicture.asset(
+                  icon,
+                  width: width * 0.15,
+                  height: height * 0.07,
+                  color: controller.selectedAmenities.contains(amenity)
+                      ? theme.primaryColor
+                      : Colors.black,
+                ),
+                SizedBox(
+                  height: height * 0.005,
+                ),
+                Text(
+                  amenity,
+                  textAlign: TextAlign.center,
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    color: controller.selectedAmenities.contains(amenity)
+                        ? theme.primaryColor
+                        : Colors.black,
+                  ),
+                ),
+              ],
             ),
-            SizedBox(
-              height: height*0.005,
-            ),
-            Text(amenity, textAlign: TextAlign.center, style: theme.textTheme.bodyMedium?.copyWith(
-              color:  controller.selectedAmenities.contains(amenity) ? theme.primaryColor : Colors.black,
-            ), ),
-          ],
-        ),
-      )),
+          )),
     );
   }
 }

@@ -1,19 +1,12 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
-import 'package:get/get_state_manager/src/simple/get_view.dart';
 import 'package:go_router/go_router.dart';
-import 'package:roomate/core/components/appbar/inner_app_bar.dart';
 import 'package:roomate/core/components/buttons/sideOutlineButton.dart';
-import 'package:roomate/core/routes/app_routes.dart';
 import 'package:roomate/core/routes/route_constant.dart';
-import 'package:roomate/features/sign_in/view/screen/signin_screen.dart';
 import '../../../../core/common/common_method.dart';
 import '../../../../core/constant/app_svg.dart';
-import '../../../../core/constant/app_text.dart';
-import '../../../../core/network/network_manager.dart';
 import '../../../../data/repositories/auth_repository.dart';
 import '../../../../theme/theme_helper.dart';
 import '../../controller/signup_controller.dart';
@@ -22,6 +15,8 @@ class SignupScreen extends GetView {
 
   // RxBool isLoading = false.obs;
   final SignupController signupController = Get.put(SignupController());
+
+   SignupScreen({super.key});
   @override
   Widget build(BuildContext context) {
     final GoRouter router = GoRouter.of(context);
@@ -127,7 +122,7 @@ class SignupScreen extends GetView {
               padding:  EdgeInsets.all(width*0.01),
               child: InkWell(
                 onTap: (){
-                  context.pushNamed(RouteConstants.onboarding);
+                  // context.pushNamed(RouteConstants.onboarding);
                 },
                 child: Text(
                  "By signing up, you agree to our Terms & Conditions and Privacy Policy",
@@ -164,10 +159,12 @@ class SignupScreen extends GetView {
 
       signupController.isLoading.value = false;
 
+      if(context.mounted){
       CM.showSnackBar(
           message:
           'Account Created Successfully...',
           duration: Duration(seconds: 4), context: context);
+      }
 
     } catch (e) {
       signupController.isLoading.value = false;

@@ -1,11 +1,9 @@
-import 'dart:developer';
 import 'dart:io';
 
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
-import 'package:intl/intl.dart';
 import 'package:roomate/core/common/common_method.dart';
 import 'package:roomate/core/constant/app_images.dart';
 import 'package:roomate/features/tell_us_about_yourself/repository/tell_me_about_ur_repository.dart';
@@ -35,7 +33,6 @@ class TellMeAboutUrController extends GetxController {
   // Form validation key
   final GlobalKey<FormState> formKey = GlobalKey<FormState>();
 
-
   // Error messages for validation
   var fullNameError = ''.obs;
   var bioError = ''.obs;
@@ -51,18 +48,15 @@ class TellMeAboutUrController extends GetxController {
 
   // Firebase Auth instance to get current user's UID
   final FirebaseAuth _auth = FirebaseAuth.instance;
-  final TellUsAboutYourselfRepository _repository = TellUsAboutYourselfRepository();
+  final TellUsAboutYourselfRepository _repository =
+      TellUsAboutYourselfRepository();
 
   // Validation logic
   bool validateFullName() {
-    if (fullName.value
-        .trim()
-        .isEmpty) {
+    if (fullName.value.trim().isEmpty) {
       fullNameError.value = 'Full name is required';
       return false;
-    } else if (fullName.value
-        .trim()
-        .length < 3) {
+    } else if (fullName.value.trim().length < 3) {
       fullNameError.value = 'Full name must be at least 3 characters long';
       return false;
     }
@@ -71,14 +65,10 @@ class TellMeAboutUrController extends GetxController {
   }
 
   bool validateBio() {
-    if (bio.value
-        .trim()
-        .isEmpty) {
+    if (bio.value.trim().isEmpty) {
       bioError.value = 'Bio is required';
       return false;
-    } else if (bio.value
-        .trim()
-        .length < 10) {
+    } else if (bio.value.trim().length < 10) {
       bioError.value = 'Bio must be at least 10 characters long';
       return false;
     }
@@ -150,13 +140,11 @@ class TellMeAboutUrController extends GetxController {
     required String lat,
     required String lng,
   }) {
-
     location.value = "$locality";
     latitude.value = lat;
     longitude.value = lng;
 
     // log('----------ff----------- ${location.value}');
-
   }
 
   void updateBio(String bioText) {
@@ -219,7 +207,7 @@ class TellMeAboutUrController extends GetxController {
   ].obs;
 
   // Method to check if the profile is complete
-  bool isProfileComplete()  {
+  bool isProfileComplete() {
     // print("---------  1--------- $validateFullName() ----------------");
     // print("---------- 2-------- $validateBio() ----------------");
     // print("---------- 3-------- ${gender.isNotEmpty} ----------------");
@@ -227,15 +215,15 @@ class TellMeAboutUrController extends GetxController {
     // print("-----------5------- ${personalImages.isNotEmpty} ----------------");
     // print("-----------6------- ${selectedServiceTypes.isNotEmpty} ----------------");
     //
-     var isValidDob =  validateDOB();
-     var ans = validateFullName() &&
-         validateBio() &&
-         isValidDob  &&
-         gender.isNotEmpty &&
-         // location.isNotEmpty &&
-         personalImages.length == 2 &&
-         selectedServiceTypes.isNotEmpty;
-     isInitialized.value = true;
+    var isValidDob = validateDOB();
+    var ans = validateFullName() &&
+        validateBio() &&
+        isValidDob &&
+        gender.isNotEmpty &&
+        // location.isNotEmpty &&
+        personalImages.length == 2 &&
+        selectedServiceTypes.isNotEmpty;
+    isInitialized.value = true;
     return ans;
   }
 
@@ -271,14 +259,13 @@ class TellMeAboutUrController extends GetxController {
       // Upload images and get URLs
       List<String> imageUrls = [];
       for (String imagePath in personalImages) {
-
         // print("----------------$imagePath -------------------");
         File imageFile = File(imagePath);
         // print("----------------$imageFile -------------------");
 
         if (await imageFile.exists()) {
-          String? imageUrl = await FirebaseStorageSetup
-              .uploadUserPersonalImages(
+          String? imageUrl =
+              await FirebaseStorageSetup.uploadUserPersonalImages(
             currentUser.uid,
             imageFile,
           );
@@ -313,22 +300,18 @@ class TellMeAboutUrController extends GetxController {
       );
 
       CM.showSnackBar(
-
           message: 'User data saved successfully!', context: context);
-          context.pushNamed(RouteConstants.lifestyle_fit_screen);
-
+      context.pushNamed(RouteConstants.lifestyle_fit_screen);
     } catch (e) {
       print('Error saving user data: $e');
       CM.showSnackBar(message: 'Error ${e.toString()}', context: context);
-    } finally{
+    } finally {
       isSaved.value = false;
     }
   }
-
 
 // Usage Example in Widgets:
 // Use Obx() to listen to changes in the controller fields and display validation messages.
 // For example, to show an error message under the Full Name text field, use:
 // Obx(() => Text(controller.fullNameError.value, style: TextStyle(color: Colors.red)))
-
 }

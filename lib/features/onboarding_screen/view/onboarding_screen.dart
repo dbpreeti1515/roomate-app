@@ -3,11 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
-import 'package:roomate/core/components/appbar/inner_app_bar.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
-import '../../../core/routes/app_routes.dart';
 import '../../../core/routes/route_constant.dart';
-import '../../../core/utils/size_utils.dart';
 import '../../../theme/theme_helper.dart';
 import '../controller/onboarding_controller.dart';
 
@@ -135,7 +132,7 @@ class OnboardingScreen extends StatelessWidget {
 
                   if (controller.currentPage.value == 2) {
                     // Get.offNamed(AppRoutes.signup);
-                    context.pushNamed(RouteConstants.signup);
+                    context.goNamed(RouteConstants.signup);
                     // context.pushNamed(RouteConstants.custom_bottom_bar);
 
                   }

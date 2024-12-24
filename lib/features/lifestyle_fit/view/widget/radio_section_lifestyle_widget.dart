@@ -18,7 +18,7 @@ Widget BuildRadioSectionWidget({
     children: [
       Text(
         title,
-        style: theme.textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.w500),
+        style: theme.textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.w600),
       ),
       SizedBox(height: 8),
       Wrap(

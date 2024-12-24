@@ -27,9 +27,10 @@ class BottomNavTellUsWidget extends StatelessWidget {
         //     : MySnackBar.showError(message: "Please Fill all the details", context: context);
         // context.pushNamed(RouteConstants.upload_your_profile_picture_screen);
         // context.pushNamed(RouteConstants.list_your_flat_screen);
-       // context.pushNamed(RouteConstants.upload_your_profile_picture_screen );
+       context.pushNamed(RouteConstants.upload_your_profile_picture_screen );
 
-       context.pushNamed(RouteConstants.custom_bottom_bar);
+       // context.pushNamed(RouteConstants.custom_bottom_bar);
+
 
       },
 

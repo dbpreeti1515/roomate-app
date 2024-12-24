@@ -152,6 +152,7 @@ class _DobTellUsWidgetState extends State<DobTellUsWidget> {
   Widget build(BuildContext context) {
     final TellMeAboutUrController controller = Get.find();
 
+    // -------------------
     // // Define controllers and focus nodes
     // final TextEditingController dayController =
     //     TextEditingController(text: controller.dayOfBirth.value);
@@ -193,7 +194,7 @@ class _DobTellUsWidgetState extends State<DobTellUsWidget> {
                       FocusScope.of(context).requestFocus(monthFocusNode);
                     }
                   },
-                  screenSize: widget.width * 0.125,
+                  screenSize: widget.width * 0.135,
                   style: theme.textTheme.bodyLarge,
                   validator: (value) {
                     // Validate full name field
@@ -236,7 +237,7 @@ class _DobTellUsWidgetState extends State<DobTellUsWidget> {
                       FocusScope.of(context).requestFocus(yearFocusNode);
                     }
                   },
-                  screenSize: widget.width * 0.125,
+                  screenSize: widget.width * 0.140,
                   style: theme.textTheme.bodyLarge,
                   validator: (value) {
                     // Validate full name field
@@ -276,7 +277,7 @@ class _DobTellUsWidgetState extends State<DobTellUsWidget> {
                   onChanged: (value) {
                     controller.updateYearOfBirth(value);
                   },
-                  screenSize: widget.width * 0.165,
+                  screenSize: widget.width * 0.180,
                   validator: (value) {
                     // Validate full name field
                     if (controller.yearOfBirth.value.trim().isEmpty) {

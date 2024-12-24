@@ -52,7 +52,6 @@ class UploadPicController extends GetxController {
         throw Exception('User not authenticated');
       }
 
-
       // Upload images and get URLs
       String imageUrls = '';
 

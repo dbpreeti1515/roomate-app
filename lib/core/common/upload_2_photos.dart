@@ -1,11 +1,7 @@
 import 'dart:io';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
-import 'package:get/get_rx/src/rx_types/rx_types.dart';
-import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
-
 import '../../data/services/image_picker/file_picker.dart';
 import '../constant/app_svg.dart';
 
@@ -13,8 +9,11 @@ class Upload2PhotosWidget extends StatelessWidget {
   final RxList<String> personalImages;
 
   Upload2PhotosWidget({super.key, required this.personalImages});
-  FilePickerController controller = Get.put(FilePickerController());
+
+  final FilePickerController controller = Get.put(FilePickerController());
   // FilePickerController controller = FilePickerController.instance;
+
+  // ----- update -------
   @override
   Widget build(BuildContext context) {
     final width = MediaQuery.of(context).size.width;
@@ -23,6 +22,7 @@ class Upload2PhotosWidget extends StatelessWidget {
     return Column(
       children: [
         Obx(() => Row(
+          mainAxisAlignment: MainAxisAlignment.center,  //added
           children: List.generate(
             2,
                 (index) => GestureDetector(
@@ -71,7 +71,7 @@ class Upload2PhotosWidget extends StatelessWidget {
                             child: GestureDetector(
                               onTap: () {
                                 // Remove the image at this index
-                                personalImages.removeAt(index);
+                                _removeImageAt(index);            //added
                               },
                               child: const Icon(Icons.close, color: Colors.red),
                             ),
@@ -88,6 +88,14 @@ class Upload2PhotosWidget extends StatelessWidget {
     );
   }
 
+  // ----- update -------
+  void _removeImageAt(int index) {
+    // Safely remove the image at the specified index
+    if (index >= 0 && index < personalImages.length) {
+      personalImages.removeAt(index);
+    }
+  }
+
   void _showImageOptions(BuildContext context, int index) {
     showModalBottomSheet(
       context: context,
@@ -101,7 +109,7 @@ class Upload2PhotosWidget extends StatelessWidget {
                 leading: Icon(Icons.delete, color: Colors.red),
                 title: Text('Remove Image'),
                 onTap: () {
-                  personalImages.removeAt(index);
+                  _removeImageAt(index);
                   Navigator.of(context).pop();
                 },
               ),

@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:go_router/go_router.dart';
 import 'package:roomate/features/tell_us_about_yourself/view/widget/appbar_tell_us_widget.dart';
 import 'package:roomate/features/tell_us_about_yourself/view/widget/bio_field_tell_us_screen.dart';
 import 'package:roomate/features/tell_us_about_yourself/view/widget/bottom_nav_tell_us_widget.dart';
@@ -14,6 +13,8 @@ import 'package:roomate/features/tell_us_about_yourself/view/widget/upload_perso
 import '../../controller/tell_us_about_ur_controller.dart';
 
 class TellMeAboutUrScreen extends StatefulWidget {
+  const TellMeAboutUrScreen({super.key});
+
   @override
   State<TellMeAboutUrScreen> createState() => _TellMeAboutUrScreenState();
 }

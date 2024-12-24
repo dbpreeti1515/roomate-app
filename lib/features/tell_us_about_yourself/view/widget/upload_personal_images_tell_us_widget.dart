@@ -8,7 +8,7 @@ import '../../controller/tell_us_about_ur_controller.dart';
 class UploadPersonalImagesTellUsWidget extends StatelessWidget {
   final TellMeAboutUrController controller;
 
-  UploadPersonalImagesTellUsWidget({required this.controller});
+  const UploadPersonalImagesTellUsWidget({super.key, required this.controller});
 
   @override
   Widget build(BuildContext context) {
@@ -41,7 +41,7 @@ class UploadPersonalImagesTellUsWidget extends StatelessWidget {
 class UploadPersonalImagesProfileWidget extends StatelessWidget {
   final ProfileDetailController controller;
 
-  UploadPersonalImagesProfileWidget({required this.controller});
+  const UploadPersonalImagesProfileWidget({super.key, required this.controller});
 
   @override
   Widget build(BuildContext context) {

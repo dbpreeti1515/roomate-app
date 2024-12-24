@@ -3,10 +3,8 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
-import 'package:go_router/go_router.dart';
 import 'package:roomate/core/constant/app_images.dart';
 import 'package:roomate/core/constant/app_svg.dart';
-import 'package:roomate/core/routes/route_constant.dart';
 import 'package:roomate/data/services/image_picker/file_picker.dart';
 import 'package:roomate/theme/theme_helper.dart';
 import '../../../../core/components/appbar/inner_app_bar.dart';
@@ -14,7 +12,10 @@ import '../../controller/upload_pic_controller.dart';
 
 class UploadYourProfilePictureScreen extends StatelessWidget {
   final UploadPicController controller = Get.put(UploadPicController());
-  final ProfileImageController profilePicController = Get.put(ProfileImageController());
+  final ProfileImageController profilePicController =
+      Get.put(ProfileImageController());
+
+  UploadYourProfilePictureScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -52,7 +53,6 @@ class UploadYourProfilePictureScreen extends StatelessWidget {
                   ),
                 ),
                 SizedBox(height: height * 0.04),
-
                 UploadPic(context),
                 SizedBox(height: height * 0.02),
 
@@ -62,8 +62,18 @@ class UploadYourProfilePictureScreen extends StatelessWidget {
                   child: ElevatedButton(
                     onPressed: () async {
                       await profilePicController.pickImage();
-                      controller.personalImage.value =  profilePicController.image!.path;
+                      controller.personalImage.value =
+                          profilePicController.image!.path;
                     },
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: Colors.white, // Background color
+                      side: BorderSide(color: Colors.grey.shade300),
+                      elevation: 0,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      padding: EdgeInsets.symmetric(vertical: 15),
+                    ),
                     child: Padding(
                       padding: EdgeInsets.symmetric(vertical: width * 0.04),
                       child: Row(
@@ -82,15 +92,6 @@ class UploadYourProfilePictureScreen extends StatelessWidget {
                         ],
                       ),
                     ),
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.white, // Background color
-                      side: BorderSide(color: Colors.grey.shade300),
-                      elevation: 0,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(10),
-                      ),
-                      padding: EdgeInsets.symmetric(vertical: 15),
-                    ),
                   ),
                 ),
               ],
@@ -100,7 +101,7 @@ class UploadYourProfilePictureScreen extends StatelessWidget {
       ),
       bottomNavigationBar: InkWell(
         onTap: () {
-          if(controller.personalImage.value.isNotEmpty ) {
+          if (controller.personalImage.value.isNotEmpty) {
             controller.saveUserDataToFirebase(context);
           }
         },
@@ -111,17 +112,24 @@ class UploadYourProfilePictureScreen extends StatelessWidget {
             margin: EdgeInsets.only(right: width * 0.05, bottom: width * 0.06),
             child: Align(
               alignment: Alignment.bottomRight,
-              child:  Obx(
-                    ()=> CircleAvatar(
-                  backgroundColor: controller.personalImage.value.isNotEmpty ? theme.primaryColor : Colors.black87,
+              child: Obx(
+                () => CircleAvatar(
+                  backgroundColor: controller.personalImage.value.isNotEmpty
+                      ? theme.primaryColor
+                      : Colors.black87,
                   radius: width * 0.06,
-                  child: controller.isSaved.value ? const Padding(
-                    padding: EdgeInsets.all(12.0),
-                    child: CircularProgressIndicator(color: Colors.white,strokeWidth: 2,),
-                  ):  const Icon(
-                    Icons.arrow_forward_ios,
-                    color: Colors.white ,
-                  ),
+                  child: controller.isSaved.value
+                      ? const Padding(
+                          padding: EdgeInsets.all(12.0),
+                          child: CircularProgressIndicator(
+                            color: Colors.white,
+                            strokeWidth: 2,
+                          ),
+                        )
+                      :  Icon(
+                          Icons.arrow_forward_ios,
+                          color: Colors.white,
+                        ),
                 ),
               ),
             ),
@@ -146,13 +154,13 @@ class UploadYourProfilePictureScreen extends StatelessWidget {
                 Colors.grey.withOpacity(0.1), // Background color for the avatar
             radius: width * 0.28, // Adjust the size of the avatar
             child: ClipOval(
-              child:  Obx(() {
+              child: Obx(() {
                 if (controller.personalImage.value.isNotEmpty) {
                   return Image.file(
                     File(controller.personalImage.value),
                     width: width * 0.56,
                     height: width * 0.56,
-                    fit: BoxFit.fill,
+                    fit: BoxFit.cover,
                   );
                 } else {
                   return Padding(
@@ -181,10 +189,17 @@ class UploadYourProfilePictureScreen extends StatelessWidget {
             child: CircleAvatar(
               backgroundColor: Colors.white,
               radius: width * 0.08,
-              child: const Icon(
-                Icons.edit,
-                color: Colors.black87,
-                size: 24,
+              child:  GestureDetector(
+                onTap: () async {
+                  await profilePicController.pickImage();
+                  controller.personalImage.value =
+                      profilePicController.image!.path;
+                },
+                child: Icon(
+                  Icons.edit,
+                  color: Colors.black87,
+                  size: 24,
+                ),
               ),
             ),
           ),

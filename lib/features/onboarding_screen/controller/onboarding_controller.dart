@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:roomate/core/constant/app_svg.dart';
-import '../../../core/constant/app_images.dart';
 import '../../../core/constant/app_text.dart';
 import '../model/text_image.dart';
 
