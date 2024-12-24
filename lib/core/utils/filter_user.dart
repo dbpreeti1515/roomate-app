@@ -53,7 +53,7 @@ bool filteredUser({required OverallModel user}) {
 
   int userAge = int.parse(calculateAge(int.parse(user.tellUsAboutYourself.dayOfBirth),int.parse(user.tellUsAboutYourself.monthOfBirth),int.parse(user.tellUsAboutYourself.yearOfBirth)));
   String location = user.tellUsAboutYourself.location;
-  int rent = int.parse(user.listYourFlat.rentPerPerson);
+  int rent = int.parse(user.listYourFlat.rentPerPerson ?? "0");
   String userGender = user.tellUsAboutYourself.gender;
   List<String> userInterests = user.tellUsAboutYourself.selectedServiceTypes;
   double latB = double.parse(user.tellUsAboutYourself.latitude);
@@ -115,11 +115,11 @@ bool isUidAllowed(String uid, List<BlockUserModel>? blockedUsers, List<Profile>?
   // Check in blockedUsers list
   if (blockedUsers != null) {
     for (var blockedUser in blockedUsers) {
+
       if (blockedUser.blockedUserUid == uid) {
-
         return false; // UID found in blocked users
-
       }
+
     }
   }
 

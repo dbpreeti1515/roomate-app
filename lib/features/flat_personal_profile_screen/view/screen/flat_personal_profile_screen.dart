@@ -40,7 +40,7 @@ class _FlatPersonalProfileScreenState extends State<FlatPersonalProfileScreen> {
 
     // Initialize the FlatDetails visibility state here
     controller.initializeFlatDetails(
-        widget.likeProfileData.listYourFlat.flatDescription);
+        widget.likeProfileData.listYourFlat.flatDescription ?? 'description not available');
   }
 
   @override

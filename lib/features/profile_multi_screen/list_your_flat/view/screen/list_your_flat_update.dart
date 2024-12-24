@@ -80,12 +80,12 @@ class _ListYourFlatUpdateScreenState extends State<ListYourFlatUpdateScreen> {
       log("-----------${widget.docId}-------");
       log("-----------${flatData?.flatDescription}-------");
 
-      controller.selectedFlatType.value = flatData!.flatType;
-      controller.flatDescription.value = flatData!.flatDescription;
-      controller.rentPerPersonController.text = flatData!.rentPerPerson;
-      controller.personalImagesUrls.value = flatData!.personalImages;
-      controller.personalVideoUrl.value = flatData!.personalVideo;
-      controller.selectedAmenities.value = flatData!.selectedAmenities;
+      controller.selectedFlatType.value = flatData!.flatType!;
+      controller.flatDescription.value = flatData!.flatDescription!;
+      controller.rentPerPersonController.text = flatData!.rentPerPerson!;
+      controller.personalImagesUrls.value = flatData!.personalImages!;
+      controller.personalVideoUrl.value = flatData!.personalVideo!;
+      controller.selectedAmenities.value = flatData!.selectedAmenities!;
       controller.isInitialized.value = true;
 
     }

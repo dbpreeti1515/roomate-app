@@ -89,7 +89,7 @@ class FlatDetailsFP extends StatelessWidget {
         // Flat Description (with Read More/Read Less functionality)
         Obx(() {
           // -- Updated by Tushar
-          final description = likedProfileData.listYourFlat.flatDescription;
+          final description = likedProfileData.listYourFlat.flatDescription ?? "description not available";
           final isExpanded = controller.isExpanded.value;
           final shouldTruncate = description.length > 70 && !isExpanded;
 

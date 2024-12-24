@@ -24,9 +24,9 @@ class _ProfileCarouselState extends State<ProfileCarousel> {
     super.initState();
 
      itemsFlat =  [
-       VideoPlayerWidget(url: currentUserController.currentUserData.value!.listYourFlat.personalVideo),
-       Image.network(currentUserController.currentUserData.value!.listYourFlat.personalImages[0], fit: BoxFit.fitWidth),
-       Image.network(currentUserController.currentUserData.value!.listYourFlat.personalImages[1], fit: BoxFit.cover),];
+       VideoPlayerWidget(url: currentUserController.currentUserData.value!.listYourFlat.personalVideo ?? ''),
+       Image.network(currentUserController.currentUserData.value!.listYourFlat.personalImages![0], fit: BoxFit.fitWidth),
+       Image.network(currentUserController.currentUserData.value!.listYourFlat.personalImages![1], fit: BoxFit.cover),];
      itemsPersonal = [
        Image.network(currentUserController.currentUserData.value!.tellUsAboutYourself.personalImages[0], fit: BoxFit.fitWidth),
        Image.network(currentUserController.currentUserData.value!.tellUsAboutYourself.personalImages[1], fit: BoxFit.cover),];

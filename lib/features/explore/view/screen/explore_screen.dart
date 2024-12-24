@@ -8,6 +8,7 @@ import 'package:roomate/features/explore/repo/explore_repository.dart';
 import 'package:roomate/features/explore/widget/filter_explore_widget.dart';
 import 'package:roomate/features/explore/widget/profile_card.dart';
 import 'package:swipe_cards/swipe_cards.dart';
+import '../../../../core/components/text/my_textfont.dart';
 import '../../../../core/utils/calculate_age.dart';
 import '../../../../core/utils/filter_user.dart';
 import '../../../../data/models/overrall_model.dart';
@@ -78,24 +79,75 @@ class _ExploreScreenState extends State<ExploreScreen> {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                RichText(
-                  text: TextSpan(
-                    text: "Let's find your ideal ",
-                    style: theme.textTheme.bodyLarge?.copyWith(
-                      color: Colors.black,
-                      fontWeight: FontWeight.w400,
-                    ),
-                    children: [
-                      TextSpan(
-                        text: "Roomie",
-                        style: theme.textTheme.bodyLarge?.copyWith(
-                          color: theme.primaryColor,
-                          fontWeight: FontWeight.w400,
+                Obx(() => GestureDetector(
+                  onTap: () async {
+                    String? selectedValue = await showMenu<String>(
+                      context: context,
+                      position: RelativeRect.fromLTRB(100, 100, 100, 100),
+                      items: [
+                        PopupMenuItem(
+                          value: "Roomie",
+                          child: Text(
+                            "Roomie",
+                            style: theme.textTheme.bodyLarge?.copyWith(
+                              color:controller.isRoomie.value
+                            ? theme.primaryColor
+                                : Colors.black45,
+                              fontWeight: FontWeight.w400,
+                              decoration: TextDecoration.underline, // Underline added
+                            ),
+                          ),
                         ),
+                        PopupMenuItem(
+                          value: "Flat",
+                          child: Text(
+                            "Flat",
+                            style:  theme.textTheme.bodyLarge?.copyWith(
+                              color: !controller.isRoomie.value
+                                  ? theme.primaryColor
+                                  : Colors.black45,
+                              fontWeight: FontWeight.w400,
+                              decoration: TextDecoration.underline, // Underline added
+                            ),
+                          ),
+                        ),
+                      ],
+                    );
+
+                    // Update the controller value based on selection
+                    if (selectedValue != null) {
+                      controller.isRoomie.value = (selectedValue == "Roomie");
+                    }
+                  },
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      RichText(
+                        text: TextSpan(
+                          text: "Let's find your ideal  ",
+                          style: theme.textTheme.bodyLarge?.copyWith(
+                            color: Colors.black,
+                            fontWeight: FontWeight.w400,
+                          ),
+                          children: [
+                            TextSpan(
+                              text: controller.isRoomie.value ? "Roomie" : "Flat",
+                              style: theme.textTheme.bodyLarge?.copyWith(
+                                color: theme.primaryColor,
+                                fontWeight: FontWeight.w400,
+                                decoration: TextDecoration.underline, // Underline added
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      Icon(
+                        Icons.arrow_drop_down,
+                        color: theme.primaryColor,
                       ),
                     ],
                   ),
-                ),
+                )),
                 Padding(
                   padding: EdgeInsets.symmetric(horizontal: width * 0.041),
                   child: InkWell(
@@ -128,7 +180,26 @@ class _ExploreScreenState extends State<ExploreScreen> {
           Obx(
             () => controller.isLoading.value
                 ? const Center(child: CircularProgressIndicator())
-                : Expanded(
+                :  controller.stackFinished.value  || controller.swipeItems.isEmpty?
+                  Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                SizedBox(height: height *0.3,),
+                Center(
+                  child: SvgPicture.asset(
+                    'assets/svg/icons/empty-box.svg',
+                    width: width * 0.3,
+                  ),
+                ),
+                MySubHeadingText(
+                  text: 'No more Profile available',
+                  fontSize: width * 0.036,
+                  fontWeight: FontWeight.w600,
+                  color: Colors.black,
+                ),
+              ],
+            ) :  Expanded(
                     child: SwipeCards(
                       matchEngine: controller.matchEngine,
                       itemBuilder: (BuildContext context, int index) {
@@ -153,7 +224,8 @@ class _ExploreScreenState extends State<ExploreScreen> {
                         ); // Pass the user to ProfileCard
                       },
                       onStackFinished: () {
-                        controller.fetchUserData(context);
+                        // controller.fetchUserData(context);
+                        controller.stackFinished.value = true;
                       },
                       upSwipeAllowed: false,
                       fillSpace: true,

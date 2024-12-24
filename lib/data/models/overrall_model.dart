@@ -21,6 +21,13 @@ class OverallModel {
     this.dislikedProfiles,
     this.likedByOther,
     this.blockedUsers,
+    this.listOFMyFlats,
+
+    this.likedFlat,
+    this.disLikedFlat,
+    this.likedByFlat,
+    this.matchedFlat,
+
 
   });
 
@@ -40,6 +47,12 @@ class OverallModel {
   List<Profile>? dislikedProfiles;
   List<BlockUserModel>? blockedUsers;
 
+  List<FlatModel>? likedFlat;
+  List<FlatModel>? disLikedFlat;
+  List<FlatModel>? likedByFlat;
+  List<FlatModel>? matchedFlat;
+
+  List<FlatModel>? listOFMyFlats;
   String? profilePic;
   bool? hasFlat;
 
@@ -74,6 +87,22 @@ class OverallModel {
     blockedUsers = (json['blocked_users'] as List?)
         ?.map((e) => BlockUserModel.fromJson(e as Map<String, dynamic>))
         .toList();
+    likedFlat = (json['likedFlat'] as List?)
+        ?.map((e) => FlatModel.fromJson(e as Map<String, dynamic>))
+        .toList();
+    disLikedFlat = (json['disLikedFlat'] as List?)
+        ?.map((e) => FlatModel.fromJson(e as Map<String, dynamic>))
+        .toList();
+    likedByFlat = (json['likedByFlat'] as List?)
+        ?.map((e) => FlatModel.fromJson(e as Map<String, dynamic>))
+        .toList();
+    matchedFlat = (json['matchedFlat'] as List?)
+        ?.map((e) => FlatModel.fromJson(e as Map<String, dynamic>))
+        .toList();
+    listOFMyFlats = (json['listOFMyFlats'] as List?)
+        ?.map((e) => FlatModel.fromJson(e as Map<String, dynamic>))
+        .toList();
+
   }
 
   Map<String, dynamic> toJson() {
@@ -95,6 +124,11 @@ class OverallModel {
     _data['likedByOther'] = likedByOther?.map((e) => e.toJson()).toList();
     _data['dislikedProfiles'] = dislikedProfiles?.map((e) => e.toJson()).toList();
     _data['blockedUsers'] = blockedUsers?.map((e) => e.toJson()).toList();
+    _data['likedByFlat'] = likedByFlat?.map((e) => e.toJson()).toList();
+    _data['likedFlat'] = likedFlat?.map((e) => e.toJson()).toList();
+    _data['disLikedFlat'] = disLikedFlat?.map((e) => e.toJson()).toList();
+    _data['matchedFlat'] = matchedFlat?.map((e) => e.toJson()).toList();
+    _data['listOFMyFlats'] = listOFMyFlats?.map((e) => e.toJson()).toList();
     return _data;
   }
 
@@ -117,6 +151,11 @@ class OverallModel {
     List<Profile>? likedByOther,
     List<Profile>? dislikedProfiles,
     List<BlockUserModel>? blockedUsers,
+    List<FlatModel>? likedFlat,
+    List<FlatModel>? dislikedFlat,
+    List<FlatModel>? matchedFlat,
+    List<FlatModel>? likedByFlat,
+    List<FlatModel>? listOFMyFlats,
   }) {
     return OverallModel(
       listYourFlat: listYourFlat ?? this.listYourFlat,
@@ -136,6 +175,11 @@ class OverallModel {
       dislikedProfiles: dislikedProfiles ?? this.dislikedProfiles,
       likedByOther: likedByOther ?? this.likedByOther,
       blockedUsers: blockedUsers ?? this.blockedUsers,
+      likedFlat: likedFlat ?? this.likedFlat,
+      disLikedFlat: disLikedFlat ?? this.disLikedFlat,
+      matchedFlat: matchedFlat ?? this.matchedFlat,
+      likedByFlat: likedByFlat ?? this.likedByFlat,
+      listOFMyFlats: listOFMyFlats ?? this.listOFMyFlats,
     );
   }
 
@@ -210,40 +254,57 @@ class OverallModel {
 // }
 
 class ListYourFlat {
-  ListYourFlat({
-    required this.flatDescription,
-    required this.selectedAmenities,
-    required this.flatType,
-    required this.rentPerPerson,
-    required this.personalImages,
-    required this.personalVideo,
-  });
-  late final String flatDescription;
-  late final List<String> selectedAmenities;
-  late final String flatType;
-  late final String rentPerPerson;
-  late final List<String> personalImages;
-  late final String personalVideo;
+  String? flatDescription;
+  List<String>? selectedAmenities;
+  String? flatType;
+  String? rentPerPerson;
+  List<String>? personalImages;
+  String? personalVideo;
+  String? docId;
+  String? uid;
 
-  ListYourFlat.fromJson(Map<String, dynamic> json){
-    flatDescription = json['flatDescription'];
-    selectedAmenities = List.castFrom<dynamic, String>(json['selectedAmenities']);
-    flatType = json['flatType'];
-    rentPerPerson = json['rentPerPerson'];
-    personalImages = List.castFrom<dynamic, String>(json['personalImages']);
-    personalVideo = json['personalVideo'];
+  ListYourFlat( {
+     this.flatDescription,
+     this.selectedAmenities,
+     this.flatType,
+     this.rentPerPerson,
+     this.personalImages,
+     this.personalVideo,
+     this.docId,
+     this.uid,
+  });
+
+
+  // Corrected fromJson method
+  factory ListYourFlat.fromJson(Map<String, dynamic> json) {
+    return ListYourFlat(
+      flatDescription: json['flatDescription'] as String?,
+      selectedAmenities: json['selectedAmenities'] != null
+          ? List<String>.from(json['selectedAmenities'])
+          : [],
+      flatType: json['flatType'] as String?,
+      rentPerPerson: json['rentPerPerson'] as String?,
+      personalImages: json['personalImages'] != null
+          ? List<String>.from(json['personalImages'])
+          : [],
+      personalVideo: json['personalVideo'] as String?,
+      docId: json['docId'] as String?,
+      uid: json['uid'] as String?,
+    );
   }
 
   Map<String, dynamic> toJson() {
-    final _data = <String, dynamic>{};
-    _data['flatDescription'] = flatDescription;
-    _data['selectedAmenities'] = selectedAmenities;
-    _data['flatType'] = flatType;
-    _data['rentPerPerson'] = rentPerPerson;
-    _data['personalImages'] = personalImages;
-    _data['personalVideo'] = personalVideo;
-    return _data;
-  }
+    return {
+      'flatDescription': flatDescription,
+      'selectedAmenities': selectedAmenities,
+      'flatType': flatType,
+      'rentPerPerson': rentPerPerson,
+      'personalImages': personalImages,
+      'personalVideo': personalVideo,
+      'docId': docId,
+      'uid': uid,
+    };
+}
 }
 
 class TellUsAboutYourself {
@@ -480,6 +541,30 @@ class Profile {
     return {
       'uid': uid,
       'timestamp': timestamp,
+    };
+  }
+}
+
+class FlatModel {
+  String? uid;
+  String? docId;
+  String? timestamp;
+
+  FlatModel({this.uid, this.timestamp, this .docId});
+
+  factory FlatModel.fromJson(Map<String, dynamic> json) {
+    return FlatModel(
+      uid: json['uid'] as String?,
+      docId: json['docId'] as String?,
+      timestamp: json['timestamp'] as String?,
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'uid': uid,
+      'timestamp': timestamp,
+      'docId': docId,
     };
   }
 }

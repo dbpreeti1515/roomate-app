@@ -28,10 +28,18 @@ class ExploreController extends GetxController {
   ExploreRepository exploreRepository = ExploreRepository();
   // Correct Rx variable declaration for OverallModel
   Rxn<OverallModel> userModel = Rxn<OverallModel>() ;
+  Rxn<ListYourFlat> flatsOverallModel = Rxn<ListYourFlat>() ;
+
   List<SwipeItem> swipeItems = [] ;
   late MatchEngine matchEngine ;
+
+  List<SwipeItem> swipeItemsFlat = [] ;
+  late MatchEngine matchEngineFlat ;
+
   RxBool isLoading = true.obs ;
   RxBool isUserFetched = false.obs ;
+  RxBool stackFinished = false.obs ;
+  RxBool isRoomie = false.obs ;
   late  User? currentUser ;
   CurrentUserController currentUserController = Get.put(CurrentUserController());
 
@@ -111,6 +119,7 @@ class ExploreController extends GetxController {
         }
       }
       matchEngine = MatchEngine(swipeItems: swipeItems);
+
       update(); // Notify UI to rebuild
 
     } catch (e, stackTrace) {
@@ -121,6 +130,87 @@ class ExploreController extends GetxController {
       isLoading.value = false;
       // print("------------------------finally-----------------------${swipeItems.length}-----------------------------------------------");
     }
+
+  }
+
+  Future<void> fetchUserDataForFlat(BuildContext context) async {
+    try {
+      // Fetch the user document from Firestore
+      QuerySnapshot usersSnapshot = await FirebaseFirestore.instance
+          .collection('Flats')
+          .get();
+
+      // Clear existing swipe items
+      swipeItemsFlat.clear();
+
+      for (var doc in usersSnapshot.docs) {
+
+        Map<String, dynamic>? userData = doc.data() as Map<String, dynamic>?;
+        if (userData != null) {
+          Map<String, dynamic> jsonEncodableData = _convertToJsonEncodable(userData);
+
+          //
+          // print("--------------------------------------------");
+          // log("${jsonEncodableData}");
+          // print("--------------------------------------------");
+
+          // Parse the user model
+
+          ListYourFlat user = ListYourFlat.fromJson(jsonEncodableData);
+
+          // print("-------------------overall-------------------------");
+          // log("-----overall-------${user}");
+          // print("--------------------------------------------");
+
+          // print("------------user ${user.userData.userId} ----------------");
+
+          // log("------------likedUser---------------- ${user.likedProfiles?.length}");
+          // log("------------filteredUser---------------- ${filteredUser(user: user)}");
+
+          // filteredUser(user: user);
+
+          if(currentUserController.currentUserData.value!.userData.userId != user.uid){
+            swipeItemsFlat.add(
+              SwipeItem(
+                content: user,
+                nopeAction: () {
+                  exploreRepository.addToDislikedProfiles(
+                    dislikedUserId: user.uid ?? '',
+                    context: context,
+                  );
+                },
+                likeAction: () {
+                  exploreRepository.addToLikedProfiles(
+                    likedUserId:  user.uid ?? '',
+                    context: context,
+                  );
+                },
+                superlikeAction: () => log("Superliked: ${user.uid ?? ''}"),
+              ),
+            );
+          }
+
+
+          // print("------------swipeitems ${swipeItems.length} ----------------");
+
+
+        }else {
+          print("User data is null for document ID");
+        }
+      }
+      matchEngineFlat = MatchEngine(swipeItems: swipeItemsFlat);
+
+      update(); // Notify UI to rebuild
+
+    } catch (e, stackTrace) {
+      log("Error fetching user data: $e $stackTrace");
+      print("------------------------catch-----------------------${isLoading.value}-----------------------------------------------");
+    }finally{
+      matchEngineFlat = MatchEngine(swipeItems: swipeItemsFlat);
+      isLoading.value = false;
+      // print("------------------------finally-----------------------${swipeItems.length}-----------------------------------------------");
+    }
+
   }
 
   Future<void> initilizeSwipeCard()async {
@@ -141,9 +231,32 @@ class ExploreController extends GetxController {
     );
 
     // Initialize the MatchEngine with the swipeItems
-    matchEngine = MatchEngine(swipeItems: swipeItems);
+    matchEngine = MatchEngine(swipeItems: swipeItemsFlat);
+
+    //***************************************** Flat Card Initialization *******************************
+
+     // Add a SwipeItem for this user
+     swipeItemsFlat.add(
+       SwipeItem(
+         content: flatsOverallModel.value,
+         likeAction: () {
+           log("Liked: ${flatsOverallModel.value?.uid}");
+         },
+         nopeAction: () {
+           log("Nope: ${flatsOverallModel.value?.uid}");
+         },
+         superlikeAction: () {
+           log("Superliked: ${flatsOverallModel.value?.uid}");
+         },
+       ),
+     );
+
+     // Initialize the MatchEngine with the swipeItems
+     matchEngineFlat = MatchEngine(swipeItems: swipeItemsFlat);
+
 
   }
+
 }
 
   /// Helper function to recursively convert Timestamp objects to DateTime strings
