@@ -1,12 +1,11 @@
 import 'dart:io';
-
+import 'dart:math';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:roomate/core/snackBar/mySncakBar.dart';
 import 'package:roomate/features/flat_personal_profile_screen/controller/video_uploader_controller.dart';
-
 import '../../../core/common/common_method.dart';
 import '../../../core/routes/route_constant.dart';
 import '../../../data/firebase/firebase_storage/firebase_storage_setup.dart';
@@ -23,7 +22,7 @@ class ListYourFlatController extends GetxController {
   var personalImagesUrls = <String>[].obs;
   RxString personalVideo = ''.obs;
   RxString personalVideoUrl = ''.obs;
-  final TextEditingController rentPerPersonController = TextEditingController() ;
+  final TextEditingController rentPerPersonController = TextEditingController();
   var isReadyToSubmit = false.obs;
   var isSaved = false.obs;
   var isInitialized = false.obs;
@@ -35,16 +34,10 @@ class ListYourFlatController extends GetxController {
   void updateIsReadyToSubmit() {
     isReadyToSubmit.value = selectedFlatType.value.isNotEmpty &&
         rentPerPersonController.text.isNotEmpty &&
-        selectedAmenities.isNotEmpty ;
+        selectedAmenities.isNotEmpty;
     print("----------------------------------------------");
     print(selectedFlatType.value.isNotEmpty);
     print(selectedAmenities.isNotEmpty);
-
-    // print(selectedFlatType.isNotEmpty &&
-    // flatDescription.isNotEmpty &&
-    // rentPerPersonController.text.isNotEmpty &&
-    // selectedAmenities.isNotEmpty );
-
   }
 
   void updateFlatDescription(String value) {
@@ -67,63 +60,51 @@ class ListYourFlatController extends GetxController {
     personalVideo.value = value;
   }
 
-
   Future<void> saveFlatData(BuildContext context) async {
     isSaved.value = true;
     VideoUploaderController upController = Get.put(VideoUploaderController(context: context));
-      try {
-        // Get the current Firebase user
-        // final FirebaseAuth _auth = FirebaseAuth.instance;
-        // User? currentUser = _auth.currentUser;
-
-        final currentUser = FirebaseAuth.instance.currentUser;
-        if (currentUser == null) {
-          throw Exception('User not authenticated');
-        }
-
-        if (personalImages.length != 2) {
-          CM.showSnackBar(
-              message: 'Please upload exactly 2 images.', context: context);
-          return;
-        }
-
-        // Upload images and get URLs
-        List<String> imageUrls = [];
-        for (String imagePath in personalImages) {
-
-          // print("----------------$imagePath -------------------");
-          File imageFile = File(imagePath);
-          // print("----------------$imageFile -------------------");
-
-          if (await imageFile.exists()) {
-            String? imageUrl = await FirebaseStorageSetup
-                .uploadUserFlatImages(
-              currentUser.uid,
-              imageFile,
-            );
-            if (imageUrl != null) {
-              imageUrls.add(imageUrl);
-            } else {
-              throw Exception('Failed to upload image.');
-            }
-          } else {
-            throw Exception('Image file does not exist: $imagePath');
-          }
-        }
-
-        if (imageUrls.length != 2) {
-          throw Exception('Failed to upload one or more images.');
-        }
-
-
-        personalVideo.value = await upController.uploadVideoToStorage(currentUser.uid) ?? 'null';
-
-      if (!isReadyToSubmit.value) {
-        return MySnackBar.showError(message : 'Please complete all fields before submitting.', context : context);
+    try {
+      final FirebaseAuth _auth = FirebaseAuth.instance;
+      User? currentUser = _auth.currentUser;
+      if (currentUser == null) {
+        throw Exception('User not authenticated');
       }
 
+      if (personalImages.length != 2) {
+        CM.showSnackBar(
+            message: 'Please upload exactly 2 images.', context: context);
+        return;
+      }
 
-      await _repository.saveFlatData(
+      List<String> imageUrls = [];
+      for (String imagePath in personalImages) {
+        File imageFile = File(imagePath);
+        if (await imageFile.exists()) {
+          String? imageUrl = await FirebaseStorageSetup.uploadUserFlatImages(
+            currentUser.uid,
+            imageFile,
+          );
+          if (imageUrl != null) {
+            imageUrls.add(imageUrl);
+          } else {
+            throw Exception('Failed to upload image.');
+          }
+        } else {
+          throw Exception('Image file does not exist: $imagePath');
+        }
+      }
+
+      if (imageUrls.length != 2) {
+        throw Exception('Failed to upload one or more images.');
+      }
+
+      if (!isReadyToSubmit.value) {
+        return MySnackBar.showError(message: 'Please complete all fields before submitting.', context: context);
+      }
+
+      personalVideo.value = await upController.uploadVideoToStorage(currentUser.uid) ?? 'null';
+
+      String flatDocId = await _repository.saveFlatData(
         flatType: selectedFlatType.value,
         flatDescription: flatDescription.value,
         rentPerPerson: rentPerPersonController.text,
@@ -132,12 +113,14 @@ class ListYourFlatController extends GetxController {
         personalVideo: personalVideo.value,
       );
 
+      await _repository.updateUserData(flatDocId: flatDocId);
+
       CM.showSnackBar(message: 'Flat data saved successfully!', context: context);
       context.pushNamed(RouteConstants.room_preference_screen);
-
     } catch (e) {
-      MySnackBar.showError(message: e.toString(), context: context) ;
-    } finally{
+      MySnackBar.showError(message: e.toString(), context: context);
+      print('Failed to save flat data---------------------: $e');
+    } finally {
       isSaved.value = false;
     }
   }
