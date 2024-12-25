@@ -7,6 +7,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart'; // For state management
 import 'package:roomate/core/common/controller/current_user_controller.dart';
 import 'package:roomate/core/utils/filter_user.dart';
+import 'package:roomate/features/explore/repo/explore_flat_repository.dart';
 import 'package:roomate/features/explore/repo/explore_repository.dart';
 import 'package:swipe_cards/swipe_cards.dart';
 
@@ -15,17 +16,18 @@ import '../../../data/models/overrall_model.dart';
 class ExploreController extends GetxController {
   static ExploreController get instance => Get.find();
   // Dummy data for roomie profiles
-  RxString firstName = '...'.obs;
-  var profiles = [
-    {
-      'name': 'Angel Priya',
-      'age': 23,
-      'location': 'Lives in Andheri, Mumbai',
-      'details': '2 BHK, ₹5000 / month',
-      'looking_for': 'Looking for female roommate',
-    },
-  ].obs;
+  RxString firstName = '...'.obs;////
+  // var profiles = [
+  //   {
+  //     'name': 'Angel Priya',
+  //     'age': 23,
+  //     'location': 'Lives in Andheri, Mumbai',
+  //     'details': '2 BHK, ₹5000 / month',
+  //     'looking_for': 'Looking for female roommate',
+  //   },
+  // ].obs;
   ExploreRepository exploreRepository = ExploreRepository();
+  ExploreFlatRepository exploreFlatRepository = ExploreFlatRepository();
   // Correct Rx variable declaration for OverallModel
   Rxn<OverallModel> userModel = Rxn<OverallModel>() ;
   Rxn<ListYourFlat> flatsOverallModel = Rxn<ListYourFlat>() ;
@@ -39,6 +41,7 @@ class ExploreController extends GetxController {
   RxBool isLoading = true.obs ;
   RxBool isUserFetched = false.obs ;
   RxBool stackFinished = false.obs ;
+  RxBool stackFlatFinished = false.obs ;
   RxBool isRoomie = false.obs ;
   late  User? currentUser ;
   CurrentUserController currentUserController = Get.put(CurrentUserController());
@@ -111,7 +114,7 @@ class ExploreController extends GetxController {
           }
 
 
-         // print("------------swipeitems ${swipeItems.length} ----------------");
+         // print("------------ swipe items ${swipeItems.length} ----------------");
 
 
       }else {
@@ -149,7 +152,7 @@ class ExploreController extends GetxController {
         if (userData != null) {
           Map<String, dynamic> jsonEncodableData = _convertToJsonEncodable(userData);
 
-          //
+          // //
           // print("--------------------------------------------");
           // log("${jsonEncodableData}");
           // print("--------------------------------------------");
@@ -169,27 +172,29 @@ class ExploreController extends GetxController {
 
           // filteredUser(user: user);
 
-          if(currentUserController.currentUserData.value!.userData.userId != user.uid){
+          // if(currentUserController.currentUserData.value!.userData.userId != user.uid)
+
+          if(true)
+          {
             swipeItemsFlat.add(
               SwipeItem(
                 content: user,
                 nopeAction: () {
-                  exploreRepository.addToDislikedProfiles(
+                  exploreFlatRepository.addToDislikedProfiles(
                     dislikedUserId: user.uid ?? '',
-                    context: context,
+                    context: context, docId: user.docId ?? '',
                   );
                 },
                 likeAction: () {
-                  exploreRepository.addToLikedProfiles(
+                  exploreFlatRepository.addToLikedProfiles(
                     likedUserId:  user.uid ?? '',
-                    context: context,
+                    context: context, docId: user.docId ?? '',
                   );
                 },
                 superlikeAction: () => log("Superliked: ${user.uid ?? ''}"),
               ),
             );
           }
-
 
           // print("------------swipeitems ${swipeItems.length} ----------------");
 
@@ -262,7 +267,7 @@ class ExploreController extends GetxController {
   /// Helper function to recursively convert Timestamp objects to DateTime strings
   Map<String, dynamic> _convertToJsonEncodable(Map<String, dynamic> data) {
     return data.map((key, value) {
-      if (value is Timestamp) {
+      if (value!=null && value is Timestamp) {
         // Convert Timestamp to ISO8601 string
         return MapEntry(key, value.toDate().toIso8601String());
       } else if (value is Map) {

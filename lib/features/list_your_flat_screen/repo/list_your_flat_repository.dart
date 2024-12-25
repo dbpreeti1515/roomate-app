@@ -47,7 +47,7 @@ class AuthListYourFlatRepository {
       final listOfMyFlats = {
         'docId': docRefFlat.id, // Add the unique document ID
         'uid': currentUser.uid, // Add the unique document ID
-        'timestamp': FieldValue.serverTimestamp(),
+        // 'timestamp': FieldValue.serverTimestamp(),
         // 'updatedAt': FieldValue.serverTimestamp(),
       };
 
