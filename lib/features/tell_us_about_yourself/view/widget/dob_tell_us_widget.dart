@@ -353,7 +353,7 @@ class DobProfileWidget extends StatelessWidget {
                       FocusScope.of(context).requestFocus(monthFocusNode);
                     }
                   },
-                  screenSize: width * 0.125,
+                  screenSize: width * 0.130,
                   style: theme.textTheme.bodyLarge,
                   validator: (value) {
                     // Validate full name field
@@ -395,7 +395,7 @@ class DobProfileWidget extends StatelessWidget {
                       FocusScope.of(context).requestFocus(yearFocusNode);
                     }
                   },
-                  screenSize: width * 0.125,
+                  screenSize: width * 0.135,
                   style: theme.textTheme.bodyLarge,
                   validator: (value) {
                     // Validate full name field
