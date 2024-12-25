@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
@@ -295,6 +297,7 @@ class ListYourFlatScreen extends StatelessWidget {
                           ScaffoldMessenger.of(context).showSnackBar(
                             SnackBar(content: Text(e.toString())),
                           );
+                          log('------------------$e');
                         }
                       }
                     : () {},
@@ -362,6 +365,7 @@ class ListYourFlatScreen extends StatelessWidget {
           )),
     );
   }
+
 }
 
 // import 'package:flutter/cupertino.dart';
