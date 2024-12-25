@@ -14,6 +14,7 @@ import '../../../../core/utils/filter_user.dart';
 import '../../../../data/models/overrall_model.dart';
 import '../../../../theme/theme_helper.dart';
 import '../../controller/explore_controller.dart';
+import '../../widget/flat_card.dart';
 
 class ExploreScreen extends StatefulWidget {
   @override
@@ -34,6 +35,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
     currentUserController.fetchUserDataUid(context);
     controller.fetchCurrentUser(context);
     controller.fetchUserData(context);
+    controller.fetchUserDataForFlat(context);
     super.initState();
   }
 
@@ -117,6 +119,8 @@ class _ExploreScreenState extends State<ExploreScreen> {
                     // Update the controller value based on selection
                     if (selectedValue != null) {
                       controller.isRoomie.value = (selectedValue == "Roomie");
+                      setState(() {
+                      });
                     }
                   },
                   child: Row(
@@ -177,7 +181,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
           ),
           SizedBox(height: height * 0.02),
           // ProfileCard(),
-          Obx(
+          controller.isRoomie.value ? Obx(
             () => controller.isLoading.value
                 ? const Center(child: CircularProgressIndicator())
                 :  controller.stackFinished.value  || controller.swipeItems.isEmpty?
@@ -238,6 +242,68 @@ class _ExploreScreenState extends State<ExploreScreen> {
                       },
                     ),
                   ),
+          ) : Obx(
+                () => controller.isLoading.value
+                ? const Center(child: CircularProgressIndicator())
+                :  controller.stackFlatFinished.value  || controller.swipeItemsFlat.isEmpty?
+            Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                SizedBox(height: height *0.3,),
+                Center(
+                  child: SvgPicture.asset(
+                    'assets/svg/icons/empty-box.svg',
+                    width: width * 0.3,
+                  ),
+                ),
+                MySubHeadingText(
+                  text: 'No more Profile available',
+                  fontSize: width * 0.036,
+                  fontWeight: FontWeight.w600,
+                  color: Colors.black,
+                ),
+              ],
+            ) :  Expanded(
+              child: SwipeCards(
+                matchEngine: controller.matchEngineFlat,
+                itemBuilder: (BuildContext context, int index) {
+                  final user = controller.swipeItemsFlat[index].content
+                  as ListYourFlat;
+
+                  return FlatCard(
+                    user: currentUserController.currentUserData.value!,
+                    flatData: user,
+                    onLike: () async {
+                      profileCardController.showHeart.value = true;
+                      Future.delayed(Duration(milliseconds: 1000), () {});
+                      Future.delayed(Duration(milliseconds: 1000), () {
+                        profileCardController.showHeart.value = false;
+                        controller.matchEngineFlat.currentItem?.like();
+                      });
+                      // await exploreRepository.addToLikedProfiles(likedUserId: user.userData.userId, context: context);
+                    },
+                    onNope: () async {
+                      controller.matchEngineFlat.currentItem?.nope();
+                      // await exploreRepository.addToDislikedProfiles(dislikedUserId: user.userData.userId, context: context);
+                    },
+                  ); // Pass the user to ProfileCard
+                },
+                onStackFinished: () {
+                  // controller.fetchUserData(context);
+                  controller.stackFlatFinished.value = true;
+                },
+                upSwipeAllowed: false,
+                fillSpace: true,
+                itemChanged: (swipItem, i) {
+                  // exploreRepository.addToViewedProfiles(
+                  //     viewedUserId: controller
+                  //         .swipeItemsFlat[i].content.userData.userId,
+                  //     context: context);
+                  // print(i);
+                },
+              ),
+            ),
           )
         ],
       ),

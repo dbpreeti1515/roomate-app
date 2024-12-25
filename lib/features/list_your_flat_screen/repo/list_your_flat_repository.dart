@@ -1,4 +1,5 @@
 import 'dart:developer';
+
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 
@@ -30,7 +31,7 @@ class AuthListYourFlatRepository {
         'selectedAmenities': selectedAmenities,
         'personalImages': personalImages,
         'personalVideo': personalVideo,
-        'updatedAt': FieldValue.serverTimestamp(),
+        // 'updatedAt': FieldValue.serverTimestamp(),
       };
 
       await docRefFlat.set(flatData, SetOptions(merge: true));
@@ -61,16 +62,17 @@ class AuthListYourFlatRepository {
 
       print('-------------${flatDocId.toString()}');
 
+      // Update the user's document in the 'Users' collection
       await docRefUser.set({
-        "listOfMyFlats": FieldValue.arrayUnion([
-          listOfMyFlats
-        ]),
-      }, SetOptions(merge: true));
-
-      print('------${listOfMyFlats.toString()}');
-    } catch (e) {
-      log("Failed to update user data: $e");
-      throw Exception('Failed to update user data: $e');
+        "listOfMyFlats": FieldValue.arrayUnion([listOfMyFlats])
+      }, SetOptions(merge: true)); // Use `SetOptions(merge: true)` to create the field if it doesn't exist
+      print("----------------- list of my flats");
+      log("User's listOfMyFlats updated successfully.");
+    } catch (e, stack) {
+      log("----------------- list of my flats");
+      log("----------------- $e");
+      log("Error in saveFlatData: $e\n$stack");
+      throw Exception("Failed to save flat data: $e");
     }
   }
 
@@ -123,7 +125,4 @@ class AuthListYourFlatRepository {
       throw Exception('Failed to save flat data: $e');
     }
   }
-
 }
-
-
