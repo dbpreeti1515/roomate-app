@@ -1,0 +1,238 @@
+Future<void> saveUserDataToFirebase(BuildContext context, {VoidCallback? onComplete}) async {
+  isSaved.value = true;
+  try {
+    // Get the current Firebase user
+    final FirebaseAuth _auth = FirebaseAuth.instance;
+    User? currentUser = _auth.currentUser;
+    if (currentUser == null) {
+      throw Exception('User not authenticated');
+    }
+
+    // Upload images and get URLs
+    String imageUrls = '';
+
+    File imageFile = File(personalImage.value);
+
+    if (await imageFile.exists()) {
+      String? imageUrl = await FirebaseStorageSetup.uploadProfileImage(
+        currentUser.uid,
+        imageFile,
+      );
+      if (imageUrl != null) {
+        imageUrls = imageUrl;
+        personalImage.value = imageUrls; // Update the observable here
+      } else {
+        throw Exception('Failed to upload image.');
+      }
+    } else {
+      throw Exception('Image file does not exist: $personalImage');
+    }
+
+    await _repository.saveUserData(
+      uid: currentUser.uid,
+      profilePic: imageUrls,
+      isSaved: isSaved.value,
+    );
+
+    CM.showSnackBar(
+      message: 'User data saved successfully!',
+      context: context,
+    );
+
+    // Trigger the onComplete callback if provided
+    if (onComplete != null) {
+      onComplete();
+    }
+
+  } catch (e) {
+    print('Error saving user data: $e');
+    CM.showSnackBar(message: 'Error ${e.toString()}', context: context);
+  } finally {
+    isSaved.value = false;
+  }
+}
+
+
+////////////////////////
+
+repo
+
+import 'dart:developer';
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_auth/firebase_auth.dart';
+
+class AuthListYourFlatRepository {
+  final FirebaseFirestore _firestore = FirebaseFirestore.instance;
+
+  Future<void> saveFlatData({
+    required String flatType,
+    required String flatDescription,
+    required String rentPerPerson,
+    required List<String> selectedAmenities,
+    required List<String> personalImages,
+    required String personalVideo,
+  }) async {
+    try {
+      // Get the current Firebase user
+      final User? currentUser = FirebaseAuth.instance.currentUser;
+      if (currentUser == null) {
+        throw Exception('User not authenticated');
+      }
+
+      // Generate unique document references
+      final docRefFlat = _firestore.collection('Flats').doc();
+      final docRefUser = _firestore.collection('Users').doc(currentUser.uid);
+
+      // Prepare data for the Flats collection
+      final flatData = {
+        'docId': docRefFlat.id,
+        'uid': currentUser.uid,
+        'flatType': flatType,
+        'flatDescription': flatDescription,
+        'rentPerPerson': rentPerPerson,
+        'selectedAmenities': selectedAmenities,
+        'personalImages': personalImages,
+        'personalVideo': personalVideo,
+        'timestamp': FieldValue.serverTimestamp(),
+      };
+
+      // Prepare data for the listOfMyFlats array in Users collection
+      final listOfMyFlats = {
+        'docId': docRefFlat.id,
+        'uid': currentUser.uid,
+        'timestamp': FieldValue.serverTimestamp(),
+      };
+
+      // Save flat data to the Flats collection
+      await docRefFlat.set(flatData, SetOptions(merge: true));
+      log("Flat data saved successfully.");
+
+      // Update the user's document in the Users collection
+      await docRefUser.set({
+        "listOfMyFlats": FieldValue.arrayUnion([listOfMyFlats])
+      }, SetOptions(merge: true));
+      log("User's listOfMyFlats updated successfully.");
+    } catch (e, stack) {
+      log("Error in saveFlatData: $e\n$stack");
+      throw Exception("Failed to save flat data: $e");
+    }
+  }
+}
+//////
+
+import 'dart:io';
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:firebase_auth/firebase_auth.dart';
+import '../repositories/auth_list_your_flat_repository.dart';
+import '../utils/firebase_storage_setup.dart';
+import '../utils/snackbar.dart';
+import '../utils/route_constants.dart';
+
+class ListYourFlatController extends GetxController {
+  final AuthListYourFlatRepository _repository = AuthListYourFlatRepository();
+
+  var selectedFlatType = ''.obs;
+  var flatDescription = ''.obs;
+  var rentPerPerson = ''.obs;
+  var selectedAmenities = <String>[].obs;
+  var personalImages = <String>[].obs;
+  var personalImagesUrls = <String>[].obs;
+  RxString personalVideo = ''.obs;
+  final TextEditingController rentPerPersonController = TextEditingController();
+  var isReadyToSubmit = false.obs;
+  var isSaved = false.obs;
+
+  void updateFlatType(String value) {
+    selectedFlatType.value = value;
+  }
+
+  void toggleAmenity(String amenity) {
+    if (selectedAmenities.contains(amenity)) {
+      selectedAmenities.remove(amenity);
+    } else {
+      selectedAmenities.add(amenity);
+    }
+  }
+
+  void updatePersonalVideo(String value) {
+    personalVideo.value = value;
+  }
+
+  void updateIsReadyToSubmit() {
+    isReadyToSubmit.value = selectedFlatType.isNotEmpty &&
+        rentPerPersonController.text.isNotEmpty &&
+        selectedAmenities.isNotEmpty;
+  }
+
+  Future<void> saveFlatData(BuildContext context) async {
+    isSaved.value = true;
+    try {
+      final currentUser = FirebaseAuth.instance.currentUser;
+      if (currentUser == null) {
+        throw Exception('User not authenticated');
+      }
+
+      if (personalImages.length != 2) {
+        CM.showSnackBar(
+            message: 'Please upload exactly 2 images.', context: context);
+        return;
+      }
+
+      // Upload images to Firebase Storage and get URLs
+      List<String> imageUrls = [];
+      for (String imagePath in personalImages) {
+        File imageFile = File(imagePath);
+        if (await imageFile.exists()) {
+          String? imageUrl = await FirebaseStorageSetup.uploadUserFlatImages(
+            currentUser.uid,
+            imageFile,
+          );
+          if (imageUrl != null) {
+            imageUrls.add(imageUrl);
+          } else {
+            throw Exception('Failed to upload image.');
+          }
+        } else {
+          throw Exception('Image file does not exist: $imagePath');
+        }
+      }
+
+      if (imageUrls.length != 2) {
+        throw Exception('Failed to upload one or more images.');
+      }
+
+      // Upload personal video
+      personalVideo.value = await FirebaseStorageSetup.uploadVideo(
+            currentUser.uid,
+          ) ??
+          '';
+
+      // Ensure all fields are ready
+      if (!isReadyToSubmit.value) {
+        CM.showSnackBar(
+            message: 'Please complete all fields before submitting.',
+            context: context);
+        return;
+      }
+
+      // Save flat data to Firestore
+      await _repository.saveFlatData(
+        flatType: selectedFlatType.value,
+        flatDescription: flatDescription.value,
+        rentPerPerson: rentPerPersonController.text,
+        selectedAmenities: selectedAmenities,
+        personalImages: imageUrls,
+        personalVideo: personalVideo.value,
+      );
+
+      CM.showSnackBar(
+          message: 'Flat data saved successfully!', context: context);
+      context.pushNamed(RouteConstants.room_preference_screen);
+    } catch (e) {
+      MySnackBar.showError(message: e.toString(), context: context);
+    } finally {
+      isSaved.value = false;
+    }
+  }
+}

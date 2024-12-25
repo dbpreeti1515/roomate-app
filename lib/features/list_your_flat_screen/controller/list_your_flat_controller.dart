@@ -73,8 +73,10 @@ class ListYourFlatController extends GetxController {
     VideoUploaderController upController = Get.put(VideoUploaderController(context: context));
       try {
         // Get the current Firebase user
-        final FirebaseAuth _auth = FirebaseAuth.instance;
-        User? currentUser = _auth.currentUser;
+        // final FirebaseAuth _auth = FirebaseAuth.instance;
+        // User? currentUser = _auth.currentUser;
+
+        final currentUser = FirebaseAuth.instance.currentUser;
         if (currentUser == null) {
           throw Exception('User not authenticated');
         }
@@ -113,11 +115,13 @@ class ListYourFlatController extends GetxController {
           throw Exception('Failed to upload one or more images.');
         }
 
+
+        personalVideo.value = await upController.uploadVideoToStorage(currentUser.uid) ?? 'null';
+
       if (!isReadyToSubmit.value) {
         return MySnackBar.showError(message : 'Please complete all fields before submitting.', context : context);
       }
 
-      personalVideo.value = await upController.uploadVideoToStorage(currentUser.uid) ?? 'null';
 
       await _repository.saveFlatData(
         flatType: selectedFlatType.value,
