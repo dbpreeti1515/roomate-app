@@ -3,6 +3,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:roomate/core/common/controller/current_user_controller.dart';
 import 'package:roomate/core/constant/app_svg.dart';
+import 'package:roomate/data/models/flat_overall_model.dart';
 import 'package:roomate/features/explore/controller/profile_card_controller.dart';
 import 'package:roomate/features/explore/repo/explore_repository.dart';
 import 'package:roomate/features/explore/widget/filter_explore_widget.dart';
@@ -269,11 +270,11 @@ class _ExploreScreenState extends State<ExploreScreen> {
                 matchEngine: controller.matchEngineFlat,
                 itemBuilder: (BuildContext context, int index) {
                   final user = controller.swipeItemsFlat[index].content
-                  as ListYourFlat;
+                  as FlatOverallModel;
 
                   return FlatCard(
-                    user: currentUserController.currentUserData.value!,
-                    flatData: user,
+                    user: user.overrallModel,
+                    flatData: user.listYourFlat,
                     onLike: () async {
                       profileCardController.showHeart.value = true;
                       Future.delayed(Duration(milliseconds: 1000), () {});
@@ -309,5 +310,4 @@ class _ExploreScreenState extends State<ExploreScreen> {
       ),
     );
   }
-  //////
 }
