@@ -19,11 +19,13 @@ import '../../../data/models/overrall_model.dart';
 
 class FlatCard extends StatefulWidget {
   final OverallModel user;
+  final ListYourFlat flatData;
   final Function onLike;
   final Function onNope;
 
   FlatCard({
     required this.user,
+    required this.flatData,
     required this.onLike,
     required this.onNope,
     Key? key,
@@ -155,7 +157,8 @@ class _ProfileCardState extends State<FlatCard> with SingleTickerProviderStateMi
                       child: ClipRRect(
                         borderRadius: BorderRadius.circular(20),
                         child: Image.network(
-                          widget.user.profilePic ?? widget.user.userData.userImage, // Dynamically loaded user image
+                          widget.flatData.personalImages?.first ??
+                              widget.user.userData.userImage, // Dynamically loaded user image
                           fit: BoxFit.cover,
                           height: height * 0.65,
                           width: double.infinity,
@@ -203,8 +206,8 @@ class _ProfileCardState extends State<FlatCard> with SingleTickerProviderStateMi
                       children: [
                         // Name and Age
                         Text(
-                          '${widget.user.tellUsAboutYourself.fullName}, ${calculateAge(int.parse(widget.user.tellUsAboutYourself.dayOfBirth),int.parse(widget.user.tellUsAboutYourself.monthOfBirth),int.parse(widget.user.tellUsAboutYourself.yearOfBirth))}', // Modify as needed
-                          style: theme.textTheme.headlineMedium?.copyWith(
+                          '${widget.flatData.flatType}',
+                               style: theme.textTheme.headlineMedium?.copyWith(
                             fontWeight: FontWeight.w500,
                             color: Colors.white,
                           ),
@@ -212,7 +215,7 @@ class _ProfileCardState extends State<FlatCard> with SingleTickerProviderStateMi
                         SizedBox(height: 4),
                         // Address
                         Text(
-                          'Lived in '+ widget.user.tellUsAboutYourself.location,
+                          'Location '+ widget.user.tellUsAboutYourself.location,
                           style: theme.textTheme.bodyMedium?.copyWith(
                             fontWeight: FontWeight.w400,
                             color: Colors.white,
@@ -221,7 +224,7 @@ class _ProfileCardState extends State<FlatCard> with SingleTickerProviderStateMi
                         SizedBox(height: 4),
                         // Lifestyle Fit (e.g., Cleanliness, Smoking)
                         Text( widget.user.hasFlat == null ? 'Detail : Unavailable' : widget.user.hasFlat! ?
-                        "${widget.user.listYourFlat.flatType} , ${widget.user.listYourFlat.rentPerPerson} / month" : 'Also looking for a flat',
+                        " ${widget.user.listYourFlat.rentPerPerson} / month" : 'Also looking for a flat',
                           style: theme.textTheme.bodyMedium?.copyWith(
                             fontWeight: FontWeight.w500,
                             color: Colors.white,
@@ -230,7 +233,7 @@ class _ProfileCardState extends State<FlatCard> with SingleTickerProviderStateMi
                         SizedBox(height: 4),
                         // Lifestyle Fit (e.g., Cleanliness, Smoking)
                         Text(
-                          'Looking for $roomiePref rommate',
+                          'Listed by - ${widget.user.tellUsAboutYourself.fullName}',
                           style: theme.textTheme.bodyMedium?.copyWith(
                             color: Colors.white,
                           ),
