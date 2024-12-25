@@ -46,10 +46,11 @@ class ProfileScreen extends StatelessWidget {
                   controller.personalImage.value =
                       profilePicController.image!.path;
 
-                  await controller.saveUserDataToFirebase(context, onComplete: () {  });
-                  print('---------data saved ${controller.personalImage.value}');
+                  await controller.saveUserDataToFirebase(context,
+                      onComplete: () {});
+                  print(
+                      '---------data saved ${controller.personalImage.value}');
                   await currentUserController.fetchUserDataUid(context);
-
                 }
               },
               child: Stack(
@@ -122,23 +123,50 @@ class ProfileScreen extends StatelessWidget {
             Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
+                //     // ---- commented by me -----
+                // Row(
+                //   mainAxisAlignment: MainAxisAlignment.center,
+                //   children: [
+                //     SvgPicture.asset(
+                //       AppSvg.location_circle,
+                //       color: Colors.grey,
+                //       height: screenHeight * 0.025,
+                //     ),
+                //     SizedBox(height: 14),
+                //     Text(
+                //       currentUserController.currentUserData.value
+                //               ?.tellUsAboutYourself.location ??
+                //           'Unknown Location',
+                //       maxLines: 2,
+                //       style: theme.textTheme.bodyLarge?.copyWith(
+                //         fontSize: screenWidth * 0.036,
+                //         color: Colors.black,
+                //       ),
+                //     ),
+                //   ],
+                // ),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     SvgPicture.asset(
                       AppSvg.location_circle,
                       color: Colors.grey,
                       height: screenHeight * 0.025,
                     ),
-                    SizedBox(height: 14),
-                    Text(
-                      currentUserController.currentUserData.value
-                              ?.tellUsAboutYourself.location ??
-                          'Unknown Location',
-                      maxLines: 2,
-                      style: theme.textTheme.bodyLarge?.copyWith(
-                        fontSize: screenWidth * 0.036,
-                        color: Colors.black,
+                    SizedBox(width: 8), // Adjust horizontal spacing
+                    Expanded( // Ensures text can wrap within available space
+                      child: Text(
+                        currentUserController.currentUserData.value
+                            ?.tellUsAboutYourself.location ??
+                            'Unknown Location',
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: theme.textTheme.bodyLarge?.copyWith(
+                          fontSize: screenWidth * 0.036,
+                          color: Colors.black,
+                        ),
+                        softWrap: true,
                       ),
                     ),
                   ],

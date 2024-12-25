@@ -434,7 +434,7 @@ class DobProfileWidget extends StatelessWidget {
                   onChanged: (value) {
                     controller.updateYearOfBirth(value);
                   },
-                  screenSize: width * 0.165,
+                  screenSize: width * 0.180,
                   validator: (value) {
                     // Validate full name field
                     if (controller.yearOfBirth.value.trim().isEmpty) {
