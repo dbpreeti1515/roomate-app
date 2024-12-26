@@ -539,7 +539,7 @@ class AuthRepository extends GetxController {
       await FirebaseAuth.instance.signOut();
       print(6);
 
-      GoRouter.of(context).goNamed(RouteConstants.login);
+      context.goNamed(RouteConstants.login);
       SignupController.showSnackBar(context, "Successfully Logged Out", isError: false);
 
       print(7);

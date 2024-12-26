@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:roomate/core/constant/app_images.dart';
 import 'package:roomate/core/constant/app_svg.dart';
+import 'package:roomate/data/repositories/auth_repository.dart';
 import '../../../../core/common/controller/current_user_controller.dart';
 import '../../../../core/routes/route_constant.dart';
 import '../../../../data/services/image_picker/file_picker.dart';
@@ -147,42 +148,39 @@ class ProfileScreen extends StatelessWidget {
                 // ),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
-                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     SvgPicture.asset(
                       AppSvg.location_circle,
                       color: Colors.grey,
                       height: screenHeight * 0.025,
                     ),
-                    SizedBox(width: 8), // Adjust horizontal spacing
-                    Expanded( // Ensures text can wrap within available space
-                      child: Text(
-                        currentUserController.currentUserData.value
-                            ?.tellUsAboutYourself.location ??
-                            'Unknown Location',
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                        style: theme.textTheme.bodyLarge?.copyWith(
-                          fontSize: screenWidth * 0.036,
-                          color: Colors.black,
-                        ),
-                        softWrap: true,
+                    SizedBox(width: 8),
+                    Text(
+                      currentUserController.currentUserData.value
+                          ?.tellUsAboutYourself.location ??
+                          'Unknown Location',
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: theme.textTheme.bodyLarge?.copyWith(
+                        fontSize: screenWidth * 0.036,
+                        color: Colors.black,
                       ),
+                      softWrap: true,
                     ),
                   ],
                 ),
                 SizedBox(height: 4),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Icon(Icons.verified, size: 16, color: Colors.pink),
-                    Text(
-                      ' Instagram Verified',
-                      style: TextStyle(
-                          fontSize: screenWidth * 0.035, color: Colors.black),
-                    ),
-                  ],
-                ),
+                // Row(
+                //   mainAxisAlignment: MainAxisAlignment.center,
+                //   children: [
+                //     Icon(Icons.verified, size: 16, color: Colors.pink),
+                //     Text(
+                //       ' Instagram Verified',
+                //       style: TextStyle(
+                //           fontSize: screenWidth * 0.035, color: Colors.black),
+                //     ),
+                //   ],
+                // ),
               ],
             ),
             SizedBox(height: screenHeight * 0.03),
@@ -268,15 +266,15 @@ class ProfileScreen extends StatelessWidget {
                   SizedBox(
                     height: screenHeight * 0.0151,
                   ),
-                  _buildProfileOption(
-                    svgIcon: AppSvg.instagramVerification,
-                    title: 'Instagram Verification',
-                    context: context,
-                    onTap: () {
-                      context.pushNamed(
-                          RouteConstants.instagram_verification_screen);
-                    },
-                  ),
+                  // _buildProfileOption(
+                  //   svgIcon: AppSvg.instagramVerification,
+                  //   title: 'Instagram Verification',
+                  //   context: context,
+                  //   onTap: () {
+                  //     context.pushNamed(
+                  //         RouteConstants.instagram_verification_screen);
+                  //   },
+                  // ),
                   SizedBox(
                     height: screenHeight * 0.0151,
                   ),
@@ -300,37 +298,40 @@ class ProfileScreen extends StatelessWidget {
                   ),
                   Align(
                     alignment: Alignment.bottomLeft,
-                    child: Container(
-                      padding:
-                          EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                      decoration: BoxDecoration(
-                        border: Border.all(
-                            color: theme.primaryColor), // Outline color
-                        borderRadius:
-                            BorderRadius.circular(8), // Rounded corners
-                      ),
-                      child: Row(
-                        mainAxisSize: MainAxisSize
-                            .min, // Row takes only as much space as needed
-                        children: [
-                          Icon(
-                            Icons
-                                .logout, // Replace with your preferred logout icon
-                            color: theme.primaryColor,
-                          ),
-                          SizedBox(width: 8), // Space between icon and text
-                          Text(
-                            'Logout',
-                            style: TextStyle(
+                    child: GestureDetector(
+                      onTap: () async {
+                        // Call the logout method when the button is tapped
+                        await AuthRepository().logout(context);
+                      },
+                      child: Container(
+                        padding: EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                        decoration: BoxDecoration(
+                          border: Border.all(
+                              color: theme.primaryColor), // Outline color
+                          borderRadius: BorderRadius.circular(8), // Rounded corners
+                        ),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min, // Row takes only as much space as needed
+                          children: [
+                            Icon(
+                              Icons.logout, // Replace with your preferred logout icon
                               color: theme.primaryColor,
-                              fontSize: 16,
-                              fontWeight: FontWeight.bold,
                             ),
-                          ),
-                        ],
+                            SizedBox(width: 8), // Space between icon and text
+                            Text(
+                              'Logout',
+                              style: TextStyle(
+                                color: theme.primaryColor,
+                                fontSize: 16,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                          ],
+                        ),
                       ),
                     ),
                   ),
+
                   SizedBox(
                     height: screenHeight * 0.0351,
                   ),

@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import 'package:roomate/core/common/controller/current_user_controller.dart';
 import 'package:roomate/core/constant/app_svg.dart';
 import 'package:roomate/core/routes/route_constant.dart';
+import 'package:roomate/data/models/overrall_model.dart';
 import 'package:roomate/theme/theme_helper.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:get/get.dart';
@@ -36,24 +37,27 @@ class _ListYourFlatProfileScreenState extends State<ListYourFlatProfileScreen> {
       if (curUserController == null) return;
 
       String? userId = await curUserController.currentUserData.value?.userData.userId;
+      // List<FlatModel>? listOfMyFlats =  curUserController.currentUserData.value?.listOFMyFlats;
 
       // Fetch the documents under the 'list_your_flats' subcollection
       QuerySnapshot snapshot = await FirebaseFirestore.instance
           .collection('Users')
           .doc(userId)
-          .collection('list_your_flats')
+          .collection('listOfMyFlats')
           .get();
 
       // Extract 'flatType' and 'docId' from each document and update the listings
-      List<Map<String, String>> fetchedListings = snapshot.docs.map((doc) {
+      List<Map<String, String?>> fetchedListings = snapshot.docs.map((doc) {
         return {
-          'flatType': doc['flatType'] as String,
+          // 'flatType': doc['flatType'] as String,
           'docId': doc.id,
+          'uid' : userId,
+
         };
       }).toList();
 
       setState(() {
-        listings.addAll(fetchedListings);
+        listings.addAll(fetchedListings as Iterable<Map<String, String>>);
       });
 
       log("Fetched Listings: $fetchedListings");

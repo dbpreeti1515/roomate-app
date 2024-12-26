@@ -26,6 +26,7 @@ class BottomNavTellUsWidget extends StatelessWidget {
        // context.pushNamed(RouteConstants.room_preference_screen );
 
        context.pushNamed(RouteConstants.custom_bottom_bar);
+ 
 
       },
 

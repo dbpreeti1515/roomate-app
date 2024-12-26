@@ -6,7 +6,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 class AuthListYourFlatRepository {
   final FirebaseFirestore _firestore = FirebaseFirestore.instance;
 
-  Future<void> saveFlatData({
+  Future<String> saveFlatData({
     required String flatType,
     required String flatDescription,
     required String rentPerPerson,
@@ -15,26 +15,16 @@ class AuthListYourFlatRepository {
     required String personalVideo,
   }) async {
     try {
-      // Get the current Firebase user
       final User? currentUser = FirebaseAuth.instance.currentUser;
       if (currentUser == null) {
         throw Exception('User not authenticated');
       }
 
-      // Create a document reference to generate a unique document ID
-      final docRefFlat = _firestore
-          .collection('Flats')
-          .doc();
+      final docRefFlat = _firestore.collection('Flats').doc();
 
-      final docRefUser = _firestore
-          .collection('Users')
-          .doc(currentUser.uid);
-
-
-      // Prepare data to save
       final flatData = {
-        'docId': docRefFlat.id, // Add the unique document ID
-        'uid': currentUser.uid, // Add the unique document ID
+        'docId': docRefFlat.id,
+        'uid': currentUser.uid,
         'flatType': flatType,
         'flatDescription': flatDescription,
         'rentPerPerson': rentPerPerson,
@@ -44,40 +34,52 @@ class AuthListYourFlatRepository {
         // 'updatedAt': FieldValue.serverTimestamp(),
       };
 
+      await docRefFlat.set(flatData, SetOptions(merge: true));
+      return docRefFlat.id;
+    } catch (e) {
+      log("Failed to save flat data: $e");
+      throw Exception('Failed to save flat data: $e');
+    }
+  }
+
+  Future<void> updateUserData({
+    required String flatDocId,
+  }) async {
+    try {
+      final User? currentUser = FirebaseAuth.instance.currentUser;
+      if (currentUser == null) {
+        throw Exception('User not authenticated');
+      }
+
+      final docRefUser = _firestore.collection('Users').doc(currentUser.uid);
+
       final listOfMyFlats = {
-        'docId': docRefFlat.id, // Add the unique document ID
-        'uid': currentUser.uid, // Add the unique document ID
+        'docId': flatDocId,
+        'uid': currentUser.uid,
         // 'timestamp': FieldValue.serverTimestamp(),
         // 'updatedAt': FieldValue.serverTimestamp(),
       };
 
-      // Save flat data to the 'Flats' collection
-      await docRefFlat.set(flatData, SetOptions(merge: true));
-      log("Flat data saved successfully.");
-
       // Update the user's document in the 'Users' collection
       await docRefUser.set({
         "listOfMyFlats": FieldValue.arrayUnion([listOfMyFlats])
-      }, SetOptions(merge: true)); // Use `SetOptions(merge: true)` to create the field if it doesn't exist
-      print("----------------- list of my flats");
+      }, SetOptions(merge: true));
+
       log("User's listOfMyFlats updated successfully.");
     } catch (e, stack) {
       log("----------------- list of my flats");
       log("----------------- $e");
-      log("Error in saveFlatData: $e\n$stack");
-      throw Exception("Failed to save flat data: $e");
     }
   }
 
-  Future<void> updateFlatData({
-    required String flatType,
-    required String flatDescription,
-    required String rentPerPerson,
-    required List<String> selectedAmenities,
-    required List<String> personalImages,
-    required String personalVideo,
-    required String docId
-  }) async {
+  Future<void> updateFlatData(
+      {required String flatType,
+      required String flatDescription,
+      required String rentPerPerson,
+      required List<String> selectedAmenities,
+      required List<String> personalImages,
+      required String personalVideo,
+      required String docId}) async {
     try {
       // Get the current Firebase user
       final User? currentUser = FirebaseAuth.instance.currentUser;
