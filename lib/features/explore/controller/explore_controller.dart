@@ -7,8 +7,10 @@ import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart'; // For state management
 import 'package:roomate/core/common/controller/current_user_controller.dart';
 import 'package:roomate/core/utils/filter_user.dart';
+import 'package:roomate/data/models/flat_overall_model.dart';
 import 'package:roomate/features/explore/repo/explore_flat_repository.dart';
 import 'package:roomate/features/explore/repo/explore_repository.dart';
+import 'package:roomate/repository/userRepository.dart';
 import 'package:swipe_cards/swipe_cards.dart';
 
 import '../../../data/models/overrall_model.dart';
@@ -26,10 +28,13 @@ class ExploreController extends GetxController {
   //     'looking_for': 'Looking for female roommate',
   //   },
   // ].obs;
-  ExploreRepository exploreRepository = ExploreRepository();
-  ExploreFlatRepository exploreFlatRepository = ExploreFlatRepository();
+  ExploreRepository exploreRepository = Get.put(ExploreRepository());
+  ExploreFlatRepository exploreFlatRepository = Get.put(ExploreFlatRepository());
+  UserRepository userRepo = UserRepository();
   // Correct Rx variable declaration for OverallModel
   Rxn<OverallModel> userModel = Rxn<OverallModel>() ;
+  Rxn<FlatOverallModel> flatOverallModel = Rxn<FlatOverallModel>() ;
+  // RxList<FlatOverallModel> flatOverallModel = <FlatOverallModel>[].obs ;
   Rxn<ListYourFlat> flatsOverallModel = Rxn<ListYourFlat>() ;
 
   List<SwipeItem> swipeItems = [] ;
@@ -44,6 +49,7 @@ class ExploreController extends GetxController {
   RxBool stackFlatFinished = false.obs ;
   RxBool isRoomie = false.obs ;
   late  User? currentUser ;
+
   CurrentUserController currentUserController = Get.put(CurrentUserController());
 
   Future<void> fetchCurrentUser(BuildContext context)async {
@@ -145,7 +151,7 @@ class ExploreController extends GetxController {
 
       // Clear existing swipe items
       swipeItemsFlat.clear();
-
+List dataList = [];
       for (var doc in usersSnapshot.docs) {
 
         Map<String, dynamic>? userData = doc.data() as Map<String, dynamic>?;
@@ -160,6 +166,9 @@ class ExploreController extends GetxController {
           // Parse the user model
 
           ListYourFlat user = ListYourFlat.fromJson(jsonEncodableData);
+          var overallModel = await userRepo.fetchUserById(user.uid!, context);
+
+          flatOverallModel.value = FlatOverallModel(overrallModel: overallModel!, listYourFlat: user) ;
 
           // print("-------------------overall-------------------------");
           // log("-----overall-------${user}");
@@ -178,7 +187,7 @@ class ExploreController extends GetxController {
           {
             swipeItemsFlat.add(
               SwipeItem(
-                content: user,
+                content: flatOverallModel,
                 nopeAction: () {
                   exploreFlatRepository.addToDislikedProfiles(
                     dislikedUserId: user.uid ?? '',
@@ -266,6 +275,9 @@ class ExploreController extends GetxController {
 
   /// Helper function to recursively convert Timestamp objects to DateTime strings
   Map<String, dynamic> _convertToJsonEncodable(Map<String, dynamic> data) {
+    if(data == null ){
+      return  { } ;
+    }
     return data.map((key, value) {
       if (value!=null && value is Timestamp) {
         // Convert Timestamp to ISO8601 string
@@ -291,3 +303,6 @@ class ExploreController extends GetxController {
       }
     });
   }
+
+
+
