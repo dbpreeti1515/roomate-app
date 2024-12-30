@@ -34,6 +34,14 @@ class AuthListYourFlatRepository {
         // 'updatedAt': FieldValue.serverTimestamp(),
       };
 
+      // Firestore document path: Users -> uid -> ListYourFlat
+      _firestore
+          .collection('Users')
+          .doc(currentUser.uid)
+          .update({
+        "list_your_flat": flatData, // Add to the list
+      });
+
       await docRefFlat.set(flatData, SetOptions(merge: true));
       return docRefFlat.id;
     } catch (e) {
@@ -65,6 +73,8 @@ class AuthListYourFlatRepository {
         "listOfMyFlats": FieldValue.arrayUnion([listOfMyFlats])
       }, SetOptions(merge: true));
 
+
+
       log("User's listOfMyFlats updated successfully.");
     } catch (e, stack) {
       log("----------------- list of my flats");
@@ -74,12 +84,12 @@ class AuthListYourFlatRepository {
 
   Future<void> updateFlatData(
       {required String flatType,
-      required String flatDescription,
-      required String rentPerPerson,
-      required List<String> selectedAmenities,
-      required List<String> personalImages,
-      required String personalVideo,
-      required String docId}) async {
+        required String flatDescription,
+        required String rentPerPerson,
+        required List<String> selectedAmenities,
+        required List<String> personalImages,
+        required String personalVideo,
+        required String docId}) async {
     try {
       // Get the current Firebase user
       final User? currentUser = FirebaseAuth.instance.currentUser;
@@ -90,12 +100,11 @@ class AuthListYourFlatRepository {
       // Create a document reference to generate a unique document ID
       final docRef = _firestore
           .collection('Users')
-          .doc(currentUser.uid)
-          .collection('list_your_flats')
-          .doc(docId);
+          .doc(currentUser.uid);
 
       // Prepare data to save
       final flatData = {
+        'uid': currentUser.uid,
         'docId': docRef.id, // Add the unique document ID
         'flatType': flatType,
         'flatDescription': flatDescription,

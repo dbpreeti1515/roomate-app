@@ -155,7 +155,8 @@ class _ProfileCardState extends State<ProfileCard> with SingleTickerProviderStat
                           child: ClipRRect(
                             borderRadius: BorderRadius.circular(20),
                             child: Image.network(
-                              widget.user.profilePic ?? widget.user.userData.userImage, // Dynamically loaded user image
+                              widget.user.profilePic ??
+                                  widget.user.userData.userImage, // Dynamically loaded user image
                               fit: BoxFit.cover,
                               height: height * 0.65,
                               width: double.infinity,

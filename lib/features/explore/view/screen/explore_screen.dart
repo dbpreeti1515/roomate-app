@@ -15,6 +15,7 @@ import '../../../../core/utils/filter_user.dart';
 import '../../../../data/models/overrall_model.dart';
 import '../../../../theme/theme_helper.dart';
 import '../../controller/explore_controller.dart';
+import '../../widget/filter_explore_flat_widget.dart';
 import '../../widget/flat_card.dart';
 
 class ExploreScreen extends StatefulWidget {
@@ -35,8 +36,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
     controller = Get.put(ExploreController());
     currentUserController.fetchUserDataUid(context);
     controller.fetchCurrentUser(context);
-    controller.fetchUserData(context);
-    controller.fetchUserDataForFlat(context);
+    controller.isRoomie.value ? controller.fetchUserData(context) : controller.fetchUserDataForFlat(context);
     super.initState();
   }
 
@@ -120,8 +120,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                     // Update the controller value based on selection
                     if (selectedValue != null) {
                       controller.isRoomie.value = (selectedValue == "Roomie");
-                      setState(() {
-                      });
+                      setState(() { });
                     }
                   },
                   child: Row(
@@ -157,7 +156,8 @@ class _ExploreScreenState extends State<ExploreScreen> {
                   padding: EdgeInsets.symmetric(horizontal: width * 0.041),
                   child: InkWell(
                     onTap: () {
-                      FilterExploreScreen().showFilterExploreScreen(context);
+                      // FilterExploreScreen().showFilterExploreScreen(context);
+                      FilterExploreFlatScreen().showFilterExploreScreen(context);
                       print('-------filter is touching');
                     },
                     child: Row(
@@ -198,7 +198,9 @@ class _ExploreScreenState extends State<ExploreScreen> {
                   ),
                 ),
                 MySubHeadingText(
-                  text: 'No more Profile available',
+                  text: (controller.swipeItems.isEmpty) == null ? 'Unknown Error' :
+                  (controller.stackFinished.value) ?
+                  'No Profile available' : 'No more Profile available' ,
                   fontSize: width * 0.036,
                   fontWeight: FontWeight.w600,
                   color: Colors.black,
@@ -244,12 +246,12 @@ class _ExploreScreenState extends State<ExploreScreen> {
                     ),
                   ),
           ) : Obx(
-                () => controller.isLoading.value
+                () => controller.isLoadingFlat.value
                 ? const Center(child: CircularProgressIndicator())
                 :  controller.stackFlatFinished.value  || controller.swipeItemsFlat.isEmpty?
             Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.center,
+              mainAxisAlignment : MainAxisAlignment.center,
+              crossAxisAlignment : CrossAxisAlignment.center,
               children: [
                 SizedBox(height: height *0.3,),
                 Center(
