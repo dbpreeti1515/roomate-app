@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:roomate/core/constant/app_svg.dart';
+import 'package:roomate/data/models/flat_overall_model.dart';
 import 'package:roomate/data/models/overrall_model.dart';
 
 class LifeStyleFP extends StatelessWidget {

@@ -2,12 +2,14 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:roomate/core/routes/route_constant.dart';
+import 'package:roomate/data/models/flat_overall_model.dart';
 import 'package:roomate/data/models/overrall_model.dart';
 import 'package:roomate/data/services/location_rk/address_pickup_screen.dart';
 import 'package:roomate/features/chat/views/screen/chat_screen.dart';
 import 'package:roomate/features/chateDetailScreen/views/chate_detail_screen_view.dart';
 import 'package:roomate/features/explore/view/screen/explore_screen.dart';
 import 'package:roomate/features/explore/widget/custom_bottom_bar.dart';
+import 'package:roomate/features/flat_personal_profile_screen/view/screen/flat_detail_screen.dart';
 import 'package:roomate/features/flat_personal_profile_screen/view/screen/flat_personal_profile_screen.dart';
 import 'package:roomate/features/lifestyle_fit/view/lifestyle_fit_screen.dart';
 import 'package:roomate/features/list_your_flat_screen/view/screen/list_your_flat_screen.dart';
@@ -207,6 +209,24 @@ class AppRouter {
               'Error',
               style: TextStyle(color: Colors.red, fontSize: 30),
             )); // Or any error handling widget
+          }
+        }),
+
+    GoRoute(
+        name: RouteConstants.flat_detail_screen,
+        path: AppRoutes.flat_detail_screen,
+        builder: (context, state) {
+          // Check if state.extra is of type OverallModel
+          if (state.extra is FlatOverallModel) {
+            final likeProfileData = state.extra as FlatOverallModel;
+            return FlatDetailScreen(flatOverallModel: likeProfileData,);
+          } else {
+            // Handle the case where state.extra is not an OverallModel
+            return Center(
+                child: Text(
+                  'Error',
+                  style: TextStyle(color: Colors.red, fontSize: 30),
+                )); // Or any error handling widget
           }
         }),
 

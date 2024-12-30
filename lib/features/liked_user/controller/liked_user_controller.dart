@@ -189,7 +189,6 @@ class LikedUserController extends GetxController {
 
       List<ListYourFlat> flats = await fetchFlats(likedFlats, context);
 
-
       for(ListYourFlat flat in flats){
        var overallModel = await userRepo.fetchUserById(flat.uid!, context);
        var flatOverallModel = FlatOverallModel(
@@ -203,7 +202,8 @@ class LikedUserController extends GetxController {
       print(
           "------------------------catch-----------------------${isLoadingFlat.value}-----------------------------------------------");
     } finally {
-
+      print(
+          "------------------------catch----------------------we are in finally }-----------------------------------------------");
       isLoadingFlat.value = false;
     }
   }
