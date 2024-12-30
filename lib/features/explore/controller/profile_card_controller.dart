@@ -136,4 +136,6 @@ class ProfileCardController extends GetxController {
 
   RxBool showHeart = false.obs;
 
+  RxBool isLoading = false.obs;
+
 }
