@@ -324,6 +324,8 @@ class _ProfileDetailScreenState extends State<ProfileDetailScreen> {
           controller.gender.value = tellUsList.gender ?? '';
           controller.bio.value = tellUsList.bio ?? '';
           controller.location.value = tellUsList.location ?? '';
+          controller.latitude.value = tellUsList.latitude ?? '';
+          controller.longitude.value = tellUsList.longitude ?? '';
           controller.personalImagesUrls.value = tellUsList.personalImages ?? [];
           controller.selectedServiceTypes.value = tellUsList.selectedServiceTypes ?? [];
           controller.selectedServiceTypes.refresh();

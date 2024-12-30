@@ -1,669 +1,416 @@
-import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:firebase_auth/firebase_auth.dart';
 
-class ListYourFlatRepository {
-  final FirebaseFirestore _firestore = FirebaseFirestore.instance;
-  final FirebaseAuth _auth = FirebaseAuth.instance;
 
-  /// Updates the `Flats` collection with the provided data and returns the document ID.
-  Future<String> updateFlatsCollection({
-    required String flatType,
-    required String flatDescription,
-    required int rentPerPerson,
-    required List<String> personalImageUrls,
-    required String videoUrl,
-    required List<String> amenities,
-  }) async {
-    try {
-      DocumentReference flatDocRef = _firestore.collection('Flats').doc();
-      String flatId = flatDocRef.id;
-
-      await flatDocRef.set({
-        'flatType': flatType,
-        'flatDescription': flatDescription,
-        'rentPerPerson': rentPerPerson,
-        'amenities': amenities,
-        'personalImages': personalImageUrls,
-        'video': videoUrl,
-        'timestamp': FieldValue.serverTimestamp(),
-        'uid': _auth.currentUser?.uid,
-      });
-
-      return flatId;
-    } catch (e) {
-      throw Exception('Failed to update Flats collection: $e');
-    }
-  }
-
-  /// Updates the `Users` collection by appending the flat ID to the `listOfMyFlats` array.
-  Future<void> updateUsersCollection(String flatId) async {
-    try {
-      String? uid = _auth.currentUser?.uid;
-      if (uid == null) throw Exception("User not logged in.");
-
-      DocumentReference userDocRef = _firestore.collection('Users').doc(uid);
-
-      await userDocRef.set({
-        'listOfMyFlats': FieldValue.arrayUnion([flatId]),
-      }, SetOptions(merge: true));
-    } catch (e) {
-      throw Exception('Failed to update Users collection: $e');
-    }
-  }
-}
-
-
-////////////////////////
-repo
-
-import 'dart:developer';
-
-import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:firebase_auth/firebase_auth.dart';
-
-class AuthListYourFlatRepository {
-  final FirebaseFirestore _firestore = FirebaseFirestore.instance;
-
-  Future<void> saveFlatData({
-    required String flatType,
-    required String flatDescription,
-    required String rentPerPerson,
-    required List<String> selectedAmenities,
-    required List<String> personalImages,
-    required String personalVideo,
-  }) async {
-    try {
-      // Get the current Firebase user
-      final User? currentUser = FirebaseAuth.instance.currentUser;
-      if (currentUser == null) {
-        throw Exception('User not authenticated');
-      }
-
-      // Create a document reference to generate a unique document ID
-      final docRefFlat = _firestore.collection('Flats').doc();
-
-      final docRefUser = _firestore.collection('Users').doc(currentUser.uid);
-
-      // Prepare data to save
-      final flatData = {
-        'docId': docRefFlat.id, // Add the unique document ID
-        'uid': currentUser.uid, // Add the unique document ID
-        'flatType': flatType,
-        'flatDescription': flatDescription,
-        'rentPerPerson': rentPerPerson,
-        'selectedAmenities': selectedAmenities,
-        'personalImages': personalImages,
-        'personalVideo': personalVideo,
-        // 'updatedAt': FieldValue.serverTimestamp(),
-      };
-
-      final listOfMyFlats = {
-        'docId': docRefFlat.id, // Add the unique document ID
-        'uid': currentUser.uid, // Add the unique document ID
-        'timestamp': FieldValue.serverTimestamp(),
-        // 'updatedAt': FieldValue.serverTimestamp(),
-      };
-
-      // Save flat data to the 'Flats' collection
-      // ----commented
-      // await docRefFlat.set(flatData, SetOptions(merge: true));
-
-      // added
-      await docRefFlat.set(flatData);
-      final userDocSnapshot = await docRefUser.get();
-      if (!userDocSnapshot.exists) {
-        // If the user document doesn't exist, create it with an empty listOfMyFlats
-        await docRefUser.set({'listOfMyFlats': [listOfMyFlats]});
-      }
-
-      log("Flat data saved and User's listOfMyFlats updated successfully.");
-
-      // commented
-      // Update the user's document in the 'Users' collection
-      // await docRefUser.set(
-      //     {
-      //       "listOfMyFlats": FieldValue.arrayUnion([listOfMyFlats])
-      //     },
-      //     SetOptions(
-      //         merge:
-      //             true)); // Use `SetOptions(merge: true)` to create the field if it doesn't exist
-      print("----------------- list of my flats");
-    } catch (e) {
-      log("----------------- list of my flats");
-      log("----------------- $e");
-      log("Error saving flat data or updating User's collection: $e");
-      throw Exception('Failed to save flat data: $e');
-    }
-  }
-
-  Future<void> updateFlatData(
-      {required String flatType,
-      required String flatDescription,
-      required String rentPerPerson,
-      required List<String> selectedAmenities,
-      required List<String> personalImages,
-      required String personalVideo,
-      required String docId}) async {
-    try {
-      // Get the current Firebase user
-      final User? currentUser = FirebaseAuth.instance.currentUser;
-      if (currentUser == null) {
-        throw Exception('User not authenticated');
-      }
-
-      // Create a document reference to generate a unique document ID
-      final docRef = _firestore
-          .collection('Users')
-          .doc(currentUser.uid)
-          .collection('list_your_flats')
-          .doc(docId);
-
-      // Prepare data to save
-      final flatData = {
-        'docId': docRef.id, // Add the unique document ID
-        'flatType': flatType,
-        'flatDescription': flatDescription,
-        'rentPerPerson': rentPerPerson,
-        'selectedAmenities': selectedAmenities,
-        'personalImages': personalImages,
-        'personalVideo': personalVideo,
-        // 'updatedAt': FieldValue.serverTimestamp(),
-      };
-
-      // Firestore document path: Users -> uid -> ListYourFlat
-      //  _firestore
-      //     .collection('Users')
-      //     .doc(currentUser.uid)
-      //     .update({
-      //   "list_your_flat": flatData, // Add to the list
-      // });
-
-      // Save the data to Firestore
-      await docRef.set(flatData, SetOptions(merge: true));
-    } catch (e) {
-      throw Exception('Failed to save flat data: $e');
-    }
-  }
-}
-
-
-//////
-controller :
-
-import 'dart:io';
-
-import 'package:firebase_auth/firebase_auth.dart';
-import 'package:flutter/cupertino.dart';
-import 'package:get/get.dart';
-import 'package:go_router/go_router.dart';
-import 'package:roomate/core/snackBar/mySncakBar.dart';
-import 'package:roomate/features/flat_personal_profile_screen/controller/video_uploader_controller.dart';
-
-import '../../../core/common/common_method.dart';
-import '../../../core/routes/route_constant.dart';
-import '../../../data/firebase/firebase_storage/firebase_storage_setup.dart';
-import '../repo/list_your_flat_repository.dart';
-
-class ListYourFlatController extends GetxController {
-  final AuthListYourFlatRepository _repository = AuthListYourFlatRepository();
-
-  var selectedFlatType = ''.obs;
-  var flatDescription = ''.obs;
-  var rentPerPerson = ''.obs;
-  var selectedAmenities = <String>[].obs;
-  var personalImages = <String>[].obs;
-  var personalImagesUrls = <String>[].obs;
-  RxString personalVideo = ''.obs;
-  RxString personalVideoUrl = ''.obs;
-  final TextEditingController rentPerPersonController = TextEditingController() ;
-  var isReadyToSubmit = false.obs;
-  var isSaved = false.obs;
-  var isInitialized = false.obs;
-
-  void updateFlatType(String value) {
-    selectedFlatType.value = value;
-  }
-
-  void updateIsReadyToSubmit() {
-    isReadyToSubmit.value = selectedFlatType.value.isNotEmpty &&
-        rentPerPersonController.text.isNotEmpty &&
-        selectedAmenities.isNotEmpty ;
-    print("----------------------------------------------");
-    print(selectedFlatType.value.isNotEmpty);
-    print(selectedAmenities.isNotEmpty);
-
-    // print(selectedFlatType.isNotEmpty &&
-    // flatDescription.isNotEmpty &&
-    // rentPerPersonController.text.isNotEmpty &&
-    // selectedAmenities.isNotEmpty );
-
-  }
-
-  void updateFlatDescription(String value) {
-    flatDescription.value = value;
-  }
-
-  void updateRentPerPerson(String value) {
-    rentPerPerson.value = value;
-  }
-
-  void toggleAmenity(String amenity) {
-    if (selectedAmenities.contains(amenity)) {
-      selectedAmenities.remove(amenity);
-    } else {
-      selectedAmenities.add(amenity);
-    }
-  }
-
-  void updatePersonalVideo(String value) {
-    personalVideo.value = value;
-  }
-
-
-  Future<void> saveFlatData(BuildContext context) async {
-    isSaved.value = true;
-    VideoUploaderController upController = Get.put(VideoUploaderController(context: context));
-      try {
-        // Get the current Firebase user
-        final FirebaseAuth _auth = FirebaseAuth.instance;
-        User? currentUser = _auth.currentUser;
-        if (currentUser == null) {
-          throw Exception('User not authenticated');
-        }
-
-        if (personalImages.length != 2) {
-          CM.showSnackBar(
-              message: 'Please upload exactly 2 images.', context: context);
-          return;
-        }
-
-        // Upload images and get URLs
-        List<String> imageUrls = [];
-        for (String imagePath in personalImages) {
-
-          // print("----------------$imagePath -------------------");
-          File imageFile = File(imagePath);
-          // print("----------------$imageFile -------------------");
-
-          if (await imageFile.exists()) {
-            String? imageUrl = await FirebaseStorageSetup
-                .uploadUserFlatImages(
-              currentUser.uid,
-              imageFile,
-            );
-            if (imageUrl != null) {
-              imageUrls.add(imageUrl);
-            } else {
-              throw Exception('Failed to upload image.');
-            }
-          } else {
-            throw Exception('Image file does not exist: $imagePath');
-          }
-        }
-
-        if (imageUrls.length != 2) {
-          throw Exception('Failed to upload one or more images.');
-        }
-
-      if (!isReadyToSubmit.value) {
-        return MySnackBar.showError(message : 'Please complete all fields before submitting.', context : context);
-      }
-
-      personalVideo.value = await upController.uploadVideoToStorage(currentUser.uid) ?? 'null';
-
-      await _repository.saveFlatData(
-        flatType: selectedFlatType.value,
-        flatDescription: flatDescription.value,
-        rentPerPerson: rentPerPersonController.text,
-        selectedAmenities: selectedAmenities,
-        personalImages: imageUrls,
-        personalVideo: personalVideo.value,
-      );
-
-      CM.showSnackBar(message: 'Flat data saved successfully!', context: context);
-      context.pushNamed(RouteConstants.room_preference_screen);
-
-    } catch (e) {
-      MySnackBar.showError(message: e.toString(), context: context) ;
-    } finally{
-      isSaved.value = false;
-    }
-  }
-}
-
-
-/////////
-
-
-Future<void> fetchFlatData() async {
-  try {
-    // Verify and fetch data from 'Users' collection
-    DocumentSnapshot userDoc = await FirebaseFirestore.instance
-        .collection('Users')
-        .doc(currentUserController.currentUserData.value?.userData.userId)
-        .collection('list_your_flats')
-        .doc(widget.docId)
-        .get();
-
-    if (userDoc.exists) {
-      print('User document found: ${userDoc.id}');
-
-      // Fetch corresponding flat document from 'Flat' collection
-      DocumentSnapshot flatDoc = await FirebaseFirestore.instance
-          .collection('Flat')
-          .doc(widget.docId)
-          .get();
-
-      if (flatDoc.exists) {
-        print('Flat document found: ${flatDoc.id}');
-        setState(() {
-          flatData = ListYourFlat.fromJson(flatDoc.data() as Map<String, dynamic>);
-          isLoading = false;
-        });
-
-        // Update controller values
-        controller.selectedFlatType.value = flatData!.flatType!;
-        controller.flatDescription.value = flatData!.flatDescription!;
-        controller.rentPerPersonController.text = flatData!.rentPerPerson!;
-        controller.personalImagesUrls.value = flatData!.personalImages!;
-        controller.personalVideoUrl.value = flatData!.personalVideo!;
-        controller.selectedAmenities.value = flatData!.selectedAmenities!;
-        controller.isInitialized.value = true;
-      } else {
-        print('Flat document does not exist in Flat collection');
-        setState(() => isLoading = false);
-      }
-    } else {
-      print('Document does not exist in Users collection');
-      setState(() => isLoading = false);
-    }
-  } catch (e) {
-    print('Error fetching flat data: $e');
-    setState(() {
-      isLoading = false;
-    });
-  } finally {
-    log("Document ID: ${widget.docId}");
-    log("Flat Description: ${flatData?.flatDescription}");
-  }
-}
-
-
-////////
-
-Future<void> fetchFlatData() async {
-  try {
-    // Step 1: Fetch the user's document
-    DocumentSnapshot userDoc = await FirebaseFirestore.instance
-        .collection('Users')
-        .doc(currentUserController.currentUserData.value?.userData.userId)
-        .get();
-
-    if (userDoc.exists) {
-      print('User document found: ${userDoc.id}');
-
-      // Step 2: Retrieve the 'listOfMyFlats' field
-      final userData = userDoc.data() as Map<String, dynamic>;
-      List<dynamic>? listOfMyFlats = userData['listOfMyFlats'];
-
-      if (listOfMyFlats != null) {
-        // Check if the docId exists in the list
-        final matchingFlat = listOfMyFlats.firstWhere(
-          (flat) => flat['docId'] == widget.docId,
-          orElse: () => null,
-        );
-
-        if (matchingFlat != null) {
-          print('docId ${widget.docId} found in listOfMyFlats');
-
-          // Step 3: Fetch the flat document from the 'Flat' collection
-          DocumentSnapshot flatDoc = await FirebaseFirestore.instance
-              .collection('Flat')
-              .doc(widget.docId)
-              .get();
-
-          if (flatDoc.exists) {
-            print('Flat document found: ${flatDoc.id}');
-            setState(() {
-              flatData = ListYourFlat.fromJson(flatDoc.data() as Map<String, dynamic>);
-              isLoading = false;
-            });
-
-            // Step 4: Update controller values
-            controller.selectedFlatType.value = flatData!.flatType!;
-            controller.flatDescription.value = flatData!.flatDescription!;
-            controller.rentPerPersonController.text = flatData!.rentPerPerson!;
-            controller.personalImagesUrls.value = flatData!.personalImages!;
-            controller.personalVideoUrl.value = flatData!.personalVideo!;
-            controller.selectedAmenities.value = flatData!.selectedAmenities!;
-            controller.isInitialized.value = true;
-          } else {
-            print('Flat document does not exist in Flat collection');
-            setState(() => isLoading = false);
-          }
-        } else {
-          print('docId ${widget.docId} not found in listOfMyFlats');
-          setState(() => isLoading = false);
-        }
-      } else {
-        print('listOfMyFlats is null or empty');
-        setState(() => isLoading = false);
-      }
-    } else {
-      print('User document does not exist');
-      setState(() => isLoading = false);
-    }
-  } catch (e) {
-    print('Error fetching flat data: $e');
-    setState(() {
-      isLoading = false;
-    });
-  } finally {
-    log("Document ID: ${widget.docId}");
-    log("Flat Description: ${flatData?.flatDescription}");
-  }
-}
-
-////////////
-
-
-class FlatPersonalProfileController extends GetxController {
-  var showFlatDetails = false.obs;
-  var isExpanded = false.obs;
-  RxBool isSaved = false.obs;
-  RxBool isLikedSaved = false.obs;
-
-  var services = [
-    {'title': 'Skin Care', 'icon': AppImage.skin_care},
-    {'title': 'Drawing', 'icon': AppImage.drawing},
-    {'title': 'Gardening', 'icon': AppImage.gardening},
-    {'title': 'Movie/Web Series', 'icon': AppImage.movie_and_web},
-    {'title': 'Photography', 'icon': AppImage.photography},
-    {'title': 'Traveling', 'icon': AppImage.traveling},
-    {'title': 'Camping', 'icon': AppImage.camping},
-    {'title': 'Gym', 'icon': AppImage.gym},
-    {'title': 'Writing', 'icon': AppImage.reading_video_game},
-    {'title': 'Reading', 'icon': AppImage.reading_video_game},
-    {'title': 'cooking', 'icon': AppImage.cooking},
-    {'title': ' Video Game', 'icon': AppImage.reading_video_game},
-    {'title': 'Trading', 'icon': AppImage.trading},
-    {'title': 'Card Game', 'icon': AppImage.card_game},
-    {'title': 'Music', 'icon': AppImage.music},
-    {'title': 'Socializing', 'icon': AppImage.socializing},
-    {'title': 'Shoping', 'icon': AppImage.shoping},
-    {'title': 'Dancing', 'icon': AppImage.dancing},
-    {'title': 'Board Game', 'icon': AppImage.board_game},
-    {'title': 'Long Drive', 'icon': AppImage.long_drive},
-    {'title': 'Riding', 'icon': AppImage.riding},
-    {'title': 'Fashion', 'icon': AppImage.fashion},
-
-
-  ].obs;
-  var likedUserController = Get.put(LikedUserController());
-  var exploreRepo = ExploreRepository();
-
-  TextEditingController rentController = TextEditingController(text: "₹ 5000 / month per person");
-  TextEditingController flatTypeController = TextEditingController(text: "2 BHK");
-
-  void toggleDetails() {
-    showFlatDetails.value = !showFlatDetails.value;
-  }
-
-  void toggleExpanded() {
-    isExpanded.value = !isExpanded.value;
-  }
-
-  void initializeFlatDetails(String description) {
-    showFlatDetails.value = description.length > 70;
-  }
-
-  Future<void> updateLikedProfile({
-    required List<Profile>? likedProfileList,
-    required BuildContext context,
-    required String dislikedUid
-  }) async {
-    isSaved.value = true;
-    try {
-
-      User? currentUser = FirebaseAuth.instance.currentUser;
-      var _firestore = FirebaseFirestore.instance;
-      if (currentUser == null) {
-        isSaved.value = false;
-        throw Exception("User not authenticated");
-      }
-
-      String uid = currentUser.uid;
-      // Convert Profile objects to Map format before storing in Firestore
-      List<Map<String, dynamic>> likedProfileMapList = likedProfileList?.map((profile) {
-        return profile.toJson();
-      }).toList() ?? [];
-
-      log("--------------- $likedProfileMapList ---");
-
-      await _firestore.collection("Users").doc(uid).update({
-        "likedProfiles": likedProfileMapList, // Add to the list
-        "updatedAt": FieldValue.serverTimestamp(), // Optional: track the latest update timestamp
-      });
-
-      await exploreRepo.addToDislikedProfiles(dislikedUserId: dislikedUid, context: context);
-     await likedUserController.fetchUserDataUid(context);
-
-     Future.delayed(Duration( milliseconds: 1000),(){
-       Navigator.pop(context);
-     });
-
-    } catch (e, stackTrace) {
-      print("Failed to save lifestyle data: $e $stackTrace");
-      // throw Exception("Error saving lifestyle data: $e");
-
-    }finally{
-      isSaved.value = false;
-      // Navigate to the next screen after successful save
-
-  }
-  }
-
-}
-
-//////////
-
-class ProfileCarousel extends StatefulWidget {
-  final OverallModel likeProfileData;
-
-  const ProfileCarousel({super.key, required this.likeProfileData});
-
+class ExploreScreen extends StatefulWidget {
   @override
-  State<ProfileCarousel> createState() => _ProfileCarouselState();
+  State<ExploreScreen> createState() => _ExploreScreenState();
 }
 
-class _ProfileCarouselState extends State<ProfileCarousel> {
-  final FlatPersonalProfileController controller = Get.find<FlatPersonalProfileController>();
-
-  late final List<Widget> itemsFlat;
-  late final List<Widget> itemsPersonal;
+class _ExploreScreenState extends State<ExploreScreen> {
+  late CurrentUserController currentUserController;
+  late FilterExploreController filterController;
+  late ExploreController controller;
 
   @override
   void initState() {
+    currentUserController = Get.put(CurrentUserController());
+    filterController = Get.put(FilterExploreController());
+
+    controller = Get.put(ExploreController());
+    currentUserController.fetchUserDataUid(context);
+    controller.fetchCurrentUser(context);
+    controller.isRoomie.value ? controller.fetchUserData(context) : controller.fetchUserDataForFlat(context);
     super.initState();
-
-    // Initialize flat details items
-    itemsFlat = [
-      if (widget.likeProfileData.listYourFlat.personalVideo != null &&
-          widget.likeProfileData.listYourFlat.personalVideo!.isNotEmpty)
-        VideoPlayerWidget(url: widget.likeProfileData.listYourFlat.personalVideo!),
-      if (widget.likeProfileData.listYourFlat.personalImages != null &&
-          widget.likeProfileData.listYourFlat.personalImages!.isNotEmpty)
-        ...widget.likeProfileData.listYourFlat.personalImages!.map((imageUrl) => Image.network(imageUrl, fit: BoxFit.cover)),
-    ];
-
-    // Initialize personal details items
-    itemsPersonal = [
-      if (widget.likeProfileData.tellUsAboutYourself.personalImages.isNotEmpty)
-        ...widget.likeProfileData.tellUsAboutYourself.personalImages.map((imageUrl) => Image.network(imageUrl, fit: BoxFit.cover)),
-    ];
   }
 
   @override
   Widget build(BuildContext context) {
-    return Obx(() {
-      final showFlatDetails = controller.showFlatDetails.value;
-      final hasFlat = widget.likeProfileData.hasFlat ?? false;
+    ExploreRepository exploreRepository = ExploreRepository();
+    final width = MediaQuery.of(context).size.width;
+    final height = MediaQuery.of(context).size.height;
+    ProfileCardController profileCardController =
+        Get.put(ProfileCardController());
 
-      if (showFlatDetails) {
-        // Flat details toggle view
-        return hasFlat && itemsFlat.isNotEmpty
-            ? CarouselSlider(
-                options: CarouselOptions(height: 200.0),
-                items: itemsFlat.map((item) {
-                  return Builder(
-                    builder: (BuildContext context) {
-                      return Container(
-                        width: MediaQuery.of(context).size.width,
-                        margin: const EdgeInsets.symmetric(horizontal: 5.0),
-                        child: item,
-                      );
+    return Scaffold(
+      body: Column(
+        children: [
+          SizedBox(
+            height: height * 0.02,
+          ),
+          Padding(
+            padding: EdgeInsets.only(left: 18.0, top: 30),
+            child: Container(
+              width: double.infinity,
+              child: Obx(
+                () => controller.isUserFetched.value
+                    ? Text(
+                        textAlign: TextAlign.start,
+                        "Hi, ${controller.currentUser?.displayName}",
+                        style: theme.textTheme.headlineMedium?.copyWith(
+                          fontWeight: FontWeight.w400,
+                        ),
+                      )
+                    : SizedBox(
+                        width: width * 0.01,
+                        height: height * 0.01,
+                        child: Text('...')),
+              ),
+            ),
+          ),
+          Padding(
+            padding: EdgeInsets.symmetric(
+                horizontal: width * 0.05, vertical: height * 0.02),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Obx(() => GestureDetector(
+                  onTap: () async {
+                    String? selectedValue = await showMenu<String>(
+                      context: context,
+                      position: RelativeRect.fromLTRB(100, 100, 100, 100),
+                      items: [
+                        PopupMenuItem(
+                          value: "Roomie",
+                          child: Text(
+                            "Roomie",
+                            style: theme.textTheme.bodyLarge?.copyWith(
+                              color:controller.isRoomie.value
+                            ? theme.primaryColor
+                                : Colors.black45,
+                              fontWeight: FontWeight.w400,
+                              decoration: TextDecoration.underline, // Underline added
+                            ),
+                          ),
+                        ),
+                        PopupMenuItem(
+                          value: "Flat",
+                          child: Text(
+                            "Flat",
+                            style:  theme.textTheme.bodyLarge?.copyWith(
+                              color: !controller.isRoomie.value
+                                  ? theme.primaryColor
+                                  : Colors.black45,
+                              fontWeight: FontWeight.w400,
+                              decoration: TextDecoration.underline, // Underline added
+                            ),
+                          ),
+                        ),
+                      ],
+                    );
+
+                    if (selectedValue != null) {
+                      controller.isRoomie.value = (selectedValue == "Roomie");
+                      setState(() { });
+                    }
+                  },
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      RichText(
+                        text: TextSpan(
+                          text: "Let's find your ideal  ",
+                          style: theme.textTheme.bodyLarge?.copyWith(
+                            color: Colors.black,
+                            fontWeight: FontWeight.w400,
+                          ),
+                          children: [
+                            TextSpan(
+                              text: controller.isRoomie.value ? "Roomie" : "Flat",
+                              style: theme.textTheme.bodyLarge?.copyWith(
+                                color: theme.primaryColor,
+                                fontWeight: FontWeight.w400,
+                                decoration: TextDecoration.underline, // Underline added
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      Icon(
+                        Icons.arrow_drop_down,
+                        color: theme.primaryColor,
+                      ),
+                    ],
+                  ),
+                )),
+                Padding(
+                  padding: EdgeInsets.symmetric(horizontal: width * 0.041),
+                  child: InkWell(
+                    onTap: () {
+                      FilterExploreFlatScreen().showFilterExploreScreen(context);
                     },
-                  );
-                }).toList(),
-              )
-            : Center(
-                child: MyTextHelvetica(
-                  text: 'No flat images available',
-                  fontSize: 16,
-                  color: Colors.grey,
-                  fontWeight: FontWeight.bold,
+                    child: Row(
+                      children: [
+                        Text(
+                          'Filter',
+                          style: theme.textTheme.bodyMedium?.copyWith(
+                            fontWeight: FontWeight.w500,
+                          ),
+                        ),
+                        SizedBox(width: 4),
+                        SvgPicture.asset(
+                          AppSvg.filter,
+                          color: Colors.black,
+                        ),
+                      ],
+                    ),
+                  ),
                 ),
-              );
-      } else {
-        // Personal details toggle view
-        return itemsPersonal.isNotEmpty
-            ? CarouselSlider(
-                options: CarouselOptions(height: 200.0),
-                items: itemsPersonal.map((item) {
-                  return Builder(
-                    builder: (BuildContext context) {
-                      return Container(
-                        width: MediaQuery.of(context).size.width,
-                        margin: const EdgeInsets.symmetric(horizontal: 5.0),
-                        child: item,
-                      );
+              ],
+            ),
+          ),
+          SizedBox(height: height * 0.02),
+          controller.isRoomie.value ? Obx(
+            () => controller.isLoading.value
+                ? const Center(child: CircularProgressIndicator())
+                :  controller.stackFinished.value  || controller.swipeItems.isEmpty?
+                  Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                SizedBox(height: height *0.3,),
+                Center(
+                  child: SvgPicture.asset(
+                    'assets/svg/icons/empty-box.svg',
+                    width: width * 0.3,
+                  ),
+                ),
+                MySubHeadingText(
+                  text: (controller.swipeItems.isEmpty) == null ? 'Unknown Error' :
+                  (controller.stackFinished.value) ?
+                  'No Profile available' : 'No more Profile available' ,
+                  fontSize: width * 0.036,
+                  fontWeight: FontWeight.w600,
+                  color: Colors.black,
+                ),
+              ],
+            ) :  Expanded(
+                    child: SwipeCards(
+                      matchEngine: controller.matchEngine,
+                      itemBuilder: (BuildContext context, int index) {
+                        final user = controller.swipeItems[index].content
+                            as OverallModel;
+
+                        return ProfileCard(
+                          user: user,
+                          onLike: () async {
+                            profileCardController.showHeart.value = true;
+                            Future.delayed(Duration(milliseconds: 1000), () {});
+                            Future.delayed(Duration(milliseconds: 1000), () {
+                              profileCardController.showHeart.value = false;
+                              controller.matchEngine.currentItem?.like();
+                            });
+                          },
+                          onNope: () async {
+                            controller.matchEngine.currentItem?.nope();
+                            // await exploreRepository.addToDislikedProfiles(dislikedUserId: user.userData.userId, context: context);
+                          },
+                        ); // Pass the user to ProfileCard
+                      },
+                      onStackFinished: () {
+                        // controller.fetchUserData(context);
+                        controller.stackFinished.value = true;
+                      },
+                      upSwipeAllowed: false,
+                      fillSpace: true,
+                      itemChanged: (swipItem, i) {
+                        exploreRepository.addToViewedProfiles(
+                            viewedUserId: controller
+                                .swipeItems[i].content.userData.userId,
+                            context: context);
+                        print(i);
+                      },
+                    ),
+                  ),
+          ) : Obx(
+                () => controller.isLoadingFlat.value
+                ? const Center(child: CircularProgressIndicator())
+                :  controller.stackFlatFinished.value  || controller.swipeItemsFlat.isEmpty?
+            Column(
+              mainAxisAlignment : MainAxisAlignment.center,
+              crossAxisAlignment : CrossAxisAlignment.center,
+              children: [
+                SizedBox(height: height *0.3,),
+                Center(
+                  child: SvgPicture.asset(
+                    'assets/svg/icons/empty-box.svg',
+                    width: width * 0.3,
+                  ),
+                ),
+                MySubHeadingText(
+                  text: 'No more Profile available',
+                  fontSize: width * 0.036,
+                  fontWeight: FontWeight.w600,
+                  color: Colors.black,
+                ),
+              ],
+            ) :  Expanded(
+              child: SwipeCards(
+                matchEngine: controller.matchEngineFlat,
+                itemBuilder: (BuildContext context, int index) {
+                  FlatOverallModel user = controller.swipeItemsFlat[index].content;
+
+                  return FlatCard(
+                    user: user.overrallModel,
+                    flatData: user.listYourFlat,
+                    onLike: () async {
+                      log("--------------------liked -- ${user.listYourFlat.flatType}");
+                      profileCardController.showHeart.value = true;
+                      Future.delayed(Duration(milliseconds: 1000), () {});
+                      Future.delayed(Duration(milliseconds: 1000), () {
+                        profileCardController.showHeart.value = false;
+                        controller.matchEngineFlat.currentItem?.like();
+                      });
                     },
-                  );
-                }).toList(),
-              )
-            : Center(
-                child: MyTextHelvetica(
-                  text: 'No personal images available',
-                  fontSize: 16,
-                  color: Colors.grey,
-                  fontWeight: FontWeight.bold,
+                    onNope: () async {
+                      controller.matchEngineFlat.currentItem?.nope();
+
+                    },
+                  ); // Pass the user to ProfileCard
+                },
+                onStackFinished: () {
+
+                  controller.stackFlatFinished.value = true;
+                },
+                upSwipeAllowed: false,
+                fillSpace: true,
+                itemChanged: (swipItem, i) {
+                  // exploreRepository.addToViewedProfiles(
+                  //     viewedUserId: controller
+                  //         .swipeItemsFlat[i].content.userData.userId,
+                  //     context: context);
+                  // print(i);
+                },
+              ),
+            ),
+          )
+        ],
+      ),
+    );
+  }
+
+
+}
+/////////
+
+import 'package:shimmer/shimmer.dart';
+
+class FlatCard extends StatefulWidget {
+  // Your existing properties...
+  final ListYourFlat flatData;
+  final OverallModel user;
+  final Function onLike;
+  final Function onNope;
+
+  FlatCard({
+    required this.flatData,
+    required this.user,
+    required this.onLike,
+    required this.onNope,
+    Key? key,
+  }) : super(key: key);
+
+  @override
+  State<FlatCard> createState() => _FlatCardState();
+}
+
+class _FlatCardState extends State<FlatCard> with SingleTickerProviderStateMixin {
+  ExploreRepository exploreRepository = ExploreRepository();
+  late OverallModel user;
+  var userRepository = Get.put(UserRepository());
+  ExploreController controller = Get.put(ExploreController());
+
+  @override
+  Widget build(BuildContext context) {
+    final width = MediaQuery.of(context).size.width;
+    final height = MediaQuery.of(context).size.height;
+
+    return Obx(() => controller.isLoadingFlat.value
+        ? Center(
+            child: Shimmer.fromColors(
+              baseColor: Colors.grey[300]!,
+              highlightColor: Colors.grey[100]!,
+              child: Container(
+                width: width * 0.88,
+                height: height * 0.71,
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(width * 0.06),
                 ),
-              );
-      }
-    });
+              ),
+            ),
+          )
+        : Center(
+            child: Stack(children: [
+              // Your existing FlatCard layout...
+              // Action buttons remain the same
+            ]),
+          ));
   }
 }
 
+/////////
 
+ Obx(
+   () => controller.stackFlatFinished.value || controller.swipeItemsFlat.isEmpty
+       ? Column(
+           mainAxisAlignment: MainAxisAlignment.center,
+           crossAxisAlignment: CrossAxisAlignment.center,
+           children: [
+             SizedBox(height: height * 0.3),
+             Center(
+               child: SvgPicture.asset(
+                 'assets/svg/icons/empty-box.svg',
+                 width: width * 0.3,
+               ),
+             ),
+             MySubHeadingText(
+               text: 'No more Profile available',
+               fontSize: width * 0.036,
+               fontWeight: FontWeight.w600,
+               color: Colors.black,
+             ),
+           ],
+         )
+       : controller.isLoadingFlat.value
+           ? Shimmer.fromColors(
+               baseColor: Colors.grey[300]!,
+               highlightColor: Colors.grey[100]!,
+               child: FlatCard(
+                 user: DummyData.overallModel, // Pass dummy data
+                 flatData: DummyData.listYourFlat, // Pass dummy flat data
+                 onLike: () {}, // Dummy callback
+                 onNope: () {}, // Dummy callback
+               ),
+             )
+           : Expanded(
+               child: SwipeCards(
+                 matchEngine: controller.matchEngineFlat,
+                 itemBuilder: (BuildContext context, int index) {
+                   FlatOverallModel user = controller.swipeItemsFlat[index].content;
 
-//////////
+                   return FlatCard(
+                     user: user.overrallModel,
+                     flatData: user.listYourFlat,
+                     onLike: () async {
+                       log("--------------------liked -- ${user.listYourFlat.flatType}");
+                       profileCardController.showHeart.value = true;
+                       Future.delayed(Duration(milliseconds: 1000), () {});
+                       Future.delayed(Duration(milliseconds: 1000), () {
+                         profileCardController.showHeart.value = false;
+                         controller.matchEngineFlat.currentItem?.like();
+                       });
+                     },
+                     onNope: () async {
+                       controller.matchEngineFlat.currentItem?.nope();
+                     },
+                   );
+                 },
+                 onStackFinished: () {
+                   controller.stackFlatFinished.value = true;
+                 },
+                 upSwipeAllowed: false,
+                 fillSpace: true,
+                 itemChanged: (swipItem, i) {},
+               ),
+             ),
+ );
+

@@ -6,6 +6,7 @@ import 'package:get/get_core/src/get_main.dart';
 import 'package:lottie/lottie.dart';
 import 'package:roomate/features/explore/controller/profile_card_controller.dart';
 import 'package:roomate/features/explore/repo/explore_repository.dart';
+import 'package:shimmer/shimmer.dart';
 import 'package:swipe_cards/swipe_cards.dart';
 
 import '../../../core/constant/app_images.dart';
@@ -22,24 +23,25 @@ class ProfileCard extends StatefulWidget {
   final Function onLike;
   final Function onNope;
 
-  ProfileCard({
+  const ProfileCard({
     required this.user,
     required this.onLike,
     required this.onNope,
-    Key? key,
-  }) : super(key: key);
+    super.key,
+  });
 
   @override
   State<ProfileCard> createState() => _ProfileCardState();
-
 }
 
-class _ProfileCardState extends State<ProfileCard> with SingleTickerProviderStateMixin{
+class _ProfileCardState extends State<ProfileCard>
+    with SingleTickerProviderStateMixin {
   ExploreRepository exploreRepository = ExploreRepository();
+
+  ProfileCardController profileController = Get.put(ProfileCardController());
 
   // List<SwipeItem> swipeItems = [];
   // List<Profile> profiles = [];
-
 
   @override
   void initState() {
@@ -69,7 +71,6 @@ class _ProfileCardState extends State<ProfileCard> with SingleTickerProviderStat
     final height = MediaQuery.of(context).size.height;
 
     String roomiePref = widget.user.roomiePreference.lookingFor.join(", ");
-    ProfileCardController profileController = Get.put(ProfileCardController());
 
     // return Container(
     //   width: width * 0.88,
@@ -116,9 +117,24 @@ class _ProfileCardState extends State<ProfileCard> with SingleTickerProviderStat
     //   ),
     // );
 
-        return Center(
-          child: Stack(
-              children: [
+    return Obx(
+      () => profileController.isLoading.value
+          ? Center(
+              child: Shimmer.fromColors(
+                baseColor: Colors.grey[300]!,
+                highlightColor: Colors.grey[100]!,
+                child: Container(
+                  width: width * 0.88,
+                  height: height * 0.65,
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(width * 0.06),
+                  ),
+                ),
+              ),
+            )
+          : Center(
+              child: Stack(children: [
                 Container(
                   width: width * 0.88,
                   height: height * 0.71,
@@ -156,7 +172,8 @@ class _ProfileCardState extends State<ProfileCard> with SingleTickerProviderStat
                             borderRadius: BorderRadius.circular(20),
                             child: Image.network(
                               widget.user.profilePic ??
-                                  widget.user.userData.userImage, // Dynamically loaded user image
+                                  widget.user.userData
+                                      .userImage, // Dynamically loaded user image
                               fit: BoxFit.cover,
                               height: height * 0.65,
                               width: double.infinity,
@@ -204,7 +221,7 @@ class _ProfileCardState extends State<ProfileCard> with SingleTickerProviderStat
                           children: [
                             // Name and Age
                             Text(
-                              '${widget.user.tellUsAboutYourself.fullName}, ${calculateAge(int.parse(widget.user.tellUsAboutYourself.dayOfBirth),int.parse(widget.user.tellUsAboutYourself.monthOfBirth),int.parse(widget.user.tellUsAboutYourself.yearOfBirth))}', // Modify as needed
+                              '${widget.user.tellUsAboutYourself.fullName}, ${calculateAge(int.parse(widget.user.tellUsAboutYourself.dayOfBirth), int.parse(widget.user.tellUsAboutYourself.monthOfBirth), int.parse(widget.user.tellUsAboutYourself.yearOfBirth))}', // Modify as needed
                               style: theme.textTheme.headlineMedium?.copyWith(
                                 fontWeight: FontWeight.w500,
                                 color: Colors.white,
@@ -213,7 +230,8 @@ class _ProfileCardState extends State<ProfileCard> with SingleTickerProviderStat
                             SizedBox(height: 4),
                             // Address
                             Text(
-                              'Lived in '+ widget.user.tellUsAboutYourself.location,
+                              'Lived in ' +
+                                  widget.user.tellUsAboutYourself.location,
                               style: theme.textTheme.bodyMedium?.copyWith(
                                 fontWeight: FontWeight.w400,
                                 color: Colors.white,
@@ -221,8 +239,12 @@ class _ProfileCardState extends State<ProfileCard> with SingleTickerProviderStat
                             ),
                             SizedBox(height: 4),
                             // Lifestyle Fit (e.g., Cleanliness, Smoking)
-                            Text( widget.user.hasFlat == null ? 'Detail : Unavailable' : widget.user.hasFlat! ?
-                              "${widget.user.listYourFlat.flatType} , ${widget.user.listYourFlat.rentPerPerson} / month" : 'Also looking for a flat',
+                            Text(
+                              widget.user.hasFlat == null
+                                  ? 'Detail : Unavailable'
+                                  : widget.user.hasFlat!
+                                      ? "${widget.user.listYourFlat.flatType} , ${widget.user.listYourFlat.rentPerPerson} / month"
+                                      : 'Also looking for a flat',
                               style: theme.textTheme.bodyMedium?.copyWith(
                                 fontWeight: FontWeight.w500,
                                 color: Colors.white,
@@ -249,42 +271,44 @@ class _ProfileCardState extends State<ProfileCard> with SingleTickerProviderStat
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             InkWell(
-                              onTap : (){
+                              onTap: () {
                                 widget.onNope();
                               },
                               child: CircleAvatar(
                                 radius: width * 0.08,
                                 backgroundColor: Colors.white,
-                                child: Icon(Icons.close, color: Colors.red, size: 32),
+                                child: Icon(Icons.close,
+                                    color: Colors.red, size: 32),
                               ),
                             ),
                             InkWell(
-                              onTap : (){
+                              onTap: () {
                                 widget.onLike();
-                                },
-
+                              },
                               child: CircleAvatar(
                                 radius: width * 0.08,
                                 backgroundColor: Colors.white,
                                 child: SvgPicture.asset(AppSvg.heart_shine),
-                              ),)
+                              ),
+                            )
                           ],
                         ),
                       ),
                     ],
                   ),
                 ),
-                Obx(()=>
-                profileController.showHeart.value ? Center(
-                  child: Lottie.asset('assets/lottie/heart_splash.json', repeat: false),
-                ) : const SizedBox(),
-                ), ]
-          ),
-        );
-
-
+                Obx(
+                  () => profileController.showHeart.value
+                      ? Center(
+                          child: Lottie.asset('assets/lottie/heart_splash.json',
+                              repeat: false),
+                        )
+                      : const SizedBox(),
+                ),
+              ]),
+            ),
+    );
   }
-
 }
 // class ProfileCard extends StatelessWidget {
 //   const ProfileCard({super.key});

@@ -38,7 +38,9 @@ class _ExploreScreenState extends State<ExploreScreen> {
     controller = Get.put(ExploreController());
     currentUserController.fetchUserDataUid(context);
     controller.fetchCurrentUser(context);
-    controller.isRoomie.value ? controller.fetchUserData(context) : controller.fetchUserDataForFlat(context);
+    controller.isRoomie.value
+        ? controller.fetchUserData(context)
+        : controller.fetchUserDataForFlat(context);
     super.initState();
   }
 
@@ -85,81 +87,90 @@ class _ExploreScreenState extends State<ExploreScreen> {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Obx(() => GestureDetector(
-                  onTap: () async {
-                    String? selectedValue = await showMenu<String>(
-                      context: context,
-                      position: RelativeRect.fromLTRB(100, 100, 100, 100),
-                      items: [
-                        PopupMenuItem(
-                          value: "Roomie",
-                          child: Text(
-                            "Roomie",
-                            style: theme.textTheme.bodyLarge?.copyWith(
-                              color:controller.isRoomie.value
-                            ? theme.primaryColor
-                                : Colors.black45,
-                              fontWeight: FontWeight.w400,
-                              decoration: TextDecoration.underline, // Underline added
+                      onTap: () async {
+                        String? selectedValue = await showMenu<String>(
+                          context: context,
+                          position: RelativeRect.fromLTRB(100, 100, 100, 100),
+                          items: [
+                            PopupMenuItem(
+                              value: "Roomie",
+                              child: Text(
+                                "Roomie",
+                                style: theme.textTheme.bodyLarge?.copyWith(
+                                  color: controller.isRoomie.value
+                                      ? theme.primaryColor
+                                      : Colors.black45,
+                                  fontWeight: FontWeight.w400,
+                                  decoration: TextDecoration
+                                      .underline, // Underline added
+                                ),
+                              ),
                             ),
-                          ),
-                        ),
-                        PopupMenuItem(
-                          value: "Flat",
-                          child: Text(
-                            "Flat",
-                            style:  theme.textTheme.bodyLarge?.copyWith(
-                              color: !controller.isRoomie.value
-                                  ? theme.primaryColor
-                                  : Colors.black45,
-                              fontWeight: FontWeight.w400,
-                              decoration: TextDecoration.underline, // Underline added
-                            ),
-                          ),
-                        ),
-                      ],
-                    );
-
-                    // Update the controller value based on selection
-                    if (selectedValue != null) {
-                      controller.isRoomie.value = (selectedValue == "Roomie");
-                      setState(() { });
-                    }
-                  },
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: [
-                      RichText(
-                        text: TextSpan(
-                          text: "Let's find your ideal  ",
-                          style: theme.textTheme.bodyLarge?.copyWith(
-                            color: Colors.black,
-                            fontWeight: FontWeight.w400,
-                          ),
-                          children: [
-                            TextSpan(
-                              text: controller.isRoomie.value ? "Roomie" : "Flat",
-                              style: theme.textTheme.bodyLarge?.copyWith(
-                                color: theme.primaryColor,
-                                fontWeight: FontWeight.w400,
-                                decoration: TextDecoration.underline, // Underline added
+                            PopupMenuItem(
+                              value: "Flat",
+                              child: Text(
+                                "Flat",
+                                style: theme.textTheme.bodyLarge?.copyWith(
+                                  color: !controller.isRoomie.value
+                                      ? theme.primaryColor
+                                      : Colors.black45,
+                                  fontWeight: FontWeight.w400,
+                                  decoration: TextDecoration
+                                      .underline, // Underline added
+                                ),
                               ),
                             ),
                           ],
-                        ),
+                        );
+
+                        // Update the controller value based on selection
+                        if (selectedValue != null) {
+                          controller.isRoomie.value =
+                              (selectedValue == "Roomie");
+                          setState(() {});
+                        }
+                      },
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: [
+                          RichText(
+                            text: TextSpan(
+                              text: "Let's find your ideal  ",
+                              style: theme.textTheme.bodyLarge?.copyWith(
+                                color: Colors.black,
+                                fontWeight: FontWeight.w400,
+                              ),
+                              children: [
+                                TextSpan(
+                                  text: controller.isRoomie.value
+                                      ? "Roomie"
+                                      : "Flat",
+                                  style: theme.textTheme.bodyLarge?.copyWith(
+                                    color: theme.primaryColor,
+                                    fontWeight: FontWeight.w400,
+                                    decoration: TextDecoration
+                                        .underline, // Underline added
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                          Icon(
+                            Icons.arrow_drop_down,
+                            color: theme.primaryColor,
+                          ),
+                        ],
                       ),
-                      Icon(
-                        Icons.arrow_drop_down,
-                        color: theme.primaryColor,
-                      ),
-                    ],
-                  ),
-                )),
+                    )),
                 Padding(
                   padding: EdgeInsets.symmetric(horizontal: width * 0.041),
                   child: InkWell(
                     onTap: () {
                       // FilterExploreScreen().showFilterExploreScreen(context);
-                      FilterExploreFlatScreen().showFilterExploreScreen(context);
+                      controller.isRoomie.value
+                          ? FilterExploreScreen()
+                          : FilterExploreFlatScreen()
+                              .showFilterExploreScreen(context);
                       print('-------filter is touching');
                     },
                     child: Row(
@@ -184,136 +195,150 @@ class _ExploreScreenState extends State<ExploreScreen> {
           ),
           SizedBox(height: height * 0.02),
           // ProfileCard(),
-          controller.isRoomie.value ? Obx(
-            () => controller.isLoading.value
-                ? const Center(child: CircularProgressIndicator())
-                :  controller.stackFinished.value  || controller.swipeItems.isEmpty?
-                  Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                SizedBox(height: height *0.3,),
-                Center(
-                  child: SvgPicture.asset(
-                    'assets/svg/icons/empty-box.svg',
-                    width: width * 0.3,
-                  ),
-                ),
-                MySubHeadingText(
-                  text: (controller.swipeItems.isEmpty) == null ? 'Unknown Error' :
-                  (controller.stackFinished.value) ?
-                  'No Profile available' : 'No more Profile available' ,
-                  fontSize: width * 0.036,
-                  fontWeight: FontWeight.w600,
-                  color: Colors.black,
-                ),
-              ],
-            ) :  Expanded(
-                    child: SwipeCards(
-                      matchEngine: controller.matchEngine,
-                      itemBuilder: (BuildContext context, int index) {
-                        final user = controller.swipeItems[index].content
-                            as OverallModel;
+          controller.isRoomie.value
+              ? Obx(
+                  () => controller.stackFinished.value ||
+                          controller.swipeItems.isEmpty
+                      ? Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          crossAxisAlignment: CrossAxisAlignment.center,
+                          children: [
+                            SizedBox(
+                              height: height * 0.3,
+                            ),
+                            Center(
+                              child: SvgPicture.asset(
+                                'assets/svg/icons/empty-box.svg',
+                                width: width * 0.3,
+                              ),
+                            ),
+                            MySubHeadingText(
+                              text: (controller.swipeItems.isEmpty) == null
+                                  ? 'Unknown Error'
+                                  : (controller.stackFinished.value)
+                                      ? 'No Profile available'
+                                      : 'No more Profile available',
+                              fontSize: width * 0.036,
+                              fontWeight: FontWeight.w600,
+                              color: Colors.black,
+                            ),
+                          ],
+                        )
+                      : Expanded(
+                          child: SwipeCards(
+                            matchEngine: controller.matchEngine,
+                            itemBuilder: (BuildContext context, int index) {
+                              final user = controller.swipeItems[index].content
+                                  as OverallModel;
+                              return ProfileCard(
+                                user: user,
+                                onLike: () async {
+                                  profileCardController.showHeart.value = true;
+                                  Future.delayed(
+                                      Duration(milliseconds: 1000), () {});
+                                  Future.delayed(Duration(milliseconds: 1000),
+                                      () {
+                                    profileCardController.showHeart.value =
+                                        false;
+                                    controller.matchEngine.currentItem?.like();
+                                  });
+                                  // await exploreRepository.addToLikedProfiles(likedUserId: user.userData.userId, context: context);
+                                },
+                                onNope: () async {
+                                  controller.matchEngine.currentItem?.nope();
+                                  // await exploreRepository.addToDislikedProfiles(dislikedUserId: user.userData.userId, context: context);
+                                },
+                              ); // Pass the user to ProfileCard
+                            },
+                            onStackFinished: () {
+                              // controller.fetchUserData(context);
+                              controller.stackFinished.value = true;
+                            },
+                            upSwipeAllowed: false,
+                            fillSpace: true,
+                            itemChanged: (swipItem, i) {
+                              exploreRepository.addToViewedProfiles(
+                                  viewedUserId: controller
+                                      .swipeItems[i].content.userData.userId,
+                                  context: context);
+                              print(i);
+                            },
+                          ),
+                        ),
+                )
+              : Obx(
+                  () => controller.stackFlatFinished.value ||
+                          controller.swipeItemsFlat.isEmpty
+                      ? Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          crossAxisAlignment: CrossAxisAlignment.center,
+                          children: [
+                            SizedBox(
+                              height: height * 0.3,
+                            ),
+                            Center(
+                              child: SvgPicture.asset(
+                                'assets/svg/icons/empty-box.svg',
+                                width: width * 0.3,
+                              ),
+                            ),
+                            MySubHeadingText(
+                              text: 'No more Profile available',
+                              fontSize: width * 0.036,
+                              fontWeight: FontWeight.w600,
+                              color: Colors.black,
+                            ),
+                          ],
+                        )
+                      : Expanded(
+                          child: SwipeCards(
+                            matchEngine: controller.matchEngineFlat,
+                            itemBuilder: (BuildContext context, int index) {
+                              FlatOverallModel user =
+                                  controller.swipeItemsFlat[index].content;
 
-                        return ProfileCard(
-                          user: user,
-                          onLike: () async {
-                            profileCardController.showHeart.value = true;
-                            Future.delayed(Duration(milliseconds: 1000), () {});
-                            Future.delayed(Duration(milliseconds: 1000), () {
-                              profileCardController.showHeart.value = false;
-                              controller.matchEngine.currentItem?.like();
-                            });
-                            // await exploreRepository.addToLikedProfiles(likedUserId: user.userData.userId, context: context);
-                          },
-                          onNope: () async {
-                            controller.matchEngine.currentItem?.nope();
-                            // await exploreRepository.addToDislikedProfiles(dislikedUserId: user.userData.userId, context: context);
-                          },
-                        ); // Pass the user to ProfileCard
-                      },
-                      onStackFinished: () {
-                        // controller.fetchUserData(context);
-                        controller.stackFinished.value = true;
-                      },
-                      upSwipeAllowed: false,
-                      fillSpace: true,
-                      itemChanged: (swipItem, i) {
-                        exploreRepository.addToViewedProfiles(
-                            viewedUserId: controller
-                                .swipeItems[i].content.userData.userId,
-                            context: context);
-                        print(i);
-                      },
-                    ),
-                  ),
-          ) : Obx(
-                () => controller.isLoadingFlat.value
-                ? const Center(child: CircularProgressIndicator())
-                :  controller.stackFlatFinished.value  || controller.swipeItemsFlat.isEmpty?
-            Column(
-              mainAxisAlignment : MainAxisAlignment.center,
-              crossAxisAlignment : CrossAxisAlignment.center,
-              children: [
-                SizedBox(height: height *0.3,),
-                Center(
-                  child: SvgPicture.asset(
-                    'assets/svg/icons/empty-box.svg',
-                    width: width * 0.3,
-                  ),
-                ),
-                MySubHeadingText(
-                  text: 'No more Profile available',
-                  fontSize: width * 0.036,
-                  fontWeight: FontWeight.w600,
-                  color: Colors.black,
-                ),
-              ],
-            ) :  Expanded(
-              child: SwipeCards(
-                matchEngine: controller.matchEngineFlat,
-                itemBuilder: (BuildContext context, int index) {
-                  FlatOverallModel user = controller.swipeItemsFlat[index].content;
-
-                  return FlatCard(
-                    user: user.overrallModel,
-                    flatData: user.listYourFlat,
-                    onLike: () async {
-                      log("--------------------liked -- ${user.listYourFlat.flatType}");
-                      profileCardController.showHeart.value = true;
-                      Future.delayed(Duration(milliseconds: 1000), () {});
-                      Future.delayed(Duration(milliseconds: 1000), () {
-                        profileCardController.showHeart.value = false;
-                        controller.matchEngineFlat.currentItem?.like();
-                      });
-                      // await exploreRepository.addToLikedProfiles(likedUserId: user.userData.userId, context: context);
-                    },
-                    onNope: () async {
-                      controller.matchEngineFlat.currentItem?.nope();
-                      // await exploreRepository.addToDislikedProfiles(dislikedUserId: user.userData.userId, context: context);
-                    },
-                  ); // Pass the user to ProfileCard
-                },
-                onStackFinished: () {
-                  // controller.fetchUserData(context);
-                  controller.stackFlatFinished.value = true;
-                },
-                upSwipeAllowed: false,
-                fillSpace: true,
-                itemChanged: (swipItem, i) {
-                  // exploreRepository.addToViewedProfiles(
-                  //     viewedUserId: controller
-                  //         .swipeItemsFlat[i].content.userData.userId,
-                  //     context: context);
-                  // print(i);
-                },
-              ),
-            ),
-          )
+                              return FlatCard(
+                                user: user.overrallModel,
+                                flatData: user.listYourFlat,
+                                onLike: () async {
+                                  log("--------------------liked -- ${user.listYourFlat.flatType}");
+                                  profileCardController.showHeart.value = true;
+                                  Future.delayed(
+                                      Duration(milliseconds: 1000), () {});
+                                  Future.delayed(Duration(milliseconds: 1000),
+                                      () {
+                                    profileCardController.showHeart.value =
+                                        false;
+                                    controller.matchEngineFlat.currentItem
+                                        ?.like();
+                                  });
+                                  // await exploreRepository.addToLikedProfiles(likedUserId: user.userData.userId, context: context);
+                                },
+                                onNope: () async {
+                                  controller.matchEngineFlat.currentItem
+                                      ?.nope();
+                                  // await exploreRepository.addToDislikedProfiles(dislikedUserId: user.userData.userId, context: context);
+                                },
+                              ); // Pass the user to ProfileCard
+                            },
+                            onStackFinished: () {
+                              // controller.fetchUserData(context);
+                              controller.stackFlatFinished.value = true;
+                            },
+                            upSwipeAllowed: false,
+                            fillSpace: true,
+                            itemChanged: (swipItem, i) {
+                              // exploreRepository.addToViewedProfiles(
+                              //     viewedUserId: controller
+                              //         .swipeItemsFlat[i].content.userData.userId,
+                              //     context: context);
+                              // print(i);
+                            },
+                          ),
+                        ),
+                )
         ],
       ),
     );
   }
-
-
 }

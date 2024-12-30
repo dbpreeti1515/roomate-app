@@ -9,6 +9,7 @@ import 'package:lottie/lottie.dart';
 import 'package:roomate/features/explore/controller/profile_card_controller.dart';
 import 'package:roomate/features/explore/repo/explore_repository.dart';
 import 'package:roomate/repository/userRepository.dart';
+import 'package:shimmer/shimmer.dart';
 import 'package:swipe_cards/swipe_cards.dart';
 
 import '../../../core/constant/app_images.dart';
@@ -27,13 +28,13 @@ class FlatCard extends StatefulWidget {
   final Function onLike;
   final Function onNope;
 
-  FlatCard({
+  const FlatCard({
     required this.flatData,
     required this.user,
     required this.onLike,
     required this.onNope,
-    Key? key,
-  }) : super(key: key);
+    super.key,
+  });
 
   @override
   State<FlatCard> createState() => _ProfileCardState();
@@ -108,7 +109,20 @@ class _ProfileCardState extends State<FlatCard>
     // );
 
     return Obx(() => controller.isLoadingFlat.value
-        ? CircularProgressIndicator()
+        ? Center(
+      child: Shimmer.fromColors(
+        baseColor: Colors.grey[300]!,
+        highlightColor: Colors.grey[100]!,
+        child: Container(
+          width: width * 0.88,
+          height: height * 0.65,
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(width * 0.06),
+          ),
+        ),
+      ),
+    )
         : Center(
             child: Stack(children: [
               Container(
