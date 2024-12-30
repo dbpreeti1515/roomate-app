@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:roomate/core/components/text/my_textfont.dart';
+import 'package:roomate/data/models/flat_overall_model.dart';
 import 'package:roomate/features/flat_personal_profile_screen/controller/flat_personal_profile_controller.dart';
 import 'package:roomate/features/flat_personal_profile_screen/view/widget/video_player_widget.dart';
 import 'package:carousel_slider/carousel_slider.dart';

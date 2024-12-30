@@ -52,8 +52,8 @@ class LikedFlatsCardWidget extends StatelessWidget {
 
     return InkWell(
       onTap: () {
-        context.pushNamed(RouteConstants.flat_personal_profile_screen,
-            extra: likedOverallModel as OverallModel);
+        context.pushNamed(RouteConstants.flat_detail_screen,
+            extra: flatOverallModel as FlatOverallModel);
         // Navigator.pushflatTyped(context, MaterialPageRoute(builder: FlatPersonalProfileScreen()));
       },
       child: Container(

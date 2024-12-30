@@ -132,7 +132,7 @@ class FlatDetailsSection extends StatelessWidget {
                 overallModel: likeProfileData,
               ),
               const SizedBox(height: 20),
-              AmenitiesSection2(
+              AmenitiesSectionPersonal(
                 listyourFlatScreen: listYourFlatScreen,
                 overallModel: likeProfileData,
               ),
