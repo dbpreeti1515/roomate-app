@@ -155,17 +155,19 @@ class ProfileScreen extends StatelessWidget {
                       height: screenHeight * 0.025,
                     ),
                     SizedBox(width: 8),
-                    Text(
-                      currentUserController.currentUserData.value
-                          ?.tellUsAboutYourself.location ??
-                          'Unknown Location',
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: theme.textTheme.bodyLarge?.copyWith(
-                        fontSize: screenWidth * 0.036,
-                        color: Colors.black,
+                    Expanded(
+                      child: Text(
+                        currentUserController.currentUserData.value
+                            ?.tellUsAboutYourself.location ??
+                            'Unknown Location',
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: theme.textTheme.bodyLarge?.copyWith(
+                          fontSize: screenWidth * 0.036,
+                          color: Colors.black,
+                        ),
+                        softWrap: true,
                       ),
-                      softWrap: true,
                     ),
                   ],
                 ),
