@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
@@ -271,13 +273,13 @@ class _ExploreScreenState extends State<ExploreScreen> {
               child: SwipeCards(
                 matchEngine: controller.matchEngineFlat,
                 itemBuilder: (BuildContext context, int index) {
-                  final user = controller.swipeItemsFlat[index].content
-                  as FlatOverallModel;
+                  FlatOverallModel user = controller.swipeItemsFlat[index].content;
 
                   return FlatCard(
                     user: user.overrallModel,
                     flatData: user.listYourFlat,
                     onLike: () async {
+                      log("--------------------liked -- ${user.listYourFlat.flatType}");
                       profileCardController.showHeart.value = true;
                       Future.delayed(Duration(milliseconds: 1000), () {});
                       Future.delayed(Duration(milliseconds: 1000), () {
@@ -312,4 +314,6 @@ class _ExploreScreenState extends State<ExploreScreen> {
       ),
     );
   }
+
+
 }

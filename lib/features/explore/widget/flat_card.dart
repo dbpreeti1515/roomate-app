@@ -44,7 +44,8 @@ class _ProfileCardState extends State<FlatCard>
   ExploreRepository exploreRepository = ExploreRepository();
   late OverallModel user;
   var userRepository = Get.put(UserRepository());
-  FlatCardController controller = Get.put(FlatCardController());
+  // FlatCardController controller = Get.put(FlatCardController());
+  ExploreController controller = Get.put(ExploreController());
 
   // void initState() {
   //   super.initState();
@@ -106,7 +107,7 @@ class _ProfileCardState extends State<FlatCard>
     //   ),
     // );
 
-    return Obx(() => controller.isLoading.value
+    return Obx(() => controller.isLoadingFlat.value
         ? CircularProgressIndicator()
         : Center(
             child: Stack(children: [

@@ -17,6 +17,7 @@ import '../../../data/models/overrall_model.dart';
 
 class ExploreController extends GetxController {
   static ExploreController get instance => Get.find();
+
   // Dummy data for roomie profiles
   RxString firstName = '...'.obs; ////
   // var profiles = [
@@ -32,10 +33,12 @@ class ExploreController extends GetxController {
   ExploreFlatRepository exploreFlatRepository =
       Get.put(ExploreFlatRepository());
   UserRepository userRepo = UserRepository();
+
   // Correct Rx variable declaration for OverallModel
   Rxn<OverallModel> userModel = Rxn<OverallModel>();
-  // Rxn<FlatOverallModel> flatsOverallModel = Rxn<FlatOverallModel>() ;
-  late FlatOverallModel flatsOverallModel;
+  Rxn<FlatOverallModel> flatsOverallModel = Rxn<FlatOverallModel>();
+
+  // late FlatOverallModel flatsOverallModel;
   // RxList<FlatOverallModel> flatOverallModel = <FlatOverallModel>[].obs ;
 
   List<SwipeItem> swipeItems = [];
@@ -142,11 +145,15 @@ class ExploreController extends GetxController {
     }
   }
 
+
+
   Future<void> fetchUserDataForFlat(BuildContext context) async {
+    isLoadingFlat.value = true;
     try {
       // Fetch the user document from Firestore
       QuerySnapshot usersSnapshot =
           await FirebaseFirestore.instance.collection('Flats').get();
+
 
       // Clear existing swipe items
       swipeItemsFlat.clear();
@@ -154,8 +161,7 @@ class ExploreController extends GetxController {
       for (var doc in usersSnapshot.docs) {
         Map<String, dynamic>? userData = doc.data() as Map<String, dynamic>?;
         if (userData != null) {
-          Map<String, dynamic> jsonEncodableData =
-              _convertToJsonEncodable(userData);
+          Map<String, dynamic> jsonEncodableData = _convertToJsonEncodable(userData);
 
           // //
           // print("--------------------------------------------");
@@ -164,17 +170,20 @@ class ExploreController extends GetxController {
 
           // Parse the user model
 
+
           ListYourFlat user = ListYourFlat.fromJson(jsonEncodableData);
+          print("######################################################");
+
+          // print(user.docId);
           var overallModel = await userRepo.fetchUserById(user.uid!, context);
 
-          flatsOverallModel = FlatOverallModel(
+          flatsOverallModel.value = FlatOverallModel(
               overrallModel: overallModel!, listYourFlat: user);
 
           // print("-------------------overall-------------------------");
           // log("-----overall-------${user}");
           // print("--------------------------------------------");
 
-          // print("------------user ${user.userData.userId} ----------------");
 
           // log("------------likedUser---------------- ${user.likedProfiles?.length}");
           // log("------------filteredUser---------------- ${filteredUser(user: user)}");
@@ -183,11 +192,10 @@ class ExploreController extends GetxController {
 
           if (currentUserController.currentUserData.value!.userData.userId !=
                   user.uid &&
-              filteredFlat(flatOverallModel: flatsOverallModel)) {
-            // log("---------------Yes we are in ----------------");
+              filteredFlat(flatOverallModel: flatsOverallModel.value!)) {
             swipeItemsFlat.add(
               SwipeItem(
-                content: flatsOverallModel,
+                content: flatsOverallModel.value,
                 nopeAction: () {
                   exploreFlatRepository.addToDislikedProfiles(
                     dislikedUserId: user.uid ?? '',
@@ -204,10 +212,13 @@ class ExploreController extends GetxController {
                 },
                 superlikeAction: () => log("Superliked: ${user.uid ?? ''}"),
               ),
+
             );
+            print("------------flatOVerrallModel ${flatsOverallModel.value?.listYourFlat.flatType} ${flatsOverallModel.value?.listYourFlat.rentPerPerson}----------------");
+            // log("-----------------flattype--1---- ${swipeItemsFlat.last.content.value.listYourFlat.flatType} ${swipeItemsFlat.last.content.value.listYourFlat.rentPerPerson}");
           }
 
-          // print("------------swipeitems ${swipeItems.length} ----------------");
+
         } else {
           print("User data is null for document ID");
         }
@@ -222,7 +233,6 @@ class ExploreController extends GetxController {
     } finally {
       matchEngineFlat = MatchEngine(swipeItems: swipeItemsFlat);
       isLoadingFlat.value = false;
-      // print("------------------------finally-----------------------${swipeItems.length}-----------------------------------------------");
     }
   }
 
@@ -253,13 +263,13 @@ class ExploreController extends GetxController {
       SwipeItem(
         content: flatsOverallModel,
         likeAction: () {
-          log("Liked: ${flatsOverallModel.listYourFlat.uid}");
+          log("Liked: ${flatsOverallModel.value!.listYourFlat.uid}");
         },
         nopeAction: () {
-          log("Nope: ${flatsOverallModel?.listYourFlat.uid}");
+          log("Nope: ${flatsOverallModel.value!.listYourFlat.uid}");
         },
         superlikeAction: () {
-          log("Superliked: ${flatsOverallModel?.listYourFlat.uid}");
+          log("Superliked: ${flatsOverallModel.value!.listYourFlat.uid}");
         },
       ),
     );

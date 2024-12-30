@@ -57,10 +57,7 @@ bool filteredFlat({required FlatOverallModel flatOverallModel}) {
   List<String>? userInterests = user.listYourFlat.selectedAmenities?? ['Bathroom',];
   double latB = double.parse(user.tellUsAboutYourself.latitude);
   double lonB = double.parse(user.tellUsAboutYourself.longitude);
-
-
   bool result = (flatType == flatData.flatType) ;
-
   // log("-----------*************************************------------------");
   // log(" ");
   // log(" ");
@@ -97,7 +94,7 @@ bool filteredFlat({required FlatOverallModel flatOverallModel}) {
 
   log("");
 
-  log("---------FILTERED USER : ${ flatData.docId } :  $result");
+  log("---------FILTERED USER : ${ flatData.docId } :  $result ${flatData.flatType}");
   return result;
 
 }
