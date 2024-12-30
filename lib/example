@@ -334,3 +334,133 @@ class ListYourFlatController extends GetxController {
 
 /////////
 
+
+Future<void> fetchFlatData() async {
+  try {
+    // Verify and fetch data from 'Users' collection
+    DocumentSnapshot userDoc = await FirebaseFirestore.instance
+        .collection('Users')
+        .doc(currentUserController.currentUserData.value?.userData.userId)
+        .collection('list_your_flats')
+        .doc(widget.docId)
+        .get();
+
+    if (userDoc.exists) {
+      print('User document found: ${userDoc.id}');
+
+      // Fetch corresponding flat document from 'Flat' collection
+      DocumentSnapshot flatDoc = await FirebaseFirestore.instance
+          .collection('Flat')
+          .doc(widget.docId)
+          .get();
+
+      if (flatDoc.exists) {
+        print('Flat document found: ${flatDoc.id}');
+        setState(() {
+          flatData = ListYourFlat.fromJson(flatDoc.data() as Map<String, dynamic>);
+          isLoading = false;
+        });
+
+        // Update controller values
+        controller.selectedFlatType.value = flatData!.flatType!;
+        controller.flatDescription.value = flatData!.flatDescription!;
+        controller.rentPerPersonController.text = flatData!.rentPerPerson!;
+        controller.personalImagesUrls.value = flatData!.personalImages!;
+        controller.personalVideoUrl.value = flatData!.personalVideo!;
+        controller.selectedAmenities.value = flatData!.selectedAmenities!;
+        controller.isInitialized.value = true;
+      } else {
+        print('Flat document does not exist in Flat collection');
+        setState(() => isLoading = false);
+      }
+    } else {
+      print('Document does not exist in Users collection');
+      setState(() => isLoading = false);
+    }
+  } catch (e) {
+    print('Error fetching flat data: $e');
+    setState(() {
+      isLoading = false;
+    });
+  } finally {
+    log("Document ID: ${widget.docId}");
+    log("Flat Description: ${flatData?.flatDescription}");
+  }
+}
+
+
+////////
+
+Future<void> fetchFlatData() async {
+  try {
+    // Step 1: Fetch the user's document
+    DocumentSnapshot userDoc = await FirebaseFirestore.instance
+        .collection('Users')
+        .doc(currentUserController.currentUserData.value?.userData.userId)
+        .get();
+
+    if (userDoc.exists) {
+      print('User document found: ${userDoc.id}');
+
+      // Step 2: Retrieve the 'listOfMyFlats' field
+      final userData = userDoc.data() as Map<String, dynamic>;
+      List<dynamic>? listOfMyFlats = userData['listOfMyFlats'];
+
+      if (listOfMyFlats != null) {
+        // Check if the docId exists in the list
+        final matchingFlat = listOfMyFlats.firstWhere(
+          (flat) => flat['docId'] == widget.docId,
+          orElse: () => null,
+        );
+
+        if (matchingFlat != null) {
+          print('docId ${widget.docId} found in listOfMyFlats');
+
+          // Step 3: Fetch the flat document from the 'Flat' collection
+          DocumentSnapshot flatDoc = await FirebaseFirestore.instance
+              .collection('Flat')
+              .doc(widget.docId)
+              .get();
+
+          if (flatDoc.exists) {
+            print('Flat document found: ${flatDoc.id}');
+            setState(() {
+              flatData = ListYourFlat.fromJson(flatDoc.data() as Map<String, dynamic>);
+              isLoading = false;
+            });
+
+            // Step 4: Update controller values
+            controller.selectedFlatType.value = flatData!.flatType!;
+            controller.flatDescription.value = flatData!.flatDescription!;
+            controller.rentPerPersonController.text = flatData!.rentPerPerson!;
+            controller.personalImagesUrls.value = flatData!.personalImages!;
+            controller.personalVideoUrl.value = flatData!.personalVideo!;
+            controller.selectedAmenities.value = flatData!.selectedAmenities!;
+            controller.isInitialized.value = true;
+          } else {
+            print('Flat document does not exist in Flat collection');
+            setState(() => isLoading = false);
+          }
+        } else {
+          print('docId ${widget.docId} not found in listOfMyFlats');
+          setState(() => isLoading = false);
+        }
+      } else {
+        print('listOfMyFlats is null or empty');
+        setState(() => isLoading = false);
+      }
+    } else {
+      print('User document does not exist');
+      setState(() => isLoading = false);
+    }
+  } catch (e) {
+    print('Error fetching flat data: $e');
+    setState(() {
+      isLoading = false;
+    });
+  } finally {
+    log("Document ID: ${widget.docId}");
+    log("Flat Description: ${flatData?.flatDescription}");
+  }
+}
+

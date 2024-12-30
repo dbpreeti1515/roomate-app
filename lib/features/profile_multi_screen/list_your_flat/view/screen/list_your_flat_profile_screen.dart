@@ -6,7 +6,6 @@ import 'package:go_router/go_router.dart';
 import 'package:roomate/core/common/controller/current_user_controller.dart';
 import 'package:roomate/core/constant/app_svg.dart';
 import 'package:roomate/core/routes/route_constant.dart';
-import 'package:roomate/data/models/overrall_model.dart';
 import 'package:roomate/theme/theme_helper.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:get/get.dart';
@@ -36,34 +35,125 @@ class _ListYourFlatProfileScreenState extends State<ListYourFlatProfileScreen> {
       var curUserController = Get.put(CurrentUserController());
       if (curUserController == null) return;
 
-      String? userId = await curUserController.currentUserData.value?.userData.userId;
-      // List<FlatModel>? listOfMyFlats =  curUserController.currentUserData.value?.listOFMyFlats;
+      String? userId =
+          await curUserController.currentUserData.value?.userData.userId;
 
-      // Fetch the documents under the 'list_your_flats' subcollection
-      QuerySnapshot snapshot = await FirebaseFirestore.instance
+      if (userId == null) {
+        log('User ID not found.');
+        return;
+      }
+
+      // Added
+      DocumentSnapshot userDoc = await FirebaseFirestore.instance
           .collection('Users')
           .doc(userId)
-          .collection('listOfMyFlats')
           .get();
 
-      // Extract 'flatType' and 'docId' from each document and update the listings
-      List<Map<String, String?>> fetchedListings = snapshot.docs.map((doc) {
-        return {
-          // 'flatType': doc['flatType'] as String,
-          'docId': doc.id,
-          'uid' : userId,
 
-        };
-      }).toList();
+      if (!userDoc.exists || userDoc['listOfMyFlats'] == null) {
+        log('No flats listed by the user.');
+        return;
+      }
+
+      List<dynamic> listOfMyFlats = userDoc['listOfMyFlats'];
+
+      // Fetch details of each flat from the Flats collection
+      for (var flat in listOfMyFlats) {
+        String flatDocId = flat['docId'];
+        DocumentSnapshot flatDoc = await FirebaseFirestore.instance
+            .collection('Flats')
+            .doc(flatDocId)
+            .get();
+
+        if (flatDoc.exists) {
+          listings.add({
+            'flatType': flatDoc['flatType'],
+            'docId': flatDoc.id,
+          });
+        }
+      }
 
       setState(() {
-        listings.addAll(fetchedListings as Iterable<Map<String, String>>);
+        listings;
       });
 
-      log("Fetched Listings: $fetchedListings");
-    } catch (e) {
-      print('Error fetching flat types: $e');
+      log("Fetched Listings: $listings");
+    } catch (e, stack) {
+      log('Error fetching flat types: $e\n$stack');
     }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: Text("List Your Flat"),
+        centerTitle: true,
+        leading: IconButton(
+          icon: Icon(Icons.arrow_back_ios),
+          onPressed: () => Navigator.pop(context),
+        ),
+      ),
+      body: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 16.0),
+        child: Column(
+          children: [
+            SizedBox(height: 20),
+            Expanded(
+              child: listings.isEmpty
+                  ? Center(
+                child: CircularProgressIndicator(), // Circular progress bar
+              )
+                  : ListView.builder(
+                itemCount: listings.length,
+                itemBuilder: (context, index) {
+                  return Padding(
+                    padding: const EdgeInsets.only(bottom: 12.0),
+                    child: _buildProfileOption(
+                      svgIcon: AppSvg.listYourFlat,
+                      title: listings[index]['flatType'] ?? '',
+                      onTap: () {
+                        String docId = listings[index]['docId']!;
+                        context.pushNamed(
+                          RouteConstants.list_your_flat_update,
+                          extra: docId,
+                        );
+                      },
+                    ),
+                  );
+                },
+              ),
+            ),
+          ],
+        ),
+      ),
+      bottomNavigationBar: Container(
+        margin: EdgeInsets.symmetric(vertical: 10, horizontal: 10),
+        child: ElevatedButton(
+          style: ElevatedButton.styleFrom(
+            backgroundColor: theme.primaryColor,
+            padding: EdgeInsets.symmetric(vertical: 16),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(8),
+            ),
+          ),
+          // onPressed: () => _showBottomSheet(context),
+          onPressed: () =>
+              context.pushNamed(RouteConstants.new_list_your_flat_screen),
+          child: Padding(
+            padding: EdgeInsets.symmetric(horizontal: 16.0, vertical: 16),
+            child: const Text(
+              'New Listing',
+              style: TextStyle(
+                fontSize: 18,
+                color: Colors.white,
+                fontWeight: FontWeight.w400,
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
   }
 
   void _showBottomSheet(BuildContext context) {
@@ -109,7 +199,8 @@ class _ListYourFlatProfileScreenState extends State<ListYourFlatProfileScreen> {
                     },
                     decoration: InputDecoration(
                       labelText: "Name",
-                      counterText: "${textEditingController.text.length}/50 characters",
+                      counterText:
+                          "${textEditingController.text.length}/50 characters",
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(12),
                       ),
@@ -123,12 +214,12 @@ class _ListYourFlatProfileScreenState extends State<ListYourFlatProfileScreen> {
                       GestureDetector(
                         onTap: isClearEnabled
                             ? () {
-                          textEditingController.clear();
-                          setModalState(() {
-                            isCreateEnabled = false;
-                            isClearEnabled = false;
-                          });
-                        }
+                                textEditingController.clear();
+                                setModalState(() {
+                                  isCreateEnabled = false;
+                                  isClearEnabled = false;
+                                });
+                              }
                             : null,
                         child: Text(
                           "Clear",
@@ -142,15 +233,17 @@ class _ListYourFlatProfileScreenState extends State<ListYourFlatProfileScreen> {
                       ElevatedButton(
                         onPressed: isCreateEnabled
                             ? () {
-                          setState(() {
-                            listings.add({
-                              'flatType': textEditingController.text,
-                              'docId': DateTime.now().millisecondsSinceEpoch.toString(), // Temporary docId
-                            });
-                          });
-                          textEditingController.clear();
-                          Navigator.pop(context);
-                        }
+                                setState(() {
+                                  listings.add({
+                                    'flatType': textEditingController.text,
+                                    'docId': DateTime.now()
+                                        .millisecondsSinceEpoch
+                                        .toString(), // Temporary docId
+                                  });
+                                });
+                                textEditingController.clear();
+                                Navigator.pop(context);
+                              }
                             : null,
                         style: ElevatedButton.styleFrom(
                           backgroundColor: theme.primaryColor,
@@ -166,7 +259,9 @@ class _ListYourFlatProfileScreenState extends State<ListYourFlatProfileScreen> {
                         child: Text(
                           "Create",
                           style: theme.textTheme.bodyMedium?.copyWith(
-                            color: isCreateEnabled ? Colors.white : theme.primaryColor,
+                            color: isCreateEnabled
+                                ? Colors.white
+                                : theme.primaryColor,
                           ),
                         ),
                       ),
@@ -176,76 +271,6 @@ class _ListYourFlatProfileScreenState extends State<ListYourFlatProfileScreen> {
               ),
             );
           },
-        ),
-      ),
-    );
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: Text("List Your Flat"),
-        centerTitle: true,
-        leading: IconButton(
-          icon: Icon(Icons.arrow_back_ios),
-          onPressed: () => Navigator.pop(context),
-        ),
-      ),
-      body: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16.0),
-        child: Column(
-          children: [
-            SizedBox(height: 20),
-            Expanded(
-              child: ListView.builder(
-                itemCount: listings.length,
-                itemBuilder: (context, index) {
-                  return Padding(
-                    padding: const EdgeInsets.only(bottom: 12.0),
-                    child: _buildProfileOption(
-                      svgIcon: AppSvg.listYourFlat,
-                      title: listings[index]['flatType'] ?? '',
-                      onTap: () {
-                        String docId = listings[index]['docId']!;
-                        context.pushNamed(
-                          RouteConstants.list_your_flat_update,
-                          extra: docId,
-                        );
-                      },
-                    ),
-                  );
-                },
-              ),
-            ),
-
-          ],
-        ),
-      ),
-      bottomNavigationBar: Container(
-        margin: EdgeInsets.symmetric(vertical: 10 , horizontal: 10),
-
-        child: ElevatedButton(
-          style: ElevatedButton.styleFrom(
-            backgroundColor: theme.primaryColor,
-            padding: EdgeInsets.symmetric(vertical: 16),
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(8),
-            ),
-          ),
-          // onPressed: () => _showBottomSheet(context),
-          onPressed: () => context.pushNamed(RouteConstants.new_list_your_flat_screen),
-          child: Padding(
-            padding : EdgeInsets.symmetric(horizontal: 16.0, vertical: 16),
-            child: const Text(
-              'New Listing',
-              style: TextStyle(
-                fontSize: 18,
-                color: Colors.white,
-                fontWeight: FontWeight.w400,
-              ),
-            ),
-          ),
         ),
       ),
     );
@@ -274,7 +299,6 @@ class _ListYourFlatProfileScreenState extends State<ListYourFlatProfileScreen> {
     );
   }
 }
-
 
 //
 // class ListYourFlatProfileScreen extends StatefulWidget {
@@ -502,4 +526,3 @@ class _ListYourFlatProfileScreenState extends State<ListYourFlatProfileScreen> {
 //     );
 //   }
 // }
-
