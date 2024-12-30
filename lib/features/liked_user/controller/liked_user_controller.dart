@@ -4,9 +4,14 @@ import 'dart:developer';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:roomate/core/common/controller/current_user_controller.dart';
 import 'package:roomate/core/snackBar/mySncakBar.dart';
+import 'package:swipe_cards/swipe_cards.dart';
+import '../../../data/models/flat_overall_model.dart';
 import '../../../data/models/overrall_model.dart';
+import '../../../repository/userRepository.dart';
 
 class LikedUserController extends GetxController {
   static LikedUserController get instance => Get.find();
@@ -15,13 +20,18 @@ class LikedUserController extends GetxController {
   // RxList<Map<String, dynamic>> likedProfilesUid = <Map<String, dynamic>>[].obs;
 
   RxList<OverallModel> likeProfile = RxList<OverallModel>();
-
+  UserRepository userRepo = UserRepository();
+  CurrentUserController currentUserController = Get.put(CurrentUserController());
   // RxList<Map<String, dynamic>> dislikedProfiles = <Map<String, dynamic>>[].obs;
   // RxList<Map<String, dynamic>> recentlyViewedProfiles = <Map<String, dynamic>>[].obs;
 
   RxBool isLoading = true.obs;
   RxBool isRoomie = true.obs;
-
+  RxBool isLoadingFlat = true.obs;
+  RxBool isUserFetched = false.obs;
+  RxList<FlatOverallModel> flatsOverallModels = RxList<FlatOverallModel>();
+  List<SwipeItem> swipeItemsFlat = [];
+  late MatchEngine matchEngineFlat;
   /// Fetch the current user's data, including liked profiles, and add user data for each liked profile
   Future<void> fetchUserDataUid(BuildContext context) async {
     // await printJson(context);
@@ -160,6 +170,75 @@ class LikedUserController extends GetxController {
     }
 
   }
+
+
+  Future<void> fetchEntireFlatData(BuildContext context ) async {
+    isLoadingFlat.value = true;
+    flatsOverallModels.value = [];
+    if(currentUserController.currentUserData.value == null ){
+      flatsOverallModels.value  = [];
+      return;
+    } ;
+    List<FlatModel>? likedFlats=  currentUserController.currentUserData.value!.likedByFlat;
+    if(likedFlats == null ){
+      flatsOverallModels.value  = [];
+      return;
+    } ;
+
+    try {
+
+      List<ListYourFlat> flats = await fetchFlats(likedFlats, context);
+
+
+      for(ListYourFlat flat in flats){
+       var overallModel = await userRepo.fetchUserById(flat.uid!, context);
+       var flatOverallModel = FlatOverallModel(
+           overrallModel: overallModel!, listYourFlat: flat);
+       flatsOverallModels.value.add(flatOverallModel);
+      }
+
+      update(); // Notify UI to rebuild
+    } catch (e, stackTrace) {
+      log("Error fetching user data: $e $stackTrace");
+      print(
+          "------------------------catch-----------------------${isLoadingFlat.value}-----------------------------------------------");
+    } finally {
+
+      isLoadingFlat.value = false;
+    }
+  }
+
+
+  Future<List<ListYourFlat>> fetchFlats(
+      List<FlatModel> flatModels, BuildContext context) async {
+    List<ListYourFlat> flatList = [];
+
+    try {
+      for (var flatModel in flatModels) {
+        // Fetch the document by docId from Firestore collection "Flats"
+        var flatDoc = await FirebaseFirestore.instance
+            .collection('Flats')
+            .doc(flatModel.docId) // Match with docId from flatModel
+            .get();
+
+        // If the document exists
+        if (flatDoc.exists) {
+          // Convert Firestore document to ListYourFlat object
+          var flatData = ListYourFlat.fromJson(flatDoc.data()!);
+          flatList.add(flatData);
+        }
+      }
+    } catch (e) {
+      // Show error using SnackBar
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Error fetching flats: $e')),
+      );
+    } finally {
+      // Optionally, you can handle any final steps, like hiding a loading spinner
+      return flatList;
+    }
+  }
+
 
   Future<void> printJson(BuildContext context) async {
     User? currentUser = FirebaseAuth.instance.currentUser;
