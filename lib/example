@@ -1,416 +1,325 @@
 
 
-class ExploreScreen extends StatefulWidget {
-  @override
-  State<ExploreScreen> createState() => _ExploreScreenState();
-}
+class TellMeAboutUrController extends GetxController {
+  static TellMeAboutUrController get instance => Get.find();
 
-class _ExploreScreenState extends State<ExploreScreen> {
-  late CurrentUserController currentUserController;
-  late FilterExploreController filterController;
-  late ExploreController controller;
+  var fullName = ''.obs;
+  var dayOfBirth = ''.obs;
+  var monthOfBirth = ''.obs;
+  var yearOfBirth = ''.obs;
+  var gender = ''.obs;
+  var bio = ''.obs;
+  var location = 'Location'.obs;
 
-  @override
-  void initState() {
-    currentUserController = Get.put(CurrentUserController());
-    filterController = Get.put(FilterExploreController());
+  var latitude = ''.obs;
+  var longitude = ''.obs;
 
-    controller = Get.put(ExploreController());
-    currentUserController.fetchUserDataUid(context);
-    controller.fetchCurrentUser(context);
-    controller.isRoomie.value ? controller.fetchUserData(context) : controller.fetchUserDataForFlat(context);
-    super.initState();
+  var personalImages = <String>[].obs; // Store image paths
+
+  var selectedServiceTypes = <String>[].obs;
+
+  // Form validation key
+  final GlobalKey<FormState> formKey = GlobalKey<FormState>();
+
+  // Error messages for validation
+  var fullNameError = ''.obs;
+  var bioError = ''.obs;
+  // var dobError = ''.obs;
+  var dayError = ''.obs;
+  var monthError = ''.obs;
+  var yearError = ''.obs;
+
+  RxBool isSaved = false.obs;
+  RxBool isInitialized = false.obs;
+
+  TextEditingController fullNameController = TextEditingController();
+
+  // Firebase Auth instance to get current user's UID
+  final FirebaseAuth _auth = FirebaseAuth.instance;
+  final TellUsAboutYourselfRepository _repository =
+      TellUsAboutYourselfRepository();
+
+  // Validation logic
+  bool validateFullName() {
+    if (fullName.value.trim().isEmpty) {
+      fullNameError.value = 'Full name is required';
+      return false;
+    } else if (fullName.value.trim().length < 3) {
+      fullNameError.value = 'Full name must be at least 3 characters long';
+      return false;
+    }
+    fullNameError.value = '';
+    return true;
   }
 
-  @override
-  Widget build(BuildContext context) {
-    ExploreRepository exploreRepository = ExploreRepository();
-    final width = MediaQuery.of(context).size.width;
-    final height = MediaQuery.of(context).size.height;
-    ProfileCardController profileCardController =
-        Get.put(ProfileCardController());
+  bool validateBio() {
+    if (bio.value.trim().isEmpty) {
+      bioError.value = 'Bio is required';
+      return false;
+    } else if (bio.value.trim().length < 10) {
+      bioError.value = 'Bio must be at least 10 characters long';
+      return false;
+    }
+    bioError.value = '';
+    return true;
+  }
 
-    return Scaffold(
-      body: Column(
-        children: [
-          SizedBox(
-            height: height * 0.02,
-          ),
-          Padding(
-            padding: EdgeInsets.only(left: 18.0, top: 30),
-            child: Container(
-              width: double.infinity,
-              child: Obx(
-                () => controller.isUserFetched.value
-                    ? Text(
-                        textAlign: TextAlign.start,
-                        "Hi, ${controller.currentUser?.displayName}",
-                        style: theme.textTheme.headlineMedium?.copyWith(
-                          fontWeight: FontWeight.w400,
-                        ),
-                      )
-                    : SizedBox(
-                        width: width * 0.01,
-                        height: height * 0.01,
-                        child: Text('...')),
-              ),
-            ),
-          ),
-          Padding(
-            padding: EdgeInsets.symmetric(
-                horizontal: width * 0.05, vertical: height * 0.02),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Obx(() => GestureDetector(
-                  onTap: () async {
-                    String? selectedValue = await showMenu<String>(
-                      context: context,
-                      position: RelativeRect.fromLTRB(100, 100, 100, 100),
-                      items: [
-                        PopupMenuItem(
-                          value: "Roomie",
-                          child: Text(
-                            "Roomie",
-                            style: theme.textTheme.bodyLarge?.copyWith(
-                              color:controller.isRoomie.value
-                            ? theme.primaryColor
-                                : Colors.black45,
-                              fontWeight: FontWeight.w400,
-                              decoration: TextDecoration.underline, // Underline added
-                            ),
-                          ),
-                        ),
-                        PopupMenuItem(
-                          value: "Flat",
-                          child: Text(
-                            "Flat",
-                            style:  theme.textTheme.bodyLarge?.copyWith(
-                              color: !controller.isRoomie.value
-                                  ? theme.primaryColor
-                                  : Colors.black45,
-                              fontWeight: FontWeight.w400,
-                              decoration: TextDecoration.underline, // Underline added
-                            ),
-                          ),
-                        ),
-                      ],
-                    );
+  bool validateDOB() {
 
-                    if (selectedValue != null) {
-                      controller.isRoomie.value = (selectedValue == "Roomie");
-                      setState(() { });
-                    }
-                  },
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: [
-                      RichText(
-                        text: TextSpan(
-                          text: "Let's find your ideal  ",
-                          style: theme.textTheme.bodyLarge?.copyWith(
-                            color: Colors.black,
-                            fontWeight: FontWeight.w400,
-                          ),
-                          children: [
-                            TextSpan(
-                              text: controller.isRoomie.value ? "Roomie" : "Flat",
-                              style: theme.textTheme.bodyLarge?.copyWith(
-                                color: theme.primaryColor,
-                                fontWeight: FontWeight.w400,
-                                decoration: TextDecoration.underline, // Underline added
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                      Icon(
-                        Icons.arrow_drop_down,
-                        color: theme.primaryColor,
-                      ),
-                    ],
-                  ),
-                )),
-                Padding(
-                  padding: EdgeInsets.symmetric(horizontal: width * 0.041),
-                  child: InkWell(
-                    onTap: () {
-                      FilterExploreFlatScreen().showFilterExploreScreen(context);
-                    },
-                    child: Row(
-                      children: [
-                        Text(
-                          'Filter',
-                          style: theme.textTheme.bodyMedium?.copyWith(
-                            fontWeight: FontWeight.w500,
-                          ),
-                        ),
-                        SizedBox(width: 4),
-                        SvgPicture.asset(
-                          AppSvg.filter,
-                          color: Colors.black,
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-          SizedBox(height: height * 0.02),
-          controller.isRoomie.value ? Obx(
-            () => controller.isLoading.value
-                ? const Center(child: CircularProgressIndicator())
-                :  controller.stackFinished.value  || controller.swipeItems.isEmpty?
-                  Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                SizedBox(height: height *0.3,),
-                Center(
-                  child: SvgPicture.asset(
-                    'assets/svg/icons/empty-box.svg',
-                    width: width * 0.3,
-                  ),
-                ),
-                MySubHeadingText(
-                  text: (controller.swipeItems.isEmpty) == null ? 'Unknown Error' :
-                  (controller.stackFinished.value) ?
-                  'No Profile available' : 'No more Profile available' ,
-                  fontSize: width * 0.036,
-                  fontWeight: FontWeight.w600,
-                  color: Colors.black,
-                ),
-              ],
-            ) :  Expanded(
-                    child: SwipeCards(
-                      matchEngine: controller.matchEngine,
-                      itemBuilder: (BuildContext context, int index) {
-                        final user = controller.swipeItems[index].content
-                            as OverallModel;
+    return true;
+  }
 
-                        return ProfileCard(
-                          user: user,
-                          onLike: () async {
-                            profileCardController.showHeart.value = true;
-                            Future.delayed(Duration(milliseconds: 1000), () {});
-                            Future.delayed(Duration(milliseconds: 1000), () {
-                              profileCardController.showHeart.value = false;
-                              controller.matchEngine.currentItem?.like();
-                            });
-                          },
-                          onNope: () async {
-                            controller.matchEngine.currentItem?.nope();
-                            // await exploreRepository.addToDislikedProfiles(dislikedUserId: user.userData.userId, context: context);
-                          },
-                        ); // Pass the user to ProfileCard
-                      },
-                      onStackFinished: () {
-                        // controller.fetchUserData(context);
-                        controller.stackFinished.value = true;
-                      },
-                      upSwipeAllowed: false,
-                      fillSpace: true,
-                      itemChanged: (swipItem, i) {
-                        exploreRepository.addToViewedProfiles(
-                            viewedUserId: controller
-                                .swipeItems[i].content.userData.userId,
-                            context: context);
-                        print(i);
-                      },
-                    ),
-                  ),
-          ) : Obx(
-                () => controller.isLoadingFlat.value
-                ? const Center(child: CircularProgressIndicator())
-                :  controller.stackFlatFinished.value  || controller.swipeItemsFlat.isEmpty?
-            Column(
-              mainAxisAlignment : MainAxisAlignment.center,
-              crossAxisAlignment : CrossAxisAlignment.center,
-              children: [
-                SizedBox(height: height *0.3,),
-                Center(
-                  child: SvgPicture.asset(
-                    'assets/svg/icons/empty-box.svg',
-                    width: width * 0.3,
-                  ),
-                ),
-                MySubHeadingText(
-                  text: 'No more Profile available',
-                  fontSize: width * 0.036,
-                  fontWeight: FontWeight.w600,
-                  color: Colors.black,
-                ),
-              ],
-            ) :  Expanded(
-              child: SwipeCards(
-                matchEngine: controller.matchEngineFlat,
-                itemBuilder: (BuildContext context, int index) {
-                  FlatOverallModel user = controller.swipeItemsFlat[index].content;
+  void updateFullName(String name) {
+    fullName.value = name;
 
-                  return FlatCard(
-                    user: user.overrallModel,
-                    flatData: user.listYourFlat,
-                    onLike: () async {
-                      log("--------------------liked -- ${user.listYourFlat.flatType}");
-                      profileCardController.showHeart.value = true;
-                      Future.delayed(Duration(milliseconds: 1000), () {});
-                      Future.delayed(Duration(milliseconds: 1000), () {
-                        profileCardController.showHeart.value = false;
-                        controller.matchEngineFlat.currentItem?.like();
-                      });
-                    },
-                    onNope: () async {
-                      controller.matchEngineFlat.currentItem?.nope();
+    print("-----fullname--- $fullName");
+    validateFullName();
+  }
 
-                    },
-                  ); // Pass the user to ProfileCard
-                },
-                onStackFinished: () {
+  void updateGender(String selectedGender) {
+    gender.value = selectedGender;
+  }
 
-                  controller.stackFlatFinished.value = true;
-                },
-                upSwipeAllowed: false,
-                fillSpace: true,
-                itemChanged: (swipItem, i) {
-                  // exploreRepository.addToViewedProfiles(
-                  //     viewedUserId: controller
-                  //         .swipeItemsFlat[i].content.userData.userId,
-                  //     context: context);
-                  // print(i);
-                },
-              ),
-            ),
-          )
-        ],
-      ),
+  // Method to update location, latitude, and longitude
+  void updateLocation({
+    required String locality,
+    required String city,
+    required String lat,
+    required String lng,
+  }) {
+    location.value = "$locality";
+    latitude.value = lat;
+    longitude.value = lng;
+
+  }
+
+  void updateBio(String bioText) {
+    bio.value = bioText;
+    validateBio();
+  }
+
+  void updateDayOfBirth(String day) {
+    if (day.length <= 2 && int.parse(day) < 31) {
+      dayOfBirth.value = day;
+    }
+    validateDOB();
+  }
+
+  void updateMonthOfBirth(String month) {
+    if (month.length <= 2) {
+      monthOfBirth.value = month;
+    }
+    validateDOB();
+  }
+
+  void updateYearOfBirth(String year) {
+    if (year.length <= 4) {
+      yearOfBirth.value = year;
+    }
+    validateDOB();
+  }
+
+  void toggleServiceType(String type) {
+    if (selectedServiceTypes.contains(type)) {
+      selectedServiceTypes.remove(type);
+    } else {
+      selectedServiceTypes.add(type);
+    }
+  }
+
+  var services = [
+    {'title': 'Skin Care', 'icon': AppImage.skin_care},
+    {'title': 'Drawing', 'icon': AppImage.drawing},
+    {'title': 'Gardening', 'icon': AppImage.gardening},
+    {'title': 'Movie/Web Series', 'icon': AppImage.movie_and_web},
+    {'title': 'Photography', 'icon': AppImage.photography},
+    {'title': 'Traveling', 'icon': AppImage.traveling},
+    {'title': 'Camping', 'icon': AppImage.camping},
+    {'title': 'Gym', 'icon': AppImage.gym},
+    {'title': 'Writing', 'icon': AppImage.reading_video_game},
+    {'title': 'Reading', 'icon': AppImage.reading_video_game},
+    {'title': 'Cooking', 'icon': AppImage.cooking},
+    {'title': 'Video Game', 'icon': AppImage.reading_video_game},
+    {'title': 'Trading', 'icon': AppImage.trading},
+    {'title': 'Card Game', 'icon': AppImage.card_game},
+    {'title': 'Music', 'icon': AppImage.music},
+    {'title': 'Socializing', 'icon': AppImage.socializing},
+    {'title': 'Shopping', 'icon': AppImage.shoping},
+    {'title': 'Dancing', 'icon': AppImage.dancing},
+    {'title': 'Board Game', 'icon': AppImage.board_game},
+    {'title': 'Long Drive', 'icon': AppImage.long_drive},
+    {'title': 'Riding', 'icon': AppImage.riding},
+    {'title': 'Fashion', 'icon': AppImage.fashion},
+  ].obs;
+
+  // Method to check if the profile is complete
+  bool isProfileComplete() {
+    var isValidDob = validateDOB();
+    var ans = validateFullName() &&
+        validateBio() &&
+        isValidDob &&
+        gender.isNotEmpty &&
+        // location.isNotEmpty &&
+        personalImages.length == 2 &&
+        selectedServiceTypes.isNotEmpty;
+    isInitialized.value = true;
+    return ans;
+  }
+
+  void addImage(String imagePath) {
+    if (personalImages.length < 2) {
+      personalImages.add(imagePath);
+    }
+  }
+
+  void removeImage(int index) {
+    if (index >= 0 && index < personalImages.length) {
+      personalImages.removeAt(index);
+    }
+  }
+
+  // Save user data to Firebase
+  Future<void> saveUserDataToFirebase(BuildContext context) async {
+    isSaved.value = true;
+    try {
+      // Get the current Firebase user
+      final FirebaseAuth _auth = FirebaseAuth.instance;
+      User? currentUser = _auth.currentUser;
+      if (currentUser == null) {
+        throw Exception('User not authenticated');
+      }
+
+      if (personalImages.length != 2) {
+        CM.showSnackBar(
+            message: 'Please upload exactly 2 images.', context: context);
+        return;
+      }
+
+      // Upload images and get URLs
+      List<String> imageUrls = [];
+      for (String imagePath in personalImages) {
+        // print("----------------$imagePath -------------------");
+        File imageFile = File(imagePath);
+        // print("----------------$imageFile -------------------");
+
+        if (await imageFile.exists()) {
+          String? imageUrl =
+              await FirebaseStorageSetup.uploadUserPersonalImages(
+            currentUser.uid,
+            imageFile,
+          );
+          if (imageUrl != null) {
+            imageUrls.add(imageUrl);
+          } else {
+            throw Exception('Failed to upload image.');
+          }
+        } else {
+          throw Exception('Image file does not exist: $imagePath');
+        }
+      }
+
+      if (imageUrls.length != 2) {
+        throw Exception('Failed to upload one or more images.');
+      }
+
+      await _repository.saveUserData(
+        uid: currentUser.uid,
+        fullName: fullName.value,
+        dayOfBirth: dayOfBirth.value,
+        monthOfBirth: monthOfBirth.value,
+        yearOfBirth: yearOfBirth.value,
+        gender: gender.value,
+        bio: bio.value,
+        location: location.value,
+        latitude: latitude.value,
+        longitude: longitude.value,
+        personalImages: imageUrls,
+        selectedServiceTypes: selectedServiceTypes,
+        isSaved: isSaved.value,
+      );
+
+      CM.showSnackBar(
+          message: 'User data saved successfully!', context: context);
+      context.pushNamed(RouteConstants.lifestyle_fit_screen);
+    } catch (e) {
+      print('Error saving user data: $e');
+      CM.showSnackBar(message: 'Error ${e.toString()}', context: context);
+    } finally {
+      isSaved.value = false;
+    }
+  }
+
+}
+////////////////
+
+
+Future<void> saveUserDataToFirebase(BuildContext context) async {
+  isSaved.value = true;
+  try {
+    // Get the current Firebase user
+    final FirebaseAuth _auth = FirebaseAuth.instance;
+    User? currentUser = _auth.currentUser;
+    if (currentUser == null) {
+      throw Exception('User not authenticated');
+    }
+
+    if (personalImages.length != 2) {
+      CM.showSnackBar(
+          message: 'Please upload exactly 2 images.', context: context);
+      return;
+    }
+
+    // Upload images and get URLs
+    List<String> imageUrls = [];
+    for (var i = 0; i < personalImages.length; i++) {
+      String imagePath = personalImages[i];
+      File imageFile = File(imagePath);
+
+      if (await imageFile.exists()) {
+        // Define a structured file name
+        String fileName = "userProfilePhotos/${currentUser.uid}/profilePhoto_$i";
+        Reference ref = FirebaseStorage.instance.ref().child(fileName);
+
+        // Upload the file and retrieve the download URL
+        UploadTask uploadTask = ref.putFile(imageFile);
+        String imageUrl = await uploadTask.then((taskSnapshot) async {
+          return await taskSnapshot.ref.getDownloadURL();
+        });
+
+        imageUrls.add(imageUrl);
+      } else {
+        throw Exception('Image file does not exist: $imagePath');
+      }
+    }
+
+    if (imageUrls.length != 2) {
+      throw Exception('Failed to upload one or more images.');
+    }
+
+    // Save user data to Firestore
+    await _repository.saveUserData(
+      uid: currentUser.uid,
+      fullName: fullName.value,
+      dayOfBirth: dayOfBirth.value,
+      monthOfBirth: monthOfBirth.value,
+      yearOfBirth: yearOfBirth.value,
+      gender: gender.value,
+      bio: bio.value,
+      location: location.value,
+      latitude: latitude.value,
+      longitude: longitude.value,
+      personalImages: imageUrls,
+      selectedServiceTypes: selectedServiceTypes,
+      isSaved: isSaved.value,
     );
-  }
 
-
-}
-/////////
-
-import 'package:shimmer/shimmer.dart';
-
-class FlatCard extends StatefulWidget {
-  // Your existing properties...
-  final ListYourFlat flatData;
-  final OverallModel user;
-  final Function onLike;
-  final Function onNope;
-
-  FlatCard({
-    required this.flatData,
-    required this.user,
-    required this.onLike,
-    required this.onNope,
-    Key? key,
-  }) : super(key: key);
-
-  @override
-  State<FlatCard> createState() => _FlatCardState();
-}
-
-class _FlatCardState extends State<FlatCard> with SingleTickerProviderStateMixin {
-  ExploreRepository exploreRepository = ExploreRepository();
-  late OverallModel user;
-  var userRepository = Get.put(UserRepository());
-  ExploreController controller = Get.put(ExploreController());
-
-  @override
-  Widget build(BuildContext context) {
-    final width = MediaQuery.of(context).size.width;
-    final height = MediaQuery.of(context).size.height;
-
-    return Obx(() => controller.isLoadingFlat.value
-        ? Center(
-            child: Shimmer.fromColors(
-              baseColor: Colors.grey[300]!,
-              highlightColor: Colors.grey[100]!,
-              child: Container(
-                width: width * 0.88,
-                height: height * 0.71,
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(width * 0.06),
-                ),
-              ),
-            ),
-          )
-        : Center(
-            child: Stack(children: [
-              // Your existing FlatCard layout...
-              // Action buttons remain the same
-            ]),
-          ));
+    CM.showSnackBar(
+        message: 'User data saved successfully!', context: context);
+    context.pushNamed(RouteConstants.lifestyle_fit_screen);
+  } catch (e) {
+    print('Error saving user data: $e');
+    CM.showSnackBar(message: 'Error ${e.toString()}', context: context);
+  } finally {
+    isSaved.value = false;
   }
 }
-
-/////////
-
- Obx(
-   () => controller.stackFlatFinished.value || controller.swipeItemsFlat.isEmpty
-       ? Column(
-           mainAxisAlignment: MainAxisAlignment.center,
-           crossAxisAlignment: CrossAxisAlignment.center,
-           children: [
-             SizedBox(height: height * 0.3),
-             Center(
-               child: SvgPicture.asset(
-                 'assets/svg/icons/empty-box.svg',
-                 width: width * 0.3,
-               ),
-             ),
-             MySubHeadingText(
-               text: 'No more Profile available',
-               fontSize: width * 0.036,
-               fontWeight: FontWeight.w600,
-               color: Colors.black,
-             ),
-           ],
-         )
-       : controller.isLoadingFlat.value
-           ? Shimmer.fromColors(
-               baseColor: Colors.grey[300]!,
-               highlightColor: Colors.grey[100]!,
-               child: FlatCard(
-                 user: DummyData.overallModel, // Pass dummy data
-                 flatData: DummyData.listYourFlat, // Pass dummy flat data
-                 onLike: () {}, // Dummy callback
-                 onNope: () {}, // Dummy callback
-               ),
-             )
-           : Expanded(
-               child: SwipeCards(
-                 matchEngine: controller.matchEngineFlat,
-                 itemBuilder: (BuildContext context, int index) {
-                   FlatOverallModel user = controller.swipeItemsFlat[index].content;
-
-                   return FlatCard(
-                     user: user.overrallModel,
-                     flatData: user.listYourFlat,
-                     onLike: () async {
-                       log("--------------------liked -- ${user.listYourFlat.flatType}");
-                       profileCardController.showHeart.value = true;
-                       Future.delayed(Duration(milliseconds: 1000), () {});
-                       Future.delayed(Duration(milliseconds: 1000), () {
-                         profileCardController.showHeart.value = false;
-                         controller.matchEngineFlat.currentItem?.like();
-                       });
-                     },
-                     onNope: () async {
-                       controller.matchEngineFlat.currentItem?.nope();
-                     },
-                   );
-                 },
-                 onStackFinished: () {
-                   controller.stackFlatFinished.value = true;
-                 },
-                 upSwipeAllowed: false,
-                 fillSpace: true,
-                 itemChanged: (swipItem, i) {},
-               ),
-             ),
- );
-
