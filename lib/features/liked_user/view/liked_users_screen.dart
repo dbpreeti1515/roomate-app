@@ -2,8 +2,10 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
+import 'package:roomate/data/models/flat_overall_model.dart';
 import 'package:roomate/data/models/overrall_model.dart';
 import 'package:roomate/features/liked_user/controller/liked_user_controller.dart';
+import 'package:roomate/features/liked_user/widget/liked_flats_card_widget.dart';
 import '../../../theme/theme_helper.dart';
 import '../widget/liked_users_profile_widget.dart';
 
@@ -20,7 +22,8 @@ class _LikedUsersScreenState extends State<LikedUsersScreen> {
   @override
   void initState() {
     super.initState();
-    controller.fetchUserDataUid(context);
+    controller.isRoomie.value ?
+    controller.fetchUserDataUid(context) : controller.fetchEntireFlatData(context);
   }
 
   @override
@@ -175,7 +178,7 @@ class _LikedUsersScreenState extends State<LikedUsersScreen> {
                 ),
                 // Grid of liked profiles
                 Obx(
-                      () => controller.isLoading.value
+                      () => controller.isLoadingFlat.value
                       ?   const Center(child: CircularProgressIndicator())
                       : Expanded(
                     child: GridView.builder(
@@ -187,25 +190,26 @@ class _LikedUsersScreenState extends State<LikedUsersScreen> {
                         childAspectRatio:
                         0.7, // adjust to control card height/width
                       ),
-                      itemCount : controller.likeProfile.length, // For demonstration purposes, adjust this to match the number of profiles
+                      itemCount : controller.flatsOverallModels.length, // For demonstration purposes, adjust this to match the number of profiles
                       itemBuilder: (context, index) {
-                        OverallModel overallModel = controller.likeProfile[index];
-                        var user_data = overallModel.userData;
+                        FlatOverallModel flatOverallModels = controller.flatsOverallModels[index];
 
-                        return LikedUserProfileWidget(
+
+                        return LikedFlatsCardWidget(
                           borderRadius: 15.0, // Rounder corners
-                          nameFontSize:
+                          flatTypeFontSize:
                           14.0, // Font size optimized for smaller card
                           locationFontSize: 10.0, // Location font size
-                          detailsFontSize: 10.0, // Details font size
+                          rentFontSize: 10.0, // Details font size
                           buttonSize:
                           50.0, // Adjust button size to match grid
                           buttonIconSize: 24.0, // Adjust button icon size
-                          name: user_data.name?? 'unknown',  // Accessing user data
-                          location: user_data.address?? 'unknown',
-                          details:  user_data.email?? 'unknown',
-                          imageUrl: user_data.userImage ?? 'https://lh3.googleusercontent.com/a/ACg8ocKShIEQMlOjJ1F9mZMdsMDVNfNqOviKSWWSL5IRUxTB3X5tovU=s96-c',
-                          likedOverallModel : overallModel,
+                          flatType: flatOverallModels.listYourFlat.flatType?? 'unknown',  // Accessing user data
+                          location: flatOverallModels.overrallModel.tellUsAboutYourself.location?? 'unknown',
+                          rent:  flatOverallModels.listYourFlat.rentPerPerson?? 'unknown',
+                          listedBy:  flatOverallModels.overrallModel.tellUsAboutYourself.fullName?? 'unknown',
+                          imageUrl: flatOverallModels.listYourFlat.personalImages?[0] ?? 'https://lh3.googleusercontent.com/a/ACg8ocKShIEQMlOjJ1F9mZMdsMDVNfNqOviKSWWSL5IRUxTB3X5tovU=s96-c',
+                          flatOverallModel : flatOverallModels,
                         );
                       },
                     ),
