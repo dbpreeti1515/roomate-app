@@ -1,4 +1,3 @@
-
 import 'dart:convert'; // For JSON encoding/decoding
 import 'dart:developer'; // For logging
 import 'package:cloud_firestore/cloud_firestore.dart'; // Firestore package
@@ -7,6 +6,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart'; // For state management
 import 'package:roomate/core/common/controller/current_user_controller.dart';
 import 'package:roomate/core/utils/filter_user.dart';
+import 'package:roomate/core/utils/filtered_flat.dart';
 import 'package:roomate/data/models/flat_overall_model.dart';
 import 'package:roomate/features/explore/repo/explore_flat_repository.dart';
 import 'package:roomate/features/explore/repo/explore_repository.dart';
@@ -17,8 +17,9 @@ import '../../../data/models/overrall_model.dart';
 
 class ExploreController extends GetxController {
   static ExploreController get instance => Get.find();
+
   // Dummy data for roomie profiles
-  RxString firstName = '...'.obs;////
+  RxString firstName = '...'.obs; ////
   // var profiles = [
   //   {
   //     'name': 'Angel Priya',
@@ -29,76 +30,82 @@ class ExploreController extends GetxController {
   //   },
   // ].obs;
   ExploreRepository exploreRepository = Get.put(ExploreRepository());
-  ExploreFlatRepository exploreFlatRepository = Get.put(ExploreFlatRepository());
+  ExploreFlatRepository exploreFlatRepository =
+      Get.put(ExploreFlatRepository());
   UserRepository userRepo = UserRepository();
+
   // Correct Rx variable declaration for OverallModel
-  Rxn<OverallModel> userModel = Rxn<OverallModel>() ;
-  Rxn<FlatOverallModel> flatOverallModel = Rxn<FlatOverallModel>() ;
+  Rxn<OverallModel> userModel = Rxn<OverallModel>();
+  Rxn<FlatOverallModel> flatsOverallModel = Rxn<FlatOverallModel>();
+
+  // late FlatOverallModel flatsOverallModel;
   // RxList<FlatOverallModel> flatOverallModel = <FlatOverallModel>[].obs ;
-  Rxn<ListYourFlat> flatsOverallModel = Rxn<ListYourFlat>() ;
 
-  List<SwipeItem> swipeItems = [] ;
-  late MatchEngine matchEngine ;
+  List<SwipeItem> swipeItems = [];
+  late MatchEngine matchEngine;
 
-  List<SwipeItem> swipeItemsFlat = [] ;
-  late MatchEngine matchEngineFlat ;
+  List<SwipeItem> swipeItemsFlat = [];
+  late MatchEngine matchEngineFlat;
 
-  RxBool isLoading = true.obs ;
-  RxBool isUserFetched = false.obs ;
-  RxBool stackFinished = false.obs ;
-  RxBool stackFlatFinished = false.obs ;
-  RxBool isRoomie = false.obs ;
-  late  User? currentUser ;
+  RxBool isLoading = true.obs;
+  RxBool isLoadingFlat = true.obs;
+  RxBool isUserFetched = false.obs;
+  RxBool stackFinished = false.obs;
+  RxBool stackFlatFinished = false.obs;
+  RxBool isRoomie = false.obs;
+  late User? currentUser;
 
-  CurrentUserController currentUserController = Get.put(CurrentUserController());
+  CurrentUserController currentUserController =
+      Get.put(CurrentUserController());
 
-  Future<void> fetchCurrentUser(BuildContext context)async {
-    try{
+  Future<void> fetchCurrentUser(BuildContext context) async {
+    try {
       currentUser = FirebaseAuth.instance.currentUser;
       fetchUserData(context);
-    }catch(e){}finally{
+    } catch (e) {
+    } finally {
       isUserFetched.value = true;
     }
-
   }
 
   Future<void> fetchUserData(BuildContext context) async {
     try {
       // Fetch the user document from Firestore
-      QuerySnapshot usersSnapshot = await FirebaseFirestore.instance
-          .collection('Users')
-          .get();
+      QuerySnapshot usersSnapshot =
+          await FirebaseFirestore.instance.collection('Users').get();
 
       // Clear existing swipe items
       swipeItems.clear();
 
       for (var doc in usersSnapshot.docs) {
-
         Map<String, dynamic>? userData = doc.data() as Map<String, dynamic>?;
         if (userData != null) {
-        Map<String, dynamic> jsonEncodableData = _convertToJsonEncodable(userData);
+          Map<String, dynamic> jsonEncodableData =
+              _convertToJsonEncodable(userData);
 
-        //
-        // print("--------------------------------------------");
-        // log("${jsonEncodableData}");
-        // print("--------------------------------------------");
+          //
+          // print("--------------------------------------------");
+          // log("${jsonEncodableData}");
+          // print("--------------------------------------------");
 
-        // Parse the user model
+          // Parse the user model
 
-        OverallModel user = OverallModel.fromJson(jsonEncodableData);
+          OverallModel user = OverallModel.fromJson(jsonEncodableData);
 
-        // print("-------------------overall-------------------------");
-        // log("-----overall-------${user}");
-        // print("--------------------------------------------");
+          // print("-------------------overall-------------------------");
+          // log("-----overall-------${user}");
+          // print("--------------------------------------------");
 
-        // print("------------user ${user.userData.userId} ----------------");
+          // print("------------user ${user.userData.userId} ----------------");
 
-         // log("------------likedUser---------------- ${user.likedProfiles?.length}");
-         // log("------------filteredUser---------------- ${filteredUser(user: user)}");
+          // log("------------likedUser---------------- ${user.likedProfiles?.length}");
+          // log("------------filteredUser---------------- ${filteredUser(user: user)}");
 
-     // filteredUser(user: user);
+          // filteredUser(user: user);
 
-         if(currentUserController.currentUserData.value!.userData.userId != user.userData.userId && filteredUser(user: user)){
+          if (currentUserController.currentUserData.value!.userData.userId !=
+                  user.userData.userId &&
+              filteredUser(user: user)) {
             swipeItems.add(
               SwipeItem(
                 content: user,
@@ -119,41 +126,39 @@ class ExploreController extends GetxController {
             );
           }
 
-
-         // print("------------ swipe items ${swipeItems.length} ----------------");
-
-
-      }else {
+          // print("------------ swipe items ${swipeItems.length} ----------------");
+        } else {
           print("User data is null for document ID");
         }
       }
       matchEngine = MatchEngine(swipeItems: swipeItems);
 
       update(); // Notify UI to rebuild
-
     } catch (e, stackTrace) {
       log("Error fetching user data: $e $stackTrace");
-      print("------------------------catch-----------------------${isLoading.value}-----------------------------------------------");
-    }finally{
+      print(
+          "------------------------catch-----------------------${isLoading.value}-----------------------------------------------");
+    } finally {
       matchEngine = MatchEngine(swipeItems: swipeItems);
       isLoading.value = false;
       // print("------------------------finally-----------------------${swipeItems.length}-----------------------------------------------");
     }
-
   }
 
+
+
   Future<void> fetchUserDataForFlat(BuildContext context) async {
+    isLoadingFlat.value = true;
     try {
       // Fetch the user document from Firestore
-      QuerySnapshot usersSnapshot = await FirebaseFirestore.instance
-          .collection('Flats')
-          .get();
+      QuerySnapshot usersSnapshot =
+          await FirebaseFirestore.instance.collection('Flats').get();
+
 
       // Clear existing swipe items
       swipeItemsFlat.clear();
-List dataList = [];
+      List dataList = [];
       for (var doc in usersSnapshot.docs) {
-
         Map<String, dynamic>? userData = doc.data() as Map<String, dynamic>?;
         if (userData != null) {
           Map<String, dynamic> jsonEncodableData = _convertToJsonEncodable(userData);
@@ -165,71 +170,75 @@ List dataList = [];
 
           // Parse the user model
 
+
           ListYourFlat user = ListYourFlat.fromJson(jsonEncodableData);
+          print("######################################################");
+
+          // print(user.docId);
           var overallModel = await userRepo.fetchUserById(user.uid!, context);
 
-          flatOverallModel.value = FlatOverallModel(overrallModel: overallModel!, listYourFlat: user) ;
+          flatsOverallModel.value = FlatOverallModel(
+              overrallModel: overallModel!, listYourFlat: user);
 
           // print("-------------------overall-------------------------");
           // log("-----overall-------${user}");
           // print("--------------------------------------------");
 
-          // print("------------user ${user.userData.userId} ----------------");
 
           // log("------------likedUser---------------- ${user.likedProfiles?.length}");
           // log("------------filteredUser---------------- ${filteredUser(user: user)}");
 
           // filteredUser(user: user);
 
-          // if(currentUserController.currentUserData.value!.userData.userId != user.uid)
-
-          if(true)
-          {
+          if (currentUserController.currentUserData.value!.userData.userId !=
+                  user.uid &&
+              filteredFlat(flatOverallModel: flatsOverallModel.value!)) {
             swipeItemsFlat.add(
               SwipeItem(
-                content: flatOverallModel,
+                content: flatsOverallModel.value,
                 nopeAction: () {
                   exploreFlatRepository.addToDislikedProfiles(
                     dislikedUserId: user.uid ?? '',
-                    context: context, docId: user.docId ?? '',
+                    context: context,
+                    docId: user.docId ?? '',
                   );
                 },
                 likeAction: () {
                   exploreFlatRepository.addToLikedProfiles(
-                    likedUserId:  user.uid ?? '',
-                    context: context, docId: user.docId ?? '',
+                    likedUserId: user.uid ?? '',
+                    context: context,
+                    docId: user.docId ?? '',
                   );
                 },
                 superlikeAction: () => log("Superliked: ${user.uid ?? ''}"),
               ),
+
             );
+            print("------------flatOVerrallModel ${flatsOverallModel.value?.listYourFlat.flatType} ${flatsOverallModel.value?.listYourFlat.rentPerPerson}----------------");
+            // log("-----------------flattype--1---- ${swipeItemsFlat.last.content.value.listYourFlat.flatType} ${swipeItemsFlat.last.content.value.listYourFlat.rentPerPerson}");
           }
 
-          // print("------------swipeitems ${swipeItems.length} ----------------");
 
-
-        }else {
+        } else {
           print("User data is null for document ID");
         }
       }
       matchEngineFlat = MatchEngine(swipeItems: swipeItemsFlat);
 
       update(); // Notify UI to rebuild
-
     } catch (e, stackTrace) {
       log("Error fetching user data: $e $stackTrace");
-      print("------------------------catch-----------------------${isLoading.value}-----------------------------------------------");
-    }finally{
+      print(
+          "------------------------catch-----------------------${isLoadingFlat.value}-----------------------------------------------");
+    } finally {
       matchEngineFlat = MatchEngine(swipeItems: swipeItemsFlat);
-      isLoading.value = false;
-      // print("------------------------finally-----------------------${swipeItems.length}-----------------------------------------------");
+      isLoadingFlat.value = false;
     }
-
   }
 
-  Future<void> initilizeSwipeCard()async {
+  Future<void> initilizeSwipeCard() async {
     // Add a SwipeItem for this user
-     swipeItems.add(
+    swipeItems.add(
       SwipeItem(
         content: userModel.value,
         likeAction: () {
@@ -249,60 +258,57 @@ List dataList = [];
 
     //***************************************** Flat Card Initialization *******************************
 
-     // Add a SwipeItem for this user
-     swipeItemsFlat.add(
-       SwipeItem(
-         content: flatsOverallModel.value,
-         likeAction: () {
-           log("Liked: ${flatsOverallModel.value?.uid}");
-         },
-         nopeAction: () {
-           log("Nope: ${flatsOverallModel.value?.uid}");
-         },
-         superlikeAction: () {
-           log("Superliked: ${flatsOverallModel.value?.uid}");
-         },
-       ),
-     );
+    // Add a SwipeItem for this user
+    swipeItemsFlat.add(
+      SwipeItem(
+        content: flatsOverallModel,
+        likeAction: () {
+          log("Liked: ${flatsOverallModel.value!.listYourFlat.uid}");
+        },
+        nopeAction: () {
+          log("Nope: ${flatsOverallModel.value!.listYourFlat.uid}");
+        },
+        superlikeAction: () {
+          log("Superliked: ${flatsOverallModel.value!.listYourFlat.uid}");
+        },
+      ),
+    );
 
-     // Initialize the MatchEngine with the swipeItems
-     matchEngineFlat = MatchEngine(swipeItems: swipeItemsFlat);
-
-
+    // Initialize the MatchEngine with the swipeItems
+    matchEngineFlat = MatchEngine(swipeItems: swipeItemsFlat);
   }
-
 }
 
-  /// Helper function to recursively convert Timestamp objects to DateTime strings
-  Map<String, dynamic> _convertToJsonEncodable(Map<String, dynamic> data) {
-    if(data == null ){
-      return  { } ;
-    }
-    return data.map((key, value) {
-      if (value!=null && value is Timestamp) {
-        // Convert Timestamp to ISO8601 string
-        return MapEntry(key, value.toDate().toIso8601String());
-      } else if (value is Map) {
-        // Cast value to Map<String, dynamic> before calling the function recursively
-        return MapEntry(key, _convertToJsonEncodable(value as Map<String, dynamic>));
-      } else if (value is List) {
-        // Handle list items that might contain Timestamp objects or other nested maps
-        return MapEntry(key, value.map((item) {
-          if (item is Timestamp) {
-            return item.toDate().toIso8601String();
-          } else if (item is Map) {
-            // Cast item to Map<String, dynamic> before calling recursively
-            return _convertToJsonEncodable(item as Map<String, dynamic>);
-          } else {
-            return item;
-          }
-        }).toList());
-      } else {
-        // Return the value as is if no conversion is needed
-        return MapEntry(key, value);
-      }
-    });
+/// Helper function to recursively convert Timestamp objects to DateTime strings
+Map<String, dynamic> _convertToJsonEncodable(Map<String, dynamic> data) {
+  if (data == null) {
+    return {};
   }
-
-
-
+  return data.map((key, value) {
+    if (value != null && value is Timestamp) {
+      // Convert Timestamp to ISO8601 string
+      return MapEntry(key, value.toDate().toIso8601String());
+    } else if (value is Map) {
+      // Cast value to Map<String, dynamic> before calling the function recursively
+      return MapEntry(
+          key, _convertToJsonEncodable(value as Map<String, dynamic>));
+    } else if (value is List) {
+      // Handle list items that might contain Timestamp objects or other nested maps
+      return MapEntry(
+          key,
+          value.map((item) {
+            if (item is Timestamp) {
+              return item.toDate().toIso8601String();
+            } else if (item is Map) {
+              // Cast item to Map<String, dynamic> before calling recursively
+              return _convertToJsonEncodable(item as Map<String, dynamic>);
+            } else {
+              return item;
+            }
+          }).toList());
+    } else {
+      // Return the value as is if no conversion is needed
+      return MapEntry(key, value);
+    }
+  });
+}

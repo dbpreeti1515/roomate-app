@@ -84,12 +84,12 @@ class AuthListYourFlatRepository {
 
   Future<void> updateFlatData(
       {required String flatType,
-      required String flatDescription,
-      required String rentPerPerson,
-      required List<String> selectedAmenities,
-      required List<String> personalImages,
-      required String personalVideo,
-      required String docId}) async {
+        required String flatDescription,
+        required String rentPerPerson,
+        required List<String> selectedAmenities,
+        required List<String> personalImages,
+        required String personalVideo,
+        required String docId}) async {
     try {
       // Get the current Firebase user
       final User? currentUser = FirebaseAuth.instance.currentUser;

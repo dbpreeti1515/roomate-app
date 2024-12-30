@@ -6,6 +6,6 @@ class FlatOverallModel{
     required this.listYourFlat,
      });
 
-  late final OverallModel overrallModel;
-  late final ListYourFlat listYourFlat;
+   final OverallModel overrallModel;
+   final ListYourFlat listYourFlat;
 }
