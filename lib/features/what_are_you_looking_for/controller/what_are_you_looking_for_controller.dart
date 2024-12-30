@@ -11,6 +11,7 @@ class WhatAreYouLookingForController extends GetxController {
   var selectedOption = ''.obs;
   var isSaved = false.obs;
   var hasFlat = false.obs;
+  var isRegistered = false.obs;
 
   final WhatAreYouLookingForRepository _repository =
       WhatAreYouLookingForRepository();
@@ -23,6 +24,10 @@ class WhatAreYouLookingForController extends GetxController {
     hasFlat.value = value;
   }
 
+  void updateIsRegistered(bool value) {
+    isRegistered.value = value;
+  }
+
   Future<void> saveWhatAreYouLookingFor(BuildContext context) async {
     if (selectedOption.value.isEmpty) {
       MySnackBar.showError(
@@ -32,12 +37,13 @@ class WhatAreYouLookingForController extends GetxController {
     }
     try {
       isSaved.value = true;
+      var isRegistered = selectedOption.value == 'Flat' ? true : false;
+      print('isRegistered: $isRegistered');
       await _repository.saveWhatAreYouLookingFor(
-          selectedOption.value, hasFlat.value, context);
+          selectedOption.value, hasFlat.value, isRegistered, context);
 
-      // updated by tushar
+
       // navigation logic
-
       if (selectedOption.value == 'Flat') {
         context.pushNamed(RouteConstants.custom_bottom_bar);
       } else if (selectedOption.value == 'Roomie' && hasFlat.value) {

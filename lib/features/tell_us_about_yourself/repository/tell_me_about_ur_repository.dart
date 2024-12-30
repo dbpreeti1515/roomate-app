@@ -45,6 +45,7 @@ class TellUsAboutYourselfRepository {
           .update({
         "tell_us_about_yourself": userData, // Add to the list
         "updatedAt": FieldValue.serverTimestamp(), // Optional: track the latest update timestamp
+        "isRegistered": false, // Optional: track the latest update timestamp
       });
        isSaved  = true;
     } catch (e) {

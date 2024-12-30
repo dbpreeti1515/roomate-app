@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:roomate/features/tell_us_about_yourself/controller/tell_us_about_ur_controller.dart';
 import '../../../../core/routes/route_constant.dart';
+import '../../../../core/snackBar/mySncakBar.dart';
 import '../../../../theme/theme_helper.dart';
 
 class BottomNavTellUsWidget extends StatelessWidget {
@@ -18,14 +19,14 @@ class BottomNavTellUsWidget extends StatelessWidget {
 
       onTap: () async {
 
-       // controller.isProfileComplete()  ?
-        //    controller.saveUserDataToFirebase(context)
-        //     : MySnackBar.showError(message: "Please Fill all the details", context: context);
-        // context.pushNamed(RouteConstants.upload_your_profile_picture_screen);
+       controller.isProfileComplete()  ?
+           controller.saveUserDataToFirebase(context)
+            : MySnackBar.showError(message: "Please Fill all the details", context: context);
+        context.pushNamed(RouteConstants.upload_your_profile_picture_screen);
         // context.pushNamed(RouteConstants.list_your_flat_screen);
        // context.pushNamed(RouteConstants.room_preference_screen );
 
-       context.pushNamed(RouteConstants.custom_bottom_bar);
+       // context.pushNamed(RouteConstants.custom_bottom_bar);
  
 
       },
