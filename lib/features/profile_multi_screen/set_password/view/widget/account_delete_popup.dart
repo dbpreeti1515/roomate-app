@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:roomate/core/common/my_popups/title_description_emoji_popup.dart';
 import 'package:roomate/core/constant/app_svg.dart';
@@ -6,12 +5,12 @@ import 'package:cloud_firestore/cloud_firestore.dart'; // Import Firebase Firest
 import 'package:firebase_auth/firebase_auth.dart'; // Import Firebase Authentication
 
 void showDeleteAccountDialog(
-    BuildContext context, {
-      required String title,
-      required String subtitle,
-      required String description,
-      required VoidCallback onDelete,
-    }) {
+  BuildContext context, {
+  required String title,
+  required String subtitle,
+  required String description,
+  required VoidCallback onDelete,
+}) {
   final theme = Theme.of(context);
 
   showDialog(
@@ -26,7 +25,7 @@ void showDeleteAccountDialog(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              'Account Deactivate !',
+              'Account Delete !',
               style: theme.textTheme.bodyLarge?.copyWith(
                 fontSize: 18,
                 fontWeight: FontWeight.bold,
@@ -35,7 +34,7 @@ void showDeleteAccountDialog(
             ),
             SizedBox(height: 8),
             Text(
-              'Are you sure you want to delete your profile?',
+              'Are you sure you want to delete your profile permanently?',
               style: theme.textTheme.bodyLarge?.copyWith(
                 fontSize: 16,
                 fontWeight: FontWeight.w500,
@@ -53,84 +52,94 @@ void showDeleteAccountDialog(
           ],
         ),
         actions: [
-          TextButton(
-            onPressed: () {
-              Navigator.of(context).pop();
-            },
-            style: TextButton.styleFrom(
-              side: BorderSide(color: theme.primaryColor),
-              backgroundColor: Colors.white,
-              padding: EdgeInsets.symmetric(horizontal: 24, vertical: 12),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(8),
-              ),
-            ),
-            child: Text(
-              'Cancel',
-              style: theme.textTheme.bodyLarge?.copyWith(
-                color: theme.primaryColor,
-                fontWeight: FontWeight.w500,
-              ),
-            ),
-          ),
-          ElevatedButton(
-            onPressed: () async {
-              // Fetch current user ID from Firebase Authentication
-              String? userId = FirebaseAuth.instance.currentUser?.uid;
-
-              // if (userId != null)
-              if (true){
-                try {
-                  // Delete the user's document from Firestore under Users -> uniqueId
-                  await FirebaseFirestore.instance
-                      .collection('Users')
-                      .doc('Uiry8mY0aREKAx8xdso9') // Using the unique userId
-                      .delete();
-
-                  // Show success message and confirmation popup
+          Row(
+            children: [
+              TextButton(
+                onPressed: () {
                   Navigator.of(context).pop();
-                  titleDescriptionEmojiPopup(
-                    context,
-                    title: 'Account Deleted!',
-                    description:
-                    'Your profile has been successfully deleted. We are sorry to see you go!',
-                    emoji_path: AppSvg.sad_emoji,
-                  );
-                } catch (e) {
-                  // Handle errors here, if any
-                  Navigator.of(context).pop();
-                  titleDescriptionEmojiPopup(
-                    context,
-                    title: 'Error!',
-                    description: 'There was an error deleting your account. Please try again.',
-                    emoji_path: AppSvg.sad_emoji,
-                  );
-                }
-              } else {
-                // Handle case if userId is null (user is not authenticated)
-                Navigator.of(context).pop();
-                titleDescriptionEmojiPopup(
-                  context,
-                  title: 'Error!',
-                  description: 'User not authenticated. Please log in again.',
-                  emoji_path: AppSvg.sad_emoji,
-                );
-              }
-            },
-            style: ElevatedButton.styleFrom(
-              backgroundColor: theme.primaryColor,
-              padding: EdgeInsets.symmetric(horizontal: 24, vertical: 27),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(8),
+                },
+                style: TextButton.styleFrom(
+                  side: BorderSide(color: theme.primaryColor),
+                  backgroundColor: Colors.white,
+                  padding: EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                ),
+                child: Text(
+                  'Cancel',
+                  style: theme.textTheme.bodyLarge?.copyWith(
+                    color: theme.primaryColor,
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
               ),
-            ),
-            child: Text(
-              'Deactivate',
-              style: theme.textTheme.bodyLarge?.copyWith(
-                color: Colors.white,
-                fontWeight: FontWeight.w500,
+              SizedBox(
+                width: 18,
               ),
-            ),
+              ElevatedButton(
+                onPressed: () async {
+                  // Fetch current user ID from Firebase Authentication
+                  String? userId = FirebaseAuth.instance.currentUser?.uid;
+
+                  // if (userId != null)
+                  if (true) {
+                    try {
+                      // Delete the user's document from Firestore under Users -> uniqueId
+                      await FirebaseFirestore.instance
+                          .collection('Users')
+                          .doc(
+                              'Uiry8mY0aREKAx8xdso9') // Using the unique userId
+                          .delete();
+
+                      // Show success message and confirmation popup
+                      Navigator.of(context).pop();
+                      titleDescriptionEmojiPopup(
+                        context,
+                        title: 'Account Deleted!',
+                        description:
+                            'Your profile has been successfully deleted. We are sorry to see you go!',
+                        emoji_path: AppSvg.sad_emoji,
+                      );
+                    } catch (e) {
+                      // Handle errors here, if any
+                      Navigator.of(context).pop();
+                      titleDescriptionEmojiPopup(
+                        context,
+                        title: 'Error!',
+                        description:
+                            'There was an error deleting your account. Please try again.',
+                        emoji_path: AppSvg.sad_emoji,
+                      );
+                    }
+                  } else {
+                    // Handle case if userId is null (user is not authenticated)
+                    Navigator.of(context).pop();
+                    titleDescriptionEmojiPopup(
+                      context,
+                      title: 'Error!',
+                      description:
+                          'User not authenticated. Please log in again.',
+                      emoji_path: AppSvg.sad_emoji,
+                    );
+                  }
+                },
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: theme.primaryColor,
+                  padding: EdgeInsets.symmetric(horizontal: 20, vertical: 27),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                ),
+                child: Text(
+                  'Delete',
+                  style: theme.textTheme.bodyLarge?.copyWith(
+                    color: Colors.white,
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
+              ),
+            ],
           ),
         ],
       );
