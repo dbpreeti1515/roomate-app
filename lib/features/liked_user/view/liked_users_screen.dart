@@ -19,7 +19,7 @@ class _LikedUsersScreenState extends State<LikedUsersScreen> {
 
   @override
   void initState() {
-    // TODO: implement initState
+    super.initState();
     controller.fetchUserDataUid(context);
   }
 

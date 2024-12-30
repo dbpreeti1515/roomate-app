@@ -464,3 +464,206 @@ Future<void> fetchFlatData() async {
   }
 }
 
+////////////
+
+
+class FlatPersonalProfileController extends GetxController {
+  var showFlatDetails = false.obs;
+  var isExpanded = false.obs;
+  RxBool isSaved = false.obs;
+  RxBool isLikedSaved = false.obs;
+
+  var services = [
+    {'title': 'Skin Care', 'icon': AppImage.skin_care},
+    {'title': 'Drawing', 'icon': AppImage.drawing},
+    {'title': 'Gardening', 'icon': AppImage.gardening},
+    {'title': 'Movie/Web Series', 'icon': AppImage.movie_and_web},
+    {'title': 'Photography', 'icon': AppImage.photography},
+    {'title': 'Traveling', 'icon': AppImage.traveling},
+    {'title': 'Camping', 'icon': AppImage.camping},
+    {'title': 'Gym', 'icon': AppImage.gym},
+    {'title': 'Writing', 'icon': AppImage.reading_video_game},
+    {'title': 'Reading', 'icon': AppImage.reading_video_game},
+    {'title': 'cooking', 'icon': AppImage.cooking},
+    {'title': ' Video Game', 'icon': AppImage.reading_video_game},
+    {'title': 'Trading', 'icon': AppImage.trading},
+    {'title': 'Card Game', 'icon': AppImage.card_game},
+    {'title': 'Music', 'icon': AppImage.music},
+    {'title': 'Socializing', 'icon': AppImage.socializing},
+    {'title': 'Shoping', 'icon': AppImage.shoping},
+    {'title': 'Dancing', 'icon': AppImage.dancing},
+    {'title': 'Board Game', 'icon': AppImage.board_game},
+    {'title': 'Long Drive', 'icon': AppImage.long_drive},
+    {'title': 'Riding', 'icon': AppImage.riding},
+    {'title': 'Fashion', 'icon': AppImage.fashion},
+
+
+  ].obs;
+  var likedUserController = Get.put(LikedUserController());
+  var exploreRepo = ExploreRepository();
+
+  TextEditingController rentController = TextEditingController(text: "₹ 5000 / month per person");
+  TextEditingController flatTypeController = TextEditingController(text: "2 BHK");
+
+  void toggleDetails() {
+    showFlatDetails.value = !showFlatDetails.value;
+  }
+
+  void toggleExpanded() {
+    isExpanded.value = !isExpanded.value;
+  }
+
+  void initializeFlatDetails(String description) {
+    showFlatDetails.value = description.length > 70;
+  }
+
+  Future<void> updateLikedProfile({
+    required List<Profile>? likedProfileList,
+    required BuildContext context,
+    required String dislikedUid
+  }) async {
+    isSaved.value = true;
+    try {
+
+      User? currentUser = FirebaseAuth.instance.currentUser;
+      var _firestore = FirebaseFirestore.instance;
+      if (currentUser == null) {
+        isSaved.value = false;
+        throw Exception("User not authenticated");
+      }
+
+      String uid = currentUser.uid;
+      // Convert Profile objects to Map format before storing in Firestore
+      List<Map<String, dynamic>> likedProfileMapList = likedProfileList?.map((profile) {
+        return profile.toJson();
+      }).toList() ?? [];
+
+      log("--------------- $likedProfileMapList ---");
+
+      await _firestore.collection("Users").doc(uid).update({
+        "likedProfiles": likedProfileMapList, // Add to the list
+        "updatedAt": FieldValue.serverTimestamp(), // Optional: track the latest update timestamp
+      });
+
+      await exploreRepo.addToDislikedProfiles(dislikedUserId: dislikedUid, context: context);
+     await likedUserController.fetchUserDataUid(context);
+
+     Future.delayed(Duration( milliseconds: 1000),(){
+       Navigator.pop(context);
+     });
+
+    } catch (e, stackTrace) {
+      print("Failed to save lifestyle data: $e $stackTrace");
+      // throw Exception("Error saving lifestyle data: $e");
+
+    }finally{
+      isSaved.value = false;
+      // Navigate to the next screen after successful save
+
+  }
+  }
+
+}
+
+//////////
+
+class ProfileCarousel extends StatefulWidget {
+  final OverallModel likeProfileData;
+
+  const ProfileCarousel({super.key, required this.likeProfileData});
+
+  @override
+  State<ProfileCarousel> createState() => _ProfileCarouselState();
+}
+
+class _ProfileCarouselState extends State<ProfileCarousel> {
+  final FlatPersonalProfileController controller = Get.find<FlatPersonalProfileController>();
+
+  late final List<Widget> itemsFlat;
+  late final List<Widget> itemsPersonal;
+
+  @override
+  void initState() {
+    super.initState();
+
+    // Initialize flat details items
+    itemsFlat = [
+      if (widget.likeProfileData.listYourFlat.personalVideo != null &&
+          widget.likeProfileData.listYourFlat.personalVideo!.isNotEmpty)
+        VideoPlayerWidget(url: widget.likeProfileData.listYourFlat.personalVideo!),
+      if (widget.likeProfileData.listYourFlat.personalImages != null &&
+          widget.likeProfileData.listYourFlat.personalImages!.isNotEmpty)
+        ...widget.likeProfileData.listYourFlat.personalImages!.map((imageUrl) => Image.network(imageUrl, fit: BoxFit.cover)),
+    ];
+
+    // Initialize personal details items
+    itemsPersonal = [
+      if (widget.likeProfileData.tellUsAboutYourself.personalImages.isNotEmpty)
+        ...widget.likeProfileData.tellUsAboutYourself.personalImages.map((imageUrl) => Image.network(imageUrl, fit: BoxFit.cover)),
+    ];
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Obx(() {
+      final showFlatDetails = controller.showFlatDetails.value;
+      final hasFlat = widget.likeProfileData.hasFlat ?? false;
+
+      if (showFlatDetails) {
+        // Flat details toggle view
+        return hasFlat && itemsFlat.isNotEmpty
+            ? CarouselSlider(
+                options: CarouselOptions(height: 200.0),
+                items: itemsFlat.map((item) {
+                  return Builder(
+                    builder: (BuildContext context) {
+                      return Container(
+                        width: MediaQuery.of(context).size.width,
+                        margin: const EdgeInsets.symmetric(horizontal: 5.0),
+                        child: item,
+                      );
+                    },
+                  );
+                }).toList(),
+              )
+            : Center(
+                child: MyTextHelvetica(
+                  text: 'No flat images available',
+                  fontSize: 16,
+                  color: Colors.grey,
+                  fontWeight: FontWeight.bold,
+                ),
+              );
+      } else {
+        // Personal details toggle view
+        return itemsPersonal.isNotEmpty
+            ? CarouselSlider(
+                options: CarouselOptions(height: 200.0),
+                items: itemsPersonal.map((item) {
+                  return Builder(
+                    builder: (BuildContext context) {
+                      return Container(
+                        width: MediaQuery.of(context).size.width,
+                        margin: const EdgeInsets.symmetric(horizontal: 5.0),
+                        child: item,
+                      );
+                    },
+                  );
+                }).toList(),
+              )
+            : Center(
+                child: MyTextHelvetica(
+                  text: 'No personal images available',
+                  fontSize: 16,
+                  color: Colors.grey,
+                  fontWeight: FontWeight.bold,
+                ),
+              );
+      }
+    });
+  }
+}
+
+
+
+//////////

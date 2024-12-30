@@ -19,7 +19,7 @@ class LikedUserProfileWidget extends StatelessWidget {
   final double detailsFontSize;
   final double buttonSize;
   final double buttonIconSize;
-  final String name ;
+  final String name;
   final String location;
   final String details;
   final String imageUrl;
@@ -31,7 +31,7 @@ class LikedUserProfileWidget extends StatelessWidget {
     this.nameFontSize = 12.0,
     this.locationFontSize = 10.0,
     this.detailsFontSize = 10.0,
-    this.buttonSize = 64.0,       // Circle button size
+    this.buttonSize = 64.0, // Circle button size
     this.buttonIconSize = 32.0, // Size of icons inside buttons
     required this.name,
     required this.location,
@@ -42,14 +42,15 @@ class LikedUserProfileWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    String roomiePref = likedOverallModel.roomiePreference.lookingFor.join(", ");
+    String roomiePref =
+        likedOverallModel.roomiePreference.lookingFor.join(", ");
 
     return InkWell(
-      onTap: (){
-        context.pushNamed(RouteConstants.flat_personal_profile_screen, extra: likedOverallModel as OverallModel);
+      onTap: () {
+        context.pushNamed(RouteConstants.flat_personal_profile_screen,
+            extra: likedOverallModel as OverallModel);
         // Navigator.pushNamed(context, MaterialPageRoute(builder: FlatPersonalProfileScreen()));
       },
-
       child: Container(
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(borderRadius),
@@ -63,95 +64,93 @@ class LikedUserProfileWidget extends StatelessWidget {
           ],
         ),
         child: Stack(
-            children: [
-              // Profile Image
-              ClipRRect(
+          children: [
+            // Profile Image
+            ClipRRect(
+              borderRadius: BorderRadius.circular(borderRadius),
+              child: Image.network(
+                imageUrl, // Replace with the actual image
+                fit: BoxFit.cover,
+                width: double.infinity,
+                height: double.infinity,
+              ),
+            ),
+
+            // Gradient overlay
+            Container(
+              decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(borderRadius),
-                child: Image.network(
-                  imageUrl, // Replace with the actual image
-                  fit: BoxFit.cover,
-                  width: double.infinity,
-                  height: double.infinity,
-                ),
-              ),
-
-              // Gradient overlay
-              Container(
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(borderRadius),
-                  gradient: LinearGradient(
-                    begin: Alignment.topCenter,
-                    end: Alignment.bottomCenter,
-                    colors: [
-                      Colors.transparent,
-                      Colors.black.withOpacity(0.7),
-                    ],
-                  ),
-                ),
-              ),
-              // User Information
-              Positioned(
-                bottom: 8,
-                left: 8,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-
-                    // Name and Age
-                    Text(
-                      '${likedOverallModel.tellUsAboutYourself.fullName}, ${calculateAge(int.parse(likedOverallModel.tellUsAboutYourself.dayOfBirth),int.parse(likedOverallModel.tellUsAboutYourself.monthOfBirth),int.parse(likedOverallModel.tellUsAboutYourself.yearOfBirth))}',
-
-                      style: theme.textTheme.headlineSmall?.copyWith(
-                        fontWeight: FontWeight.bold,
-                        color: Colors.white,
-                        fontSize: nameFontSize, // Explicit font size
-                      ),
-                    ),
-                    const SizedBox(height: 4),
-
-                    // Location
-                    Text(
-                      'Lived in '+ likedOverallModel.tellUsAboutYourself.location,
-                      // controller.profiles[0]['location']?.toString() ?? '',
-                      style: theme.textTheme.bodySmall?.copyWith(
-                        color: Colors.white70,
-                        fontSize: locationFontSize, // Explicit font size
-                      ),
-                    ),
-                    const SizedBox(height: 4),
-
-                    // Details
-                    Text(  likedOverallModel.hasFlat == null ? 'Detail : Unavailable' : likedOverallModel.hasFlat! ?
-    "${likedOverallModel.listYourFlat.flatType} , ${likedOverallModel.listYourFlat.rentPerPerson} / month" : 'Also looking for a flat',
-
-
-                      // controller.profiles[0]['details']?.toString() ?? '',
-                      style: theme.textTheme.bodySmall?.copyWith(
-                        color: Colors.white70,
-                        fontSize: detailsFontSize, // Explicit font size
-                      ),
-                    ),
-                    const SizedBox(height: 4),
-
-                    // Looking for
-                    Text(
-                      'Looking for $roomiePref rommate',
-                      // controller.profiles[0]['looking_for']?.toString() ?? '',
-                      style: theme.textTheme.bodySmall?.copyWith(
-                        color: Colors.white70,
-                        fontSize: detailsFontSize, // Explicit font size
-                      ),
-                    ),
-
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [
+                    Colors.transparent,
+                    Colors.black.withOpacity(0.7),
                   ],
                 ),
               ),
-            ],
-          ),
+            ),
+            // User Information
+            Positioned(
+              bottom: 8,
+              left: 8,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  // Name and Age
+                  Text(
+                    '${likedOverallModel.tellUsAboutYourself.fullName}, ${calculateAge(int.parse(likedOverallModel.tellUsAboutYourself.dayOfBirth), int.parse(likedOverallModel.tellUsAboutYourself.monthOfBirth), int.parse(likedOverallModel.tellUsAboutYourself.yearOfBirth))}',
+                    style: theme.textTheme.headlineSmall?.copyWith(
+                      fontWeight: FontWeight.bold,
+                      color: Colors.white,
+                      fontSize: nameFontSize, // Explicit font size
+                    ),
+                  ),
+                  const SizedBox(height: 4),
 
+                  // Location
+                  Text(
+                    'Lived in ' +
+                        likedOverallModel.tellUsAboutYourself.location,
+                    // controller.profiles[0]['location']?.toString() ?? '',
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: Colors.white70,
+                      fontSize: locationFontSize, // Explicit font size
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+
+                  // Details
+                  Text(
+                    likedOverallModel.hasFlat == null
+                        ? 'Detail : Unavailable'
+                        : likedOverallModel.hasFlat!
+                            ? "${likedOverallModel.listYourFlat.flatType} , ${likedOverallModel.listYourFlat.rentPerPerson} / month"
+                            : 'Also looking for a flat',
+
+                    // controller.profiles[0]['details']?.toString() ?? '',
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: Colors.white70,
+                      fontSize: detailsFontSize, // Explicit font size
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+
+                  // Looking for
+                  Text(
+                    'Looking for $roomiePref rommate',
+                    // controller.profiles[0]['looking_for']?.toString() ?? '',
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: Colors.white70,
+                      fontSize: detailsFontSize, // Explicit font size
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
-
 }
-

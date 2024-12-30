@@ -35,10 +35,7 @@ class AuthListYourFlatRepository {
       };
 
       // Firestore document path: Users -> uid -> ListYourFlat
-      _firestore
-          .collection('Users')
-          .doc(currentUser.uid)
-          .update({
+      _firestore.collection('Users').doc(currentUser.uid).update({
         "list_your_flat": flatData, // Add to the list
       });
 
@@ -73,8 +70,6 @@ class AuthListYourFlatRepository {
         "listOfMyFlats": FieldValue.arrayUnion([listOfMyFlats])
       }, SetOptions(merge: true));
 
-
-
       log("User's listOfMyFlats updated successfully.");
     } catch (e, stack) {
       log("----------------- list of my flats");
@@ -97,15 +92,12 @@ class AuthListYourFlatRepository {
         throw Exception('User not authenticated');
       }
 
-      // Create a document reference to generate a unique document ID
-      final docRef = _firestore
-          .collection('Users')
-          .doc(currentUser.uid);
+      // Reference to the 'Flat' document
+      final flatDocRef = _firestore.collection('Flats').doc(docId);
 
       // Prepare data to save
       final flatData = {
         'uid': currentUser.uid,
-        'docId': docRef.id, // Add the unique document ID
         'flatType': flatType,
         'flatDescription': flatDescription,
         'rentPerPerson': rentPerPerson,
@@ -113,6 +105,24 @@ class AuthListYourFlatRepository {
         'personalImages': personalImages,
         'personalVideo': personalVideo,
         // 'updatedAt': FieldValue.serverTimestamp(),
+      };
+
+      // Update the flat data in the Flat collection
+      await flatDocRef.set(flatData, SetOptions(merge: true));
+
+      // Reference to the 'Users' document
+      final userDocRef = _firestore.collection('Users').doc(currentUser.uid);
+
+
+      final updatedFlat = {
+        'uid': currentUser.uid,
+        'docId': docId,
+        'flatType': flatType,
+        'flatDescription': flatDescription,
+        'rentPerPerson': rentPerPerson,
+        'selectedAmenities': selectedAmenities,
+        'personalImages': personalImages,
+        'personalVideo': personalVideo,
       };
 
       // Firestore document path: Users -> uid -> ListYourFlat
@@ -123,8 +133,10 @@ class AuthListYourFlatRepository {
       //   "list_your_flat": flatData, // Add to the list
       // });
 
-      // Save the data to Firestore
-      await docRef.set(flatData, SetOptions(merge: true));
+      // Update the 'list_your_flat' field in the Users collection
+      await userDocRef.update({
+        'list_your_flat': updatedFlat,
+      });
     } catch (e) {
       throw Exception('Failed to save flat data: $e');
     }
