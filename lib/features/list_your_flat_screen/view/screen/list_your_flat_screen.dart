@@ -163,13 +163,13 @@ class ListYourFlatScreen extends StatelessWidget {
 
                   SizedBox(height: height * 0.02),
                   Text(
-                    'Upload Personal Images : ',
+                    'Upload Flat Images : ',
                     style: theme.textTheme.bodyLarge
                         ?.copyWith(fontWeight: FontWeight.w400),
                   ),
                   SizedBox(height: height * 0.005),
                   Text(
-                    '*Upload 2 Personal Photos',
+                    '*Upload 2 Flat Photos',
                     style: theme.textTheme.bodySmall,
                   ),
                   SizedBox(

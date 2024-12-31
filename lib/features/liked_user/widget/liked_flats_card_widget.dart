@@ -28,7 +28,7 @@ class LikedFlatsCardWidget extends StatelessWidget {
   final FlatOverallModel flatOverallModel;
   // Constructor for the widget, allowing dynamic size adjustments
   const LikedFlatsCardWidget({
-    Key? key,
+    super.key,
     this.borderRadius = 20.0,
     this.flatTypeFontSize = 12.0,
     this.locationFontSize = 10.0,
@@ -41,7 +41,7 @@ class LikedFlatsCardWidget extends StatelessWidget {
     required this.listedBy,
     required this.imageUrl,
     required this.flatOverallModel,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {

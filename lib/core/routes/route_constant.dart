@@ -45,6 +45,7 @@ class RouteConstants{
   static const String new_list_your_flat_screen = '/new_list_your_flat_screen';
   static const String address_pickup_screen = '/address_pickup_screen';
   static const String flat_detail_screen = '/flat_detail_screen';
+  static const String privacyPolicy = '/privacyPolicy';
 
 }
 
@@ -83,5 +84,6 @@ class AppRoutes {
   static const String new_list_your_flat_screen = '/new_list_your_flat_screen.dart';
   static const String address_pickup_screen = '/address_pickup_screen.dart';
   static const String flat_detail_screen = '/flat_detail_screen.dart';
+  static const String privacyPolicy = '/privacyPolicy';
 
 }

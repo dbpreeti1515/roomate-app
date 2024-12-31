@@ -34,6 +34,7 @@ import 'package:roomate/features/upload_your_profile_pic/view/screen/upload_your
 import 'package:roomate/features/what_are_you_looking_for/view/what_are_you_looking_for_screen.dart';
 
 import '../../features/onboarding_screen/view/onboarding_screen.dart';
+import '../../features/privacy_policy/privacy_policy.dart';
 import '../../features/profile_multi_screen/gallery/view/screen/gallery_screen.dart';
 import '../../features/profile_multi_screen/lifestyle_fit_update/screen/lifestyle_fit_update.dart';
 import '../../features/profile_multi_screen/list_your_flat/view/screen/list_your_flat_profile_screen.dart';
@@ -219,14 +220,16 @@ class AppRouter {
           // Check if state.extra is of type OverallModel
           if (state.extra is FlatOverallModel) {
             final likeProfileData = state.extra as FlatOverallModel;
-            return FlatDetailScreen(flatOverallModel: likeProfileData,);
+            return FlatDetailScreen(
+              flatOverallModel: likeProfileData,
+            );
           } else {
             // Handle the case where state.extra is not an OverallModel
             return Center(
                 child: Text(
-                  'Error',
-                  style: TextStyle(color: Colors.red, fontSize: 30),
-                )); // Or any error handling widget
+              'Error',
+              style: TextStyle(color: Colors.red, fontSize: 30),
+            )); // Or any error handling widget
           }
         }),
 
@@ -269,13 +272,14 @@ class AppRouter {
       builder: (context, state) => NewListYourFlatScreen(),
     ),
 
-
     GoRoute(
       name: RouteConstants.chate_detail_screen_view,
-      path: AppRoutes.chate_detail_screen_view,  // You can define the path for the route here
+      path: AppRoutes
+          .chate_detail_screen_view, // You can define the path for the route here
       builder: (context, state) {
         // Extract parameters from state.extra
-        final Map<String, dynamic> arguments = state.extra as Map<String, dynamic>;
+        final Map<String, dynamic> arguments =
+            state.extra as Map<String, dynamic>;
 
         final chatRoom = arguments['Value'];
         final userName = arguments['UserName'];
@@ -286,7 +290,22 @@ class AppRouter {
         );
       },
     ),
-   //     GoRoute(
+
+    GoRoute(
+      name: RouteConstants.privacyPolicy,
+      path: AppRoutes.privacyPolicy,
+      builder: (context, state) {
+        final title = state.extra is Map ? (state.extra as Map)['title'] : '';
+        final filePath =
+            state.extra is Map ? (state.extra as Map)['filePath'] : '';
+
+        return PrivacyPolicy(
+          title: title ?? 'Details',
+          filePath: filePath ?? '',
+        );
+      },
+    ),
+    //     GoRoute(
 //       name: RouteConstants.login,
 //       path: AppRoutes.login,
 //       builder: (context, state) => LoginScreen(),
@@ -432,7 +451,5 @@ class AppRouter {
 //       path: AppRoutes.requestQuoteScreen,
 //       builder: (context, state) =>  RequestQuoteScreen(),
 //     ),
-
-
   ]);
 }

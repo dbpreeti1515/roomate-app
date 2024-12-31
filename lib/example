@@ -1,325 +1,78 @@
-
-
-class TellMeAboutUrController extends GetxController {
-  static TellMeAboutUrController get instance => Get.find();
-
-  var fullName = ''.obs;
-  var dayOfBirth = ''.obs;
-  var monthOfBirth = ''.obs;
-  var yearOfBirth = ''.obs;
-  var gender = ''.obs;
-  var bio = ''.obs;
-  var location = 'Location'.obs;
-
-  var latitude = ''.obs;
-  var longitude = ''.obs;
-
-  var personalImages = <String>[].obs; // Store image paths
-
-  var selectedServiceTypes = <String>[].obs;
-
-  // Form validation key
-  final GlobalKey<FormState> formKey = GlobalKey<FormState>();
-
-  // Error messages for validation
-  var fullNameError = ''.obs;
-  var bioError = ''.obs;
-  // var dobError = ''.obs;
-  var dayError = ''.obs;
-  var monthError = ''.obs;
-  var yearError = ''.obs;
-
-  RxBool isSaved = false.obs;
-  RxBool isInitialized = false.obs;
-
-  TextEditingController fullNameController = TextEditingController();
-
-  // Firebase Auth instance to get current user's UID
-  final FirebaseAuth _auth = FirebaseAuth.instance;
-  final TellUsAboutYourselfRepository _repository =
-      TellUsAboutYourselfRepository();
-
-  // Validation logic
-  bool validateFullName() {
-    if (fullName.value.trim().isEmpty) {
-      fullNameError.value = 'Full name is required';
-      return false;
-    } else if (fullName.value.trim().length < 3) {
-      fullNameError.value = 'Full name must be at least 3 characters long';
-      return false;
-    }
-    fullNameError.value = '';
-    return true;
-  }
-
-  bool validateBio() {
-    if (bio.value.trim().isEmpty) {
-      bioError.value = 'Bio is required';
-      return false;
-    } else if (bio.value.trim().length < 10) {
-      bioError.value = 'Bio must be at least 10 characters long';
-      return false;
-    }
-    bioError.value = '';
-    return true;
-  }
-
-  bool validateDOB() {
-
-    return true;
-  }
-
-  void updateFullName(String name) {
-    fullName.value = name;
-
-    print("-----fullname--- $fullName");
-    validateFullName();
-  }
-
-  void updateGender(String selectedGender) {
-    gender.value = selectedGender;
-  }
-
-  // Method to update location, latitude, and longitude
-  void updateLocation({
-    required String locality,
-    required String city,
-    required String lat,
-    required String lng,
-  }) {
-    location.value = "$locality";
-    latitude.value = lat;
-    longitude.value = lng;
-
-  }
-
-  void updateBio(String bioText) {
-    bio.value = bioText;
-    validateBio();
-  }
-
-  void updateDayOfBirth(String day) {
-    if (day.length <= 2 && int.parse(day) < 31) {
-      dayOfBirth.value = day;
-    }
-    validateDOB();
-  }
-
-  void updateMonthOfBirth(String month) {
-    if (month.length <= 2) {
-      monthOfBirth.value = month;
-    }
-    validateDOB();
-  }
-
-  void updateYearOfBirth(String year) {
-    if (year.length <= 4) {
-      yearOfBirth.value = year;
-    }
-    validateDOB();
-  }
-
-  void toggleServiceType(String type) {
-    if (selectedServiceTypes.contains(type)) {
-      selectedServiceTypes.remove(type);
-    } else {
-      selectedServiceTypes.add(type);
-    }
-  }
-
-  var services = [
-    {'title': 'Skin Care', 'icon': AppImage.skin_care},
-    {'title': 'Drawing', 'icon': AppImage.drawing},
-    {'title': 'Gardening', 'icon': AppImage.gardening},
-    {'title': 'Movie/Web Series', 'icon': AppImage.movie_and_web},
-    {'title': 'Photography', 'icon': AppImage.photography},
-    {'title': 'Traveling', 'icon': AppImage.traveling},
-    {'title': 'Camping', 'icon': AppImage.camping},
-    {'title': 'Gym', 'icon': AppImage.gym},
-    {'title': 'Writing', 'icon': AppImage.reading_video_game},
-    {'title': 'Reading', 'icon': AppImage.reading_video_game},
-    {'title': 'Cooking', 'icon': AppImage.cooking},
-    {'title': 'Video Game', 'icon': AppImage.reading_video_game},
-    {'title': 'Trading', 'icon': AppImage.trading},
-    {'title': 'Card Game', 'icon': AppImage.card_game},
-    {'title': 'Music', 'icon': AppImage.music},
-    {'title': 'Socializing', 'icon': AppImage.socializing},
-    {'title': 'Shopping', 'icon': AppImage.shoping},
-    {'title': 'Dancing', 'icon': AppImage.dancing},
-    {'title': 'Board Game', 'icon': AppImage.board_game},
-    {'title': 'Long Drive', 'icon': AppImage.long_drive},
-    {'title': 'Riding', 'icon': AppImage.riding},
-    {'title': 'Fashion', 'icon': AppImage.fashion},
-  ].obs;
-
-  // Method to check if the profile is complete
-  bool isProfileComplete() {
-    var isValidDob = validateDOB();
-    var ans = validateFullName() &&
-        validateBio() &&
-        isValidDob &&
-        gender.isNotEmpty &&
-        // location.isNotEmpty &&
-        personalImages.length == 2 &&
-        selectedServiceTypes.isNotEmpty;
-    isInitialized.value = true;
-    return ans;
-  }
-
-  void addImage(String imagePath) {
-    if (personalImages.length < 2) {
-      personalImages.add(imagePath);
-    }
-  }
-
-  void removeImage(int index) {
-    if (index >= 0 && index < personalImages.length) {
-      personalImages.removeAt(index);
-    }
-  }
-
-  // Save user data to Firebase
-  Future<void> saveUserDataToFirebase(BuildContext context) async {
-    isSaved.value = true;
-    try {
-      // Get the current Firebase user
-      final FirebaseAuth _auth = FirebaseAuth.instance;
-      User? currentUser = _auth.currentUser;
-      if (currentUser == null) {
-        throw Exception('User not authenticated');
-      }
-
-      if (personalImages.length != 2) {
-        CM.showSnackBar(
-            message: 'Please upload exactly 2 images.', context: context);
-        return;
-      }
-
-      // Upload images and get URLs
-      List<String> imageUrls = [];
-      for (String imagePath in personalImages) {
-        // print("----------------$imagePath -------------------");
-        File imageFile = File(imagePath);
-        // print("----------------$imageFile -------------------");
-
-        if (await imageFile.exists()) {
-          String? imageUrl =
-              await FirebaseStorageSetup.uploadUserPersonalImages(
-            currentUser.uid,
-            imageFile,
-          );
-          if (imageUrl != null) {
-            imageUrls.add(imageUrl);
-          } else {
-            throw Exception('Failed to upload image.');
-          }
-        } else {
-          throw Exception('Image file does not exist: $imagePath');
-        }
-      }
-
-      if (imageUrls.length != 2) {
-        throw Exception('Failed to upload one or more images.');
-      }
-
-      await _repository.saveUserData(
-        uid: currentUser.uid,
-        fullName: fullName.value,
-        dayOfBirth: dayOfBirth.value,
-        monthOfBirth: monthOfBirth.value,
-        yearOfBirth: yearOfBirth.value,
-        gender: gender.value,
-        bio: bio.value,
-        location: location.value,
-        latitude: latitude.value,
-        longitude: longitude.value,
-        personalImages: imageUrls,
-        selectedServiceTypes: selectedServiceTypes,
-        isSaved: isSaved.value,
-      );
-
-      CM.showSnackBar(
-          message: 'User data saved successfully!', context: context);
-      context.pushNamed(RouteConstants.lifestyle_fit_screen);
-    } catch (e) {
-      print('Error saving user data: $e');
-      CM.showSnackBar(message: 'Error ${e.toString()}', context: context);
-    } finally {
-      isSaved.value = false;
-    }
-  }
-
-}
-////////////////
-
-
-Future<void> saveUserDataToFirebase(BuildContext context) async {
-  isSaved.value = true;
+Future<void> logout(BuildContext context) async {
   try {
-    // Get the current Firebase user
-    final FirebaseAuth _auth = FirebaseAuth.instance;
-    User? currentUser = _auth.currentUser;
-    if (currentUser == null) {
-      throw Exception('User not authenticated');
+    // Fetch the current user
+    final User? user = FirebaseAuth.instance.currentUser;
+
+    // Fetch the current FCM device token
+    final String? deviceToken = await FirebaseMessaging.instance.getToken();
+
+    if (user != null && deviceToken != null) {
+      // Remove the device token from Firestore
+      final userDocRef =
+          FirebaseFirestore.instance.collection('Users').doc(user.uid);
+      await userDocRef.update({
+        'device_token': FieldValue.arrayRemove([deviceToken])
+      });
     }
 
-    if (personalImages.length != 2) {
-      CM.showSnackBar(
-          message: 'Please upload exactly 2 images.', context: context);
-      return;
+    // Sign out from Google Sign-In
+    await GoogleSignIn().signOut();
+
+    // Sign out from Firebase Auth
+    await FirebaseAuth.instance.signOut();
+
+    // Navigate to the login screen
+    if (context.mounted) {
+      context.goNamed(RouteConstants.login);
+      SignupController.showSnackBar(
+        context,
+        "Successfully Logged Out",
+        isError: false,
+      );
+    } else {
+      debugPrint("Navigation context is not valid.");
     }
-
-    // Upload images and get URLs
-    List<String> imageUrls = [];
-    for (var i = 0; i < personalImages.length; i++) {
-      String imagePath = personalImages[i];
-      File imageFile = File(imagePath);
-
-      if (await imageFile.exists()) {
-        // Define a structured file name
-        String fileName = "userProfilePhotos/${currentUser.uid}/profilePhoto_$i";
-        Reference ref = FirebaseStorage.instance.ref().child(fileName);
-
-        // Upload the file and retrieve the download URL
-        UploadTask uploadTask = ref.putFile(imageFile);
-        String imageUrl = await uploadTask.then((taskSnapshot) async {
-          return await taskSnapshot.ref.getDownloadURL();
-        });
-
-        imageUrls.add(imageUrl);
-      } else {
-        throw Exception('Image file does not exist: $imagePath');
-      }
-    }
-
-    if (imageUrls.length != 2) {
-      throw Exception('Failed to upload one or more images.');
-    }
-
-    // Save user data to Firestore
-    await _repository.saveUserData(
-      uid: currentUser.uid,
-      fullName: fullName.value,
-      dayOfBirth: dayOfBirth.value,
-      monthOfBirth: monthOfBirth.value,
-      yearOfBirth: yearOfBirth.value,
-      gender: gender.value,
-      bio: bio.value,
-      location: location.value,
-      latitude: latitude.value,
-      longitude: longitude.value,
-      personalImages: imageUrls,
-      selectedServiceTypes: selectedServiceTypes,
-      isSaved: isSaved.value,
+  } on FirebaseAuthException catch (e) {
+    debugPrint("FirebaseAuthException: ${e.code}");
+    SignupController.showSnackBar(
+      context,
+      AppFirebaseAuthException(e.code).message,
+      isError: true,
     );
-
-    CM.showSnackBar(
-        message: 'User data saved successfully!', context: context);
-    context.pushNamed(RouteConstants.lifestyle_fit_screen);
+  } on FirebaseException catch (e) {
+    debugPrint("FirebaseException: ${e.code}");
+    SignupController.showSnackBar(
+      context,
+      AppFirebaseException(e.code).message,
+      isError: true,
+    );
+  } on PlatformException catch (e) {
+    debugPrint("PlatformException: ${e.code}");
+    SignupController.showSnackBar(
+      context,
+      PlatformExceptionHandler(e.code).message,
+      isError: true,
+    );
   } catch (e) {
-    print('Error saving user data: $e');
-    CM.showSnackBar(message: 'Error ${e.toString()}', context: context);
-  } finally {
-    isSaved.value = false;
+    debugPrint("Unknown Error: $e");
+    SignupController.showSnackBar(
+      context,
+      'An unknown error occurred: $e',
+      isError: true,
+    );
   }
 }
+
+
+//
+
+GoRouter(
+  routes: [
+    GoRoute(
+      path: '/login',
+      name: RouteConstants.login,
+      builder: (context, state) => LoginScreen(),
+    ),
+    // Other routes...
+  ],
+);

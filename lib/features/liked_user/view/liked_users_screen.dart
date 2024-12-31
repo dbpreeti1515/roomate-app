@@ -34,13 +34,12 @@ class _LikedUsersScreenState extends State<LikedUsersScreen> {
       appBar: AppBar(
         leading: SizedBox(),
         title: Container(
-          margin: EdgeInsets.only(top: 40),
+          margin: EdgeInsets.only(top: 30),
           child: GestureDetector(
             onTap: () async {
               String? selectedValue = await showMenu<String>(
                 context: context,
                 position: RelativeRect.fromLTRB(100, 100, 100, 100),
-
                 items: [
                   PopupMenuItem(
                     value: "Roomie",

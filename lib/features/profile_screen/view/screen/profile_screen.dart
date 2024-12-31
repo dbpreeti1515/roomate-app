@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:roomate/core/constant/app_images.dart';
 import 'package:roomate/core/constant/app_svg.dart';
 import 'package:roomate/data/repositories/auth_repository.dart';
+import 'package:shimmer/shimmer.dart';
 import '../../../../core/common/controller/current_user_controller.dart';
 import '../../../../core/routes/route_constant.dart';
 import '../../../../data/services/image_picker/file_picker.dart';
@@ -62,37 +63,53 @@ class ProfileScreen extends StatelessWidget {
                     height: screenHeight * 0.15,
                     decoration: const BoxDecoration(
                       shape: BoxShape.circle,
-                      gradient: LinearGradient(
-                        colors: [Colors.pink, Colors.purple, Colors.blue],
-                        begin: Alignment.topLeft,
-                        end: Alignment.bottomRight,
-                      ),
+                      // gradient: LinearGradient(
+                      //   colors: [Colors.pink, Colors.purple, Colors.blue],
+                      //   begin: Alignment.topLeft,
+                      //   end: Alignment.bottomRight,
+                      // ),
                     ),
                     child: Padding(
-                      padding: const EdgeInsets.all(
-                          2.0), // Thickness of the gradient ring
-                      //--- I update here------
-                      child: CircleAvatar(
-                        radius: screenHeight * 0.07,
-                        backgroundImage: currentUserController
-                                        .currentUserData
-                                        .value
-                                        ?.tellUsAboutYourself
-                                        .personalImages !=
-                                    null &&
-                                currentUserController
-                                    .currentUserData
-                                    .value!
-                                    .tellUsAboutYourself
-                                    .personalImages
-                                    .isNotEmpty
-                            ? NetworkImage(currentUserController.currentUserData
-                                .value!.tellUsAboutYourself.personalImages[0])
-                            : AssetImage(AppImage.user)
-                                as ImageProvider, // Use a placeholder image
-                      ),
-                    ),
+                        padding: const EdgeInsets.all(
+                            2.0), // Thickness of the gradient ring
+                        //--- I update here------
+                        child: Obx(
+                          () => currentUserController.currentUserData.value ==
+                                  null
+                              ? Shimmer.fromColors(
+                                  baseColor: Colors.grey[300]!,
+                                  highlightColor: Colors.grey[100]!,
+                                  child: CircleAvatar(
+                                    radius: screenHeight * 0.07,
+                                    backgroundColor:
+                                        Colors.grey[300], // Shimmer base color
+                                  ),
+                                )
+                              : CircleAvatar(
+                                  radius: screenHeight * 0.07,
+                                  backgroundImage: currentUserController
+                                                  .currentUserData
+                                                  .value
+                                                  ?.tellUsAboutYourself
+                                                  .personalImages !=
+                                              null &&
+                                          currentUserController
+                                              .currentUserData
+                                              .value!
+                                              .tellUsAboutYourself
+                                              .personalImages
+                                              .isNotEmpty
+                                      ? NetworkImage(currentUserController
+                                          .currentUserData
+                                          .value!
+                                          .tellUsAboutYourself
+                                          .personalImages[0])
+                                      : AssetImage(AppImage.user)
+                                          as ImageProvider, // Use a placeholder image
+                                ),
+                        )),
                   ),
+
                   const Positioned(
                     bottom: 0,
                     right: 4,
@@ -155,18 +172,20 @@ class ProfileScreen extends StatelessWidget {
                       height: screenHeight * 0.025,
                     ),
                     SizedBox(width: 8),
-                    Expanded(
-                      child: Text(
-                        currentUserController.currentUserData.value
-                            ?.tellUsAboutYourself.location ??
-                            'Unknown Location',
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                        style: theme.textTheme.bodyLarge?.copyWith(
-                          fontSize: screenWidth * 0.036,
-                          color: Colors.black,
+                    Center(
+                      child: Expanded(
+                        child: Text(
+                          currentUserController.currentUserData.value
+                                  ?.tellUsAboutYourself.location ??
+                              'Unknown Location',
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: theme.textTheme.bodyLarge?.copyWith(
+                            fontSize: screenWidth * 0.036,
+                            color: Colors.black,
+                          ),
+                          softWrap: true,
                         ),
-                        softWrap: true,
                       ),
                     ),
                   ],
@@ -277,14 +296,19 @@ class ProfileScreen extends StatelessWidget {
                   //         RouteConstants.instagram_verification_screen);
                   //   },
                   // ),
-                  SizedBox(
-                    height: screenHeight * 0.0151,
-                  ),
+                  // SizedBox(
+                  //   height: screenHeight * 0.0151,
+                  // ),
                   _buildProfileOption(
                     svgIcon: AppSvg.privacyPolicy,
                     title: 'Privacy Policy',
                     context: context,
-                    onTap: () {},
+                    onTap: () {
+                      context.pushNamed(RouteConstants.privacyPolicy, extra: {
+                        'title': 'Privacy Policy',
+                        'filePath': 'assets/html/privacy_policy.html',
+                      });
+                    },
                   ),
                   SizedBox(
                     height: screenHeight * 0.0151,
@@ -293,7 +317,12 @@ class ProfileScreen extends StatelessWidget {
                     svgIcon: AppSvg.termsOfService,
                     title: 'Terms of Service',
                     context: context,
-                    onTap: () {},
+                    onTap: () {
+                      context.pushNamed(RouteConstants.privacyPolicy, extra: {
+                        'title': 'Privacy Policy',
+                        'filePath': 'assets/html/terms_and_condition.html',
+                      });
+                    },
                   ),
                   SizedBox(
                     height: screenHeight * 0.0151,
@@ -306,17 +335,21 @@ class ProfileScreen extends StatelessWidget {
                         await AuthRepository().logout(context);
                       },
                       child: Container(
-                        padding: EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                        padding:
+                            EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                         decoration: BoxDecoration(
                           border: Border.all(
                               color: theme.primaryColor), // Outline color
-                          borderRadius: BorderRadius.circular(8), // Rounded corners
+                          borderRadius:
+                              BorderRadius.circular(8), // Rounded corners
                         ),
                         child: Row(
-                          mainAxisSize: MainAxisSize.min, // Row takes only as much space as needed
+                          mainAxisSize: MainAxisSize
+                              .min, // Row takes only as much space as needed
                           children: [
                             Icon(
-                              Icons.logout, // Replace with your preferred logout icon
+                              Icons
+                                  .logout, // Replace with your preferred logout icon
                               color: theme.primaryColor,
                             ),
                             SizedBox(width: 8), // Space between icon and text

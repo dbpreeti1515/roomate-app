@@ -1,4 +1,4 @@
-import 'package:flutter/cupertino.dart';
+
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -19,6 +19,8 @@ import '../../../signup_contact/controller/signup_contact_controller.dart';
 
 
 class SigninScreen extends StatelessWidget  {
+  const SigninScreen({super.key});
+
   @override
   Widget build(BuildContext context) {
 
@@ -196,7 +198,9 @@ class SigninScreen extends StatelessWidget  {
                     children: [
                       TextSpan(
                         text: 'Sign Up',
-                        recognizer: TapGestureRecognizer()..onTap = () {},
+                        recognizer: TapGestureRecognizer()..onTap = () {
+                          context.pushNamed(RouteConstants.signup);
+                        },
                         style: theme.textTheme.bodyMedium?.copyWith(
                           color: theme.primaryColor,
                           fontWeight: FontWeight.w600,
