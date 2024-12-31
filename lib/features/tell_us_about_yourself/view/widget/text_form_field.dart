@@ -27,6 +27,7 @@ class TextFormFieldWithContainer{
      VoidCallback? onEditingComplete,
 
     TextEditingController? controller,
+    ValueChanged<String>? onFieldSubmitted,
   }) {
     final screenWidth = MediaQuery.of(context).size.width;
     final double text1size = screenWidth * 0.041;
@@ -61,6 +62,9 @@ class TextFormFieldWithContainer{
             cursorHeight: screenWidth * 0.046,
             textAlign: TextAlign.start,
             onEditingComplete: onEditingComplete ?? (){},
+            onFieldSubmitted: onFieldSubmitted ?? (_) {
+              FocusScope.of(context).unfocus(); // Default behavior to close the keyboard
+            },
             keyboardType: isKeyboardNum ?? false
                 ? TextInputType.number
                 : TextInputType.text,

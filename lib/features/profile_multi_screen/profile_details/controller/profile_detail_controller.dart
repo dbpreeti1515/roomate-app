@@ -114,6 +114,7 @@ import 'dart:developer';
 import 'dart:io';
 
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:firebase_storage/firebase_storage.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
@@ -396,23 +397,24 @@ class ProfileDetailController extends GetxController {
 
       // Upload images and get URLs
 
-      for (String imagePath in personalImages) {
+      for (var i = 0; i < personalImages.length; i++) {
 
         // print("----------------$imagePath -------------------");
+        String imagePath = personalImages[i];
         File imageFile = File(imagePath);
         // print("----------------$imageFile -------------------");
 
         if (await imageFile.exists()) {
-          String? imageUrl = await FirebaseStorageSetup
-              .uploadUserPersonalImages(
-            currentUser.uid,
-            imageFile,
-          );
-          if (imageUrl != null) {
-            imageUrls.add(imageUrl);
-          } else {
-            throw Exception('Failed to upload image.');
-          }
+          String fileName = "userProfilePhotos/${currentUser.uid}/profilePhoto_$i";
+          Reference ref = FirebaseStorage.instance.ref().child(fileName);
+
+          // Upload the file and retrieve the download URL
+          UploadTask uploadTask = ref.putFile(imageFile);
+          String imageUrl = await uploadTask.then((taskSnapshot) async {
+            return await taskSnapshot.ref.getDownloadURL();
+          });
+
+          imageUrls.add(imageUrl);
         } else {
           throw Exception('Image file does not exist: $imagePath');
         }

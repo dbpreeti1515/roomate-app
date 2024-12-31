@@ -171,42 +171,78 @@ class LikedUserController extends GetxController {
 
   }
 
-
-  Future<void> fetchEntireFlatData(BuildContext context ) async {
+  Future<void> fetchEntireFlatData(BuildContext context) async {
     isLoadingFlat.value = true;
-    flatsOverallModels.value = [];
-    if(currentUserController.currentUserData.value == null ){
-      flatsOverallModels.value  = [];
+    flatsOverallModels.clear(); // Clear the list initially
+
+    if (currentUserController.currentUserData.value == null) {
       return;
-    } ;
-    List<FlatModel>? likedFlats=  currentUserController.currentUserData.value!.likedByFlat;
-    if(likedFlats == null ){
-      flatsOverallModels.value  = [];
+    }
+
+    List<FlatModel>? likedFlats = currentUserController.currentUserData.value!.likedByFlat;
+    if (likedFlats == null) {
       return;
-    } ;
+    }
 
     try {
-
       List<ListYourFlat> flats = await fetchFlats(likedFlats, context);
 
-      for(ListYourFlat flat in flats){
-       var overallModel = await userRepo.fetchUserById(flat.uid!, context);
-       var flatOverallModel = FlatOverallModel(
-           overrallModel: overallModel!, listYourFlat: flat);
-       flatsOverallModels.value.add(flatOverallModel);
+      for (ListYourFlat flat in flats) {
+        var overallModel = await userRepo.fetchUserById(flat.uid!, context);
+        if (overallModel != null) {
+          var flatOverallModel = FlatOverallModel(overrallModel: overallModel, listYourFlat: flat);
+
+          // Check if the flat is already in the list
+          if (!flatsOverallModels.any((item) => item.listYourFlat.docId == flat.docId)) {
+            flatsOverallModels.add(flatOverallModel);
+          }
+        }
       }
 
       update(); // Notify UI to rebuild
     } catch (e, stackTrace) {
       log("Error fetching user data: $e $stackTrace");
-      print(
-          "------------------------catch-----------------------${isLoadingFlat.value}-----------------------------------------------");
     } finally {
-      print(
-          "------------------------catch----------------------we are in finally }-----------------------------------------------");
       isLoadingFlat.value = false;
     }
   }
+
+
+  // Future<void> fetchEntireFlatData(BuildContext context ) async {
+  //   isLoadingFlat.value = true;
+  //   flatsOverallModels.value = [];
+  //   if(currentUserController.currentUserData.value == null ){
+  //     flatsOverallModels.value  = [];
+  //     return;
+  //   } ;
+  //   List<FlatModel>? likedFlats=  currentUserController.currentUserData.value!.likedByFlat;
+  //   if(likedFlats == null ){
+  //     flatsOverallModels.value  = [];
+  //     return;
+  //   } ;
+  //
+  //   try {
+  //
+  //     List<ListYourFlat> flats = await fetchFlats(likedFlats, context);
+  //
+  //     for(ListYourFlat flat in flats){
+  //      var overallModel = await userRepo.fetchUserById(flat.uid!, context);
+  //      var flatOverallModel = FlatOverallModel(
+  //          overrallModel: overallModel!, listYourFlat: flat);
+  //      flatsOverallModels.add(flatOverallModel);
+  //     }
+  //
+  //     update(); // Notify UI to rebuild
+  //   } catch (e, stackTrace) {
+  //     log("Error fetching user data: $e $stackTrace");
+  //     print(
+  //         "------------------------catch-----------------------${isLoadingFlat.value}-----------------------------------------------");
+  //   } finally {
+  //     print(
+  //         "------------------------catch----------------------we are in finally }-----------------------------------------------");
+  //     isLoadingFlat.value = false;
+  //   }
+  // }
 
 
   Future<List<ListYourFlat>> fetchFlats(

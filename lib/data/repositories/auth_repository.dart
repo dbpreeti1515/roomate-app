@@ -539,8 +539,17 @@ class AuthRepository extends GetxController {
       await FirebaseAuth.instance.signOut();
       print(6);
 
-      context.goNamed(RouteConstants.login);
-      SignupController.showSnackBar(context, "Successfully Logged Out", isError: false);
+      // Navigate to the login screen
+      if (context.mounted) {
+        context.goNamed(RouteConstants.signin_screen);
+        SignupController.showSnackBar(
+          context,
+          "Successfully Logged Out",
+          isError: false,
+        );
+      } else {
+        debugPrint("Navigation context is not valid.");
+      }
 
       print(7);
       // Navigate to the sign-in screen

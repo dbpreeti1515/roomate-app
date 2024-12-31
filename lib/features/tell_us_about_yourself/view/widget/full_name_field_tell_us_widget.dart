@@ -9,7 +9,7 @@ import '../../controller/tell_us_about_ur_controller.dart';
 class FullNameFieldTellUsWidget extends StatelessWidget {
   final TellMeAboutUrController controller = Get.put(TellMeAboutUrController());
 
-  FullNameFieldTellUsWidget();
+  FullNameFieldTellUsWidget({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -23,7 +23,9 @@ class FullNameFieldTellUsWidget extends StatelessWidget {
           style: theme.textTheme.bodyLarge,
           controller: controller.fullNameController,
           onChanged: controller.updateFullName,
-
+          onFieldSubmitted: (_) {
+            FocusScope.of(context).unfocus();
+          },
           validator: (value) {
             // Validate full name field
             if (controller.fullName.value.trim().isEmpty) {

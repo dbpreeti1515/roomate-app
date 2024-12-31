@@ -1,6 +1,7 @@
 import 'dart:io';
 import 'dart:math';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:firebase_storage/firebase_storage.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
@@ -77,18 +78,22 @@ class ListYourFlatController extends GetxController {
       }
 
       List<String> imageUrls = [];
-      for (String imagePath in personalImages) {
+      for (var i = 0; i < personalImages.length; i++) {
+        String imagePath = personalImages[i];
         File imageFile = File(imagePath);
+
         if (await imageFile.exists()) {
-          String? imageUrl = await FirebaseStorageSetup.uploadUserFlatImages(
-            currentUser.uid,
-            imageFile,
-          );
-          if (imageUrl != null) {
-            imageUrls.add(imageUrl);
-          } else {
-            throw Exception('Failed to upload image.');
-          }
+          String fileName = "flatImages/${currentUser.uid}/flatImage_$i";
+          Reference ref = FirebaseStorage.instance.ref().child(fileName);
+
+          // Upload the file and retrieve the download URL
+          UploadTask uploadTask = ref.putFile(imageFile);
+          String imageUrl = await uploadTask.then((taskSnapshot) async {
+            return await taskSnapshot.ref.getDownloadURL();
+          });
+
+          imageUrls.add(imageUrl);
+
         } else {
           throw Exception('Image file does not exist: $imagePath');
         }
