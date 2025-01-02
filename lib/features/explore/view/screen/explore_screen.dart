@@ -37,6 +37,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
 
     controller = Get.put(ExploreController());
     currentUserController.fetchUserDataUid(context);
+
     controller.fetchCurrentUser(context);
     controller.isRoomie.value
         ? controller.fetchUserData(context)
@@ -220,7 +221,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                               ),
                             ),
                             MySubHeadingText(
-                              text: (controller.swipeItems.isEmpty) == null
+                              text: controller.swipeItems== null
                                   ? 'Unknown Error'
                                   : (controller.stackFinished.value)
                                       ? 'No Profile available'
@@ -272,8 +273,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                             },
                           ),
                         ),
-                )
-              : Obx(
+                ) : Obx(
                   () => controller.stackFlatFinished.value ||
                           controller.swipeItemsFlat.isEmpty
                       ? Column(
@@ -290,7 +290,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                               ),
                             ),
                             MySubHeadingText(
-                              text: 'No more Profile available',
+                              text: controller.stackFlatFinished.value ? 'No more Profile available' : 'No  Profile available',
                               fontSize: width * 0.036,
                               fontWeight: FontWeight.w600,
                               color: Colors.black,

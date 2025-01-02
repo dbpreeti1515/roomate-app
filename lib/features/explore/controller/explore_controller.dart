@@ -150,9 +150,9 @@ class ExploreController extends GetxController {
     try {
       // Fetch the user document from Firestore
       QuerySnapshot usersSnapshot =
-          await FirebaseFirestore.instance.collection('Flats').where('isRegistered', isEqualTo: true).get();
+          await FirebaseFirestore.instance.collection('Flats').get();
 
-
+      // log("-----------------Condition---------------------------");
       // Clear existing swipe items
       swipeItemsFlat.clear();
       // List dataList = [];
@@ -187,7 +187,9 @@ class ExploreController extends GetxController {
           // log("------------filteredUser---------------- ${filteredUser(user: user)}");
 
           // filteredUser(user: user);
-
+          // log("${currentUserController.currentUserData.value!.userData.userId !=
+          //     user.uid &&
+          //     filteredFlat(flatOverallModel: flatsOverallModel.value!)} -----------------------");
           if (currentUserController.currentUserData.value!.userData.userId !=
                   user.uid &&
               filteredFlat(flatOverallModel: flatsOverallModel.value!)) {

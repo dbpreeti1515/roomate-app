@@ -141,4 +141,57 @@ class FlatEntireProfileController extends GetxController {
     }
   }
 
+  Future<void> updateLikedByCurrentAndOtherFlat({
+    required List<FlatModel>? currentUserData,
+    required List<FlatModel>? otherUserData,
+    required BuildContext context,
+    required String otherUserUid,
+    required String docId,
+  }) async {
+    isSaved.value = true;
+    try {
+
+      User? currentUser = FirebaseAuth.instance.currentUser;
+      var _firestore = FirebaseFirestore.instance;
+      if (currentUser == null) {
+        isSaved.value = false;
+        throw Exception("User not authenticated");
+      }
+
+      String currentUid = currentUser.uid;
+      // Convert Profile objects to Map format before storing in Firestore
+      List<Map<String, dynamic>> likedCurrentFlat = currentUserData?.map((profile) {
+        return profile.toJson();
+      }).toList() ?? [];
+
+      List<Map<String, dynamic>> likedOtherUserFlat = otherUserData?.map((profile) {
+        return profile.toJson();
+      }).toList() ?? [];
+
+      // log("--------------- $likedFlat ---");
+
+      await _firestore.collection("Users").doc(currentUid).update({
+        "likedByFlat": likedCurrentFlat, // Add to the list
+      });
+
+      await _firestore.collection("Users").doc(otherUserUid).update({
+        "likedByFlat": likedOtherUserFlat, // Add to the list
+      });
+      await likedUserController.fetchUserDataUid(context);
+
+      Future.delayed(Duration( milliseconds: 1000),(){
+        Navigator.pop(context);
+      });
+
+    } catch (e, stackTrace) {
+      print("Failed to save lifestyle data: $e $stackTrace");
+      // throw Exception("Error saving lifestyle data: $e");
+
+    }finally{
+      isSaved.value = false;
+      // Navigate to the next screen after successful save
+
+    }
+  }
+
 }

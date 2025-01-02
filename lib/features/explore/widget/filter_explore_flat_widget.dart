@@ -39,7 +39,8 @@ class FilterExploreFlatController extends GetxController {
   // RxBool isFemaleSelected = false.obs;
   // RxBool isNonBinarySelected = false.obs;
   // RxBool appliedFilter = false.obs;
-  RxBool isFilterRequired = false.obs;
+  // RxBool isFilterRequired = false.obs;
+  RxBool isFilterFlatRequired = false.obs;
   RxBool isFilterLoading = false.obs;
 
   void updateFlatType(String value) {
@@ -173,6 +174,7 @@ class FilterExploreFlatScreen extends StatelessWidget {
                   onTap: () {
                     // Call the clearAllFilters method when CLEAR ALL is clicked
                     controller.clearAllFilters();
+                    controller.isFilterFlatRequired.value = false;
                   },
                   child: Text(
                     'CLEAR ALL',
@@ -318,7 +320,7 @@ class FilterExploreFlatScreen extends StatelessWidget {
                     ExploreController exploreController =
                         Get.put(ExploreController());
                     // controller.appliedFilter.value = true ;
-                    controller.isFilterRequired.value = true;
+                    controller.isFilterFlatRequired.value = true;
                     exploreController.isLoading = true.obs;
                     await exploreController.fetchUserDataForFlat(context);
 

@@ -166,6 +166,7 @@ class LikedUserController extends GetxController {
     } catch (e, stackTrace) {
       log("Error fetching user data: $e $stackTrace");
     } finally {
+      isLoadingFlat.value = false;
       isLoading.value = false;
     }
 
@@ -185,6 +186,7 @@ class LikedUserController extends GetxController {
     }
 
     try {
+      log("fetching flat data ----------");
       List<ListYourFlat> flats = await fetchFlats(likedFlats, context);
 
       for (ListYourFlat flat in flats) {
@@ -204,6 +206,7 @@ class LikedUserController extends GetxController {
       log("Error fetching user data: $e $stackTrace");
     } finally {
       isLoadingFlat.value = false;
+      isLoading.value = false;
     }
   }
 

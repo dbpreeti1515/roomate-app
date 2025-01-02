@@ -69,6 +69,19 @@ class BottomActionBarProfile extends StatelessWidget {
            await exploreRepo.addToLikedProfiles(likedUserId: likedProfileData.userData.userId, context: context) ;
            await exploreRepo.addToMatchListProfiles(likedUserId: likedProfileData.userData.userId, context: context) ;
 
+           currentUserController.currentUserData;
+           var user = currentUserController.currentUserData.value ;
+           List<Profile>?  likedProfileList = user?.likedByOther;
+           List<Profile>?  otherUserData = likedProfileData.likedByOther;
+
+           if( likedProfileList != null ){
+             likedProfileList.removeWhere((profile) => profile.uid == dislikedUid);
+           }if( otherUserData != null ){
+             otherUserData.removeWhere((profile) => profile.uid == currentUserController.currentUserData.value!.userData.userId);
+
+           }
+           controller.updateLikedByCurrentAndOther(context : context, currentUserData: otherUserData,otherUserData: otherUserData, otherUserUid: dislikedUid);
+
            MySnackBar.showSuccess(message: "Done...", context: context, durationInSeconds: 2);
            Navigator.pop(context);
          }catch(e){

@@ -34,7 +34,8 @@ bool filteredFlat({required FlatOverallModel flatOverallModel}) {
   // log('~~~~~~~~~~~~~~~~~~~~~~~~ $isIgnore');
   if(isIgnore == false )return false;
 
-  if (filterController.isFilterRequired.value==false) return true;
+  // log("filterController.isFilterRequired.value ${filterController.isFilterFlatRequired.value}");
+  if (filterController.isFilterFlatRequired.value==false) return true;
 
   // print("----------01-- $minRent $maxRent------ $minAge   $maxAge $male------ $female ------------>-----------");
   // print("----------02-- $nonBinary ${genders.toString()}------ ${interests.toString()} ----------->-----------");
@@ -44,14 +45,14 @@ bool filteredFlat({required FlatOverallModel flatOverallModel}) {
   int maxRent = filterController.rentMaxController.value.text == '' ? 0 : int.parse(filterController.rentMaxController.value.text);
   double minArea = filterController.locationMinController.value.text == '' ? 0 : double.parse(filterController.locationMinController.value.text);
   double maxArea = filterController.locationMaxController.value.text == '' ? 0 : double.parse(filterController.locationMaxController.value.text);
-  List<String> genders = [];
+  // List<String> genders = [];
 
 
   double latA = double.parse(currentUserController.currentUserData.value!.tellUsAboutYourself.latitude);
   double lonA = double.parse(currentUserController.currentUserData.value!.tellUsAboutYourself.longitude);
 
-  int userAge = int.parse(calculateAge(int.parse(user.tellUsAboutYourself.dayOfBirth),int.parse(user.tellUsAboutYourself.monthOfBirth),int.parse(user.tellUsAboutYourself.yearOfBirth)));
-  String location = user.tellUsAboutYourself.location;
+  // int userAge = int.parse(calculateAge(int.parse(user.tellUsAboutYourself.dayOfBirth),int.parse(user.tellUsAboutYourself.monthOfBirth),int.parse(user.tellUsAboutYourself.yearOfBirth)));
+  // String location = user.tellUsAboutYourself.location;
   int rent = int.parse(flatData.rentPerPerson ?? "0");
   // String userGender = user.tellUsAboutYourself.gender;
   List<String>? userInterests = user.listYourFlat.selectedAmenities?? ['Bathroom',];
