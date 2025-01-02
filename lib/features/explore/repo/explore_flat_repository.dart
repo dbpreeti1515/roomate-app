@@ -22,6 +22,7 @@ class ExploreFlatRepository {
       context: context,
     );
     await _updateOtherUserData(key: 'likedByFlat', userId: likedUserId,docId: docId, context: context);
+    await _updatetoMatchProfiles(key: 'matchedUserList', userId: likedUserId,docId: docId, context: context);
     await _updateUserProfiles(key: 'ignoredFlat', userId: likedUserId,docId: docId, context: context);
   }
 
@@ -55,20 +56,66 @@ class ExploreFlatRepository {
     log("---------------------------- ignoredFlat ${dislikedUserId}");
   }
 
-  // /// Add a profile to the user's disliked profiles list
-  // Future<void> addToMatchListProfiles({
-  //   required String likedUserId,
-  //   required String docId,
-  //   required BuildContext context,
-  // }) async {
-  //   await _updatetoMatchProfiles(
-  //     key: 'matchedUserList',
-  //     userId: likedUserId,
-  //     docId: docId,
-  //     context: context,
-  //   );
-  //   await _updateUserProfiles(key: 'ignoredList',docId: docId, userId: likedUserId, context: context);
-  // }
+  /// Add a profile to the user's disliked profiles list
+  Future<void> addToMatchListProfiles({
+    required String likedUserId,
+    required String docId,
+    required BuildContext context,
+  }) async {
+    await _updatetoMatchProfiles(
+      key: 'matchedUserList',
+      userId: likedUserId,
+      docId: docId,
+      context: context,
+    );
+    await _updateUserProfiles(key: 'ignoredList',docId: docId, userId: likedUserId, context: context);
+  }
+
+  Future<void> _updatetoMatchProfiles({
+    required String key,
+    required String userId,
+    required String docId,
+    required BuildContext context,
+  }) async {
+    try {
+      final FirebaseAuth _auth = FirebaseAuth.instance;
+      User? currentUser = _auth.currentUser;
+
+      if (currentUser == null) {
+        throw Exception('User not authenticated');
+      }
+
+      Map<String, dynamic> currentData = {
+        'uid': userId,
+        // "docId": docId,
+        'timestamp': DateTime.now(),// Timestamp of when the user was added
+      };
+
+      Map<String, dynamic> OtherOneData = {
+        'uid': currentUser.uid,
+        // "docId": docId,
+        'timestamp': DateTime.now(),// Timestamp of when the user was added
+      };
+
+      // Update the Firestore document for the current user
+      await _firestore.collection('Users').doc(currentUser.uid).update({
+        key: FieldValue.arrayUnion([currentData]), // Add the map to the array
+        "updatedAt": FieldValue.serverTimestamp(), // Optional: update the document's timestamp
+      });
+
+      // Update the Firestore document for the liked user
+      await _firestore.collection('Users').doc(userId).update({
+        key: FieldValue.arrayUnion([OtherOneData]), // Add the map to the array
+        "updatedAt": FieldValue.serverTimestamp(), // Optional: update the document's timestamp
+      });
+
+    } catch (e) {
+      MySnackBar.showError(message: "Error: $e", context: context, durationInSeconds: 2);
+    }finally{
+
+    }
+  }
+
 
   /// Internal method to update the Firestore document for the user's profile lists
   Future<void> _updateUserProfiles({
