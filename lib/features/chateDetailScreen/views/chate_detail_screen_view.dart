@@ -46,14 +46,35 @@ class _ChateDetailScreenViewState extends State<ChateDetailScreenView> {
     controller.isInitilized.value = true;
   }
 
+  // @override
+  // void initState() {
+  //   final controller = Get.put(ChateDetailScreenController());
+  //   getMesssagesHere();
+  //
+  //   Future.delayed(Duration(seconds: 2), (){
+  //     controller.chatRoomData.value = widget.chatRoom;
+  //     controller.userName.value = widget.userName;
+  //     var oppositeParticipant = controller.chatRoomData.value.participants!
+  //         .firstWhere((participant) =>
+  //     participant.userId != FirebaseAuth.instance.currentUser!.uid);
+  //
+  //     print(oppositeParticipant.userId);
+  //     print(FirebaseAuth.instance.currentUser!.uid);
+  //     print('++++++++++++++++++++++++++++++++++++++++++++++++');
+  //   });
+  // }
+
   @override
   void initState() {
+    super.initState();
     final controller = Get.put(ChateDetailScreenController());
     getMesssagesHere();
 
-    Future.delayed(Duration(seconds: 2), (){
+    // Use WidgetsBinding to schedule a callback after the build phase
+    WidgetsBinding.instance.addPostFrameCallback((_) {
       controller.chatRoomData.value = widget.chatRoom;
       controller.userName.value = widget.userName;
+
       var oppositeParticipant = controller.chatRoomData.value.participants!
           .firstWhere((participant) =>
       participant.userId != FirebaseAuth.instance.currentUser!.uid);
@@ -63,6 +84,7 @@ class _ChateDetailScreenViewState extends State<ChateDetailScreenView> {
       print('++++++++++++++++++++++++++++++++++++++++++++++++');
     });
   }
+
 
 
   @override
@@ -258,7 +280,7 @@ class _ChateDetailScreenViewState extends State<ChateDetailScreenView> {
                 });
 
                 ChatRepository().markMessagesAsSeen(
-                    controller.chatRoomData.value.chatRoomId!);
+                    controller.chatRoomData.value.chatRoomId ?? '' );
                 return ListView.separated(
                   controller: _scrollController,
                   padding: EdgeInsets.symmetric(

@@ -52,7 +52,7 @@ class ExploreController extends GetxController {
   RxBool isUserFetched = false.obs;
   RxBool stackFinished = false.obs;
   RxBool stackFlatFinished = false.obs;
-  RxBool isRoomie = false.obs;
+  RxBool isRoomie = true.obs;
   late User? currentUser;
 
   CurrentUserController currentUserController =
