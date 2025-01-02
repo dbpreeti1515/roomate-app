@@ -11,6 +11,7 @@ import '../../../../core/routes/route_constant.dart';
 import '../../../../data/services/image_picker/file_picker.dart';
 import '../../../../theme/theme_helper.dart';
 import '../../../upload_your_profile_pic/controller/upload_pic_controller.dart';
+import 'package:roomate/features/chat/views/widgets/customeImageView.dart';
 
 class ProfileScreen extends StatelessWidget {
   ProfileScreen({super.key});
@@ -73,41 +74,43 @@ class ProfileScreen extends StatelessWidget {
                         padding: const EdgeInsets.all(
                             2.0), // Thickness of the gradient ring
                         //--- I update here------
-                        child: Obx(
-                          () => currentUserController.currentUserData.value ==
-                                  null
-                              ? Shimmer.fromColors(
-                                  baseColor: Colors.grey[300]!,
-                                  highlightColor: Colors.grey[100]!,
-                                  child: CircleAvatar(
-                                    radius: screenHeight * 0.07,
-                                    backgroundColor:
-                                        Colors.grey[300], // Shimmer base color
-                                  ),
-                                )
-                              : CircleAvatar(
-                                  radius: screenHeight * 0.07,
-                                  backgroundImage: currentUserController
-                                                  .currentUserData
-                                                  .value
-                                                  ?.tellUsAboutYourself
-                                                  .personalImages !=
-                                              null &&
-                                          currentUserController
-                                              .currentUserData
-                                              .value!
-                                              .tellUsAboutYourself
-                                              .personalImages
-                                              .isNotEmpty
-                                      ? NetworkImage(currentUserController
-                                          .currentUserData
-                                          .value!
-                                          .tellUsAboutYourself
-                                          .personalImages[0])
-                                      : AssetImage(AppImage.user)
-                                          as ImageProvider, // Use a placeholder image
-                                ),
-                        )),
+                        child: CustomProfileView(imageUrl: currentUserController.currentUserData.value!.tellUsAboutYourself.personalImages.first,)
+
+                        // Obx(
+                        //   () => currentUserController.currentUserData.value ==
+                        //           null
+                        //       ? Shimmer.fromColors(
+                        //           baseColor: Colors.grey[300]!,
+                        //           highlightColor: Colors.grey[100]!,
+                        //           child: CircleAvatar(
+                        //             radius: screenHeight * 0.07,
+                        //             backgroundColor:
+                        //                 Colors.grey[200],
+                        //           ),
+                        //         )
+                        //       : CircleAvatar(
+                        //           radius: screenHeight * 0.07,
+                        //           backgroundImage: currentUserController
+                        //                           .currentUserData
+                        //                           .value
+                        //                           ?.tellUsAboutYourself
+                        //                           .personalImages !=
+                        //                       null &&
+                        //                   currentUserController
+                        //                       .currentUserData
+                        //                       .value!
+                        //                       .tellUsAboutYourself
+                        //                       .personalImages
+                        //                       .isNotEmpty
+                        //               ? NetworkImage(currentUserController
+                        //                   .currentUserData
+                        //                   .value!
+                        //                   .tellUsAboutYourself
+                        //                   .personalImages[0])
+                        //               : AssetImage(AppImage.user)
+                        //                   as ImageProvider, // Use a placeholder image
+                        //         ),
+                        ),
                   ),
                   const Positioned(
                     bottom: 0,
