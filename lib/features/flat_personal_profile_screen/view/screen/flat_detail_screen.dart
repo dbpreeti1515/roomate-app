@@ -10,6 +10,7 @@ import '../../../../core/components/text/my_textfont.dart';
 import '../../../list_your_flat_screen/view/screen/list_your_flat_screen.dart';
 import '../../controller/flat_personal_profile_controller.dart';
 import '../widget/ammenities_section.dart';
+import '../widget/bottom_action_bar_flat_profile.dart';
 import '../widget/bottom_action_bar_profile.dart';
 import '../widget/flat_details.dart';
 import '../widget/interests_second_person_clip.dart';
@@ -90,11 +91,12 @@ class _FlatDetailScreenState extends State<FlatDetailScreen> {
           ),
         ),
       ),
-      bottomNavigationBar: BottomActionBarProfile(
+      bottomNavigationBar: BottomActionBarFlatProfile(
         screenWidth: screenWidth,
         screenHeight: screenHeight,
         dislikedUid: likeProfileData.userData.userId,
-        likedProfileData: likeProfileData,
+        likedProfileData: widget.flatOverallModel,
+        userDocId: widget.flatOverallModel.listYourFlat.docId!,
       ),
     );
   }

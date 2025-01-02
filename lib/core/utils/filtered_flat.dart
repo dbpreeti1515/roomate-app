@@ -22,17 +22,17 @@ bool filteredFlat({required FlatOverallModel flatOverallModel}) {
   if(curUser == null) return false;
 
   // IGNORED AND BLOCKED CONDITIONS
-  // List<BlockUserModel>? blockedUsers  = curUser.blockedUsers;
-  // List<Profile>? ignoredProfiles = curUser.ignoredList;
-  //
-  // // isIgnore = true -> this user is allowed for further checking else false -> return false
-  // var isIgnore = isUidAllowed(user.userData.userId, blockedUsers, ignoredProfiles);
-  // // log('~~~~~~~~~~~~ B ~~~~~~~~~~~~ ${blockedUsers?.length}');
-  // // log('~~~~~~~~~~~~ I ~~~~~~~~~~~~ ${ignoredProfiles?.first.uid}');
-  // // log('~~~~~~~~~~~~~~~~~~~~~~~~ $isIgnore');
-  // // log('~~~~~~~~~~~~~~~~~~~~~~~~ $isIgnore');
-  // // log('~~~~~~~~~~~~~~~~~~~~~~~~ $isIgnore');
-  // if(isIgnore == false )return false;
+  List<BlockUserModel>? blockedUsers  = curUser.blockedUsers;
+  List<FlatModel>? ignoredProfiles = curUser.ignoredFlat;
+
+  // isIgnore = true -> this user is allowed for further checking else false -> return false
+  var isIgnore = isUidAllowed(user.userData.userId, flatData.docId! , blockedUsers, ignoredProfiles);
+  // log('~~~~~~~~~~~~ B ~~~~~~~~~~~~ ${blockedUsers?.length}');
+  // log('~~~~~~~~~~~~ I ~~~~~~~~~~~~ ${ignoredProfiles?.first.uid}');
+  // log('~~~~~~~~~~~~~~~~~~~~~~~~ $isIgnore');
+  // log('~~~~~~~~~~~~~~~~~~~~~~~~ $isIgnore');
+  // log('~~~~~~~~~~~~~~~~~~~~~~~~ $isIgnore');
+  if(isIgnore == false )return false;
 
   if (filterController.isFilterRequired.value==false) return true;
 
@@ -99,7 +99,7 @@ bool filteredFlat({required FlatOverallModel flatOverallModel}) {
 
 }
 
-bool isUidAllowed(String uid, List<BlockUserModel>? blockedUsers, List<Profile>? ignoredProfiles) {
+bool isUidAllowed(String uid, String docId, List<BlockUserModel>? blockedUsers, List<FlatModel>? ignoredProfiles) {
   // Check in blockedUsers list
   if (blockedUsers != null) {
     for (var blockedUser in blockedUsers) {
@@ -116,7 +116,7 @@ bool isUidAllowed(String uid, List<BlockUserModel>? blockedUsers, List<Profile>?
 
     for (var ignoredProfile in ignoredProfiles) {
       // log("~~~~~~~~~~~blockeduser~~~~ ${ignoredProfile.uid} == ${uid}");
-      if (ignoredProfile.uid == uid) {
+      if (ignoredProfile.docId == docId) {
         return false; // UID found in ignored profiles
       }
     }

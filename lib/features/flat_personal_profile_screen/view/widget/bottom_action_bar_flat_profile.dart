@@ -4,8 +4,10 @@ import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:roomate/core/common/controller/current_user_controller.dart';
+import 'package:roomate/data/models/flat_overall_model.dart';
 import 'package:roomate/features/explore/controller/explore_controller.dart';
 import 'package:roomate/features/explore/repo/explore_repository.dart';
+import 'package:roomate/features/flat_personal_profile_screen/controller/flat_entire_profile_controller.dart';
 import 'package:roomate/features/flat_personal_profile_screen/controller/flat_personal_profile_controller.dart';
 
 import '../../../../core/constant/app_svg.dart';
@@ -17,12 +19,13 @@ class BottomActionBarFlatProfile extends StatelessWidget {
   final double screenWidth;
   final double screenHeight;
   final String dislikedUid;
+  final String userDocId;
   final CurrentUserController currentUserController = Get.put(CurrentUserController());
-  final FlatPersonalProfileController controller = Get.put(FlatPersonalProfileController());
+  final FlatEntireProfileController controller = Get.put(FlatEntireProfileController());
   final ExploreController exploreController = Get.put(ExploreController());
   final ExploreFlatRepository exploreRepo = Get.put(ExploreFlatRepository());
-  final OverallModel likedProfileData ;
-  BottomActionBarFlatProfile({required this.screenWidth, required this.screenHeight , required this.dislikedUid, required this.likedProfileData});
+  final FlatOverallModel likedProfileData ;
+  BottomActionBarFlatProfile({required this.screenWidth, required this.screenHeight , required this.dislikedUid,required this.userDocId, required this.likedProfileData});
 
   @override
   Widget build(BuildContext context) {
@@ -35,11 +38,11 @@ class BottomActionBarFlatProfile extends StatelessWidget {
             onTap: (){
               currentUserController.currentUserData;
               var user = currentUserController.currentUserData.value ;
-              List<Profile>?  likedProfileList = user?.likedProfiles;
+              List<FlatModel>?  likedProfileList = user?.likedFlat;
               if( likedProfileList != null ){
 
-                likedProfileList.removeWhere((profile) => profile.uid == dislikedUid);
-                controller.updateLikedProfile(context : context, likedProfileList: likedProfileList,dislikedUid: dislikedUid );
+                likedProfileList.removeWhere((profile) => profile.docId == userDocId);
+                controller.updateLikedProfile(context : context, likedProfileList: likedProfileList,dislikedUid: dislikedUid, docId : userDocId );
 
               }
             },
@@ -67,7 +70,7 @@ class BottomActionBarFlatProfile extends StatelessWidget {
 
               try{
                 controller.isLikedSaved.value = true;
-                await exploreRepo.addToLikedProfiles(likedUserId: likedProfileData.userData.userId, context: context, docId: '') ;
+                await exploreRepo.addToLikedProfiles(likedUserId: likedProfileData.overrallModel.userData.userId, context: context, docId: userDocId) ;
 
                 /** We have to start from below issue form 2nd Jan*/
 

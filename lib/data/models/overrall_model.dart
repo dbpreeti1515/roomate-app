@@ -26,7 +26,7 @@ class OverallModel {
     this.likedFlat,
     this.disLikedFlat,
     this.likedByFlat,
-    this.matchedFlat,
+    this.ignoredFlat,
 
 
   });
@@ -50,7 +50,7 @@ class OverallModel {
   List<FlatModel>? likedFlat;
   List<FlatModel>? disLikedFlat;
   List<FlatModel>? likedByFlat;
-  List<FlatModel>? matchedFlat;
+  List<FlatModel>? ignoredFlat;
 
   List<FlatModel>? listOFMyFlats;
   String? profilePic;
@@ -96,7 +96,7 @@ class OverallModel {
     likedByFlat = (json['likedByFlat'] as List?)
         ?.map((e) => FlatModel.fromJson(e as Map<String, dynamic>))
         .toList();
-    matchedFlat = (json['matchedFlat'] as List?)
+    ignoredFlat = (json['ignoredFlat'] as List?)
         ?.map((e) => FlatModel.fromJson(e as Map<String, dynamic>))
         .toList();
     listOFMyFlats = (json['listOFMyFlats'] as List?)
@@ -127,7 +127,7 @@ class OverallModel {
     _data['likedByFlat'] = likedByFlat?.map((e) => e.toJson()).toList();
     _data['likedFlat'] = likedFlat?.map((e) => e.toJson()).toList();
     _data['disLikedFlat'] = disLikedFlat?.map((e) => e.toJson()).toList();
-    _data['matchedFlat'] = matchedFlat?.map((e) => e.toJson()).toList();
+    _data['ignoredFlat'] = ignoredFlat?.map((e) => e.toJson()).toList();
     _data['listOFMyFlats'] = listOFMyFlats?.map((e) => e.toJson()).toList();
     return _data;
   }
@@ -153,7 +153,7 @@ class OverallModel {
     List<BlockUserModel>? blockedUsers,
     List<FlatModel>? likedFlat,
     List<FlatModel>? dislikedFlat,
-    List<FlatModel>? matchedFlat,
+    List<FlatModel>? ignoredFlat,
     List<FlatModel>? likedByFlat,
     List<FlatModel>? listOFMyFlats,
   }) {
@@ -177,7 +177,7 @@ class OverallModel {
       blockedUsers: blockedUsers ?? this.blockedUsers,
       likedFlat: likedFlat ?? this.likedFlat,
       disLikedFlat: disLikedFlat ?? this.disLikedFlat,
-      matchedFlat: matchedFlat ?? this.matchedFlat,
+      ignoredFlat: ignoredFlat ?? this.ignoredFlat,
       likedByFlat: likedByFlat ?? this.likedByFlat,
       listOFMyFlats: listOFMyFlats ?? this.listOFMyFlats,
     );

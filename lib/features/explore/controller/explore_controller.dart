@@ -72,7 +72,7 @@ class ExploreController extends GetxController {
     try {
       // Fetch the user document from Firestore
       QuerySnapshot usersSnapshot =
-          await FirebaseFirestore.instance.collection('Users').get();
+          await FirebaseFirestore.instance.collection('Users').where('isRegistered', isEqualTo: true).get();
 
       // Clear existing swipe items
       swipeItems.clear();
@@ -145,19 +145,17 @@ class ExploreController extends GetxController {
     }
   }
 
-
-
   Future<void> fetchUserDataForFlat(BuildContext context) async {
     isLoadingFlat.value = true;
     try {
       // Fetch the user document from Firestore
       QuerySnapshot usersSnapshot =
-          await FirebaseFirestore.instance.collection('Flats').get();
+          await FirebaseFirestore.instance.collection('Flats').where('isRegistered', isEqualTo: true).get();
 
 
       // Clear existing swipe items
       swipeItemsFlat.clear();
-      List dataList = [];
+      // List dataList = [];
       for (var doc in usersSnapshot.docs) {
         Map<String, dynamic>? userData = doc.data() as Map<String, dynamic>?;
         if (userData != null) {
