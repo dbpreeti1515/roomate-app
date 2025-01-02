@@ -166,13 +166,19 @@ class _ExploreScreenState extends State<ExploreScreen> {
                   padding: EdgeInsets.symmetric(horizontal: width * 0.041),
                   child: InkWell(
                     onTap: () {
-                      // FilterExploreScreen().showFilterExploreScreen(context);
-                      controller.isRoomie.value
-                          ? FilterExploreScreen()
-                          : FilterExploreFlatScreen()
-                              .showFilterExploreScreen(context);
-                      print('-------roomie filter is touching');
-                      print('-------flat filter is touching');
+                      // // FilterExploreScreen().showFilterExploreScreen(context);
+                      // controller.isRoomie.value
+                      //     ? FilterExploreScreen()
+                      //     : FilterExploreFlatScreen()
+                      //         .showFilterExploreScreen(context);
+
+                      /// ---- updated
+                      print('isRoomie: ${controller.isRoomie.value}');
+                      if (controller.isRoomie.value) {
+                        FilterExploreScreen().showFilterExploreScreen(context);
+                      } else {
+                        FilterExploreFlatScreen().showFilterExploreScreen(context);
+                      }
                     },
                     child: Row(
                       children: [

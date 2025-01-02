@@ -1,8 +1,10 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:go_router/go_router.dart';
+import 'package:roomate/core/common/controller/current_user_controller.dart';
 import 'package:roomate/features/explore/controller/explore_controller.dart';
 import 'package:roomate/features/sign_up/controller/signup_controller.dart';
 import '../../../core/routes/route_constant.dart';
@@ -13,7 +15,7 @@ import '../../../data/repositories/auth_repository.dart';
 class SplashController extends GetxController {
   final deviceStorage = GetStorage();
   SignupController userController = Get.put(SignupController());
-
+ CurrentUserController currentUserController = Get.put(CurrentUserController());
   @override
   void onInit() {
     super.onInit();
@@ -51,7 +53,8 @@ class SplashController extends GetxController {
           if (!deviceStorage.read("isFirstTime")) {
             await AppLocalStorage.init(user.uid);
           }
-          router.goNamed(RouteConstants.custom_bottom_bar);
+        var isRegistered =  await checkIsRegistered();
+          isRegistered ? router.goNamed(RouteConstants.custom_bottom_bar) : router.goNamed(RouteConstants.tell_us_about_ur_screen);
         }
       } else {
         AuthRepository.instance.sendEmailVerification();
@@ -70,4 +73,37 @@ class SplashController extends GetxController {
       deviceStorage.writeIfNull("isFirstTime", true);
     }
   }
+
+
+  Future<bool> checkIsRegistered() async {
+    try {
+      // Get the current user
+      User? currentUser = FirebaseAuth.instance.currentUser;
+
+      if (currentUser == null) {
+        // If no user is signed in, return false
+        return false;
+      }
+
+      // Fetch the document from the 'Users' collection
+      DocumentSnapshot userDoc = await FirebaseFirestore.instance
+          .collection('Users')
+          .doc(currentUser.uid)
+          .get();
+
+      // Check if the 'isRegistered' field exists and is a boolean
+      if (userDoc.exists && userDoc.data() != null) {
+        Map<String, dynamic> data = userDoc.data() as Map<String, dynamic>;
+        return data['isRegistered'] ?? false;
+      }
+
+      // If the document doesn't exist or 'isRegistered' is not present, return false
+      return false;
+    } catch (e) {
+      // Log or handle any errors
+      print("Error checking registration status: $e");
+      return false;
+    }
+  }
+
 }
