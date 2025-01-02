@@ -53,7 +53,8 @@ class SignupContactController extends GetxController {
       },
       verificationFailed: (FirebaseAuthException e) {
         isLoading.value = false;
-        contactError.value = e.message ?? "Verification failed due to an unknown error.";
+        contactError.value =
+            e.message ?? "Verification failed due to an unknown error.";
         _showSnackbar(message: contactError.value, context: context);
       },
       codeSent: (String verId, int? resendToken) {
@@ -68,8 +69,10 @@ class SignupContactController extends GetxController {
   }
 
   // Method to verify OTP and create user in Firestore
-  Future<void> verifyOtpAndSignUp({required BuildContext context, required String otp, required bool alreadyExist}) async {
-
+  Future<void> verifyOtpAndSignUp(
+      {required BuildContext context,
+      required String otp,
+      required bool alreadyExist}) async {
     if (otp.isEmpty) {
       contactError.value = "Enter the OTP.";
       return;
@@ -83,15 +86,27 @@ class SignupContactController extends GetxController {
         smsCode: otp,
       );
 
-      UserCredential userCredential = await _auth.signInWithCredential(credential);
+      UserCredential userCredential =
+          await _auth.signInWithCredential(credential);
 
-      await _firestore.collection('users').doc(userCredential.user!.uid).set({
-        'contactNumber': contactController.text.trim(),
-        'createdAt': Timestamp.now(),
+      // Fetch the user's UID and contact number
+      String userId = userCredential.user!.uid;
+      String contactNumber = contactController.text.trim();
+
+      await _firestore.collection('Users').doc(userCredential.user!.uid).set({
+        'user_data': {
+          'phone': contactNumber,
+          'user_id': userId,
+          'address': 'Unknown Address',
+          'email': 'unknown@gmail.com',
+          'name': 'Unknown',
+          'user_image': 'https://st3.depositphotos.com/6672868/13701/v/450/depositphotos_137014128-stock-illustration-user-profile-icon.jpg',
+          'created_at': Timestamp.now().toString(),
+        },
+        'isRegistered': false,
       });
-
       isLoading.value = false;
-      if(alreadyExist) {
+      if (alreadyExist) {
         context.pushNamed(RouteConstants.custom_bottom_bar);
       } else {
         context.pushNamed(RouteConstants.tell_us_about_ur_screen);
@@ -105,12 +120,14 @@ class SignupContactController extends GetxController {
 
   // Method to show Snackbar
   void _showSnackbar({required String message, required BuildContext context}) {
-    context != null ? ScaffoldMessenger.of(context!).showSnackBar(
-      SnackBar(
-        content: Text(message),
-        backgroundColor: Colors.red,
-      ),
-    ) : null;
+    context != null
+        ? ScaffoldMessenger.of(context!).showSnackBar(
+            SnackBar(
+              content: Text(message),
+              backgroundColor: Colors.red,
+            ),
+          )
+        : null;
   }
 
   // Dispose controllers when done
@@ -120,5 +137,4 @@ class SignupContactController extends GetxController {
     otpController.dispose();
     super.dispose();
   }
-
 }

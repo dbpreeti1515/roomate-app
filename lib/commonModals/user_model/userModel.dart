@@ -1,4 +1,3 @@
-
 import '../hobbiesModel.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 
@@ -96,7 +95,9 @@ class UserModel {
       religion: map['religion'] ?? '',
       whoAreYou: map['whoAreYou'] ?? '',
       isOnCall: map['isOnCall'] ?? false,
-      hobbies: List<Hobby>.from(map['hobbies']?.map((hobbyMap) => Hobby.fromFirestore(hobbyMap)) ?? []),
+      hobbies: List<Hobby>.from(
+          map['hobbies']?.map((hobbyMap) => Hobby.fromFirestore(hobbyMap)) ??
+              []),
       height: map['height'] ?? '',
       doYouSmoke: map['doYouSmoke'] ?? '',
       doYouDrinkAlcohol: map['doYouDrinkAlcohol'] ?? '',
@@ -120,7 +121,8 @@ class UserModel {
       newMatchNotification: map['newMatchNotification'] ?? true,
       messageNotification: map['messageNotification'] ?? true,
       pushNotification: map['pushNotification'] ?? true,
-      blockedUsers: List<String>.from(map['blockedUsers'] ?? []), // Initialize blockedUsers
+      blockedUsers: List<String>.from(
+          map['blockedUsers'] ?? []), // Initialize blockedUsers
     );
   }
 
@@ -224,7 +226,8 @@ class UserModel {
       yourDisabilityType: yourDisabilityType ?? this.yourDisabilityType,
       describeDisability: describeDisability ?? this.describeDisability,
       whomToConnectWidth: whomToConnectWidth ?? this.whomToConnectWidth,
-      whatAreYouSearchingFor: whatAreYouSearchingFor ?? this.whatAreYouSearchingFor,
+      whatAreYouSearchingFor:
+          whatAreYouSearchingFor ?? this.whatAreYouSearchingFor,
       fcmToken: fcmToken ?? this.fcmToken,
       isOnCall: isOnCall ?? this.isOnCall,
       profilePhotoUrls: profilePhotoUrls ?? List.from(this.profilePhotoUrls),
@@ -241,7 +244,8 @@ class UserModel {
       newMatchNotification: newMatchNotification ?? this.newMatchNotification,
       messageNotification: messageNotification ?? this.messageNotification,
       pushNotification: pushNotification ?? this.pushNotification,
-      blockedUsers: blockedUsers ?? List.from(this.blockedUsers), // New field in copyWith
+      blockedUsers:
+          blockedUsers ?? List.from(this.blockedUsers), // New field in copyWith
     );
   }
 }
@@ -487,11 +491,13 @@ class UserModal {
   bool status;
   List<String> deviceToken;
   UserData userData;
+  bool isRegistered;
 
   UserModal({
     required this.status,
     required this.deviceToken,
     required this.userData,
+    required this.isRegistered,
   });
 
   // Factory constructor for parsing JSON data
@@ -500,6 +506,7 @@ class UserModal {
       status: json['status'] as bool,
       deviceToken: List<String>.from(json['device_token'] as List),
       userData: UserData.fromJson(json['user_data'] as Map<String, dynamic>),
+      isRegistered: json['isRegistered'] as bool,
     );
   }
 
@@ -509,12 +516,14 @@ class UserModal {
       'status': status,
       'device_token': deviceToken,
       'user_data': userData.toJson(),
+      'isRegistered': isRegistered,
     };
   }
 
   factory UserModal.empty() => UserModal(
       status: true,
       deviceToken: [],
+      isRegistered: false,
       userData: UserData(
           name: 'name',
           email: '',
@@ -523,27 +532,28 @@ class UserModal {
           userImage: '',
           userId: '',
           createdAt: DateTime.now()));
-  factory UserModal.fromSnapshot( DocumentSnapshot<Map<String, dynamic>> document){
-
-    try{
+  factory UserModal.fromSnapshot(
+      DocumentSnapshot<Map<String, dynamic>> document) {
+    try {
       if (document.data() != null) {
         final data = document.data()!;
 
         return UserModal(
           status: data['status'] ?? true,
+          isRegistered: data['isRegistered'] ?? false,
           userData: UserData.fromJson(data['user_data']),
-          deviceToken: (data['deviceToken'] as List<dynamic>?)?.map((e)=>e.toString()).toList()??[],
-
-
+          deviceToken: (data['deviceToken'] as List<dynamic>?)
+                  ?.map((e) => e.toString())
+                  .toList() ??
+              [],
         );
-
-      }}catch (e, stackTrace) {
+      }
+    } catch (e, stackTrace) {
       print('Error in  $e');
       print('Stack Trace: $stackTrace');
       return UserModal.empty();
     }
     return UserModal.empty();
-
   }
 }
 
@@ -568,7 +578,6 @@ class UserData {
 
   // Factory constructor for parsing JSON data
   factory UserData.fromJson(Map<String, dynamic> json) {
-
     return UserData(
       name: json['name'] as String,
       email: json['email'] as String,
@@ -578,7 +587,6 @@ class UserData {
       userId: json['user_id'] as String,
       createdAt: DateTime.parse(json['created_at'] as String),
     );
-
   }
 
   // Method to convert the instance to JSON
@@ -593,10 +601,4 @@ class UserData {
       'created_at': createdAt.toIso8601String(),
     };
   }
-
-
 }
-
-
-
-

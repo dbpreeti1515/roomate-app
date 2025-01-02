@@ -109,7 +109,6 @@ class ProfileScreen extends StatelessWidget {
                                 ),
                         )),
                   ),
-
                   const Positioned(
                     bottom: 0,
                     right: 4,
@@ -172,24 +171,25 @@ class ProfileScreen extends StatelessWidget {
                       height: screenHeight * 0.025,
                     ),
                     SizedBox(width: 8),
-                    Center(
-                      child: Expanded(
+                    Flexible(
+                      child: Center(
                         child: Text(
                           currentUserController.currentUserData.value
-                                  ?.tellUsAboutYourself.location ??
+                              ?.tellUsAboutYourself.location ??
                               'Unknown Location',
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
+                          textAlign: TextAlign.center,
                           style: theme.textTheme.bodyLarge?.copyWith(
                             fontSize: screenWidth * 0.036,
                             color: Colors.black,
                           ),
-                          softWrap: true,
                         ),
                       ),
                     ),
                   ],
                 ),
+
                 SizedBox(height: 4),
                 // Row(
                 //   mainAxisAlignment: MainAxisAlignment.center,
@@ -219,17 +219,17 @@ class ProfileScreen extends StatelessWidget {
                   SizedBox(
                     height: screenHeight * 0.0151,
                   ),
-                  _buildProfileOption(
-                    svgIcon: AppSvg.gallery,
-                    title: 'Gallery',
-                    context: context,
-                    onTap: () {
-                      context.pushNamed(RouteConstants.gallery_screen);
-                    },
-                  ),
-                  SizedBox(
-                    height: screenHeight * 0.0151,
-                  ),
+                  // _buildProfileOption(
+                  //   svgIcon: AppSvg.gallery,
+                  //   title: 'Gallery',
+                  //   context: context,
+                  //   onTap: () {
+                  //     context.pushNamed(RouteConstants.gallery_screen);
+                  //   },
+                  // ),
+                  // SizedBox(
+                  //   height: screenHeight * 0.0151,
+                  // ),
                   _buildProfileOption(
                     svgIcon: AppSvg.lifestyleFit,
                     title: 'Lifestyle Fit',

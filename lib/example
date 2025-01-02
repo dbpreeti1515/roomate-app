@@ -66,13 +66,53 @@ Future<void> logout(BuildContext context) async {
 
 //
 
-GoRouter(
-  routes: [
-    GoRoute(
-      path: '/login',
-      name: RouteConstants.login,
-      builder: (context, state) => LoginScreen(),
-    ),
-    // Other routes...
-  ],
-);
+Future<void> verifyOtpAndSignUp({
+  required BuildContext context,
+  required String otp,
+  required bool alreadyExist,
+}) async {
+  if (otp.isEmpty) {
+    contactError.value = "Enter the OTP.";
+    return;
+  }
+
+  isLoading.value = true;
+
+  try {
+    // Create phone auth credential using the provided OTP
+    PhoneAuthCredential credential = PhoneAuthProvider.credential(
+      verificationId: verificationId.value,
+      smsCode: otp,
+    );
+
+    // Sign in the user using the phone auth credential
+    UserCredential userCredential = await _auth.signInWithCredential(credential);
+
+    // Fetch the user's UID and contact number
+    String userId = userCredential.user!.uid;
+    String contactNumber = contactController.text.trim();
+
+    // Save user data in Firestore 'Users' collection under 'user_data' field
+    await _firestore.collection('Users').doc(userId).set({
+      'user_data': {
+        'phone': contactNumber,
+        'user_id': userId,
+      },
+      'createdAt': Timestamp.now(),
+    });
+
+    // Stop loading and navigate to the appropriate screen
+    isLoading.value = false;
+    if (alreadyExist) {
+      context.pushNamed(RouteConstants.custom_bottom_bar);
+    } else {
+      context.pushNamed(RouteConstants.tell_us_about_ur_screen);
+    }
+  } catch (e) {
+    // Handle errors and display a snackbar
+    isLoading.value = false;
+    contactError.value = "Invalid OTP or sign-up failed. $e";
+    _showSnackbar(context: context, message: contactError.value);
+  }
+}
+

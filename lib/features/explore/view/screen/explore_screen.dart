@@ -171,7 +171,8 @@ class _ExploreScreenState extends State<ExploreScreen> {
                           ? FilterExploreScreen()
                           : FilterExploreFlatScreen()
                               .showFilterExploreScreen(context);
-                      print('-------filter is touching');
+                      print('-------roomie filter is touching');
+                      print('-------flat filter is touching');
                     },
                     child: Row(
                       children: [
