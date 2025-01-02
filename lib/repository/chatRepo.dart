@@ -13,7 +13,7 @@ class ChatRepository {
   final FirebaseAuth _auth = FirebaseAuth.instance;
 
 
-   // Future<ChatRoomModel?> createChatRoom(String secondUserId) async {
+  //  Future<ChatRoomModel?> createChatRoom(String secondUserId) async {
   //   try {
   //     User? currentUser = FirebaseAuth.instance.currentUser;
   //     if (currentUser == null) {
@@ -93,6 +93,7 @@ class ChatRepository {
   //   }
   // }
 
+
   Future<ChatRoomModel?> createChatRoom(String secondUserId) async {
     try {
       User? currentUser = await FirebaseAuth.instance.currentUser;
@@ -150,7 +151,7 @@ class ChatRepository {
         }
       }
 
-      print("+++++++++++++++++++++++++++++++++Chat room created");
+      // print("+++++++++++++++++++++++++++++++++Chat room created");
 
       // Step 3: If no chat room exists, create a new chat room
       DocumentReference docRef =
