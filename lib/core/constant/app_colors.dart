@@ -35,13 +35,14 @@ class AppColor {
 class AppChatColor{
   static const Color appColorPink = Color(0xFFFF4081);
   static const Color appColorDartPink = Color(0xFFFA0D69);
-  static const Color chatPink = Color(0xFFFF69B4);
+  static const Color chatSender = Color(0xFF188CA3);
+  static const Color chatReceiver = Color(0xFF188CA3);
   static const Color white = Color(0xFFFFFFFF);
   static const Color black = Color(0xFF000000);
   static const Color appColorPurple = Color(0xFF362154);
   static const Color purple = Color(0xFF54426E);
   static const Color purplelite = Color(0xFFa9a0b6);
-  static const Color chatScreenBlue = Color(0xFFCED9FD);
+  static const Color chatScreenBlue = Color(0x80188CA3);
 
   static const Color appColorPurpleLight = Color(0xFFF8C6FF);
   static const Color blue = Color(0xFF1877F2);

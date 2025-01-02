@@ -11,11 +11,11 @@ import '../../../core/routes/route_constant.dart';
 import '../../../data/data sources/local/app_local_storage.dart';
 import '../../../data/repositories/auth_repository.dart';
 
-
 class SplashController extends GetxController {
   final deviceStorage = GetStorage();
   SignupController userController = Get.put(SignupController());
- CurrentUserController currentUserController = Get.put(CurrentUserController());
+  CurrentUserController currentUserController =
+      Get.put(CurrentUserController());
   @override
   void onInit() {
     super.onInit();
@@ -53,8 +53,10 @@ class SplashController extends GetxController {
           if (!deviceStorage.read("isFirstTime")) {
             await AppLocalStorage.init(user.uid);
           }
-        var isRegistered =  await checkIsRegistered();
-          isRegistered ? router.goNamed(RouteConstants.custom_bottom_bar) : router.goNamed(RouteConstants.tell_us_about_ur_screen);
+          var isRegistered = await checkIsRegistered();
+          isRegistered
+              ? router.goNamed(RouteConstants.custom_bottom_bar)
+              : router.goNamed(RouteConstants.tell_us_about_ur_screen);
         }
       } else {
         AuthRepository.instance.sendEmailVerification();
@@ -73,7 +75,6 @@ class SplashController extends GetxController {
       deviceStorage.writeIfNull("isFirstTime", true);
     }
   }
-
 
   Future<bool> checkIsRegistered() async {
     try {
@@ -105,5 +106,4 @@ class SplashController extends GetxController {
       return false;
     }
   }
-
 }

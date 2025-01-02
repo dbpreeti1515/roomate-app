@@ -340,8 +340,8 @@ class _ChateDetailScreenViewState extends State<ChateDetailScreenView> {
                             color: message.messageType == MessageType.image
                                 ? Colors.transparent
                                 : isSent
-                                    ? AppChatColor.appColorPink
-                                    : AppChatColor.appColorPurpleLight,
+                                    ? AppChatColor.chatReceiver.withOpacity(0.5)
+                                    : AppChatColor.chatSender.withOpacity(0.1),
                             borderRadius: BorderRadius.only(
                               topLeft: Radius.circular(width * 0.025),
                               topRight: Radius.circular(width * 0.025),
@@ -352,14 +352,14 @@ class _ChateDetailScreenViewState extends State<ChateDetailScreenView> {
                                   ? Radius.zero
                                   : Radius.circular(width * 0.025),
                             ),
-                            boxShadow: [
-                              if (message.message.isNotEmpty)
-                                BoxShadow(
-                                  color: Colors.black.withOpacity(0.1),
-                                  blurRadius: 6,
-                                  offset: const Offset(0, 3),
-                                ),
-                            ],
+                            // boxShadow: [
+                            //   if (message.message.isNotEmpty)
+                            //     BoxShadow(
+                            //       color: Colors.black.withOpacity(0.1),
+                            //       blurRadius: 6,
+                            //       offset: const Offset(0, 3),
+                            //     ),
+                            // ],
                           ),
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.end,
@@ -659,7 +659,7 @@ class _ChateDetailScreenViewState extends State<ChateDetailScreenView> {
                     : SizedBox(),
               ),
               Container(
-                color: AppChatColor.chatScreenBlue,
+                color: AppChatColor.chatScreenBlue.withOpacity(0.3),
                 height: height * 0.1,
                 child: Padding(
                   padding: EdgeInsets.symmetric(horizontal: width * 0.02),
