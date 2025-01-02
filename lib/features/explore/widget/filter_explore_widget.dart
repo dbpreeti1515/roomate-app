@@ -143,6 +143,8 @@ class FilterExploreScreen extends StatelessWidget {
   final FilterExploreController controller = Get.put(FilterExploreController());
   final TellMeAboutUrController tellMeAboutUrController = Get.put(TellMeAboutUrController());
 
+   FilterExploreScreen({super.key});
+
   @override
   Widget build(BuildContext context) {
 
