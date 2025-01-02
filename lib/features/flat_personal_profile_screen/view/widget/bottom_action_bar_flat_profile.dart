@@ -69,15 +69,32 @@ class BottomActionBarFlatProfile extends StatelessWidget {
             onTap: () async {
 
               try{
+
                 controller.isLikedSaved.value = true;
                 await exploreRepo.addToLikedProfiles(likedUserId: likedProfileData.overrallModel.userData.userId, context: context, docId: userDocId) ;
 
                 /** We have to start from below issue form 2nd Jan*/
 
-                // await exploreRepo.addToMatchListProfiles(likedUserId: likedProfileData.userData.userId, context: context) ;
+                await exploreRepo.addToMatchListProfiles(likedUserId: likedProfileData.overrallModel.userData.userId, context: context, docId: userDocId);
+
+
+                currentUserController.currentUserData;
+                var user = currentUserController.currentUserData.value ;
+                List<FlatModel>?  likedProfileList = user?.likedByFlat;
+                List<FlatModel>?  otherUserData = likedProfileData.overrallModel.likedByFlat ?? [];
+
+                if( likedProfileList != null ){
+                  likedProfileList.removeWhere((profile) => profile.docId == userDocId);
+                }
+                if( otherUserData != null ){
+                  otherUserData.removeWhere((profile) => profile.uid == currentUserController.currentUserData.value!.userData.userId);
+                }
+                controller.updateLikedByCurrentAndOtherFlat(context : context, currentUserData: likedProfileList,otherUserData: otherUserData, otherUserUid: dislikedUid, docId : userDocId );
+
 
                 MySnackBar.showSuccess(message: "Done...", context: context, durationInSeconds: 2);
                 Navigator.pop(context);
+
               }catch(e){
 
               }finally{

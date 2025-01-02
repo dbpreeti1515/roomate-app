@@ -22,7 +22,6 @@ class ExploreFlatRepository {
       context: context,
     );
     await _updateOtherUserData(key: 'likedByFlat', userId: likedUserId,docId: docId, context: context);
-    await _updatetoMatchProfiles(key: 'matchedUserList', userId: likedUserId,docId: docId, context: context);
     await _updateUserProfiles(key: 'ignoredFlat', userId: likedUserId,docId: docId, context: context);
   }
 
@@ -62,7 +61,7 @@ class ExploreFlatRepository {
     required String docId,
     required BuildContext context,
   }) async {
-    await _updatetoMatchProfiles(
+    await updatetoMatchProfiles(
       key: 'matchedUserList',
       userId: likedUserId,
       docId: docId,
@@ -71,7 +70,7 @@ class ExploreFlatRepository {
     await _updateUserProfiles(key: 'ignoredList',docId: docId, userId: likedUserId, context: context);
   }
 
-  Future<void> _updatetoMatchProfiles({
+  Future<void> updatetoMatchProfiles({
     required String key,
     required String userId,
     required String docId,
