@@ -6,6 +6,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:roomate/core/common/common_widget.dart';
+import 'package:roomate/core/common/controller/current_user_controller.dart';
 import 'package:roomate/core/components/buttons/app_button.dart';
 import 'package:roomate/core/components/buttons/sideOutlineButton.dart';
 import 'package:roomate/features/sign_in/view/controller/signin_controller.dart';
@@ -160,10 +161,13 @@ class SigninScreen extends StatelessWidget  {
                       onTap: () async {
                         controller.isLoadingContact.value = true;
                         bool userExists = await controller.checkIfUserExists(controller.contactController.text.trim());
+
+
                         if (userExists) {
                           // User exists, proceed with sending OTP
 
                            await signupContactController.sendOtp(context: context);
+
                            context.pushNamed(RouteConstants.otp_user_exist_screen);
                           // Wait until verificationId is set
                           // while (signupContactController.verificationId.isEmpty) {

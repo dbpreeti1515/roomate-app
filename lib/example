@@ -1,52 +1,54 @@
-Future<void> sendOtp({required BuildContext context}) async {
-    String contactNumber = contactController.text.trim();
+Future<bool> checkIfUserExists(String contactNumber) async {
+  // Remove the '+91' prefix and convert to int
+  String normalizedContact = contactNumber.replaceFirst('+91', '');
+  int contactNumberAsInt = int.tryParse(normalizedContact) ?? 0;
 
-    if (contactNumber.isEmpty || contactError.value.isNotEmpty) {
-      contactError.value = "Enter a valid contact number.";
-      return;
-    }
+  final QuerySnapshot result = await _firestore
+      .collection('Users')
+      .where('user_data.phone', isEqualTo: contactNumberAsInt)
+      .get();
 
-    isLoading.value = true;
+  if (result.docs.isNotEmpty) {
+    // Phone number exists
+    print('Phone number exists in the database.');
+  } else {
+    // Phone number does not exist
+    print('Phone number does not exist.');
+  }
+  return result.docs.isNotEmpty;
+}
+//
+void validateContactNumber() {
+  String contactNumber = contactController.text.trim();
 
-    try {
-      // Check if the user already exists
-      QuerySnapshot userQuery = await _firestore
-          .collection('Users')
-          .where('user_data.phone', isEqualTo: int.tryParse(contactNumber))
-          .limit(1)
-          .get();
+  if (!contactNumber.startsWith('+91')) {
+    contactController.text = '+91' + contactNumber;
+  }
+  if (contactController.text.length != 13 ||
+      !RegExp(r'^\+91\d{10}$').hasMatch(contactController.text)) {
+    contactError.value = 'Please enter a valid 10-digit number';
+  } else {
+    contactError.value = '';
+  }
+}
+///
 
-      if (userQuery.docs.isNotEmpty) {
-        isLoading.value = false;
-        contactError.value = "User already exists. Please log in instead.";
-        _showSnackbar(message: contactError.value, context: context);
-        return;
-      }
+Future<bool> checkIfUserExists(String contactNumber) async {
+  String normalizedContact = contactNumber.replaceFirst('+91', '');
+  int contactNumberAsInt = int.tryParse(normalizedContact) ?? 0;
 
-      // Send OTP if the user does not exist
-      await _auth.verifyPhoneNumber(
-        phoneNumber: contactNumber,
-        verificationCompleted: (PhoneAuthCredential credential) async {
-          await _auth.signInWithCredential(credential);
-        },
-        verificationFailed: (FirebaseAuthException e) {
-          isLoading.value = false;
-          contactError.value =
-              e.message ?? "Verification failed due to an unknown error.";
-          _showSnackbar(message: contactError.value, context: context);
-        },
-        codeSent: (String verId, int? resendToken) {
-          verificationId.value = verId;
-          isLoading.value = false;
-        },
-        codeAutoRetrievalTimeout: (String verId) {
-          verificationId.value = verId;
-          isLoading.value = false;
-        },
-      );
-    } catch (e) {
-      isLoading.value = false;
-      contactError.value = "Error while sending OTP. $e";
-      _showSnackbar(message: contactError.value, context: context);
-    }
+  print('Querying for phone number: $contactNumberAsInt');
+
+  final QuerySnapshot result = await _firestore
+      .collection('Users')
+      .where('user_data.phone', isEqualTo: contactNumberAsInt)
+      .get();
+
+  if (result.docs.isNotEmpty) {
+    print('Phone number exists in Firestore.');
+  } else {
+    print('Phone number does not exist in Firestore.');
+  }
+
+  return result.docs.isNotEmpty;
 }
