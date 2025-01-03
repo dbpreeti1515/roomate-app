@@ -227,8 +227,7 @@ class RoomiePreferenceScreen extends StatelessWidget {
         // Section title
         Text(
           title,
-          style:
-              theme.textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.w600),
+          style: theme.textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.w600),
         ),
         SizedBox(height: 8),
 
@@ -338,8 +337,8 @@ class RoomiePreferenceScreen extends StatelessWidget {
       BuildContext context, RoomiePreferenceController controller) {
     final width = MediaQuery.of(context).size.width;
     final height = MediaQuery.of(context).size.height;
-    final FocusNode minAgeFocusNode = FocusNode();
-    final FocusNode maxAgeFocusNode = FocusNode();
+    final  minAgeFocusNode = FocusNode();
+    final  maxAgeFocusNode = FocusNode();
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -363,7 +362,7 @@ class RoomiePreferenceScreen extends StatelessWidget {
                 keyboardType: TextInputType.number,
                 maxLength: 2,
                 decoration: InputDecoration(
-                  counterText: '', // Remove length counter
+                  counterText: '',
                   hintText: '18',
                   hintStyle: Theme.of(context).textTheme.bodyLarge?.copyWith(
                         color: Colors.grey,

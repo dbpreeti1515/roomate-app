@@ -1,5 +1,4 @@
 import 'dart:developer';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
@@ -12,8 +11,6 @@ import 'package:roomate/features/explore/widget/filter_explore_widget.dart';
 import 'package:roomate/features/explore/widget/profile_card.dart';
 import 'package:swipe_cards/swipe_cards.dart';
 import '../../../../core/components/text/my_textfont.dart';
-import '../../../../core/utils/calculate_age.dart';
-import '../../../../core/utils/filter_user.dart';
 import '../../../../data/models/overrall_model.dart';
 import '../../../../theme/theme_helper.dart';
 import '../../controller/explore_controller.dart';
@@ -21,6 +18,8 @@ import '../../widget/filter_explore_flat_widget.dart';
 import '../../widget/flat_card.dart';
 
 class ExploreScreen extends StatefulWidget {
+  const ExploreScreen({super.key});
+
   @override
   State<ExploreScreen> createState() => _ExploreScreenState();
 }
@@ -221,7 +220,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                               ),
                             ),
                             MySubHeadingText(
-                              text: controller.swipeItems== null
+                              text: controller.swipeItems == null
                                   ? 'Unknown Error'
                                   : (controller.stackFinished.value)
                                       ? 'No Profile available'

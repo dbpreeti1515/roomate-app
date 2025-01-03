@@ -32,6 +32,7 @@ import 'package:roomate/features/splash_screen/view/splash_screen.dart';
 import 'package:roomate/features/tell_us_about_yourself/view/screen/tell_us_about_ur_screen.dart';
 import 'package:roomate/features/upload_your_profile_pic/view/screen/upload_your_profile_picture_screen.dart';
 import 'package:roomate/features/what_are_you_looking_for/view/what_are_you_looking_for_screen.dart';
+import 'package:roomate/features/what_are_you_looking_for/view/what_are_you_looking_update.dart';
 
 import '../../features/onboarding_screen/view/onboarding_screen.dart';
 import '../../features/privacy_policy/privacy_policy.dart';
@@ -255,6 +256,12 @@ class AppRouter {
       name: RouteConstants.roomie_preferences_update,
       path: AppRoutes.roomie_preferences_update,
       builder: (context, state) => RoomiePreferencesUpdate(),
+    ),
+
+ GoRoute(
+      name: RouteConstants.what_are_you_looking_update,
+      path: AppRoutes.what_are_you_looking_update,
+      builder: (context, state) => WhatAreYouLookingUpdate(),
     ),
 
     GoRoute(

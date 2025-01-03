@@ -2,10 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
-import 'package:roomate/core/constant/app_images.dart';
 import 'package:roomate/core/constant/app_svg.dart';
 import 'package:roomate/data/repositories/auth_repository.dart';
-import 'package:shimmer/shimmer.dart';
 import '../../../../core/common/controller/current_user_controller.dart';
 import '../../../../core/routes/route_constant.dart';
 import '../../../../data/services/image_picker/file_picker.dart';
@@ -74,7 +72,14 @@ class ProfileScreen extends StatelessWidget {
                         padding: const EdgeInsets.all(
                             2.0), // Thickness of the gradient ring
                         //--- I update here------
-                        child: CustomProfileView(imageUrl: currentUserController.currentUserData.value!.tellUsAboutYourself.personalImages.first,)
+                        child: CustomProfileView(
+                          // imageUrl: currentUserController.currentUserData.value!
+                          //     .tellUsAboutYourself.personalImages.first,
+
+                          imageUrl: currentUserController.currentUserData.value!
+                              .profilePic ??  currentUserController.currentUserData.value!
+                              .tellUsAboutYourself.personalImages.first,
+                        )
 
                         // Obx(
                         //   () => currentUserController.currentUserData.value ==
@@ -178,7 +183,7 @@ class ProfileScreen extends StatelessWidget {
                       child: Center(
                         child: Text(
                           currentUserController.currentUserData.value
-                              ?.tellUsAboutYourself.location ??
+                                  ?.tellUsAboutYourself.location ??
                               'Unknown Location',
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
@@ -267,6 +272,17 @@ class ProfileScreen extends StatelessWidget {
                   ),
                   SizedBox(
                     height: screenHeight * 0.0151,
+                  ),_buildProfileOption(
+                    svgIcon: AppSvg.asking,
+                    title: 'What are you looking for?',
+                    context: context,
+                    onTap: () {
+                      context
+                          .pushNamed(RouteConstants.what_are_you_looking_update);
+                    },
+                  ),
+                  SizedBox(
+                    height: screenHeight * 0.0151,
                   ),
                   _buildProfileOption(
                     svgIcon: AppSvg.notifications,
@@ -322,7 +338,7 @@ class ProfileScreen extends StatelessWidget {
                     context: context,
                     onTap: () {
                       context.pushNamed(RouteConstants.privacyPolicy, extra: {
-                        'title': 'Privacy Policy',
+                        'title': 'Terms & Conditions',
                         'filePath': 'assets/html/terms_and_condition.html',
                       });
                     },
@@ -333,9 +349,9 @@ class ProfileScreen extends StatelessWidget {
                   Align(
                     alignment: Alignment.bottomLeft,
                     child: GestureDetector(
-                      onTap: () async {
-                        // Call the logout method when the button is tapped
-                        await AuthRepository().logout(context);
+                      onTap: ()  {
+                        showLogOutDialog(context);
+                        // await AuthRepository().logout(context);
                       },
                       child: Container(
                         padding:
@@ -409,6 +425,48 @@ class ProfileScreen extends StatelessWidget {
         trailing: const Icon(Icons.arrow_forward_ios, size: 16),
         onTap: onTap,
       ),
+    );
+  }
+
+  void showLogOutDialog(BuildContext context) {
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          backgroundColor: Colors.white,
+          title: const Text(
+            'Do you want to Logout?',
+            style: TextStyle(fontWeight: FontWeight.bold),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () async {
+                await AuthRepository().logout(context);
+                Navigator.pop(context);
+              },
+              style: TextButton.styleFrom(
+                backgroundColor: Colors.green,
+              ),
+              child: const Text(
+                'Yes',
+                style: TextStyle(color: Colors.white),
+              ),
+            ),
+            TextButton(
+              onPressed: () {
+                Navigator.pop(context);
+              },
+              style: TextButton.styleFrom(
+                backgroundColor: Colors.red,
+              ),
+              child: const Text(
+                'No',
+                style: TextStyle(color: Colors.white),
+              ),
+            ),
+          ],
+        );
+      },
     );
   }
 }

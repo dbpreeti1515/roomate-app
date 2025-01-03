@@ -88,16 +88,16 @@ class WhatAreYouLookingForScreen extends StatelessWidget {
 
               // ----Commented By Tushar----
               // Both Option
-              // buildOptionCard(
-              //   icon: AppSvg.roomie_homie,
-              //   label: 'Both',
-              //   context: context,
-              //   color: Color(0xFFF6E0D5),
-              //   isSelected: controller.selectedOption.value == 'Both',
-              //   onTap: () {
-              //     controller.updateSelection('Both');
-              //   },
-              // ),
+              buildOptionCard(
+                icon: AppSvg.roomie_homie,
+                label: 'Both',
+                context: context,
+                color: Color(0xFFF6E0D5),
+                isSelected: controller.selectedOption.value == 'Both',
+                onTap: () {
+                  controller.updateSelection('Both');
+                },
+              ),
             ],
           ),
         ],
@@ -150,6 +150,7 @@ class WhatAreYouLookingForScreen extends StatelessWidget {
 
   // Dialog for Roomie Card
   void showRoomieDialog(BuildContext context) {
+    final width = MediaQuery.of(context).size.width;
     showDialog(
       context: context,
       builder: (BuildContext context) {
@@ -170,6 +171,7 @@ class WhatAreYouLookingForScreen extends StatelessWidget {
               ),
               child: const Text(
                 'Yes',
+
                 style: TextStyle(color: Colors.white),
               ),
             ),
