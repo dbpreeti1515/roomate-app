@@ -14,6 +14,7 @@ import 'package:roomate/repository/userRepository.dart';
 import 'package:swipe_cards/swipe_cards.dart';
 
 import '../../../data/models/overrall_model.dart';
+import '../widget/filter_explore_widget.dart';
 
 class ExploreController extends GetxController {
   static ExploreController get instance => Get.find();
@@ -33,7 +34,7 @@ class ExploreController extends GetxController {
   ExploreFlatRepository exploreFlatRepository =
       Get.put(ExploreFlatRepository());
   UserRepository userRepo = UserRepository();
-
+  late FilterExploreController filterController = Get.put(FilterExploreController());
   // Correct Rx variable declaration for OverallModel
   Rxn<OverallModel> userModel = Rxn<OverallModel>();
   // Rxn<FlatOverallModel> flatsOverallModel = Rxn<FlatOverallModel>();
@@ -77,7 +78,13 @@ class ExploreController extends GetxController {
       var currentUserData = currentUserController.currentUserData.value;
       if(currentUserData == null){ await currentUserController.fetchUserDataUid(context); }
       String? whatAreYouLookingFor = currentUserController.currentUserData.value?.whatAreYouLookingFor;
+
+      if(filterController.isFilterRequired.value){
+        whatAreYouLookingFor = filterController.selectedOption.value;
+      }
+
       bool isLookingForFlat = whatAreYouLookingFor == 'Roomie' ||whatAreYouLookingFor == 'Both' ? false : true;
+
       // Fetch the user document from Firestore
       QuerySnapshot usersSnapshot = await FirebaseFirestore.instance
           .collection('Users')

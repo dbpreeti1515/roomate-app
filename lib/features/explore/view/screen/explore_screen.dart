@@ -31,6 +31,11 @@ class _ExploreScreenState extends State<ExploreScreen> {
 
   @override
   void initState() {
+
+    // Listen to changes in isInitialise and trigger setState()
+    ever(filterController.isFilterRequired, (bool value) {
+      setState(() {}); // Rebuilds the screen when the RxBool changes
+    });
     currentUserController = Get.put(CurrentUserController());
     filterController = Get.put(FilterExploreController());
 
@@ -82,7 +87,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                 () => controller.isUserFetched.value
                     ? Text(
                         textAlign: TextAlign.start,
-                        "Hi, ${controller.currentUser?.displayName}",
+                        "Hi, ${currentUserController.currentUserData.value?.tellUsAboutYourself.fullName}",
                         style: theme.textTheme.headlineMedium?.copyWith(
                           fontWeight: FontWeight.w400,
                         ),
@@ -127,7 +132,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                 Padding(
                   padding: EdgeInsets.symmetric(horizontal: width * 0.041),
                   child: InkWell(
-                    onTap: () {
+                    onTap: ()  async{
                       // // FilterExploreScreen().showFilterExploreScreen(context);
                       // controller.isRoomie.value
                       //     ? FilterExploreScreen()
@@ -136,7 +141,12 @@ class _ExploreScreenState extends State<ExploreScreen> {
 
                       /// ---- updated
                       print('isRoomie: ${controller.isRoomie.value}');
-                      FilterExploreScreen().showFilterExploreScreen(context);
+                      await  FilterExploreScreen().showFilterExploreScreen(context);
+
+                      log("%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%");
+                      setState(() {
+
+                      });
                     },
                     child: Row(
                       children: [
@@ -230,7 +240,6 @@ class _ExploreScreenState extends State<ExploreScreen> {
                           ),
                         ),
                 )
-
           // Obx(
           //         () => controller.stackFlatFinished.value ||
           //                 controller.swipeItemsFlat.isEmpty

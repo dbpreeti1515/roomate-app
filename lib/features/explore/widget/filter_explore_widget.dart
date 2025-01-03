@@ -1,9 +1,12 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:roomate/core/components/appbar/inner_app_bar.dart';
 import 'package:roomate/core/routes/route_constant.dart';
 import 'package:roomate/features/explore/controller/explore_controller.dart';
+import 'package:roomate/features/explore/widget/roomie_flat_selection_widget.dart';
 import 'package:roomate/features/tell_us_about_yourself/controller/tell_us_about_ur_controller.dart';
 import '../../../../core/common/common_widget.dart';
 import '../../../../theme/theme_helper.dart';
@@ -34,6 +37,7 @@ class FilterExploreController extends GetxController {
   RxBool isNonBinarySelected = false.obs;
   // RxBool appliedFilter = false.obs;
   RxBool isFilterRequired = false.obs;
+  RxString selectedOption = 'Roomie'.obs;
 
   // Form fields
   var fullName = ''.obs;
@@ -120,6 +124,10 @@ class FilterExploreController extends GetxController {
 
   void updateLocation(String loc) {
     location.value = loc;
+  }
+
+  void setSelectedOption(String value) {
+    selectedOption.value = value;
   }
 
   void addImage(String imagePath) {
@@ -212,6 +220,14 @@ class FilterExploreScreen extends StatelessWidget {
                 minRange: 0,
                 maxRange: 20,
               ),
+
+              Divider(
+                height: height*0.1,
+                color: Colors.grey.withOpacity(0.4),
+
+              ),
+
+              RoomieFlatSelectionWidget(),
 
               Divider(
                 height: height*0.1,
@@ -324,10 +340,10 @@ class FilterExploreScreen extends StatelessWidget {
           ExploreController exploreController = Get.put(ExploreController());
           // controller.appliedFilter.value = true ;
           controller.isFilterRequired.value = true ;
-
+          log("apply filter triggered _____________________________");
           exploreController.isLoading = true.obs ;
-          context.pushReplacementNamed(RouteConstants.custom_bottom_bar);
-          // Navigator.pop(context);
+          // context.pushReplacementNamed(RouteConstants.custom_bottom_bar);
+          Navigator.pop(context);
         },
         child: Container(
           color: theme.primaryColor,
@@ -644,8 +660,8 @@ class FilterExploreScreen extends StatelessWidget {
   }
 
 
-  void showFilterExploreScreen(BuildContext context) {
-    showModalBottomSheet(
+  Future<void> showFilterExploreScreen(BuildContext context) async {
+    await showModalBottomSheet(
       context: context,
       isScrollControlled: true,
       shape: RoundedRectangleBorder(
@@ -659,5 +675,6 @@ class FilterExploreScreen extends StatelessWidget {
       },
     );
   }
+
 
 }
