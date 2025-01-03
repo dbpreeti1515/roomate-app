@@ -52,5 +52,5 @@ class AppChatColor{
   static const Color yellow = Color(0xFFFACC15);
   static const Color yellowDark = Color(0xFFFFD83F);
   static const Color grey = Color(0xFFE0E0E0);
-
+//
 }
