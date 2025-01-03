@@ -33,10 +33,12 @@ class SigninController extends GetxController {
 
     if (!contactNumber.startsWith('+91')) {
       contactController.text = '+91' + contactNumber;
-      contactController.selection = TextSelection.fromPosition(
-        TextPosition(offset: contactController.text.length),
-      );
-    } else if (contactNumber.length != 13) {
+      // contactController.selection = TextSelection.fromPosition(
+      //   TextPosition(offset: contactController.text.length),
+      // );
+    }
+
+    if (contactNumber.length != 13 || !RegExp(r'^\+91\d{10}$').hasMatch(contactController.text)) {
       contactError.value = 'Please enter a valid 10-digit number';
     } else {
       contactError.value = '';
@@ -45,12 +47,28 @@ class SigninController extends GetxController {
 
   // Method to check if the user already exists
   Future<bool> checkIfUserExists(String contactNumber) async {
+    String normalizedContact = contactNumber.replaceFirst('+91', '91');
+    int contactNumberAsInt = int.tryParse(normalizedContact) ?? 0;
+
+    print('Querying for phone number: $contactNumberAsInt');
+
     final QuerySnapshot result = await _firestore
-        .collection('users')
-        .where('contactNumber', isEqualTo: contactNumber)
+        .collection('Users')
+        .where('user_data.phone', isEqualTo: contactNumberAsInt)
         .get();
+
+    if (result.docs.isNotEmpty) {
+      // Phone number exists
+      print('Phone number exists in the database.');
+    } else {
+      // Phone number does not exist
+      print('Phone number does not exist.');
+    }
     return result.docs.isNotEmpty;
+
   }
+
+
 
   // Method to send OTP
   Future<void> sendOtp() async {

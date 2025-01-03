@@ -22,7 +22,7 @@ class TellMeAboutUrController extends GetxController {
   var yearOfBirth = ''.obs;
   var gender = ''.obs;
   var bio = ''.obs;
-  var location = ''.obs;
+  var location = 'Location'.obs;
 
   var latitude = ''.obs;
   var longitude = ''.obs;

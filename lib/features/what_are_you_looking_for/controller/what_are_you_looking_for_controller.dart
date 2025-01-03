@@ -54,8 +54,7 @@ class WhatAreYouLookingForController extends GetxController {
         context.pushNamed(RouteConstants.room_preference_screen);
       }
     } catch (e) {
-      CM.showSnackBar(
-          message: "Failed to save lifestyle data: $e", context: context);
+      CM.showSnackBar(message: "Failed to save lifestyle data: $e", context: context);
     } finally {
       isSaved.value = false;
     }

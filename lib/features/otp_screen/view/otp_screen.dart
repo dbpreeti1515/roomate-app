@@ -12,6 +12,8 @@ class OtpScreen extends StatelessWidget {
   final OtpController controller = Get.put(OtpController());
   final signupController = Get.put(SignupContactController());
 
+   OtpScreen({super.key});
+
   @override
   Widget build(BuildContext context) {
     final screenWidth = MediaQuery.of(context).size.width;
