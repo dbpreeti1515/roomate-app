@@ -22,7 +22,7 @@ class TellMeAboutUrController extends GetxController {
   var yearOfBirth = ''.obs;
   var gender = ''.obs;
   var bio = ''.obs;
-  var location = 'Location'.obs;
+  var location = ''.obs;
 
   var latitude = ''.obs;
   var longitude = ''.obs;
@@ -44,6 +44,8 @@ class TellMeAboutUrController extends GetxController {
 
   RxBool isSaved = false.obs;
   RxBool isInitialized = false.obs;
+
+  var isLoading = false.obs;
 
   TextEditingController fullNameController = TextEditingController();
 

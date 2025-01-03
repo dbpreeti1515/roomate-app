@@ -159,6 +159,7 @@ class AppSvg {
   static String lifestyleFit = '$basePathProfile/lifestyle_fit.svg';
   static String listYourFlat = '$basePathProfile/list_your_flat.svg';
   static String roomiePreferences = '$basePathProfile/roomie_preferences.svg';
+  static String asking = '$basePathProfile/ask.svg';
   static String notifications = '$basePathProfile/notifications.svg';
   static String accountSettings = '$basePathProfile/account_settings.svg';
   static String instagramVerification = '$basePathProfile/instagram_verification.svg';

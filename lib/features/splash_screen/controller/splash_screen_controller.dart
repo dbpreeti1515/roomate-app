@@ -56,7 +56,7 @@ class SplashController extends GetxController {
           var isRegistered = await checkIsRegistered();
           isRegistered
               ? router.goNamed(RouteConstants.custom_bottom_bar)
-              : router.goNamed(RouteConstants.tell_us_about_ur_screen);
+              : router.goNamed(RouteConstants.what_are_you_looking_for_screen);
         }
       } else {
         AuthRepository.instance.sendEmailVerification();

@@ -46,26 +46,45 @@ class SignupContactController extends GetxController {
 
     isLoading.value = true;
 
-    await _auth.verifyPhoneNumber(
-      phoneNumber: contactNumber,
-      verificationCompleted: (PhoneAuthCredential credential) async {
-        await _auth.signInWithCredential(credential);
-      },
-      verificationFailed: (FirebaseAuthException e) {
+    try {
+      QuerySnapshot userQuery = await _firestore
+          .collection('Users')
+          .where('user_data.phone', isEqualTo: int.tryParse(contactNumber))
+          .limit(1)
+          .get();
+
+      if (userQuery.docs.isNotEmpty) {
         isLoading.value = false;
-        contactError.value =
-            e.message ?? "Verification failed due to an unknown error.";
+        contactError.value = "User already exists. Please log in instead.";
         _showSnackbar(message: contactError.value, context: context);
-      },
-      codeSent: (String verId, int? resendToken) {
-        verificationId.value = verId;
-        isLoading.value = false;
-      },
-      codeAutoRetrievalTimeout: (String verId) {
-        verificationId.value = verId;
-        isLoading.value = false;
-      },
-    );
+        return;
+      }
+
+      await _auth.verifyPhoneNumber(
+        phoneNumber: contactNumber,
+        verificationCompleted: (PhoneAuthCredential credential) async {
+          await _auth.signInWithCredential(credential);
+        },
+        verificationFailed: (FirebaseAuthException e) {
+          isLoading.value = false;
+          contactError.value =
+              e.message ?? "Verification failed due to an unknown error.";
+          _showSnackbar(message: contactError.value, context: context);
+        },
+        codeSent: (String verId, int? resendToken) {
+          verificationId.value = verId;
+          isLoading.value = false;
+        },
+        codeAutoRetrievalTimeout: (String verId) {
+          verificationId.value = verId;
+          isLoading.value = false;
+        },
+      );
+    } catch (e) {
+      isLoading.value = false;
+      contactError.value = "Error while sending OTP. $e";
+      _showSnackbar(message: contactError.value, context: context);
+    }
   }
 
   // Method to verify OTP and create user in Firestore
@@ -91,7 +110,14 @@ class SignupContactController extends GetxController {
 
       // Fetch the user's UID and contact number
       String userId = userCredential.user!.uid;
-      String contactNumber = contactController.text.trim();
+      int? contactNumber = int.tryParse(contactController.text.trim());
+
+      // if (contactNumber == null) {
+      //   isLoading.value = false;
+      //   contactError.value = "Invalid contact number.";
+      //   _showSnackbar(context: context, message: contactError.value);
+      //   return;
+      // }
 
       await _firestore.collection('Users').doc(userCredential.user!.uid).set({
         'user_data': {
@@ -100,10 +126,12 @@ class SignupContactController extends GetxController {
           'address': 'Unknown Address',
           'email': 'unknown@gmail.com',
           'name': 'Unknown',
-          'user_image': 'https://st3.depositphotos.com/6672868/13701/v/450/depositphotos_137014128-stock-illustration-user-profile-icon.jpg',
+          'user_image':
+              'https://st3.depositphotos.com/6672868/13701/v/450/depositphotos_137014128-stock-illustration-user-profile-icon.jpg',
           'created_at': Timestamp.now().toString(),
         },
         'isRegistered': false,
+        'status': true,
       });
       isLoading.value = false;
       if (alreadyExist) {
@@ -121,7 +149,7 @@ class SignupContactController extends GetxController {
   // Method to show Snackbar
   void _showSnackbar({required String message, required BuildContext context}) {
     context != null
-        ? ScaffoldMessenger.of(context!).showSnackBar(
+        ? ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
               content: Text(message),
               backgroundColor: Colors.red,
