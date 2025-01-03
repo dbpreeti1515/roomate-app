@@ -125,7 +125,7 @@ class LikedUserProfileWidget extends StatelessWidget {
                     likedOverallModel.hasFlat == null
                         ? 'Detail : Unavailable'
                         : likedOverallModel.hasFlat!
-                            ? "${likedOverallModel.listYourFlat.flatType} , ${likedOverallModel.listYourFlat.rentPerPerson} / month"
+                            ? "${likedOverallModel.listYourFlat?.flatType} , ${likedOverallModel.listYourFlat?.rentPerPerson} / month"
                             : 'Also looking for a flat',
 
                     // controller.profiles[0]['details']?.toString() ?? '',

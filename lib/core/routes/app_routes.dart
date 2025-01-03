@@ -213,25 +213,25 @@ class AppRouter {
           }
         }),
 
-    GoRoute(
-        name: RouteConstants.flat_detail_screen,
-        path: AppRoutes.flat_detail_screen,
-        builder: (context, state) {
-          // Check if state.extra is of type OverallModel
-          if (state.extra is FlatOverallModel) {
-            final likeProfileData = state.extra as FlatOverallModel;
-            return FlatDetailScreen(
-              flatOverallModel: likeProfileData,
-            );
-          } else {
-            // Handle the case where state.extra is not an OverallModel
-            return Center(
-                child: Text(
-              'Error',
-              style: TextStyle(color: Colors.red, fontSize: 30),
-            )); // Or any error handling widget
-          }
-        }),
+    // GoRoute(
+    //     name: RouteConstants.flat_detail_screen,
+    //     path: AppRoutes.flat_detail_screen,
+    //     builder: (context, state) {
+    //       // Check if state.extra is of type OverallModel
+    //       if (state.extra is FlatOverallModel) {
+    //         final likeProfileData = state.extra as FlatOverallModel;
+    //         return FlatDetailScreen(
+    //           flatOverallModel: likeProfileData,
+    //         );
+    //       } else {
+    //         // Handle the case where state.extra is not an OverallModel
+    //         return Center(
+    //             child: Text(
+    //           'Error',
+    //           style: TextStyle(color: Colors.red, fontSize: 30),
+    //         )); // Or any error handling widget
+    //       }
+    //     }),
 
     GoRoute(
       name: RouteConstants.otp_screen,

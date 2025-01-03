@@ -28,7 +28,7 @@ class RentAndFlatType extends StatelessWidget {
                 children: [
                   Icon(Icons.currency_rupee, size: screenWidth * 0.06, color: Colors.black),
                   SizedBox(width: 5),
-                  Text('${overallModel.listYourFlat.rentPerPerson} / month per person', style: Theme.of(context).textTheme.bodyLarge),
+                  Text('${overallModel.listYourFlat?.rentPerPerson} / month per person', style: Theme.of(context).textTheme.bodyLarge),
                 ],
               ),
             ),
@@ -46,7 +46,7 @@ class RentAndFlatType extends StatelessWidget {
                 borderRadius: BorderRadius.circular(4),
                 border: Border.all(color: Colors.black),
               ),
-              child: Text('${overallModel.listYourFlat.flatType}', style: Theme.of(context).textTheme.bodyLarge),
+              child: Text('${overallModel.listYourFlat?.flatType}', style: Theme.of(context).textTheme.bodyLarge),
             ),
           ],
         ),

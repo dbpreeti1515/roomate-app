@@ -110,6 +110,7 @@ class ProfileScreen extends StatelessWidget {
                         //               : AssetImage(AppImage.user)
                         //                   as ImageProvider, // Use a placeholder image
                         //         ),
+
                         ),
                   ),
                   const Positioned(

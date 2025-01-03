@@ -30,13 +30,13 @@ class _ProfileCarouselState extends State<ProfileCarousel> {
 
     // updating
     itemsFlat = [
-      if (widget.likeProfileData.listYourFlat.personalVideo != null &&
-          widget.likeProfileData.listYourFlat.personalVideo!.isNotEmpty)
+      if (widget.likeProfileData.listYourFlat?.personalVideo != null &&
+          widget.likeProfileData.listYourFlat!.personalVideo!.isNotEmpty)
         VideoPlayerWidget(
-            url: widget.likeProfileData.listYourFlat.personalVideo!),
-      if (widget.likeProfileData.listYourFlat.personalImages != null &&
-          widget.likeProfileData.listYourFlat.personalImages!.isNotEmpty)
-        ...widget.likeProfileData.listYourFlat.personalImages!
+            url: widget.likeProfileData.listYourFlat!.personalVideo!),
+      if (widget.likeProfileData.listYourFlat?.personalImages != null &&
+          widget.likeProfileData.listYourFlat!.personalImages!.isNotEmpty)
+        ...widget.likeProfileData.listYourFlat!.personalImages!
             .map((imageUrl) => Image.network(
                   imageUrl,
                   fit: BoxFit.cover,

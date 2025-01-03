@@ -42,7 +42,7 @@ class _FlatPersonalProfileScreenState extends State<FlatPersonalProfileScreen> {
 
     // Initialize the FlatDetails visibility state here
     controller.initializeFlatDetails(
-        widget.likeProfileData.listYourFlat.flatDescription ??
+        widget.likeProfileData.listYourFlat?.flatDescription ??
             'description not available');
   }
 
@@ -187,7 +187,7 @@ class PersonalDetailsSection extends StatelessWidget {
           controller: controller,
           screenWidth: screenWidth,
           name: userData.name ?? '',
-          description: likeProfileData.listYourFlat.flatDescription ?? '',
+          description: likeProfileData.listYourFlat?.flatDescription ?? '',
           likedProfileData: likeProfileData,
         ),
         const SizedBox(height: 20),
