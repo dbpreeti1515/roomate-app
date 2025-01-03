@@ -53,7 +53,7 @@ bool filteredUser({required OverallModel user}) {
 
   int userAge = int.parse(calculateAge(int.parse(user.tellUsAboutYourself.dayOfBirth),int.parse(user.tellUsAboutYourself.monthOfBirth),int.parse(user.tellUsAboutYourself.yearOfBirth)));
   String location = user.tellUsAboutYourself.location;
-  int rent = int.parse(user.listYourFlat.rentPerPerson ?? "0");
+  int rent = int.parse(user.listYourFlat?.rentPerPerson==null ? "0" : user.listYourFlat!.rentPerPerson!);
   String userGender = user.tellUsAboutYourself.gender;
   List<String> userInterests = user.tellUsAboutYourself.selectedServiceTypes;
   double latB = double.parse(user.tellUsAboutYourself.latitude);

@@ -20,7 +20,7 @@ class AmenitiesSectionPersonal extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    List<String> userAmenities = overallModel.listYourFlat.selectedAmenities ?? [];
+    List<String> userAmenities = overallModel.listYourFlat?.selectedAmenities ?? [];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [

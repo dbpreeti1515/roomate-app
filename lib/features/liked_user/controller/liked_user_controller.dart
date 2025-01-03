@@ -172,43 +172,43 @@ class LikedUserController extends GetxController {
 
   }
 
-  Future<void> fetchEntireFlatData(BuildContext context) async {
-    isLoadingFlat.value = true;
-    flatsOverallModels.clear(); // Clear the list initially
-
-    if (currentUserController.currentUserData.value == null) {
-      return;
-    }
-
-    List<FlatModel>? likedFlats = currentUserController.currentUserData.value!.likedByFlat;
-    if (likedFlats == null) {
-      return;
-    }
-
-    try {
-      log("fetching flat data ----------");
-      List<ListYourFlat> flats = await fetchFlats(likedFlats, context);
-
-      for (ListYourFlat flat in flats) {
-        var overallModel = await userRepo.fetchUserById(flat.uid!, context);
-        if (overallModel != null) {
-          var flatOverallModel = FlatOverallModel(overrallModel: overallModel, listYourFlat: flat);
-
-          // Check if the flat is already in the list
-          if (!flatsOverallModels.any((item) => item.listYourFlat.docId == flat.docId)) {
-            flatsOverallModels.add(flatOverallModel);
-          }
-        }
-      }
-
-      update(); // Notify UI to rebuild
-    } catch (e, stackTrace) {
-      log("Error fetching user data: $e $stackTrace");
-    } finally {
-      isLoadingFlat.value = false;
-      isLoading.value = false;
-    }
-  }
+  // Future<void> fetchEntireFlatData(BuildContext context) async {
+  //   isLoadingFlat.value = true;
+  //   flatsOverallModels.clear(); // Clear the list initially
+  //
+  //   if (currentUserController.currentUserData.value == null) {
+  //     return;
+  //   }
+  //
+  //   List<FlatModel>? likedFlats = currentUserController.currentUserData.value!.likedByFlat;
+  //   if (likedFlats == null) {
+  //     return;
+  //   }
+  //
+  //   try {
+  //     log("fetching flat data ----------");
+  //     List<ListYourFlat> flats = await fetchFlats(likedFlats, context);
+  //
+  //     for (ListYourFlat flat in flats) {
+  //       var overallModel = await userRepo.fetchUserById(flat.uid!, context);
+  //       if (overallModel != null) {
+  //         var flatOverallModel = FlatOverallModel(overrallModel: overallModel, listYourFlat: flat);
+  //
+  //         // Check if the flat is already in the list
+  //         if (!flatsOverallModels.any((item) => item.listYourFlat.docId == flat.docId)) {
+  //           flatsOverallModels.add(flatOverallModel);
+  //         }
+  //       }
+  //     }
+  //
+  //     update(); // Notify UI to rebuild
+  //   } catch (e, stackTrace) {
+  //     log("Error fetching user data: $e $stackTrace");
+  //   } finally {
+  //     isLoadingFlat.value = false;
+  //     isLoading.value = false;
+  //   }
+  // }
 
 
   // Future<void> fetchEntireFlatData(BuildContext context ) async {
@@ -248,35 +248,35 @@ class LikedUserController extends GetxController {
   // }
 
 
-  Future<List<ListYourFlat>> fetchFlats(
-      List<FlatModel> flatModels, BuildContext context) async {
-    List<ListYourFlat> flatList = [];
-
-    try {
-      for (var flatModel in flatModels) {
-        // Fetch the document by docId from Firestore collection "Flats"
-        var flatDoc = await FirebaseFirestore.instance
-            .collection('Flats')
-            .doc(flatModel.docId) // Match with docId from flatModel
-            .get();
-
-        // If the document exists
-        if (flatDoc.exists) {
-          // Convert Firestore document to ListYourFlat object
-          var flatData = ListYourFlat.fromJson(flatDoc.data()!);
-          flatList.add(flatData);
-        }
-      }
-    } catch (e) {
-      // Show error using SnackBar
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Error fetching flats: $e')),
-      );
-    } finally {
-      // Optionally, you can handle any final steps, like hiding a loading spinner
-      return flatList;
-    }
-  }
+  // Future<List<ListYourFlat>> fetchFlats(
+  //     List<FlatModel> flatModels, BuildContext context) async {
+  //   List<ListYourFlat> flatList = [];
+  //
+  //   try {
+  //     for (var flatModel in flatModels) {
+  //       // Fetch the document by docId from Firestore collection "Flats"
+  //       var flatDoc = await FirebaseFirestore.instance
+  //           .collection('Flats')
+  //           .doc(flatModel.docId) // Match with docId from flatModel
+  //           .get();
+  //
+  //       // If the document exists
+  //       if (flatDoc.exists) {
+  //         // Convert Firestore document to ListYourFlat object
+  //         var flatData = ListYourFlat.fromJson(flatDoc.data()!);
+  //         flatList.add(flatData);
+  //       }
+  //     }
+  //   } catch (e) {
+  //     // Show error using SnackBar
+  //     ScaffoldMessenger.of(context).showSnackBar(
+  //       SnackBar(content: Text('Error fetching flats: $e')),
+  //     );
+  //   } finally {
+  //     // Optionally, you can handle any final steps, like hiding a loading spinner
+  //     return flatList;
+  //   }
+  // }
 
 
   Future<void> printJson(BuildContext context) async {

@@ -71,7 +71,7 @@ class _ProfileCardState extends State<ProfileCard>
     final height = MediaQuery.of(context).size.height;
 
     String roomiePref = widget.user.roomiePreference.lookingFor.join(", ");
-
+    bool hasFlat = widget.user.hasFlat == null ? false : widget.user.hasFlat!;
     // return Container(
     //   width: width * 0.88,
     //   height: height * 0.71,
@@ -243,8 +243,8 @@ class _ProfileCardState extends State<ProfileCard>
                               widget.user.hasFlat == null
                                   ? 'Detail : Unavailable'
                                   : widget.user.hasFlat!
-                                      ? "${widget.user.listYourFlat.flatType} , ${widget.user.listYourFlat.rentPerPerson} / month"
-                                      : 'Also looking for a flat',
+                                      ? "${widget.user.listYourFlat?.flatType} , ${widget.user.listYourFlat?.rentPerPerson} / month"
+                                      : 'No Flat Available',
                               style: theme.textTheme.bodyMedium?.copyWith(
                                 fontWeight: FontWeight.w500,
                                 color: Colors.white,
@@ -308,6 +308,7 @@ class _ProfileCardState extends State<ProfileCard>
               ]),
             ),
     );
+
   }
 }
 // class ProfileCard extends StatelessWidget {

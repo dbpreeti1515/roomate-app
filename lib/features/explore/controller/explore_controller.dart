@@ -36,7 +36,7 @@ class ExploreController extends GetxController {
 
   // Correct Rx variable declaration for OverallModel
   Rxn<OverallModel> userModel = Rxn<OverallModel>();
-  Rxn<FlatOverallModel> flatsOverallModel = Rxn<FlatOverallModel>();
+  // Rxn<FlatOverallModel> flatsOverallModel = Rxn<FlatOverallModel>();
 
   // late FlatOverallModel flatsOverallModel;
   // RxList<FlatOverallModel> flatOverallModel = <FlatOverallModel>[].obs ;
@@ -44,35 +44,49 @@ class ExploreController extends GetxController {
   List<SwipeItem> swipeItems = [];
   late MatchEngine matchEngine;
 
-  List<SwipeItem> swipeItemsFlat = [];
-  late MatchEngine matchEngineFlat;
+  // List<SwipeItem> swipeItemsFlat = [];
+  // late MatchEngine matchEngineFlat;
 
   RxBool isLoading = true.obs;
-  RxBool isLoadingFlat = true.obs;
+  // RxBool isLoadingFlat = true.obs;
   RxBool isUserFetched = false.obs;
   RxBool stackFinished = false.obs;
-  RxBool stackFlatFinished = false.obs;
+  // RxBool stackFlatFinished = false.obs;
   RxBool isRoomie = true.obs;
   late User? currentUser;
 
   CurrentUserController currentUserController =
       Get.put(CurrentUserController());
 
-  Future<void> fetchCurrentUser(BuildContext context) async {
-    try {
-      currentUser = FirebaseAuth.instance.currentUser;
-      fetchUserData(context);
-    } catch (e) {
-    } finally {
-      isUserFetched.value = true;
-    }
-  }
+  // Future<void> fetchCurrentUser(BuildContext context) async {
+  //   try {
+  //     currentUser = FirebaseAuth.instance.currentUser;
+  //     fetchUserData(context);
+  //   } catch (e) {
+  //   } finally {
+  //     isUserFetched.value = true;
+  //   }
+  // }
 
   Future<void> fetchUserData(BuildContext context) async {
+
     try {
+
+      isUserFetched.value = false;
+      currentUser = FirebaseAuth.instance.currentUser;
+      var currentUserData = currentUserController.currentUserData.value;
+      if(currentUserData == null){ await currentUserController.fetchUserDataUid(context); }
+      String? whatAreYouLookingFor = currentUserController.currentUserData.value?.whatAreYouLookingFor;
+      bool isLookingForFlat = whatAreYouLookingFor == 'Roomie' ||whatAreYouLookingFor == 'Both' ? false : true;
       // Fetch the user document from Firestore
-      QuerySnapshot usersSnapshot =
-          await FirebaseFirestore.instance.collection('Users').where('isRegistered', isEqualTo: true).get();
+      QuerySnapshot usersSnapshot = await FirebaseFirestore.instance
+          .collection('Users')
+          .where('isRegistered', isEqualTo: true)
+          .where('hasFlat', isEqualTo: !isLookingForFlat)
+          .get();
+
+
+      log('---------------------$whatAreYouLookingFor => $isLookingForFlat --------------');
 
       // Clear existing swipe items
       swipeItems.clear();
@@ -83,10 +97,14 @@ class ExploreController extends GetxController {
           Map<String, dynamic> jsonEncodableData =
               _convertToJsonEncodable(userData);
 
-          //
-          // print("--------------------------------------------");
+          // log("--------------------------------------------");
+          // log("--------------------------------------------");
+          // log("--------------------------------------------");
           // log("${jsonEncodableData}");
-          // print("--------------------------------------------");
+          // log("--------------------------------------------");
+          // log("--------------------------------------------");
+          // log("--------------------------------------------");
+          // log("--------------------------------------------");
 
           // Parse the user model
 
@@ -105,7 +123,7 @@ class ExploreController extends GetxController {
 
           if (currentUserController.currentUserData.value!.userData.userId !=
                   user.userData.userId &&
-              filteredUser(user: user)) {
+              filteredUser(user: user) ) {
             swipeItems.add(
               SwipeItem(
                 content: user,
@@ -127,6 +145,7 @@ class ExploreController extends GetxController {
           }
 
           // print("------------ swipe items ${swipeItems.length} ----------------");
+
         } else {
           print("User data is null for document ID");
         }
@@ -141,100 +160,101 @@ class ExploreController extends GetxController {
     } finally {
       matchEngine = MatchEngine(swipeItems: swipeItems);
       isLoading.value = false;
+      isUserFetched.value = true;
       // print("------------------------finally-----------------------${swipeItems.length}-----------------------------------------------");
     }
   }
 
-  Future<void> fetchUserDataForFlat(BuildContext context) async {
-    isLoadingFlat.value = true;
-    try {
-      // Fetch the user document from Firestore
-      QuerySnapshot usersSnapshot =
-          await FirebaseFirestore.instance.collection('Flats').get();
-
-      // log("-----------------Condition---------------------------");
-      // Clear existing swipe items
-      swipeItemsFlat.clear();
-      // List dataList = [];
-      for (var doc in usersSnapshot.docs) {
-        Map<String, dynamic>? userData = doc.data() as Map<String, dynamic>?;
-        if (userData != null) {
-          Map<String, dynamic> jsonEncodableData = _convertToJsonEncodable(userData);
-
-          // //
-          // print("--------------------------------------------");
-          // log("${jsonEncodableData}");
-          // print("--------------------------------------------");
-
-          // Parse the user model
-
-
-          ListYourFlat user = ListYourFlat.fromJson(jsonEncodableData);
-          print("######################################################");
-
-          // print(user.docId);
-          var overallModel = await userRepo.fetchUserById(user.uid!, context);
-
-          flatsOverallModel.value = FlatOverallModel(
-              overrallModel: overallModel!, listYourFlat: user);
-
-          // print("-------------------overall-------------------------");
-          // log("-----overall-------${user}");
-          // print("--------------------------------------------");
-
-
-          // log("------------likedUser---------------- ${user.likedProfiles?.length}");
-          // log("------------filteredUser---------------- ${filteredUser(user: user)}");
-
-          // filteredUser(user: user);
-          // log("${currentUserController.currentUserData.value!.userData.userId !=
-          //     user.uid &&
-          //     filteredFlat(flatOverallModel: flatsOverallModel.value!)} -----------------------");
-          if (currentUserController.currentUserData.value!.userData.userId !=
-                  user.uid &&
-              filteredFlat(flatOverallModel: flatsOverallModel.value!)) {
-            swipeItemsFlat.add(
-              SwipeItem(
-                content: flatsOverallModel.value,
-                nopeAction: () {
-                  exploreFlatRepository.addToDislikedProfiles(
-                    dislikedUserId: user.uid ?? '',
-                    context: context,
-                    docId: user.docId ?? '',
-                  );
-                },
-                likeAction: () {
-                  exploreFlatRepository.addToLikedProfiles(
-                    likedUserId: user.uid ?? '',
-                    context: context,
-                    docId: user.docId ?? '',
-                  );
-                },
-                superlikeAction: () => log("Superliked: ${user.uid ?? ''}"),
-              ),
-
-            );
-            print("------------flatOVerrallModel ${flatsOverallModel.value?.listYourFlat.flatType} ${flatsOverallModel.value?.listYourFlat.rentPerPerson}----------------");
-            // log("-----------------flattype--1---- ${swipeItemsFlat.last.content.value.listYourFlat.flatType} ${swipeItemsFlat.last.content.value.listYourFlat.rentPerPerson}");
-          }
-
-
-        } else {
-          print("User data is null for document ID");
-        }
-      }
-      matchEngineFlat = MatchEngine(swipeItems: swipeItemsFlat);
-
-      update(); // Notify UI to rebuild
-    } catch (e, stackTrace) {
-      log("Error fetching user data: $e $stackTrace");
-      print(
-          "------------------------catch-----------------------${isLoadingFlat.value}-----------------------------------------------");
-    } finally {
-      matchEngineFlat = MatchEngine(swipeItems: swipeItemsFlat);
-      isLoadingFlat.value = false;
-    }
-  }
+  // Future<void> fetchUserDataForFlat(BuildContext context) async {
+  //   isLoadingFlat.value = true;
+  //   try {
+  //     // Fetch the user document from Firestore
+  //     QuerySnapshot usersSnapshot =
+  //         await FirebaseFirestore.instance.collection('Flats').get();
+  //
+  //     // log("-----------------Condition---------------------------");
+  //     // Clear existing swipe items
+  //     swipeItemsFlat.clear();
+  //     // List dataList = [];
+  //     for (var doc in usersSnapshot.docs) {
+  //       Map<String, dynamic>? userData = doc.data() as Map<String, dynamic>?;
+  //       if (userData != null) {
+  //         Map<String, dynamic> jsonEncodableData = _convertToJsonEncodable(userData);
+  //
+  //         // //
+  //         // print("--------------------------------------------");
+  //         // log("${jsonEncodableData}");
+  //         // print("--------------------------------------------");
+  //
+  //         // Parse the user model
+  //
+  //
+  //         ListYourFlat user = ListYourFlat.fromJson(jsonEncodableData);
+  //         print("######################################################");
+  //
+  //         // print(user.docId);
+  //         var overallModel = await userRepo.fetchUserById(user.uid!, context);
+  //
+  //         flatsOverallModel.value = FlatOverallModel(
+  //             overrallModel: overallModel!, listYourFlat: user);
+  //
+  //         // print("-------------------overall-------------------------");
+  //         // log("-----overall-------${user}");
+  //         // print("--------------------------------------------");
+  //
+  //
+  //         // log("------------likedUser---------------- ${user.likedProfiles?.length}");
+  //         // log("------------filteredUser---------------- ${filteredUser(user: user)}");
+  //
+  //         // filteredUser(user: user);
+  //         // log("${currentUserController.currentUserData.value!.userData.userId !=
+  //         //     user.uid &&
+  //         //     filteredFlat(flatOverallModel: flatsOverallModel.value!)} -----------------------");
+  //         if (currentUserController.currentUserData.value!.userData.userId !=
+  //                 user.uid &&
+  //             filteredFlat(flatOverallModel: flatsOverallModel.value!)) {
+  //           swipeItemsFlat.add(
+  //             SwipeItem(
+  //               content: flatsOverallModel.value,
+  //               nopeAction: () {
+  //                 exploreFlatRepository.addToDislikedProfiles(
+  //                   dislikedUserId: user.uid ?? '',
+  //                   context: context,
+  //                   docId: user.docId ?? '',
+  //                 );
+  //               },
+  //               likeAction: () {
+  //                 exploreFlatRepository.addToLikedProfiles(
+  //                   likedUserId: user.uid ?? '',
+  //                   context: context,
+  //                   docId: user.docId ?? '',
+  //                 );
+  //               },
+  //               superlikeAction: () => log("Superliked: ${user.uid ?? ''}"),
+  //             ),
+  //
+  //           );
+  //           print("------------flatOVerrallModel ${flatsOverallModel.value?.listYourFlat.flatType} ${flatsOverallModel.value?.listYourFlat.rentPerPerson}----------------");
+  //           // log("-----------------flattype--1---- ${swipeItemsFlat.last.content.value.listYourFlat.flatType} ${swipeItemsFlat.last.content.value.listYourFlat.rentPerPerson}");
+  //         }
+  //
+  //
+  //       } else {
+  //         print("User data is null for document ID");
+  //       }
+  //     }
+  //     matchEngineFlat = MatchEngine(swipeItems: swipeItemsFlat);
+  //
+  //     update(); // Notify UI to rebuild
+  //   } catch (e, stackTrace) {
+  //     log("Error fetching user data: $e $stackTrace");
+  //     print(
+  //         "------------------------catch-----------------------${isLoadingFlat.value}-----------------------------------------------");
+  //   } finally {
+  //     matchEngineFlat = MatchEngine(swipeItems: swipeItemsFlat);
+  //     isLoadingFlat.value = false;
+  //   }
+  // }
 
   Future<void> initilizeSwipeCard() async {
     // Add a SwipeItem for this user
@@ -254,28 +274,11 @@ class ExploreController extends GetxController {
     );
 
     // Initialize the MatchEngine with the swipeItems
-    matchEngine = MatchEngine(swipeItems: swipeItemsFlat);
+    matchEngine = MatchEngine(swipeItems: swipeItems);
 
     //***************************************** Flat Card Initialization *******************************
 
-    // Add a SwipeItem for this user
-    swipeItemsFlat.add(
-      SwipeItem(
-        content: flatsOverallModel,
-        likeAction: () {
-          log("Liked: ${flatsOverallModel.value!.listYourFlat.uid}");
-        },
-        nopeAction: () {
-          log("Nope: ${flatsOverallModel.value!.listYourFlat.uid}");
-        },
-        superlikeAction: () {
-          log("Superliked: ${flatsOverallModel.value!.listYourFlat.uid}");
-        },
-      ),
-    );
 
-    // Initialize the MatchEngine with the swipeItems
-    matchEngineFlat = MatchEngine(swipeItems: swipeItemsFlat);
   }
 }
 

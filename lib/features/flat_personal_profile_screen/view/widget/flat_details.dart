@@ -79,7 +79,7 @@ class FlatDetailsFP extends StatelessWidget {
       children: [
         // Flat Type
         Text(
-          "${likedProfileData.listYourFlat.flatType} Flat",
+          "${likedProfileData.listYourFlat?.flatType} Flat",
           style: Theme.of(context).textTheme.headlineSmall?.copyWith(
                 fontSize: screenWidth * 0.049,
                 fontWeight: FontWeight.w500,
@@ -89,7 +89,7 @@ class FlatDetailsFP extends StatelessWidget {
         // Flat Description (with Read More/Read Less functionality)
         Obx(() {
           // -- Updated by Tushar
-          final description = likedProfileData.listYourFlat.flatDescription ?? "description not available";
+          final description = likedProfileData.listYourFlat?.flatDescription ?? "description not available";
           final isExpanded = controller.isExpanded.value;
           final shouldTruncate = description.length > 70 && !isExpanded;
 
