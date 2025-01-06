@@ -42,7 +42,7 @@ class ExploreController extends GetxController {
   // late FlatOverallModel flatsOverallModel;
   // RxList<FlatOverallModel> flatOverallModel = <FlatOverallModel>[].obs ;
 
-  List<SwipeItem> swipeItems = [];
+  RxList<SwipeItem> swipeItems = <SwipeItem>[].obs;
   late MatchEngine matchEngine;
 
   // List<SwipeItem> swipeItemsFlat = [];
@@ -96,7 +96,7 @@ class ExploreController extends GetxController {
       log('---------------------$whatAreYouLookingFor => $isLookingForFlat --------------');
 
       // Clear existing swipe items
-      swipeItems.clear();
+      swipeItems.value.clear();
 
       for (var doc in usersSnapshot.docs) {
         Map<String, dynamic>? userData = doc.data() as Map<String, dynamic>?;
@@ -131,7 +131,7 @@ class ExploreController extends GetxController {
           if (currentUserController.currentUserData.value!.userData.userId !=
                   user.userData.userId &&
               filteredUser(user: user) ) {
-            swipeItems.add(
+            swipeItems.value.add(
               SwipeItem(
                 content: user,
                 nopeAction: () {
@@ -157,15 +157,15 @@ class ExploreController extends GetxController {
           print("User data is null for document ID");
         }
       }
-      matchEngine = MatchEngine(swipeItems: swipeItems);
-
+      matchEngine = MatchEngine(swipeItems: swipeItems.value);
+      swipeItems.refresh();
       update(); // Notify UI to rebuild
     } catch (e, stackTrace) {
       log("Error fetching user data: $e $stackTrace");
       print(
           "------------------------catch-----------------------${isLoading.value}-----------------------------------------------");
     } finally {
-      matchEngine = MatchEngine(swipeItems: swipeItems);
+      matchEngine = MatchEngine(swipeItems:swipeItems.value );
       isLoading.value = false;
       isUserFetched.value = true;
       // print("------------------------finally-----------------------${swipeItems.length}-----------------------------------------------");
@@ -265,7 +265,7 @@ class ExploreController extends GetxController {
 
   Future<void> initilizeSwipeCard() async {
     // Add a SwipeItem for this user
-    swipeItems.add(
+    swipeItems..add(
       SwipeItem(
         content: userModel.value,
         likeAction: () {
@@ -280,12 +280,30 @@ class ExploreController extends GetxController {
       ),
     );
 
-    // Initialize the MatchEngine with the swipeItems
-    matchEngine = MatchEngine(swipeItems: swipeItems);
+    // Initialize the MatchEngine with the swipeItems.value
+    matchEngine = MatchEngine(swipeItems: swipeItems.value);
+    swipeItems.refresh();
 
     //***************************************** Flat Card Initialization *******************************
 
 
+  }
+
+  Future<void> initilisation(BuildContext context)async{
+    currentUserController = Get.put(CurrentUserController());
+    filterController = Get.put(FilterExploreController());
+
+   ExploreController controller = Get.put(ExploreController());
+
+    // // Listen to changes in isInitialise and trigger setState()
+    // ever(filterController.isFilterRequired, (bool value) {
+    //   setState(() {}); // Rebuilds the screen when the RxBool changes
+    // });
+
+    await currentUserController.fetchUserDataUid(context);
+
+    // controller.fetchCurrentUser(context);
+    await controller.fetchUserData(context);
   }
 }
 

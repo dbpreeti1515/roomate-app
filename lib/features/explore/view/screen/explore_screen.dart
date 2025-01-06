@@ -37,18 +37,20 @@ class _ExploreScreenState extends State<ExploreScreen> {
 
     controller = Get.put(ExploreController());
 
-    // Listen to changes in isInitialise and trigger setState()
-    ever(filterController.isFilterRequired, (bool value) {
-      setState(() {}); // Rebuilds the screen when the RxBool changes
-    });
+    // // Listen to changes in isInitialise and trigger setState()
+    // ever(filterController.isFilterRequired, (bool value) {
+    //   setState(() {}); // Rebuilds the screen when the RxBool changes
+    // });
 
     currentUserController.fetchUserDataUid(context);
 
     // controller.fetchCurrentUser(context);
-      controller.fetchUserData(context);
+    controller.fetchUserData(context);
 
     super.initState();
   }
+
+
 
   // @override
   // void initState() {
@@ -146,9 +148,9 @@ class _ExploreScreenState extends State<ExploreScreen> {
                       await  FilterExploreScreen().showFilterExploreScreen(context);
 
                       log("%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%");
-                      setState(() {
-
-                      });
+                      // setState(() {
+                      //   controller.initilisation(context);
+                      // });
                     },
                     child: Row(
                       children: [
@@ -172,79 +174,82 @@ class _ExploreScreenState extends State<ExploreScreen> {
           ),
           SizedBox(height: height * 0.02),
           // ProfileCard(),
-          Obx(
-                  () => controller.stackFinished.value ||
-                          controller.swipeItems.isEmpty
-                      ? Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          crossAxisAlignment: CrossAxisAlignment.center,
-                          children: [
-                            SizedBox(
-                              height: height * 0.3,
-                            ),
-                            Center(
-                              child: SvgPicture.asset(
-                                'assets/svg/icons/empty-box.svg',
-                                width: width * 0.3,
-                              ),
-                            ),
-                            MySubHeadingText(
-                              text: controller.swipeItems == null
-                                  ? 'Unknown Error'
-                                  : (controller.stackFinished.value)
-                                      ? 'No Profile available'
-                                      : 'No more Profile available',
-                              fontSize: width * 0.036,
-                              fontWeight: FontWeight.w600,
-                              color: Colors.black,
-                            ),
-                          ],
-                        )
-                      : Expanded(
-                          child: SwipeCards(
-                            matchEngine: controller.matchEngine,
-                            itemBuilder: (BuildContext context, int index) {
-                              final user = controller.swipeItems[index].content
-                                  as OverallModel;
-                              return ProfileCard(
-                                user: user,
-                                onLike: () async {
-                                  profileCardController.showHeart.value = true;
-                                  Future.delayed(
-                                      Duration(milliseconds: 1000), () {});
-                                  Future.delayed(Duration(milliseconds: 1000),
-                                      () {
-                                    profileCardController.showHeart.value =
-                                        false;
-                                    controller.matchEngine.currentItem?.like();
-                                  });
-                                  // await exploreRepository.addToLikedProfiles(likedUserId: user.userData.userId, context: context);
-                                },
-                                onNope: () async {
-                                  controller.matchEngine.currentItem?.nope();
-                                  // await exploreRepository.addToDislikedProfiles(dislikedUserId: user.userData.userId, context: context);
-                                },
-                              ); // Pass the user to ProfileCard
-                            },
-                            onStackFinished: () {
-                              // controller.fetchUserData(context);
-                              controller.stackFinished.value = true;
-                            },
-                            upSwipeAllowed: false,
-                            fillSpace: true,
-                            itemChanged: (swipItem, i) {
-                              exploreRepository.addToViewedProfiles(
-                                  viewedUserId: controller
-                                      .swipeItems[i].content.userData.userId,
-                                  context: context);
-                              print(i);
-                            },
+           Obx(
+                  (){log("%%%%%%%%%% ${controller.stackFinished.value}");
+                    return controller.stackFinished.value ||
+                        controller.swipeItems.value.isEmpty
+                        ? Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        SizedBox(
+                          height: height * 0.3,
+                        ),
+                        Center(
+                          child: SvgPicture.asset(
+                            'assets/svg/icons/empty-box.svg',
+                            width: width * 0.3,
                           ),
                         ),
-                )
+                        MySubHeadingText(
+                          text: controller.swipeItems.value == null
+                              ? 'Unknown Error'
+                              : (controller.stackFinished.value)
+                              ? 'No Profile available'
+                              : 'No more Profile available',
+                          fontSize: width * 0.036,
+                          fontWeight: FontWeight.w600,
+                          color: Colors.black,
+                        ),
+                      ],
+                    )
+                        : Expanded(
+                      child: SwipeCards(
+                        matchEngine: controller.matchEngine,
+                        itemBuilder: (BuildContext context, int index) {
+                          final user = controller.swipeItems.value[index].content
+                          as OverallModel;
+                          return ProfileCard(
+                            user: user,
+                            onLike: () async {
+                              profileCardController.showHeart.value = true;
+                              Future.delayed(
+                                  Duration(milliseconds: 1000), () {});
+                              Future.delayed(Duration(milliseconds: 1000),
+                                      () {
+                                    profileCardController.showHeart.value =
+                                    false;
+                                    controller.matchEngine.currentItem?.like();
+                                  });
+                              // await exploreRepository.addToLikedProfiles(likedUserId: user.userData.userId, context: context);
+                            },
+                            onNope: () async {
+                              controller.matchEngine.currentItem?.nope();
+                              // await exploreRepository.addToDislikedProfiles(dislikedUserId: user.userData.userId, context: context);
+                            },
+                          ); // Pass the user to ProfileCard
+                        },
+                        onStackFinished: () {
+                          // controller.fetchUserData(context);
+                          controller.stackFinished.value = true;
+                        },
+                        upSwipeAllowed: false,
+                        fillSpace: true,
+                        itemChanged: (swipItem, i) {
+                          exploreRepository.addToViewedProfiles(
+                              viewedUserId: controller
+                                  .swipeItems.value[i].content.userData.userId,
+                              context: context);
+                          print(i);
+                        },
+                      ),
+                    );
+                  }
+                ) ,
+
           // Obx(
           //         () => controller.stackFlatFinished.value ||
-          //                 controller.swipeItemsFlat.isEmpty
+          //                 controller.swipeItems.valueFlat.isEmpty
           //             ? Column(
           //                 mainAxisAlignment: MainAxisAlignment.center,
           //                 crossAxisAlignment: CrossAxisAlignment.center,
@@ -313,6 +318,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
           //                 ),
           //               ),
           //       )
+
         ],
       ),
     );
