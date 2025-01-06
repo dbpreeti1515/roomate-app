@@ -1,54 +1,308 @@
-Future<bool> checkIfUserExists(String contactNumber) async {
-  // Remove the '+91' prefix and convert to int
-  String normalizedContact = contactNumber.replaceFirst('+91', '');
-  int contactNumberAsInt = int.tryParse(normalizedContact) ?? 0;
 
-  final QuerySnapshot result = await _firestore
-      .collection('Users')
-      .where('user_data.phone', isEqualTo: contactNumberAsInt)
-      .get();
 
-  if (result.docs.isNotEmpty) {
-    // Phone number exists
-    print('Phone number exists in the database.');
-  } else {
-    // Phone number does not exist
-    print('Phone number does not exist.');
+class TellMeAboutUrController extends GetxController {
+  static TellMeAboutUrController get instance => Get.find();
+
+  // Form fields
+  var fullName = ''.obs;
+  var dayOfBirth = ''.obs;
+  var monthOfBirth = ''.obs;
+  var yearOfBirth = ''.obs;
+  var gender = ''.obs;
+  var bio = ''.obs;
+  var location = 'Location'.obs;
+
+  var latitude = ''.obs;
+  var longitude = ''.obs;
+
+  var personalImages = <String>[].obs; // Store image paths
+
+  var selectedServiceTypes = <String>[].obs;
+
+  // Form validation key
+  final GlobalKey<FormState> formKey = GlobalKey<FormState>();
+
+  // Error messages for validation
+  var fullNameError = ''.obs;
+  var bioError = ''.obs;
+  // var dobError = ''.obs;
+  var dayError = ''.obs;
+  var monthError = ''.obs;
+  var yearError = ''.obs;
+
+  RxBool isSaved = false.obs;
+  RxBool isInitialized = false.obs;
+
+  TextEditingController fullNameController = TextEditingController();
+
+  // Firebase Auth instance to get current user's UID
+  final FirebaseAuth _auth = FirebaseAuth.instance;
+  final TellUsAboutYourselfRepository _repository =
+      TellUsAboutYourselfRepository();
+
+  // Validation logic
+  bool validateFullName() {
+    if (fullName.value.trim().isEmpty) {
+      fullNameError.value = 'Full name is required';
+      return false;
+    } else if (fullName.value.trim().length < 3) {
+      fullNameError.value = 'Full name must be at least 3 characters long';
+      return false;
+    }
+    fullNameError.value = '';
+    return true;
   }
-  return result.docs.isNotEmpty;
-}
-//
-void validateContactNumber() {
-  String contactNumber = contactController.text.trim();
 
-  if (!contactNumber.startsWith('+91')) {
-    contactController.text = '+91' + contactNumber;
-  }
-  if (contactController.text.length != 13 ||
-      !RegExp(r'^\+91\d{10}$').hasMatch(contactController.text)) {
-    contactError.value = 'Please enter a valid 10-digit number';
-  } else {
-    contactError.value = '';
-  }
-}
-///
-
-Future<bool> checkIfUserExists(String contactNumber) async {
-  String normalizedContact = contactNumber.replaceFirst('+91', '');
-  int contactNumberAsInt = int.tryParse(normalizedContact) ?? 0;
-
-  print('Querying for phone number: $contactNumberAsInt');
-
-  final QuerySnapshot result = await _firestore
-      .collection('Users')
-      .where('user_data.phone', isEqualTo: contactNumberAsInt)
-      .get();
-
-  if (result.docs.isNotEmpty) {
-    print('Phone number exists in Firestore.');
-  } else {
-    print('Phone number does not exist in Firestore.');
+  bool validateBio() {
+    if (bio.value.trim().isEmpty) {
+      bioError.value = 'Bio is required';
+      return false;
+    } else if (bio.value.trim().length < 10) {
+      bioError.value = 'Bio must be at least 10 characters long';
+      return false;
+    }
+    bioError.value = '';
+    return true;
   }
 
-  return result.docs.isNotEmpty;
+  bool validateDOB() {
+    // print("----------------------------------");
+    // bool val = dayOfBirth.value.isEmpty ||
+    //     monthOfBirth.value.isEmpty ||
+    //     yearOfBirth.value.isEmpty;
+    // print("$dayOfBirth $monthOfBirth $yearOfBirth");
+    // print("------------- $val---------------------");
+    //
+    // if (dayOfBirth.value.isEmpty ||
+    //     monthOfBirth.value.isEmpty ||
+    //     yearOfBirth.value.isEmpty) {
+    //     dayError.value = 'Invalid DOB';
+    //     return false;
+    // }
+    //
+    // int? day = int.tryParse(dayOfBirth.value);
+    // int? month = int.tryParse(monthOfBirth.value);
+    // int? year = int.tryParse(yearOfBirth.value);
+    //
+    // if (day == null || month == null || year == null) {
+    //   dayError.value = 'Invalid Date of Birth';
+    //   return false;
+    // }
+    //
+    // if (day < 1 || day > 31) {
+    //   dayError.value = 'Day must be between 1 and 31';
+    //   return false;
+    // }
+    // if (month < 1 || month > 12) {
+    //   monthError.value = 'Month must be between 1 and 12';
+    //   return false;
+    // }
+    // if (year < 1900 || year > DateTime
+    //     .now()
+    //     .year) {
+    //   yearError.value = 'Enter a valid year';
+    //   return false;
+    // }
+    //
+    // dayError.value = '';
+    // monthError.value = '';
+    // yearError.value = '';
+    return true;
+  }
+
+  // Methods to update fields
+  void updateFullName(String name) {
+    fullName.value = name;
+
+    print("-----fullname--- $fullName");
+    validateFullName();
+  }
+
+  void updateGender(String selectedGender) {
+    gender.value = selectedGender;
+  }
+
+  // Method to update location, latitude, and longitude
+  void updateLocation({
+    required String locality,
+    required String city,
+    required String lat,
+    required String lng,
+  }) {
+    location.value = "$locality";
+    latitude.value = lat;
+    longitude.value = lng;
+
+    // log('----------ff----------- ${location.value}');
+  }
+
+  void updateBio(String bioText) {
+    bio.value = bioText;
+    validateBio();
+  }
+
+  void updateDayOfBirth(String day) {
+    if (day.length <= 2 && int.parse(day) < 31) {
+      dayOfBirth.value = day;
+    }
+    validateDOB();
+  }
+
+  void updateMonthOfBirth(String month) {
+    if (month.length <= 2) {
+      monthOfBirth.value = month;
+    }
+    validateDOB();
+  }
+
+  void updateYearOfBirth(String year) {
+    if (year.length <= 4) {
+      yearOfBirth.value = year;
+    }
+    validateDOB();
+  }
+
+  void toggleServiceType(String type) {
+    if (selectedServiceTypes.contains(type)) {
+      selectedServiceTypes.remove(type);
+    } else {
+      selectedServiceTypes.add(type);
+    }
+  }
+
+  var services = [
+    {'title': 'Skin Care', 'icon': AppImage.skin_care},
+    {'title': 'Drawing', 'icon': AppImage.drawing},
+    {'title': 'Gardening', 'icon': AppImage.gardening},
+    {'title': 'Movie/Web Series', 'icon': AppImage.movie_and_web},
+    {'title': 'Photography', 'icon': AppImage.photography},
+    {'title': 'Traveling', 'icon': AppImage.traveling},
+    {'title': 'Camping', 'icon': AppImage.camping},
+    {'title': 'Gym', 'icon': AppImage.gym},
+    {'title': 'Writing', 'icon': AppImage.reading_video_game},
+    {'title': 'Reading', 'icon': AppImage.reading_video_game},
+    {'title': 'Cooking', 'icon': AppImage.cooking},
+    {'title': 'Video Game', 'icon': AppImage.reading_video_game},
+    {'title': 'Trading', 'icon': AppImage.trading},
+    {'title': 'Card Game', 'icon': AppImage.card_game},
+    {'title': 'Music', 'icon': AppImage.music},
+    {'title': 'Socializing', 'icon': AppImage.socializing},
+    {'title': 'Shopping', 'icon': AppImage.shoping},
+    {'title': 'Dancing', 'icon': AppImage.dancing},
+    {'title': 'Board Game', 'icon': AppImage.board_game},
+    {'title': 'Long Drive', 'icon': AppImage.long_drive},
+    {'title': 'Riding', 'icon': AppImage.riding},
+    {'title': 'Fashion', 'icon': AppImage.fashion},
+  ].obs;
+
+  // Method to check if the profile is complete
+  bool isProfileComplete() {
+    // print("---------  1--------- $validateFullName() ----------------");
+    // print("---------- 2-------- $validateBio() ----------------");
+    // print("---------- 3-------- ${gender.isNotEmpty} ----------------");
+    // print("-----------4------- ${location.isNotEmpty} ----------------");
+    // print("-----------5------- ${personalImages.isNotEmpty} ----------------");
+    // print("-----------6------- ${selectedServiceTypes.isNotEmpty} ----------------");
+    //
+    var isValidDob = validateDOB();
+    var ans = validateFullName() &&
+        validateBio() &&
+        isValidDob &&
+        gender.isNotEmpty &&
+        // location.isNotEmpty &&
+        personalImages.length == 2 &&
+        selectedServiceTypes.isNotEmpty;
+    isInitialized.value = true;
+    return ans;
+  }
+
+  void addImage(String imagePath) {
+    if (personalImages.length < 2) {
+      personalImages.add(imagePath);
+    }
+  }
+
+  void removeImage(int index) {
+    if (index >= 0 && index < personalImages.length) {
+      personalImages.removeAt(index);
+    }
+  }
+
+  // Save user data to Firebase
+  Future<void> saveUserDataToFirebase(BuildContext context) async {
+    isSaved.value = true;
+    try {
+      // Get the current Firebase user
+      final FirebaseAuth _auth = FirebaseAuth.instance;
+      User? currentUser = _auth.currentUser;
+      if (currentUser == null) {
+        throw Exception('User not authenticated');
+      }
+
+      if (personalImages.length != 2) {
+        CM.showSnackBar(
+            message: 'Please upload exactly 2 images.', context: context);
+        return;
+      }
+
+      // Upload images and get URLs
+      List<String> imageUrls = [];
+      for (var i = 0; i < personalImages.length; i++) {
+        // print("----------------$imagePath -------------------");
+        String imagePath = personalImages[i];
+        File imageFile = File(imagePath);
+        // print("----------------$imageFile -------------------");
+
+        if (await imageFile.exists()) {
+          // Define a structured file name
+          String fileName = "userProfilePhotos/${currentUser.uid}/profilePhoto_$i";
+          Reference ref = FirebaseStorage.instance.ref().child(fileName);
+
+          // Upload the file and retrieve the download URL
+          UploadTask uploadTask = ref.putFile(imageFile);
+          String imageUrl = await uploadTask.then((taskSnapshot) async {
+            return await taskSnapshot.ref.getDownloadURL();
+          });
+
+          imageUrls.add(imageUrl);
+        } else {
+          throw Exception('Image file does not exist: $imagePath');
+        }
+      }
+
+      if (imageUrls.length != 2) {
+        throw Exception('Failed to upload one or more images.');
+      }
+
+      await _repository.saveUserData(
+        uid: currentUser.uid,
+        fullName: fullName.value,
+        dayOfBirth: dayOfBirth.value,
+        monthOfBirth: monthOfBirth.value,
+        yearOfBirth: yearOfBirth.value,
+        gender: gender.value,
+        bio: bio.value,
+        location: location.value,
+        latitude: latitude.value,
+        longitude: longitude.value,
+        personalImages: imageUrls,
+        selectedServiceTypes: selectedServiceTypes,
+        isSaved: isSaved.value,
+      );
+
+      CM.showSnackBar(
+          message: 'User data saved successfully!', context: context);
+      context.pushNamed(RouteConstants.lifestyle_fit_screen);
+    } catch (e) {
+      print('Error saving user data: $e');
+      CM.showSnackBar(message: 'Error ${e.toString()}', context: context);
+    } finally {
+      isSaved.value = false;
+    }
+  }
+
+// Usage Example in Widgets:
+// Use Obx() to listen to changes in the controller fields and display validation messages.
+// For example, to show an error message under the Full Name text field, use:
+// Obx(() => Text(controller.fullNameError.value, style: TextStyle(color: Colors.red)))
 }
