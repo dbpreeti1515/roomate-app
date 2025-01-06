@@ -67,7 +67,7 @@ class SplashController extends GetxController {
       bool isFirstTime = deviceStorage.read("isFirstTime") ?? true;
 
       if (isFirstTime) {
-        router.pushReplacementNamed(RouteConstants.onBoarding);
+        router.pushReplacementNamed(RouteConstants.custom_bottom_bar);
       } else {
         router.pushReplacementNamed(RouteConstants.login);
       }
