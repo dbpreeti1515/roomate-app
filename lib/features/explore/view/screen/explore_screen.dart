@@ -212,18 +212,42 @@ class _ExploreScreenState extends State<ExploreScreen> {
                           return ProfileCard(
                             user: user,
                             onLike: () async {
-                              profileCardController.showHeart.value = true;
-                              Future.delayed(
-                                  Duration(milliseconds: 1000), () {});
-                              Future.delayed(Duration(milliseconds: 1000),
-                                      () {
-                                    profileCardController.showHeart.value =
-                                    false;
-                                    controller.matchEngine.currentItem?.like();
-                                  });
+                              controller.matchEngine.currentItem?.like();
+
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                SnackBar(
+                                  content: Row(
+                                    children: [
+                                      Icon(Icons.favorite, color: Colors.white), // Heart icon
+                                      SizedBox(width: 10),
+                                      Text('${user?.tellUsAboutYourself.fullName} Liked!', style: TextStyle(color: Colors.white)),
+                                    ],
+                                  ),
+                                  backgroundColor: Colors.green,  // Green background
+                                  behavior: SnackBarBehavior.floating, // Floating style Snackbar
+                                  duration: Duration(seconds: 2), // Duration for visibility
+                                ),
+                              );
+
                               // await exploreRepository.addToLikedProfiles(likedUserId: user.userData.userId, context: context);
                             },
                             onNope: () async {
+
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                SnackBar(
+                                  content: Row(
+                                    children: [
+                                      Icon(Icons.heart_broken, color: Colors.white), // Heart icon
+                                      SizedBox(width: 10),
+                                      Text('${user.tellUsAboutYourself.fullName} Disliked!', style: TextStyle(color: Colors.white)),
+                                    ],
+                                  ),
+                                  backgroundColor: Colors.red,  // Green background
+                                  behavior: SnackBarBehavior.floating, // Floating style Snackbar
+                                  duration: Duration(seconds: 2), // Duration for visibility
+                                ),
+                              );
+
                               controller.matchEngine.currentItem?.nope();
                               // await exploreRepository.addToDislikedProfiles(dislikedUserId: user.userData.userId, context: context);
                             },
@@ -237,8 +261,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                         fillSpace: true,
                         itemChanged: (swipItem, i) {
                           exploreRepository.addToViewedProfiles(
-                              viewedUserId: controller
-                                  .swipeItems.value[i].content.userData.userId,
+                              viewedUserId: controller.swipeItems.value[i].content.userData.userId,
                               context: context);
                           print(i);
                         },

@@ -29,7 +29,7 @@ class RouteConstants{
 
   static const String profile_detail_screen = '/profile_detail_screen';
   static const String gallery_screen = '/gallery_screen';
-  static const String list_your_flat_profile_screen = '/list_your_flat_profile_screen';
+
   static const String notification_screen = '/notification_screen';
   static const String account_settings = '/account_settings';
   static const String reset_password_screen = '/reset_password_screen';
@@ -69,7 +69,6 @@ class AppRoutes {
 
   static const String profile_detail_screen = '/profile_detail_screen.dart';
   static const String gallery_screen = '/gallery_screen.dart';
-  static const String list_your_flat_profile_screen = '/list_your_flat_profile_screen.dart';
   static const String notification_screen = '/notification_screen.dart';
   static const String account_settings = '/account_settings.dart';
   static const String reset_password_screen = '/reset_password_screen.dart';

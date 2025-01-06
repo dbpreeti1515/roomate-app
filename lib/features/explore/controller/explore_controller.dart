@@ -3,6 +3,7 @@ import 'dart:developer'; // For logging
 import 'package:cloud_firestore/cloud_firestore.dart'; // Firestore package
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
 import 'package:get/get.dart'; // For state management
 import 'package:roomate/core/common/controller/current_user_controller.dart';
 import 'package:roomate/core/utils/filter_user.dart';
@@ -11,6 +12,7 @@ import 'package:roomate/data/models/flat_overall_model.dart';
 import 'package:roomate/features/explore/repo/explore_flat_repository.dart';
 import 'package:roomate/features/explore/repo/explore_repository.dart';
 import 'package:roomate/repository/userRepository.dart';
+import 'package:swipe_cards/draggable_card.dart';
 import 'package:swipe_cards/swipe_cards.dart';
 
 import '../../../data/models/overrall_model.dart';
@@ -147,6 +149,43 @@ class ExploreController extends GetxController {
                   );
                 },
                 superlikeAction: () => log("Superliked: ${user.userData.name}"),
+                  // onSlideUpdate: (SlideRegion? region) async {
+                  //   log("Region : $region ------------------------");
+                  //
+                  //   if (region == SlideRegion.inLikeRegion) {
+                  //     ScaffoldMessenger.of(context).showSnackBar(
+                  //       SnackBar(
+                  //         content: Row(
+                  //           children: [
+                  //             Icon(Icons.favorite, color: Colors.white),
+                  //             SizedBox(width: 10),
+                  //             Text('${user.tellUsAboutYourself.fullName} Liked!', style: TextStyle(color: Colors.white)),
+                  //           ],
+                  //         ),
+                  //         backgroundColor: Colors.green,
+                  //         behavior: SnackBarBehavior.floating,
+                  //         duration: Duration(seconds: 1),
+                  //       ),
+                  //     );
+                  //   } else if (region == SlideRegion.inNopeRegion) {
+                  //     ScaffoldMessenger.of(context).showSnackBar(
+                  //       SnackBar(
+                  //         content: Row(
+                  //           children: [
+                  //             Icon(Icons.close, color: Colors.white),
+                  //             SizedBox(width: 10),
+                  //             Text('${user.tellUsAboutYourself.fullName} Disliked!', style: TextStyle(color: Colors.white)),
+                  //           ],
+                  //         ),
+                  //         backgroundColor: Colors.red,
+                  //         behavior: SnackBarBehavior.floating,
+                  //         duration: Duration(seconds: 1),
+                  //       ),
+                  //     );
+                  //   } else if (region == null) {
+                  //     log("User stopped swiping or returned to center.");
+                  //   }
+                  // }
               ),
             );
           }

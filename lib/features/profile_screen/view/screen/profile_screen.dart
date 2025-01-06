@@ -273,7 +273,7 @@ class ProfileScreen extends StatelessWidget {
                     context: context,
                     onTap: () {
                       context.pushNamed(
-                          RouteConstants.list_your_flat_profile_screen);
+                          RouteConstants.list_your_flat_update);
                     },
                   ),
                   SizedBox(
