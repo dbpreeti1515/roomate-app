@@ -1,308 +1,309 @@
+class OnboardingScreen extends StatelessWidget {
+  const OnboardingScreen({super.key});
 
+  @override
+  Widget build(BuildContext context) {
+    final height = MediaQuery.sizeOf(context).height;
+    final width = MediaQuery.sizeOf(context).width;
+    final controller = Get.put(OnboardingController());
 
-class TellMeAboutUrController extends GetxController {
-  static TellMeAboutUrController get instance => Get.find();
-
-  // Form fields
-  var fullName = ''.obs;
-  var dayOfBirth = ''.obs;
-  var monthOfBirth = ''.obs;
-  var yearOfBirth = ''.obs;
-  var gender = ''.obs;
-  var bio = ''.obs;
-  var location = 'Location'.obs;
-
-  var latitude = ''.obs;
-  var longitude = ''.obs;
-
-  var personalImages = <String>[].obs; // Store image paths
-
-  var selectedServiceTypes = <String>[].obs;
-
-  // Form validation key
-  final GlobalKey<FormState> formKey = GlobalKey<FormState>();
-
-  // Error messages for validation
-  var fullNameError = ''.obs;
-  var bioError = ''.obs;
-  // var dobError = ''.obs;
-  var dayError = ''.obs;
-  var monthError = ''.obs;
-  var yearError = ''.obs;
-
-  RxBool isSaved = false.obs;
-  RxBool isInitialized = false.obs;
-
-  TextEditingController fullNameController = TextEditingController();
-
-  // Firebase Auth instance to get current user's UID
-  final FirebaseAuth _auth = FirebaseAuth.instance;
-  final TellUsAboutYourselfRepository _repository =
-      TellUsAboutYourselfRepository();
-
-  // Validation logic
-  bool validateFullName() {
-    if (fullName.value.trim().isEmpty) {
-      fullNameError.value = 'Full name is required';
-      return false;
-    } else if (fullName.value.trim().length < 3) {
-      fullNameError.value = 'Full name must be at least 3 characters long';
-      return false;
-    }
-    fullNameError.value = '';
-    return true;
+    return Scaffold(
+      backgroundColor: Colors.white,
+      body: Padding(
+        padding: EdgeInsets.only(top: height * 0.1, left: width * 0.05, right: width * 0.05),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            SizedBox(
+              height: height * 0.6,
+              child: PageView.builder(
+                controller: controller.pageController.value,
+                itemCount: controller.pages,
+                physics: const BouncingScrollPhysics(),
+                itemBuilder: (_, index) {
+                  return Column(
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      SizedBox(height: height * 0.01),
+                      SvgPicture.asset(
+                        controller.imageInfoList[index].imageText,
+                        height: height * 0.33,
+                        width: width * 0.8,
+                        fit: BoxFit.contain,
+                      ),
+                      SizedBox(height: height * 0.05),
+                      Text(
+                        controller.imageInfoList[index].headingText,
+                        style: theme.textTheme.headlineLarge!.copyWith(
+                          fontWeight: FontWeight.w600,
+                          fontSize: width * 0.07,
+                          color: const Color(0xFF1C2541),
+                          height: 1.3,
+                        ),
+                        textAlign: TextAlign.center,
+                      ),
+                      SizedBox(height: height * 0.02),
+                      Text(
+                        controller.imageInfoList[index].subHeadingText,
+                        style: TextStyle(
+                          fontWeight: FontWeight.w500,
+                          color: Colors.black.withOpacity(0.6),
+                          fontSize: width * 0.045,
+                          height: 1.5,
+                        ),
+                        textAlign: TextAlign.center,
+                      ),
+                    ],
+                  );
+                },
+              ),
+            ),
+          ],
+        ),
+      ),
+      bottomNavigationBar: Obx(
+        () => Padding(
+          padding: EdgeInsets.only(bottom: height * 0.05, left: width * 0.05, right: width * 0.05),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              SmoothPageIndicator(
+                controller: controller.pageController.value,
+                count: controller.pages,
+                effect: ExpandingDotsEffect(
+                  activeDotColor: theme.primaryColor,
+                  dotColor: theme.colorScheme.secondary,
+                  radius: 10,
+                  spacing: 5,
+                  dotHeight: 9,
+                  expansionFactor: 3,
+                  dotWidth: 20,
+                  strokeWidth: 2,
+                ),
+              ),
+              InkWell(
+                onTap: () {
+                  controller.pageController.value.nextPage(
+                    duration: const Duration(milliseconds: 300),
+                    curve: Curves.linearToEaseOut,
+                  );
+                  if (controller.currentPage.value == 2) {
+                    context.goNamed(RouteConstants.signup);
+                  }
+                },
+                child: Container(
+                  height: height * 0.05,
+                  width: height * 0.1,
+                  decoration: BoxDecoration(
+                    color: theme.primaryColor,
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  child: Center(
+                    child: controller.currentPage.value != 2
+                        ? Icon(Icons.arrow_forward, color: Colors.white, size: height * 0.03)
+                        : Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Text(
+                                "Get Started",
+                                style: theme.textTheme.titleSmall!.copyWith(
+                                  color: Colors.white,
+                                  fontSize: width * 0.04,
+                                ),
+                              ),
+                              Icon(Icons.arrow_forward, color: Colors.white, size: height * 0.03),
+                            ],
+                          ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
   }
+}
+////
 
-  bool validateBio() {
-    if (bio.value.trim().isEmpty) {
-      bioError.value = 'Bio is required';
-      return false;
-    } else if (bio.value.trim().length < 10) {
-      bioError.value = 'Bio must be at least 10 characters long';
-      return false;
-    }
-    bioError.value = '';
-    return true;
+
+class OnboardingScreen extends StatelessWidget {
+  const OnboardingScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final height = MediaQuery.sizeOf(context).height;
+    final width = MediaQuery.sizeOf(context).width;
+
+    final controller = Get.put(OnboardingController());
+
+    return Scaffold(
+      backgroundColor: Colors.white,
+      body: Container(
+        color: Colors.white,
+        padding: EdgeInsets.only(top:100),
+        margin:
+            EdgeInsets.only(left: 20, right: width * 0.00),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            SizedBox(
+              height:500,
+              child: PageView.builder(
+                    pageSnapping: true,
+                    allowImplicitScrolling: true,
+                   // scrollBehavior:  ScrollBehavior(),
+                    dragStartBehavior: DragStartBehavior.start,
+                    controller: controller.pageController.value,
+                    itemCount: controller.pages,
+                    physics:  BouncingScrollPhysics(),
+                    scrollDirection: Axis.horizontal,
+              //      padEnds: true,
+                    itemBuilder: (_, index) {
+                    return Column(
+                        children: [
+                          SizedBox(height: height * 0.01),
+                          SvgPicture.asset(
+                            controller.imageInfoList[index].imageText,
+                            alignment: Alignment.topCenter,
+                            height: height * 0.33,
+                            width: width * 0.45,
+                          ),
+
+                          Align(
+                            alignment: Alignment.bottomCenter,
+                            child: Padding(
+                              padding:
+                                   EdgeInsets.symmetric(horizontal: 5),
+                              child: Column(
+                                mainAxisAlignment: MainAxisAlignment.start,
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  SizedBox(height: height * 0.07),
+                                  Text(
+                                    controller
+                                        .imageInfoList[index].headingText,
+                                    style: theme.textTheme.headlineLarge!.copyWith(
+                                      fontWeight: FontWeight.w600,
+                                      color:  Color(0xFF1C2541),
+                                      fontSize: width*0.075,
+                                      height: 1.5,
+                                    ),
+                                    textAlign: TextAlign.left,
+                                  ),
+                                  SizedBox(height: height * 0.02),
+                                  Padding(
+                                    padding: const EdgeInsets.only(right : 15.0),
+                                    child: Text(
+                                      controller.imageInfoList[index].subHeadingText,
+                                      style: TextStyle(
+                                        fontWeight: FontWeight.w500,
+                                        color: Colors.black.withOpacity(0.4),
+                                        fontSize: 16
+                                        // height: 1.5,
+                                      ),
+                                      textAlign: TextAlign.left,
+                                    ),
+                                  ),
+                                  // Text('data', style: TextStyle(fontSize: 18,color : Colors.black),)
+                                ],
+                              ),
+                            ),
+                          ),
+
+                        ],
+                      );
+                    },
+                  )
+            ),
+          ],
+        ),
+      ),
+      bottomNavigationBar: Obx(
+        () => Padding(
+          padding:  EdgeInsets.only(
+            bottom: height * 0.081,
+            left: 23,
+          ),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              SmoothPageIndicator(
+                controller: controller.pageController.value,
+                count: controller.pages,
+                effect: ExpandingDotsEffect(
+                  activeDotColor: theme.primaryColor,
+                  dotColor: theme.colorScheme.secondary,
+                  radius: 10,
+                  spacing: 5,
+                  dotHeight: 9,
+                  expansionFactor: 3,
+                  dotWidth: 20,
+                  strokeWidth: 2,
+                ),
+              ),
+              InkWell(
+                splashColor: Colors.transparent,
+                overlayColor: WidgetStateProperty.all(Colors.transparent),
+                onTap: () {
+                  controller.pageController.value.nextPage(
+                    duration: const Duration(milliseconds: 300),
+                    curve: Curves.linearToEaseOut,
+                  );
+
+                  if (controller.currentPage.value == 2) {
+                    // Get.offNamed(AppRoutes.signup);
+                    context.goNamed(RouteConstants.signup);
+                    // context.pushNamed(RouteConstants.custom_bottom_bar);
+
+                  }
+                },
+
+                child: Padding(
+                  padding: EdgeInsets.only(right: width * 0.09),
+                  child: Stack(
+                    alignment: Alignment.center,
+                    children: [
+                      Container(
+                        height: height * 0.043,
+                        width : controller.currentPage.value != 2 ?  height * 0.08 : height * 0.18,
+
+                        decoration: BoxDecoration(
+                          shape: BoxShape.rectangle,
+                          color: theme.colorScheme.primary,
+                          borderRadius: const BorderRadius.all(Radius.circular(10)),
+                        ),
+                        child:controller.currentPage.value != 2 ? Icon(
+                          Icons.arrow_right_alt,
+                          color: Colors.white,
+                          size: height * 0.03,
+                        ) : Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Text(
+                              " Get Started",
+                              style: theme.textTheme.titleSmall!.copyWith(
+                                fontSize: 14,
+                                color: Colors.white,
+                              ),
+                            ),
+                            Icon(
+                              Icons.arrow_right_alt,
+                              color: Colors.white,
+                              size: height * 0.03,
+                            ),
+                          ],
+                        ),
+                        )
+                    ],
+                  ),
+                ),
+              )
+            ],
+          ),
+        ),
+      ),
+
+    );
   }
-
-  bool validateDOB() {
-    // print("----------------------------------");
-    // bool val = dayOfBirth.value.isEmpty ||
-    //     monthOfBirth.value.isEmpty ||
-    //     yearOfBirth.value.isEmpty;
-    // print("$dayOfBirth $monthOfBirth $yearOfBirth");
-    // print("------------- $val---------------------");
-    //
-    // if (dayOfBirth.value.isEmpty ||
-    //     monthOfBirth.value.isEmpty ||
-    //     yearOfBirth.value.isEmpty) {
-    //     dayError.value = 'Invalid DOB';
-    //     return false;
-    // }
-    //
-    // int? day = int.tryParse(dayOfBirth.value);
-    // int? month = int.tryParse(monthOfBirth.value);
-    // int? year = int.tryParse(yearOfBirth.value);
-    //
-    // if (day == null || month == null || year == null) {
-    //   dayError.value = 'Invalid Date of Birth';
-    //   return false;
-    // }
-    //
-    // if (day < 1 || day > 31) {
-    //   dayError.value = 'Day must be between 1 and 31';
-    //   return false;
-    // }
-    // if (month < 1 || month > 12) {
-    //   monthError.value = 'Month must be between 1 and 12';
-    //   return false;
-    // }
-    // if (year < 1900 || year > DateTime
-    //     .now()
-    //     .year) {
-    //   yearError.value = 'Enter a valid year';
-    //   return false;
-    // }
-    //
-    // dayError.value = '';
-    // monthError.value = '';
-    // yearError.value = '';
-    return true;
-  }
-
-  // Methods to update fields
-  void updateFullName(String name) {
-    fullName.value = name;
-
-    print("-----fullname--- $fullName");
-    validateFullName();
-  }
-
-  void updateGender(String selectedGender) {
-    gender.value = selectedGender;
-  }
-
-  // Method to update location, latitude, and longitude
-  void updateLocation({
-    required String locality,
-    required String city,
-    required String lat,
-    required String lng,
-  }) {
-    location.value = "$locality";
-    latitude.value = lat;
-    longitude.value = lng;
-
-    // log('----------ff----------- ${location.value}');
-  }
-
-  void updateBio(String bioText) {
-    bio.value = bioText;
-    validateBio();
-  }
-
-  void updateDayOfBirth(String day) {
-    if (day.length <= 2 && int.parse(day) < 31) {
-      dayOfBirth.value = day;
-    }
-    validateDOB();
-  }
-
-  void updateMonthOfBirth(String month) {
-    if (month.length <= 2) {
-      monthOfBirth.value = month;
-    }
-    validateDOB();
-  }
-
-  void updateYearOfBirth(String year) {
-    if (year.length <= 4) {
-      yearOfBirth.value = year;
-    }
-    validateDOB();
-  }
-
-  void toggleServiceType(String type) {
-    if (selectedServiceTypes.contains(type)) {
-      selectedServiceTypes.remove(type);
-    } else {
-      selectedServiceTypes.add(type);
-    }
-  }
-
-  var services = [
-    {'title': 'Skin Care', 'icon': AppImage.skin_care},
-    {'title': 'Drawing', 'icon': AppImage.drawing},
-    {'title': 'Gardening', 'icon': AppImage.gardening},
-    {'title': 'Movie/Web Series', 'icon': AppImage.movie_and_web},
-    {'title': 'Photography', 'icon': AppImage.photography},
-    {'title': 'Traveling', 'icon': AppImage.traveling},
-    {'title': 'Camping', 'icon': AppImage.camping},
-    {'title': 'Gym', 'icon': AppImage.gym},
-    {'title': 'Writing', 'icon': AppImage.reading_video_game},
-    {'title': 'Reading', 'icon': AppImage.reading_video_game},
-    {'title': 'Cooking', 'icon': AppImage.cooking},
-    {'title': 'Video Game', 'icon': AppImage.reading_video_game},
-    {'title': 'Trading', 'icon': AppImage.trading},
-    {'title': 'Card Game', 'icon': AppImage.card_game},
-    {'title': 'Music', 'icon': AppImage.music},
-    {'title': 'Socializing', 'icon': AppImage.socializing},
-    {'title': 'Shopping', 'icon': AppImage.shoping},
-    {'title': 'Dancing', 'icon': AppImage.dancing},
-    {'title': 'Board Game', 'icon': AppImage.board_game},
-    {'title': 'Long Drive', 'icon': AppImage.long_drive},
-    {'title': 'Riding', 'icon': AppImage.riding},
-    {'title': 'Fashion', 'icon': AppImage.fashion},
-  ].obs;
-
-  // Method to check if the profile is complete
-  bool isProfileComplete() {
-    // print("---------  1--------- $validateFullName() ----------------");
-    // print("---------- 2-------- $validateBio() ----------------");
-    // print("---------- 3-------- ${gender.isNotEmpty} ----------------");
-    // print("-----------4------- ${location.isNotEmpty} ----------------");
-    // print("-----------5------- ${personalImages.isNotEmpty} ----------------");
-    // print("-----------6------- ${selectedServiceTypes.isNotEmpty} ----------------");
-    //
-    var isValidDob = validateDOB();
-    var ans = validateFullName() &&
-        validateBio() &&
-        isValidDob &&
-        gender.isNotEmpty &&
-        // location.isNotEmpty &&
-        personalImages.length == 2 &&
-        selectedServiceTypes.isNotEmpty;
-    isInitialized.value = true;
-    return ans;
-  }
-
-  void addImage(String imagePath) {
-    if (personalImages.length < 2) {
-      personalImages.add(imagePath);
-    }
-  }
-
-  void removeImage(int index) {
-    if (index >= 0 && index < personalImages.length) {
-      personalImages.removeAt(index);
-    }
-  }
-
-  // Save user data to Firebase
-  Future<void> saveUserDataToFirebase(BuildContext context) async {
-    isSaved.value = true;
-    try {
-      // Get the current Firebase user
-      final FirebaseAuth _auth = FirebaseAuth.instance;
-      User? currentUser = _auth.currentUser;
-      if (currentUser == null) {
-        throw Exception('User not authenticated');
-      }
-
-      if (personalImages.length != 2) {
-        CM.showSnackBar(
-            message: 'Please upload exactly 2 images.', context: context);
-        return;
-      }
-
-      // Upload images and get URLs
-      List<String> imageUrls = [];
-      for (var i = 0; i < personalImages.length; i++) {
-        // print("----------------$imagePath -------------------");
-        String imagePath = personalImages[i];
-        File imageFile = File(imagePath);
-        // print("----------------$imageFile -------------------");
-
-        if (await imageFile.exists()) {
-          // Define a structured file name
-          String fileName = "userProfilePhotos/${currentUser.uid}/profilePhoto_$i";
-          Reference ref = FirebaseStorage.instance.ref().child(fileName);
-
-          // Upload the file and retrieve the download URL
-          UploadTask uploadTask = ref.putFile(imageFile);
-          String imageUrl = await uploadTask.then((taskSnapshot) async {
-            return await taskSnapshot.ref.getDownloadURL();
-          });
-
-          imageUrls.add(imageUrl);
-        } else {
-          throw Exception('Image file does not exist: $imagePath');
-        }
-      }
-
-      if (imageUrls.length != 2) {
-        throw Exception('Failed to upload one or more images.');
-      }
-
-      await _repository.saveUserData(
-        uid: currentUser.uid,
-        fullName: fullName.value,
-        dayOfBirth: dayOfBirth.value,
-        monthOfBirth: monthOfBirth.value,
-        yearOfBirth: yearOfBirth.value,
-        gender: gender.value,
-        bio: bio.value,
-        location: location.value,
-        latitude: latitude.value,
-        longitude: longitude.value,
-        personalImages: imageUrls,
-        selectedServiceTypes: selectedServiceTypes,
-        isSaved: isSaved.value,
-      );
-
-      CM.showSnackBar(
-          message: 'User data saved successfully!', context: context);
-      context.pushNamed(RouteConstants.lifestyle_fit_screen);
-    } catch (e) {
-      print('Error saving user data: $e');
-      CM.showSnackBar(message: 'Error ${e.toString()}', context: context);
-    } finally {
-      isSaved.value = false;
-    }
-  }
-
-// Usage Example in Widgets:
-// Use Obx() to listen to changes in the controller fields and display validation messages.
-// For example, to show an error message under the Full Name text field, use:
-// Obx(() => Text(controller.fullNameError.value, style: TextStyle(color: Colors.red)))
 }

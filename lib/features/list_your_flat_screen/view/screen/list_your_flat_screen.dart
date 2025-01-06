@@ -344,7 +344,7 @@ class ListYourFlatScreen extends StatelessWidget {
                   icon,
                   width: width * 0.15,
                   height: height * 0.07,
-                  color: controller.selectedAmenities.contains(amenity)
+                  color : controller.selectedAmenities.contains(amenity)
                       ? theme.primaryColor
                       : Colors.black,
                 ),
@@ -355,6 +355,7 @@ class ListYourFlatScreen extends StatelessWidget {
                   amenity,
                   textAlign: TextAlign.center,
                   style: theme.textTheme.bodyMedium?.copyWith(
+                    fontSize: width * 0.035,
                     color: controller.selectedAmenities.contains(amenity)
                         ? theme.primaryColor
                         : Colors.black,
