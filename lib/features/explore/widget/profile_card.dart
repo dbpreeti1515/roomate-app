@@ -232,6 +232,8 @@ class _ProfileCardState extends State<ProfileCard>
                             Text(
                               'Lived in ' +
                                   widget.user.tellUsAboutYourself.location,
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
                               style: theme.textTheme.bodyMedium?.copyWith(
                                 fontWeight: FontWeight.w400,
                                 color: Colors.white,

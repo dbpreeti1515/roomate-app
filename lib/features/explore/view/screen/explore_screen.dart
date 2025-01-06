@@ -32,14 +32,16 @@ class _ExploreScreenState extends State<ExploreScreen> {
   @override
   void initState() {
 
-    // Listen to changes in isInitialise and trigger setState()
-    ever(filterController.isFilterRequired, (bool value) {
-      setState(() {}); // Rebuilds the screen when the RxBool changes
-    });
     currentUserController = Get.put(CurrentUserController());
     filterController = Get.put(FilterExploreController());
 
     controller = Get.put(ExploreController());
+
+    // Listen to changes in isInitialise and trigger setState()
+    ever(filterController.isFilterRequired, (bool value) {
+      setState(() {}); // Rebuilds the screen when the RxBool changes
+    });
+
     currentUserController.fetchUserDataUid(context);
 
     // controller.fetchCurrentUser(context);

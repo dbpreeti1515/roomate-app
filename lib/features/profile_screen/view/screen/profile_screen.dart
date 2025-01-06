@@ -11,6 +11,8 @@ import '../../../../theme/theme_helper.dart';
 import '../../../upload_your_profile_pic/controller/upload_pic_controller.dart';
 import 'package:roomate/features/chat/views/widgets/customeImageView.dart';
 
+import '../../widgets/image_preview_dialog.dart';
+
 class ProfileScreen extends StatelessWidget {
   ProfileScreen({super.key});
 
@@ -44,14 +46,34 @@ class ProfileScreen extends StatelessWidget {
               onTap: () async {
                 await profilePicController.pickImage();
                 if (profilePicController.image != null) {
-                  controller.personalImage.value =
-                      profilePicController.image!.path;
+                  // -- updating here
 
-                  await controller.saveUserDataToFirebase(context,
-                      onComplete: () {});
-                  print(
-                      '---------data saved ${controller.personalImage.value}');
-                  await currentUserController.fetchUserDataUid(context);
+                  await showDialog(
+                    context: context,
+                    builder: (BuildContext context) {
+                      return ImagePreviewDialog(
+                        imagePath: profilePicController.image!.path,
+                        onSave: () async {
+                          controller.personalImage.value =
+                              profilePicController.image!.path;
+
+                          await controller.saveUserDataToFirebase(
+                            context,
+                            onComplete: () {},
+                          );
+                          print(
+                              '---------data saved ${controller.personalImage.value}');
+                          await currentUserController.fetchUserDataUid(context);
+                          Navigator.pop(
+                              context); // Close the dialog after saving
+                        },
+                        onReplace: () {
+                          Navigator.pop(
+                              context); // Close the dialog to pick a new image
+                        },
+                      );
+                    },
+                  );
                 }
               },
               child: Stack(
@@ -62,11 +84,6 @@ class ProfileScreen extends StatelessWidget {
                     height: screenHeight * 0.15,
                     decoration: const BoxDecoration(
                       shape: BoxShape.circle,
-                      // gradient: LinearGradient(
-                      //   colors: [Colors.pink, Colors.purple, Colors.blue],
-                      //   begin: Alignment.topLeft,
-                      //   end: Alignment.bottomRight,
-                      // ),
                     ),
                     child: Padding(
                         padding: const EdgeInsets.all(
@@ -76,9 +93,10 @@ class ProfileScreen extends StatelessWidget {
                           // imageUrl: currentUserController.currentUserData.value!
                           //     .tellUsAboutYourself.personalImages.first,
 
-                          imageUrl: currentUserController.currentUserData.value!
-                              .profilePic ??  currentUserController.currentUserData.value!
-                              .tellUsAboutYourself.personalImages.first,
+                          imageUrl: currentUserController
+                                  .currentUserData.value!.profilePic ??
+                              currentUserController.currentUserData.value!
+                                  .tellUsAboutYourself.personalImages.first,
                         )
 
                         // Obx(
@@ -179,7 +197,6 @@ class ProfileScreen extends StatelessWidget {
                       color: Colors.grey,
                       height: screenHeight * 0.025,
                     ),
-                    SizedBox(width: 8),
                     Flexible(
                       child: Center(
                         child: Text(
@@ -273,13 +290,14 @@ class ProfileScreen extends StatelessWidget {
                   ),
                   SizedBox(
                     height: screenHeight * 0.0151,
-                  ),_buildProfileOption(
+                  ),
+                  _buildProfileOption(
                     svgIcon: AppSvg.asking,
                     title: 'What are you looking for?',
                     context: context,
                     onTap: () {
-                      context
-                          .pushNamed(RouteConstants.what_are_you_looking_update);
+                      context.pushNamed(
+                          RouteConstants.what_are_you_looking_update);
                     },
                   ),
                   SizedBox(
@@ -350,7 +368,7 @@ class ProfileScreen extends StatelessWidget {
                   Align(
                     alignment: Alignment.bottomLeft,
                     child: GestureDetector(
-                      onTap: ()  {
+                      onTap: () {
                         showLogOutDialog(context);
                         // await AuthRepository().logout(context);
                       },
