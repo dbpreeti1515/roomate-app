@@ -71,11 +71,11 @@ bool filteredUser({required OverallModel user}) {
     result = rent>= minRent && rent <= maxRent  ;
     // log("----------01--minRent $minRent rent $rent maxRent $maxRent------ minAge---------$result--->-----------------------");
   }
-  // log("----------01-- $minRent $maxRent------ $result ----------->----------");
+  log("----------01 Rent : -- $minRent $rent $maxRent------ $result ----------->----------");
 
   if(result &&  minAge != 0 && maxAge != 0){
     result = userAge >= minAge && userAge <= maxAge  ;
-    // log("----------01--$minAge userAge $userAge  maxAge $maxAge -------$result----->-----------------------");
+    log("----------02 AGE --$minAge userAge $userAge  maxAge $maxAge -------$result----->-----------------------");
   }
 
   // log("-----------isInRange ----------------- $result");
@@ -101,7 +101,7 @@ bool filteredUser({required OverallModel user}) {
 
   if(result){
     result = isInRange(latA: latA, lonA: lonA, latB: latB, lonB: lonB, minDistance: minArea, maxDistance: maxArea);
-    // log("-----------InisInRange ----------------- $result");
+    log("-----------InisInRange -----$result  ---- ${user.tellUsAboutYourself.location}------------ ");
   }
 
   log("");

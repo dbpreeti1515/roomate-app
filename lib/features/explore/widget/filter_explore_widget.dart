@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import 'package:roomate/core/components/appbar/inner_app_bar.dart';
 import 'package:roomate/core/routes/route_constant.dart';
 import 'package:roomate/features/explore/controller/explore_controller.dart';
+import 'package:roomate/features/explore/view/screen/explore_screen.dart';
 import 'package:roomate/features/explore/widget/roomie_flat_selection_widget.dart';
 import 'package:roomate/features/tell_us_about_yourself/controller/tell_us_about_ur_controller.dart';
 import '../../../../core/common/common_widget.dart';
@@ -16,6 +17,7 @@ import 'my_choice_clip_filter.dart';
 
 class FilterExploreController extends GetxController {
 
+  static FilterExploreController get instance => Get.find();
   // Reactive variables for range sliders (min and max values)
   Rx<RangeValues> locationRange = RangeValues(0, 20).obs; // Default range for location slider
   Rx<RangeValues> rentRange = RangeValues(2000, 10000).obs;   // Default range for rent slider
@@ -38,6 +40,9 @@ class FilterExploreController extends GetxController {
   // RxBool appliedFilter = false.obs;
   RxBool isFilterRequired = false.obs;
   RxString selectedOption = 'Roomie'.obs;
+
+  RxBool isLoadingApply = false.obs;
+
 
   // Form fields
   var fullName = ''.obs;
@@ -218,7 +223,7 @@ class FilterExploreScreen extends StatelessWidget {
                 controller.locationMaxController,
                 unit: 'km',
                 minRange: 0,
-                maxRange: 20,
+                maxRange: 100,
               ),
 
               Divider(
@@ -244,7 +249,7 @@ class FilterExploreScreen extends StatelessWidget {
                 controller.rentMaxController,
                 unit: 'Rs',
                 minRange: 1000,
-                maxRange: 20000,
+                maxRange: 99000,
               ),
 
               Divider(
@@ -337,22 +342,36 @@ class FilterExploreScreen extends StatelessWidget {
 
       bottomNavigationBar: InkWell(
         onTap: () async {
-          ExploreController exploreController = Get.put(ExploreController());
+          controller.isLoadingApply.value= true;
+
+          ExploreController exploreController = Get.put( ExploreController() );
+          exploreController.swipeItems.value = [];
           // controller.appliedFilter.value = true ;
           controller.isFilterRequired.value = true ;
           log("apply filter triggered _____________________________");
-          exploreController.isLoading = true.obs ;
+          exploreController.isLoading.value = true ;
+
+          await exploreController.initilisation(context);
+
           // context.pushReplacementNamed(RouteConstants.custom_bottom_bar);
-          Navigator.pop(context);
+
+          Future.delayed(Duration(seconds: 4), (){
+            controller.isLoadingApply.value= false;
+
+            Navigator.pop(context);
+          },);
         },
         child: Container(
           color: theme.primaryColor,
           height: 60,
-          child: const Center(
-            child: Text(
-              'Apply Filters',
-              style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
-            ),
+          child: Obx(
+             () =>  Center(
+                child:controller.isLoadingApply.value ? CircularProgressIndicator(color: Colors.white,) : Text(
+                  'Apply Filters',
+                  style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+                ),
+              ),
+
           ),
         ),
       ),
@@ -554,13 +573,13 @@ class FilterExploreScreen extends StatelessWidget {
                 max: maxRange,
                 divisions: (maxRange - minRange).toInt(),
                 labels: RangeLabels(
-                  '${rangeValues.value.start.toStringAsFixed(0)}',
-                  '${rangeValues.value.end.toStringAsFixed(0)}',
+                  rangeValues.value.start.toStringAsFixed(0),
+                  rangeValues.value.end.toStringAsFixed(0),
                 ),
                 onChanged: (RangeValues values) {
                   rangeValues.value = values;
-                  minController.text = '${values.start.toStringAsFixed(0)}';
-                  maxController.text = '${values.end.toStringAsFixed(0)}';
+                  minController.text = values.start.toStringAsFixed(0);
+                  maxController.text = values.end.toStringAsFixed(0);
                 },
               ),
             ),
