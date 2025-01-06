@@ -34,11 +34,7 @@ class LocationsFieldTellUsWidget extends StatelessWidget {
                 fontWeight: FontWeight.w500, fontSize: width * 0.041)),
         const SizedBox(height: 8),
         Obx(() {
-          if (controller.isLoading.value) {
-            return Center(
-              child: CircularProgressIndicator(),
-            );
-          }
+          final lat = controller.location.value;
           return buildTextContainerWithPrefix(
             hintText: 'Location',
             context: context,
@@ -110,33 +106,14 @@ class LocationsFieldTellUsWidget extends StatelessWidget {
                 //   controller.longitude.value = longitude ;
                 // }
 
-                controller.isLoading.value = true;
-
-                final String? newLocation = await Navigator.push(
+                Navigator.push(
                   context,
                   MaterialPageRoute(
                     builder: (context) => AddressPickupScreen(
-                      selectedAddress: controller.location.value,
+                      selectedAddress: '',
                     ),
                   ),
                 );
-
-                // Update location when returning from the address picker
-                if (newLocation != null) {
-                  controller.location.value = newLocation;
-                }
-
-                controller.isLoading.value = false;
-
-                // commented
-                // Navigator.push(
-                //   context,
-                //   MaterialPageRoute(
-                //     builder: (context) => AddressPickupScreen(
-                //       selectedAddress: '',
-                //     ),
-                //   ),
-                // );
               },
               child: Obx(
                 () => Text(
