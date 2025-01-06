@@ -31,28 +31,34 @@ class _LikedUsersScreenState extends State<LikedUsersScreen> {
     final height = MediaQuery.of(context).size.width;
     return Scaffold(
       appBar: AppBar(
-        leading: SizedBox(),
         title: Container(
           margin: EdgeInsets.only(top: 30),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              const Text(
-                'Liked ',
-                style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+          child: Center(
+            child: RichText(
+              text: TextSpan(
+                children: [
+                  const TextSpan(
+                    text: 'Liked ',
+                    style: TextStyle(
+                      fontSize: 22,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.black, // Default text color
+                    ),
+                  ),
+                  TextSpan(
+                    text: 'Roomie',
+                    style: TextStyle(
+                      fontSize: 22,
+                      fontWeight: FontWeight.bold,
+                      color: theme.primaryColor, // Highlighted color
+                    ),
+                  ),
+                ],
               ),
-              Text(
-                "Roomie",
-                style: TextStyle(
-                  fontSize: 22,
-                  fontWeight: FontWeight.bold,
-                  color: theme.primaryColor, // Text color
-                  decorationColor: Colors.black, // Set the underline color to black
-                ),
-              ),
-            ],
+            ),
           ),
-        ),
+        )
+        ,
         centerTitle: true,
         elevation: 0,
         backgroundColor: Colors.white,
@@ -104,7 +110,7 @@ class _LikedUsersScreenState extends State<LikedUsersScreen> {
                               name: user_data.name?? 'unknown',  // Accessing user data
                               location: user_data.address?? 'unknown',
                               details:  user_data.email?? 'unknown',
-                              imageUrl: user_data.userImage ?? 'https://lh3.googleusercontent.com/a/ACg8ocKShIEQMlOjJ1F9mZMdsMDVNfNqOviKSWWSL5IRUxTB3X5tovU=s96-c',
+                              imageUrl: overallModel.profilePic  ?? user_data.userImage ?? 'https://lh3.googleusercontent.com/a/ACg8ocKShIEQMlOjJ1F9mZMdsMDVNfNqOviKSWWSL5IRUxTB3X5tovU=s96-c',
                               likedOverallModel : overallModel,
                             );
                           },

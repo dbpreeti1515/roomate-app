@@ -154,11 +154,11 @@ class AppRouter {
       builder: (context, state) => GalleryScreen(),
     ),
 
-    GoRoute(
-      name: RouteConstants.list_your_flat_profile_screen,
-      path: AppRoutes.list_your_flat_profile_screen,
-      builder: (context, state) => ListYourFlatProfileScreen(),
-    ),
+    // GoRoute(
+    //   name: RouteConstants.list_your_flat_profile_screen,
+    //   path: AppRoutes.list_your_flat_profile_screen,
+    //   builder: (context, state) => ListYourFlatProfileScreen(),
+    // ),
 
     GoRoute(
       name: RouteConstants.notification_screen,
@@ -268,8 +268,7 @@ class AppRouter {
       path: AppRoutes.list_your_flat_update,
       name: RouteConstants.list_your_flat_update,
       builder: (context, state) {
-        final docId = state.extra as String;
-        return ListYourFlatUpdateScreen(docId: docId);
+        return ListYourFlatUpdateScreen();
       },
     ),
 

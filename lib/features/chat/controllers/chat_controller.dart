@@ -133,9 +133,8 @@ class ChatController extends GetxController {
             ChatRoomDisplayModel updatedChatDisplay = ChatRoomDisplayModel(
               chatRoom: chatRoom, // Passing the full ChatRoomModel
               userName: oppositeUser.tellUsAboutYourself.fullName,
-              userProfileUrl: oppositeUser.tellUsAboutYourself.personalImages.isNotEmpty
-                  ? oppositeUser.tellUsAboutYourself.personalImages.first
-                  : 'https://via.placeholder.com/150',
+              userProfileUrl: oppositeUser.profilePic ?? oppositeUser.userData.userImage ??
+                   'https://via.placeholder.com/150',
               unreadCount: unreadCount,
             );
 

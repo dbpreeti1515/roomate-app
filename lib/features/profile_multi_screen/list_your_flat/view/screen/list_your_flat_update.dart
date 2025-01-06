@@ -17,8 +17,8 @@ import '../../../../list_your_flat_screen/view/sub_widget/rent_per_person.dart';
 import '../../controller/list_your_flat_doc_update_controller.dart';
 
 class ListYourFlatUpdateScreen extends StatefulWidget {
-  final String docId;
-  const ListYourFlatUpdateScreen({required this.docId, super.key});
+
+  const ListYourFlatUpdateScreen({super.key});
 
   @override
   State<ListYourFlatUpdateScreen> createState() =>
@@ -36,70 +36,12 @@ class _ListYourFlatUpdateScreenState extends State<ListYourFlatUpdateScreen> {
   ListYourFlat? flatData;
   bool isLoading = true;
 
-  @override
-  void initState() {
-    super.initState();
-    controller.isInitialized.value = false;
-    fetchFlatData();
-  }
-
-  Future<void> fetchFlatData() async {
-    try {
-      // Step 1: Fetch the user's document
-      DocumentSnapshot userDoc = await FirebaseFirestore.instance
-          .collection('Users')
-          .doc(currentUserController.currentUserData.value?.userData.userId)
-          .get();
-
-      if (userDoc.exists) {
-        print('User document found: ${userDoc.id}');
-
-        final userData = userDoc.data() as Map<String, dynamic>;
-        List<dynamic>? listOfMyFlats = userData['listOfMyFlats'];
-
-        if (listOfMyFlats != null) {
-          print('docId ${widget.docId} found in listOfMyFlats');
-
-          DocumentSnapshot flatDoc = await FirebaseFirestore.instance
-              .collection('Flats')
-              .doc(widget.docId)
-              .get();
-
-          if (flatDoc.exists) {
-            print('Flat document found: ${flatDoc.id}');
-            setState(() {
-              flatData =
-                  ListYourFlat.fromJson(flatDoc.data() as Map<String, dynamic>);
-              isLoading = false;
-            });
-
-            // Step 4: Update controller values
-            controller.selectedFlatType.value = flatData!.flatType!;
-            controller.flatDescription.value = flatData!.flatDescription!;
-            controller.rentPerPersonController.text = flatData!.rentPerPerson!;
-            controller.personalImagesUrls.value = flatData!.personalImages!;
-            controller.personalVideoUrl.value = flatData!.personalVideo!;
-            controller.selectedAmenities.value = flatData!.selectedAmenities!;
-            controller.isInitialized.value = true;
-          } else {
-            print('Flat document does not exist in Flat collection');
-            setState(() => isLoading = false);
-          }
-        } else {
-          print('docId ${widget.docId} not found in listOfMyFlats');
-          setState(() => isLoading = false);
-        }
-      }
-    } catch (e) {
-      print('Error fetching flat data: $e');
-      setState(() {
-        isLoading = false;
-      });
-    } finally {
-      log("Document ID: ${widget.docId}");
-      log("Flat Description: ${flatData?.flatDescription}");
-    }
-  }
+  // @override
+  // void initState() {
+  //   super.initState();
+  //   controller.isInitialized.value = false;
+  //   fetchFlatData();
+  // }
 
   @override
   Widget build(BuildContext context) {
@@ -404,7 +346,8 @@ class _ListYourFlatUpdateScreenState extends State<ListYourFlatUpdateScreen> {
                 ? () async {
                     try {
                       await controller.saveFlatData(context,
-                          docId: widget.docId);
+                          docId: "widget.docId"
+                      );
                     } catch (e) {
                       ScaffoldMessenger.of(context).showSnackBar(
                         SnackBar(content: Text(e.toString())),

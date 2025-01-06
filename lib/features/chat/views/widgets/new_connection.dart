@@ -84,8 +84,7 @@ class NewConnectionsSection extends GetView<ChatController> {
                             Stack(
                               children: [
                                 CustomeImageview(
-                                  imageUrl: user
-                                      .tellUsAboutYourself.personalImages.first,
+                                  imageUrl: user.profilePic ?? user.tellUsAboutYourself.personalImages.first,
                                 ),
                                 // CircleAvatar(
                                 //   radius: width * 0.07,
