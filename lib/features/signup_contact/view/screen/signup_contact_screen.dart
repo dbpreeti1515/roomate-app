@@ -95,6 +95,7 @@ class SignupContactScreen extends StatelessWidget {
                     onTap: () async {
                       await controller.sendOtp(context: context);
                       // Wait until verificationId is set
+
                       while (controller.verificationId.isEmpty) {
                         await Future.delayed(Duration(milliseconds: 100));
                       }
