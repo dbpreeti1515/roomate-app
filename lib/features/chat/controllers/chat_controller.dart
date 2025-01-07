@@ -45,12 +45,12 @@ class ChatController extends GetxController {
         if (newConnectionList.isNotEmpty) {
           print('First new connection: ${newConnectionList[0].tellUsAboutYourself.fullName}');
         }
-      } catch (e) {
-        print('Error fetching new connections: $e');
+      } catch (e,stackTrace) {
+        print('Error fetching new connections: $e $stackTrace');
       }
       isLoading.value = false;
-    }).onError((error) {
-      print('Failed to get new connection list: $error');
+    }).onError((error,stackTrace) {
+      print('Failed to get new connection list: $error $stackTrace');
       isLoading.value = false;
     });
   }

@@ -1,4 +1,3 @@
-import 'dart:convert'; // For JSON encoding/decoding
 import 'dart:developer'; // For logging
 import 'package:cloud_firestore/cloud_firestore.dart'; // Firestore package
 import 'package:firebase_auth/firebase_auth.dart';
@@ -7,14 +6,10 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart'; // For state management
 import 'package:roomate/core/common/controller/current_user_controller.dart';
 import 'package:roomate/core/utils/filter_user.dart';
-import 'package:roomate/core/utils/filtered_flat.dart';
-import 'package:roomate/data/models/flat_overall_model.dart';
 import 'package:roomate/features/explore/repo/explore_flat_repository.dart';
 import 'package:roomate/features/explore/repo/explore_repository.dart';
 import 'package:roomate/repository/userRepository.dart';
-import 'package:swipe_cards/draggable_card.dart';
 import 'package:swipe_cards/swipe_cards.dart';
-
 import '../../../data/models/overrall_model.dart';
 import '../widget/filter_explore_widget.dart';
 

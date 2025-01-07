@@ -72,6 +72,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
 
     return Scaffold(
       body: Column(
+
         // mainAxisAlignment: MainAxisAlignment.start,
         // crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -169,101 +170,109 @@ class _ExploreScreenState extends State<ExploreScreen> {
           ),
           SizedBox(height: height * 0.02),
           // ProfileCard(),
-           Obx(
-                  (){log("%%%%%%%%%% ${controller.stackFinished.value}");
-                    return controller.stackFinished.value ||
-                        controller.swipeItems.value.isEmpty
-                        ? Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      children: [
-                        SizedBox(
-                          height: height * 0.3,
-                        ),
-                        Center(
-                          child: SvgPicture.asset(
-                            'assets/svg/icons/empty-box.svg',
-                            width: width * 0.3,
+          Obx(
+             () {
+              return controller.isUserFetched.value ?  Obx(
+                      (){
+                        // log("%%%%%%%%%% ${controller.stackFinished.value}");
+                        return controller.stackFinished.value ||
+                            controller.swipeItems.value.isEmpty
+                            ? Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          crossAxisAlignment: CrossAxisAlignment.center,
+                          children: [
+                            SizedBox(
+                              height: height * 0.3,
+                            ),
+                            Center(
+                              child: SvgPicture.asset(
+                                'assets/svg/icons/empty-box.svg',
+                                width: width * 0.3,
+                              ),
+                            ),
+                            MySubHeadingText(
+                              text: controller.swipeItems.value == null
+                                  ? 'Unknown Error'
+                                  : (controller.stackFinished.value)
+                                  ? 'No Profile available'
+                                  : 'No more Profile available',
+                              fontSize: width * 0.036,
+                              fontWeight: FontWeight.w600,
+                              color: Colors.black,
+                            ),
+                          ],
+                        )
+                            : Expanded(
+                          child: SwipeCards(
+                            matchEngine: controller.matchEngine,
+                            itemBuilder: (BuildContext context, int index) {
+                              final user = controller.swipeItems.value[index].content
+                              as OverallModel;
+                              return ProfileCard(
+                                user: user,
+                                onLike: () async {
+                                  controller.matchEngine.currentItem?.like();
+
+                                  ScaffoldMessenger.of(context).showSnackBar(
+                                    SnackBar(
+                                      content: Row(
+                                        children: [
+                                          Icon(Icons.favorite, color: Colors.white), // Heart icon
+                                          SizedBox(width: 10),
+                                          Text('${user?.tellUsAboutYourself.fullName} Liked!', style: TextStyle(color: Colors.white)),
+                                        ],
+                                      ),
+                                      backgroundColor: Colors.green,  // Green background
+                                      behavior: SnackBarBehavior.floating, // Floating style Snackbar
+                                      duration: Duration(seconds: 2), // Duration for visibility
+                                    ),
+                                  );
+
+                                  // await exploreRepository.addToLikedProfiles(likedUserId: user.userData.userId, context: context);
+                                },
+                                onNope: () async {
+
+                                  ScaffoldMessenger.of(context).showSnackBar(
+                                    SnackBar(
+                                      content: Row(
+                                        children: [
+                                          Icon(Icons.heart_broken, color: Colors.white), // Heart icon
+                                          SizedBox(width: 10),
+                                          Text('${user.tellUsAboutYourself.fullName} Disliked!', style: TextStyle(color: Colors.white)),
+                                        ],
+                                      ),
+                                      backgroundColor: Colors.red,  // Green background
+                                      behavior: SnackBarBehavior.floating, // Floating style Snackbar
+                                      duration: Duration(seconds: 2), // Duration for visibility
+                                    ),
+                                  );
+
+                                  controller.matchEngine.currentItem?.nope();
+                                  // await exploreRepository.addToDislikedProfiles(dislikedUserId: user.userData.userId, context: context);
+                                },
+                              ); // Pass the user to ProfileCard
+                            },
+                            onStackFinished: () {
+                              // controller.fetchUserData(context);
+                              controller.stackFinished.value = true;
+                            },
+                            upSwipeAllowed: false,
+                            fillSpace: true,
+                            itemChanged: (swipItem, i) {
+                              exploreRepository.addToViewedProfiles(
+                                  viewedUserId: controller.swipeItems.value[i].content.userData.userId,
+                                  context: context);
+                              print(i);
+                            },
                           ),
-                        ),
-                        MySubHeadingText(
-                          text: controller.swipeItems.value == null
-                              ? 'Unknown Error'
-                              : (controller.stackFinished.value)
-                              ? 'No Profile available'
-                              : 'No more Profile available',
-                          fontSize: width * 0.036,
-                          fontWeight: FontWeight.w600,
-                          color: Colors.black,
-                        ),
-                      ],
-                    )
-                        : Expanded(
-                      child: SwipeCards(
-                        matchEngine: controller.matchEngine,
-                        itemBuilder: (BuildContext context, int index) {
-                          final user = controller.swipeItems.value[index].content
-                          as OverallModel;
-                          return ProfileCard(
-                            user: user,
-                            onLike: () async {
-                              controller.matchEngine.currentItem?.like();
-
-                              ScaffoldMessenger.of(context).showSnackBar(
-                                SnackBar(
-                                  content: Row(
-                                    children: [
-                                      Icon(Icons.favorite, color: Colors.white), // Heart icon
-                                      SizedBox(width: 10),
-                                      Text('${user?.tellUsAboutYourself.fullName} Liked!', style: TextStyle(color: Colors.white)),
-                                    ],
-                                  ),
-                                  backgroundColor: Colors.green,  // Green background
-                                  behavior: SnackBarBehavior.floating, // Floating style Snackbar
-                                  duration: Duration(seconds: 2), // Duration for visibility
-                                ),
-                              );
-
-                              // await exploreRepository.addToLikedProfiles(likedUserId: user.userData.userId, context: context);
-                            },
-                            onNope: () async {
-
-                              ScaffoldMessenger.of(context).showSnackBar(
-                                SnackBar(
-                                  content: Row(
-                                    children: [
-                                      Icon(Icons.heart_broken, color: Colors.white), // Heart icon
-                                      SizedBox(width: 10),
-                                      Text('${user.tellUsAboutYourself.fullName} Disliked!', style: TextStyle(color: Colors.white)),
-                                    ],
-                                  ),
-                                  backgroundColor: Colors.red,  // Green background
-                                  behavior: SnackBarBehavior.floating, // Floating style Snackbar
-                                  duration: Duration(seconds: 2), // Duration for visibility
-                                ),
-                              );
-
-                              controller.matchEngine.currentItem?.nope();
-                              // await exploreRepository.addToDislikedProfiles(dislikedUserId: user.userData.userId, context: context);
-                            },
-                          ); // Pass the user to ProfileCard
-                        },
-                        onStackFinished: () {
-                          // controller.fetchUserData(context);
-                          controller.stackFinished.value = true;
-                        },
-                        upSwipeAllowed: false,
-                        fillSpace: true,
-                        itemChanged: (swipItem, i) {
-                          exploreRepository.addToViewedProfiles(
-                              viewedUserId: controller.swipeItems.value[i].content.userData.userId,
-                              context: context);
-                          print(i);
-                        },
-                      ),
+                        );
+                      }
+                    ) : SizedBox(
+                height: height*0.7,
+                      child: Center(child: CircularProgressIndicator() ),
                     );
-                  }
-                ) ,
+            }
+          )  ,
 
           // Obx(
           //         () => controller.stackFlatFinished.value ||

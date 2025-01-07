@@ -92,6 +92,8 @@ class FilterExploreController extends GetxController {
   void clearAllFilters() {
     // Reset location slider range and controllers
 
+    minAgeController.clear();
+    maxAgeController.clear();
     locationRange.value = RangeValues(1, 20);
     locationMinController.text = locationRange.value.start.toStringAsFixed(0);
     locationMaxController.text = locationRange.value.end.toStringAsFixed(0);
@@ -105,7 +107,6 @@ class FilterExploreController extends GetxController {
     isMaleSelected.value = false;
     isFemaleSelected.value = false;
     isNonBinarySelected.value = false;
-
     // Reset selected services (if any)
     services.forEach((service) => service['selected'] = false);
     selectedServiceTypes.clear();
@@ -209,7 +210,7 @@ class FilterExploreScreen extends StatelessWidget {
               CW.buildAgeRangeSection(context, title: 'Age Range', minAgeController: controller.minAgeController, maxAgeController : controller.maxAgeController),
 
               Divider(
-                height: height*0.1,
+                height: height*0.05,
                 color: Colors.grey.withOpacity(0.4),
               ),
 
@@ -217,7 +218,7 @@ class FilterExploreScreen extends StatelessWidget {
               // Location Range Section with Sliders and Input Fields
               buildRangeSection(
                 context,
-                'Location',
+                'Location (in km) : ',
                 controller.locationRange,
                 controller.locationMinController,
                 controller.locationMaxController,
@@ -227,7 +228,7 @@ class FilterExploreScreen extends StatelessWidget {
               ),
 
               Divider(
-                height: height*0.1,
+                height: height*0.05,
                 color: Colors.grey.withOpacity(0.4),
 
               ),
@@ -235,7 +236,7 @@ class FilterExploreScreen extends StatelessWidget {
               RoomieFlatSelectionWidget(),
 
               Divider(
-                height: height*0.1,
+                height: height*0.05,
                 color: Colors.grey.withOpacity(0.4),
 
               ),
@@ -253,7 +254,7 @@ class FilterExploreScreen extends StatelessWidget {
               ),
 
               Divider(
-                height: height*0.1,
+                height: height*0.05,
                 color: Colors.grey.withOpacity(0.4),
 
               ),
@@ -312,7 +313,7 @@ class FilterExploreScreen extends StatelessWidget {
 
               // Search by Interests Section
               Text(
-                'Search By Interests :',
+                'Search By Interests : ',
                 style: theme.textTheme.bodyLarge?.copyWith(
                   fontWeight: FontWeight.w600,
                   fontSize: width * 0.041,

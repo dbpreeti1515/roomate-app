@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
@@ -31,14 +33,16 @@ class BottomActionBarProfile extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           InkWell(
-            onTap: (){
+            onTap: () async {
               currentUserController.currentUserData;
-              var user = currentUserController.currentUserData.value ;
-              List<Profile>?  likedProfileList = user?.likedProfiles;
-             if( likedProfileList != null ){
+              var user = currentUserController.currentUserData.value;
+              List<Profile>?  likedByOtherList = user!.likedByOther ?? [];
 
-               likedProfileList.removeWhere((profile) => profile.uid == dislikedUid);
-               controller.updateLikedProfile(context : context, likedProfileList: likedProfileList,dislikedUid: dislikedUid );
+              // log("___________________currentUserId = ${user.userData.userId}  listOfLikedBy = ${likedByOtherList.length} ${user?.likedByOther!.length}--------------");
+
+             if( likedByOtherList.isNotEmpty ){
+               likedByOtherList.removeWhere((profile) => profile.uid == dislikedUid);
+               await  controller.updateWhenUserDisliked(context : context, likedByOtherList: likedByOtherList, dislikedUid: dislikedUid );
 
              }
             },
@@ -78,7 +82,6 @@ class BottomActionBarProfile extends StatelessWidget {
              likedProfileList.removeWhere((profile) => profile.uid == dislikedUid);
            }if( otherUserData != null ){
              otherUserData.removeWhere((profile) => profile.uid == currentUserController.currentUserData.value!.userData.userId);
-
            }
            controller.updateLikedByCurrentAndOther(context : context, currentUserData: otherUserData,otherUserData: otherUserData, otherUserUid: dislikedUid);
 
