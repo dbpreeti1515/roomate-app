@@ -753,9 +753,12 @@ class ChatRepository {
       // Check if the snapshot exists and if 'matchedUserList' field exists
       if (snapshot.exists && snapshot.data() != null) {
         final data = snapshot.data() as Map<String, dynamic>;
-        if (data.containsKey('matchedUserList')) {
+
+        Map<String, dynamic> jsonEncodableData = _convertToJsonEncodable(data);
+
+        if (jsonEncodableData.containsKey('matchedUserList')) {
           final currentList =
-              List<String>.from(data['matchedUserList'] as List<dynamic>);
+              List<String>.from(jsonEncodableData['matchedUserList'] as List<dynamic>);
           if (currentList.toString() != previousList.toString()) {
             previousList = currentList;
             return currentList;
@@ -784,6 +787,33 @@ class ChatRepository {
   //     return [];
   //   });
   // }
+  /// Helper function to recursively convert Timestamp objects to DateTime strings
+  Map<String, dynamic> _convertToJsonEncodable(Map<String, dynamic> data) {
+    return data.map((key, value) {
+      if (value is Timestamp) {
+        // Convert Timestamp to ISO8601 string
+        return MapEntry(key, value.toDate().toIso8601String());
+      } else if (value is Map) {
+        // Cast value to Map<String, dynamic> before calling the function recursively
+        return MapEntry(key, _convertToJsonEncodable(value as Map<String, dynamic>));
+      } else if (value is List) {
+        // Handle list items that might contain Timestamp objects or other nested maps
+        return MapEntry(key, value.map((item) {
+          if (item is Timestamp) {
+            return item.toDate().toIso8601String();
+          } else if (item is Map) {
+            // Cast item to Map<String, dynamic> before calling recursively
+            return _convertToJsonEncodable(item as Map<String, dynamic>);
+          } else {
+            return item;
+          }
+        }).toList());
+      } else {
+        // Return the value as is if no conversion is needed
+        return MapEntry(key, value);
+      }
+    });
+  }
 
   Future<void> markMessagesAsSeen(String chatRoomId) async {
     try {

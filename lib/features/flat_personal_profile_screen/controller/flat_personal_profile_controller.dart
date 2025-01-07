@@ -93,8 +93,8 @@ class FlatPersonalProfileController extends GetxController {
     showFlatDetails.value = description.length > 70;
   }
 
-  Future<void> updateLikedProfile({
-    required List<Profile>? likedProfileList,
+  Future<void> updateWhenUserDisliked({
+    required List<Profile>? likedByOtherList,
     required BuildContext context,
     required String dislikedUid
   }) async {
@@ -110,19 +110,18 @@ class FlatPersonalProfileController extends GetxController {
 
       String uid = currentUser.uid;
       // Convert Profile objects to Map format before storing in Firestore
-      List<Map<String, dynamic>> likedProfileMapList = likedProfileList?.map((profile) {
+      List<Map<String, dynamic>> likedProfileMapList = likedByOtherList?.map((profile) {
         return profile.toJson();
       }).toList() ?? [];
 
-      log("--------------- $likedProfileMapList ---");
+      // log("--------------- $likedProfileMapList ---");
 
       await _firestore.collection("Users").doc(uid).update({
-        "likedProfiles": likedProfileMapList, // Add to the list
+        "likedByOther": likedProfileMapList, // Add to the list
         "updatedAt": FieldValue.serverTimestamp(), // Optional: track the latest update timestamp
       });
-
       await exploreRepo.addToDislikedProfiles(dislikedUserId: dislikedUid, context: context);
-     await likedUserController.fetchUserDataUid(context);
+      await likedUserController.fetchUserDataUid(context);
 
      Future.delayed(Duration( milliseconds: 1000),(){
        Navigator.pop(context);
@@ -131,8 +130,7 @@ class FlatPersonalProfileController extends GetxController {
     } catch (e, stackTrace) {
       print("Failed to save lifestyle data: $e $stackTrace");
       // throw Exception("Error saving lifestyle data: $e");
-
-    }finally{
+    } finally{
       isSaved.value = false;
       // Navigate to the next screen after successful save
 
