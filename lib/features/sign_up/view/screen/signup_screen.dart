@@ -34,7 +34,7 @@ class SignupScreen extends GetView {
             Text(
               'Sign Up',
               style: theme.textTheme.titleMedium?.copyWith(
-                fontWeight: FontWeight.w500,
+                fontWeight: FontWeight.w700,
                 color: Colors.black,
               ),
             ),
