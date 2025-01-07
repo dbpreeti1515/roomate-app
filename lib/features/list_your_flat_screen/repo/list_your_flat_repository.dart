@@ -93,22 +93,22 @@ class AuthListYourFlatRepository {
       }
 
       // Reference to the 'Flat' document
-      final flatDocRef = _firestore.collection('Flats').doc(docId);
+      // final flatDocRef = _firestore.collection('Flats').doc(docId);
 
       // Prepare data to save
-      final flatData = {
-        'uid': currentUser.uid,
-        'flatType': flatType,
-        'flatDescription': flatDescription,
-        'rentPerPerson': rentPerPerson,
-        'selectedAmenities': selectedAmenities,
-        'personalImages': personalImages,
-        'personalVideo': personalVideo,
-        // 'updatedAt': FieldValue.serverTimestamp(),
-      };
+      // final flatData = {
+      //   'uid': currentUser.uid,
+      //   'flatType': flatType,
+      //   'flatDescription': flatDescription,
+      //   'rentPerPerson': rentPerPerson,
+      //   'selectedAmenities': selectedAmenities,
+      //   'personalImages': personalImages,
+      //   'personalVideo': personalVideo,
+      //   // 'updatedAt': FieldValue.serverTimestamp(),
+      // };
 
       // Update the flat data in the Flat collection
-      await flatDocRef.set(flatData, SetOptions(merge: true));
+      // await flatDocRef.set(flatData, SetOptions(merge: true));
 
       // Reference to the 'Users' document
       final userDocRef = _firestore.collection('Users').doc(currentUser.uid);

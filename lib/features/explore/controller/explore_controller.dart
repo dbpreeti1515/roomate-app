@@ -61,6 +61,11 @@ class ExploreController extends GetxController {
   CurrentUserController currentUserController =
       Get.put(CurrentUserController());
 
+
+  //--------for profile card
+  RxBool showHeart = false.obs;
+  //as widgetbuilding stopping build method so we have to show shimmer initially
+  RxBool isProfileLoadRequired = false.obs;
   // Future<void> fetchCurrentUser(BuildContext context) async {
   //   try {
   //     currentUser = FirebaseAuth.instance.currentUser;
@@ -74,7 +79,7 @@ class ExploreController extends GetxController {
   Future<void> fetchUserData(BuildContext context) async {
 
     try {
-
+      isProfileLoadRequired.value = true;
       isUserFetched.value = false;
       currentUser = FirebaseAuth.instance.currentUser;
       var currentUserData = currentUserController.currentUserData.value;
@@ -86,7 +91,6 @@ class ExploreController extends GetxController {
       }
 
       bool isLookingForFlat = whatAreYouLookingFor == 'Roomie' ||whatAreYouLookingFor == 'Both' ? false : true;
-
       // Fetch the user document from Firestore
       QuerySnapshot usersSnapshot = await FirebaseFirestore.instance
           .collection('Users')
@@ -119,6 +123,7 @@ class ExploreController extends GetxController {
 
           OverallModel user = OverallModel.fromJson(jsonEncodableData);
 
+          var deactivate = user.deactivate ?? false ;
           // print("-------------------overall-------------------------");
           // log("-----overall-------${user}");
           // print("--------------------------------------------");
@@ -130,8 +135,9 @@ class ExploreController extends GetxController {
 
           // filteredUser(user: user);
 
-          if (currentUserController.currentUserData.value!.userData.userId !=
-                  user.userData.userId &&
+          // log("----------deactive : $deactivate");
+          if (currentUserController.currentUserData.value!.userData.userId != user.userData.userId
+              && !deactivate &&
               filteredUser(user: user) ) {
             swipeItems.value.add(
               SwipeItem(
@@ -207,6 +213,7 @@ class ExploreController extends GetxController {
       matchEngine = MatchEngine(swipeItems:swipeItems.value );
       isLoading.value = false;
       isUserFetched.value = true;
+      isProfileLoadRequired.value = false;
       // print("------------------------finally-----------------------${swipeItems.length}-----------------------------------------------");
     }
   }

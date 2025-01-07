@@ -190,9 +190,9 @@ void showDeactivateAccountDialog(
 
                       titleDescriptionEmojiPopup(
                         context,
-                        title: 'Account Deleted!',
+                        title: 'Account Deactivated!',
                         description:
-                        'Your profile has been successfully deleted. We are sorry to see you go!',
+                        'Your profile has been successfully deactivated',
                         emoji_path: AppSvg.sad_emoji,
                       );
                     } catch (e) {

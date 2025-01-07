@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:get/get_core/src/get_main.dart';
+import 'package:roomate/core/common/controller/current_user_controller.dart';
 import 'package:roomate/core/common/my_popups/title_description_emoji_popup.dart';
 import 'package:roomate/core/constant/app_svg.dart';
 import 'package:cloud_firestore/cloud_firestore.dart'; // Import Firebase Firestore
@@ -12,7 +15,7 @@ void showDeleteAccountDialog(
   required VoidCallback onDelete,
 }) {
   final theme = Theme.of(context);
-
+ CurrentUserController currentUserController = Get.put(CurrentUserController());
   showDialog(
     context: context,
     builder: (BuildContext context) {
@@ -88,8 +91,7 @@ void showDeleteAccountDialog(
                       // Delete the user's document from Firestore under Users -> uniqueId
                       await FirebaseFirestore.instance
                           .collection('Users')
-                          .doc(
-                              'Uiry8mY0aREKAx8xdso9') // Using the unique userId
+                          .doc(currentUserController.currentUserData.value!.userData!.userId) // Using the unique userId
                           .delete();
 
                       // Show success message and confirmation popup

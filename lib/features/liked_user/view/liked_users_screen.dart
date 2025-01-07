@@ -1,11 +1,13 @@
 
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:roomate/data/models/flat_overall_model.dart';
 import 'package:roomate/data/models/overrall_model.dart';
 import 'package:roomate/features/liked_user/controller/liked_user_controller.dart';
 import 'package:roomate/features/liked_user/widget/liked_flats_card_widget.dart';
+import '../../../core/components/text/my_textfont.dart';
 import '../../../theme/theme_helper.dart';
 import '../widget/liked_users_profile_widget.dart';
 
@@ -83,7 +85,27 @@ class _LikedUsersScreenState extends State<LikedUsersScreen> {
               Obx(
                 () => controller.isLoading.value
                     ?   const Center(child: CircularProgressIndicator())
-                    : Expanded(
+                    :controller.likeProfile.value.isEmpty ? Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    SizedBox(
+                      height: height * 0.3,
+                    ),
+                    Center(
+                      child: SvgPicture.asset(
+                        'assets/svg/icons/empty-box.svg',
+                        width: width * 0.3,
+                      ),
+                    ),
+                    MySubHeadingText(
+                      text: 'No Profile available' ,
+                      fontSize: width * 0.036,
+                      fontWeight: FontWeight.w600,
+                      color: Colors.black,
+                    ),
+                  ],
+                ) : Expanded(
                         child: GridView.builder(
                           gridDelegate:
                               const SliverGridDelegateWithFixedCrossAxisCount(
