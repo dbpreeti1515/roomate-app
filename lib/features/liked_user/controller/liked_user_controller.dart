@@ -84,7 +84,7 @@ class LikedUserController extends GetxController {
 
       List<Profile>?  allLikedProfiles = userData.likedByOther ?? [];
 
-      log('-----------allLikedProfiles  ${userData.likedProfiles} ---------------');
+      // log('-----------allLikedProfiles  ${userData.likedProfiles} ---------------');
 
       // log("Liked Profiles List: $likedProfilesList");
   //     // Fetch user data for each liked profile
@@ -166,8 +166,10 @@ class LikedUserController extends GetxController {
     } catch (e, stackTrace) {
       log("Error fetching user data: $e $stackTrace");
     } finally {
+
       isLoadingFlat.value = false;
       isLoading.value = false;
+
     }
 
   }

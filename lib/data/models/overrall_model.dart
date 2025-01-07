@@ -14,6 +14,7 @@ class OverallModel {
     required this.status,
     required this.updatedAt,
     this.hasFlat,
+    this.deactivate,
     this.viewedProfiles,
     this.profilePic,
     this.likedProfiles,
@@ -50,6 +51,7 @@ class OverallModel {
   List<FlatModel>? listOFMyFlats;
   String? profilePic;
   bool? hasFlat;
+  bool? deactivate;
 
   OverallModel.fromJson(Map<String, dynamic> json) {
     listYourFlat = json['list_your_flat'] != null
@@ -63,6 +65,7 @@ class OverallModel {
     userData = UserData.fromJson(json['user_data']);
     status = json['status'];
     hasFlat = json['hasFlat'];
+    deactivate = json['deactivate'];
     profilePic = json['profilePic'];
     updatedAt = json['updatedAt'];
     viewedProfiles = (json['viewedProfiles'] as List?)
@@ -100,6 +103,7 @@ class OverallModel {
     _data['user_data'] = userData.toJson();
     _data['status'] = status;
     _data['hasFlat'] = hasFlat;
+    _data['deactivate'] = deactivate;
     _data['profilePic'] = profilePic;
     _data['updatedAt'] = updatedAt;
     _data['viewedProfiles'] = viewedProfiles?.map((e) => e.toJson()).toList();
@@ -123,6 +127,7 @@ class OverallModel {
     UserData? userData,
     bool? status,
     bool? hasFlat,
+    bool? deactivate,
     String? profilePic,
     String? updatedAt,
     List<Profile>? viewedProfiles,
@@ -147,6 +152,7 @@ class OverallModel {
       userData: userData ?? this.userData,
       status: status ?? this.status,
       hasFlat: hasFlat ?? this.hasFlat,
+      deactivate: deactivate ?? this.deactivate,
       profilePic: profilePic ?? this.profilePic,
       updatedAt: updatedAt ?? this.updatedAt,
       viewedProfiles: viewedProfiles ?? this.viewedProfiles,

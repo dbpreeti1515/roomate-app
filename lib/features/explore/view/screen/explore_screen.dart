@@ -49,9 +49,6 @@ class _ExploreScreenState extends State<ExploreScreen> {
 
     super.initState();
   }
-
-
-
   // @override
   // void initState() {
   //   super.initState();
@@ -72,8 +69,6 @@ class _ExploreScreenState extends State<ExploreScreen> {
     ExploreRepository exploreRepository = ExploreRepository();
     final width = MediaQuery.of(context).size.width;
     final height = MediaQuery.of(context).size.height;
-    ProfileCardController profileCardController =
-        Get.put(ProfileCardController());
 
     return Scaffold(
       body: Column(
@@ -90,12 +85,12 @@ class _ExploreScreenState extends State<ExploreScreen> {
               child: Obx(
                 () => controller.isUserFetched.value
                     ? Text(
-                        textAlign: TextAlign.start,
-                        "Hi, ${currentUserController.currentUserData.value?.tellUsAboutYourself.fullName}",
-                        style: theme.textTheme.headlineMedium?.copyWith(
-                          fontWeight: FontWeight.w400,
-                        ),
-                      )
+                  textAlign: TextAlign.start,
+                  "Hi, ${currentUserController.currentUserData.value?.tellUsAboutYourself.fullName.split(' ').first}",
+                  style: theme.textTheme.headlineMedium?.copyWith(
+                    fontWeight: FontWeight.w400,
+                  ),
+                )
                     : SizedBox(
                         width: width * 0.01,
                         height: height * 0.01,
