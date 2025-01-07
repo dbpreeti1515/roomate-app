@@ -17,15 +17,16 @@ class OnboardingScreen extends StatelessWidget {
     final width = MediaQuery.sizeOf(context).width;
     final controller = Get.put(OnboardingController());
     return Scaffold(
+      resizeToAvoidBottomInset: true,
       body: Container(
         color: Colors.white,
-        // padding: EdgeInsets.only(top: height * 0.1),
+        padding: EdgeInsets.only(top: height * 0.1),
         margin: EdgeInsets.only(left: 20, right: 20),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            SizedBox(
-                height: 500,
+            Container(
+                height: height * 0.7,
                 child: PageView.builder(
                   pageSnapping: true,
                   allowImplicitScrolling: true,
@@ -76,7 +77,7 @@ class OnboardingScreen extends StatelessWidget {
                                     style: TextStyle(
                                         fontWeight: FontWeight.w500,
                                         color: Colors.black.withOpacity(0.4),
-                                        fontSize: 16
+                                        fontSize: width * 0.041,
                                         // height: 1.5,
                                         ),
                                     textAlign: TextAlign.left,
@@ -97,7 +98,7 @@ class OnboardingScreen extends StatelessWidget {
       bottomNavigationBar: Obx(
         () => Padding(
           padding: EdgeInsets.only(
-            bottom: height * 0.081,
+            bottom: height * 0.070,
             left: 23,
           ),
           child: Row(
@@ -138,6 +139,7 @@ class OnboardingScreen extends StatelessWidget {
                     alignment: Alignment.center,
                     children: [
                       Container(
+
                         height: height * 0.043,
                         width: controller.currentPage.value != 2
                             ? height * 0.08

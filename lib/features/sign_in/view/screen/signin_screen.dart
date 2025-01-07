@@ -34,14 +34,14 @@ class SigninScreen extends StatelessWidget  {
     final GoRouter router = GoRouter.of(context);
 
     return Scaffold(
-        appBar: PreferredSize(
-          preferredSize: Size.fromHeight(height * 0.08),
-          child: InnerAppBar(
-              isBack: true,
-              title: 'Sign In',
-              arrowColor: AppColor.black,
-              onTap: () => Navigator.pop(context)),
-        ),
+        // appBar: PreferredSize(
+        //   preferredSize: Size.fromHeight(height * 0.08),
+        //   child: InnerAppBar(
+        //       isBack: true,
+        //       title: 'Sign In',
+        //       arrowColor: AppColor.black,
+        //       onTap: () => context.pushNamed(RouteConstants.signup)),
+        // ),
         body: SingleChildScrollView(
           child: SafeArea(
             child: Container(
@@ -49,7 +49,15 @@ class SigninScreen extends StatelessWidget  {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
-                  SizedBox(height: height * 0.042),
+                  SizedBox(height: height * 0.05),
+                  Text(
+                    'Sign In',
+                    style: theme.textTheme.titleMedium?.copyWith(
+                      fontWeight: FontWeight.w700,
+                      color: Colors.black,
+                    ),
+                  ),
+                  SizedBox(height: height * 0.02),
                   SvgPicture.asset(
                     AppSvg.app_icon,
                     height: height * 0.1,
