@@ -72,6 +72,7 @@ class SignupContactController extends GetxController {
           _showSnackbar(message: contactError.value, context: context);
         },
         codeSent: (String verId, int? resendToken) {
+          print('OTP code sent successfully');
           verificationId.value = verId;
           isLoading.value = false;
         },
@@ -128,7 +129,7 @@ class SignupContactController extends GetxController {
           'name': 'Unknown',
           'user_image':
               'https://st3.depositphotos.com/6672868/13701/v/450/depositphotos_137014128-stock-illustration-user-profile-icon.jpg',
-          'created_at': Timestamp.now().toString(),
+          'created_at': Timestamp.now(),
         },
         'isRegistered': false,
         'status': true,

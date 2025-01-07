@@ -79,6 +79,7 @@ class TellMeAboutUrController extends GetxController {
     return true;
   }
 
+
   bool validateDOB() {
     // print("----------------------------------");
     // bool val = dayOfBirth.value.isEmpty ||
@@ -306,7 +307,7 @@ class TellMeAboutUrController extends GetxController {
 
       CM.showSnackBar(
           message: 'User data saved successfully!', context: context);
-      context.pushNamed(RouteConstants.lifestyle_fit_screen);
+      context.pushNamed(RouteConstants.upload_your_profile_picture_screen);
     } catch (e) {
       print('Error saving user data: $e');
       CM.showSnackBar(message: 'Error ${e.toString()}', context: context);

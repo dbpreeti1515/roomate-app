@@ -8,12 +8,11 @@ import '../../../../../core/components/appbar/inner_app_bar.dart';
 import '../../../../core/common/common_method.dart';
 import '../controller/otp_user_exist_controller.dart';
 
-
 class OtpUserExistScreen extends StatelessWidget {
   final OtpUserExistController controller = Get.put(OtpUserExistController());
   final signupController = Get.put(SignupContactController());
 
-   OtpUserExistScreen({super.key});
+  OtpUserExistScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -50,7 +49,7 @@ class OtpUserExistScreen extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.center,
               children: List.generate(6, (index) {
                 return Obx(
-                      () => Row(
+                  () => Row(
                     children: [
                       SizedBox(
                         width: screenWidth * 0.12,
@@ -82,36 +81,36 @@ class OtpUserExistScreen extends StatelessWidget {
           ),
           SizedBox(height: screenHeight * 0.05),
           Obx(
-                () => controller.isVerifing.value
+            () => controller.isVerifing.value
                 ? CircularProgressIndicator()
                 : ElevatedButton(
-              onPressed: () async {
-                controller.isVerifing.value = true;
-                await signupController.verifyOtpAndSignUp(
-                    context: context,
-                    alreadyExist: true,
-                    otp: controller.codeControllers
-                        .map((controller) => controller.text)
-                        .join());
-                controller.isVerifing.value = false;
-              },
-              style: ElevatedButton.styleFrom(
-                backgroundColor: theme.primaryColor,
-                padding: EdgeInsets.symmetric(
-                    vertical: screenHeight * 0.032,
-                    horizontal: screenWidth * 0.34),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(8),
-                ),
-              ),
-              child: Text(
-                'Verify',
-                style: theme.textTheme.bodyLarge?.copyWith(
-                    color: Colors.white,
-                    fontSize: screenWidth * 0.041,
-                    fontWeight: FontWeight.bold),
-              ),
-            ),
+                    onPressed: () async {
+                      controller.isVerifing.value = true;
+                      await signupController.verifyOtpAndSignUp(
+                          context: context,
+                          alreadyExist: true,
+                          otp: controller.codeControllers
+                              .map((controller) => controller.text)
+                              .join());
+                      controller.isVerifing.value = false;
+                    },
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: theme.primaryColor,
+                      padding: EdgeInsets.symmetric(
+                          vertical: screenHeight * 0.032,
+                          horizontal: screenWidth * 0.34),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                    ),
+                    child: Text(
+                      'Verify',
+                      style: theme.textTheme.bodyLarge?.copyWith(
+                          color: Colors.white,
+                          fontSize: screenWidth * 0.041,
+                          fontWeight: FontWeight.bold),
+                    ),
+                  ),
           ),
           SizedBox(height: screenHeight * 0.015),
           Text(
@@ -121,7 +120,7 @@ class OtpUserExistScreen extends StatelessWidget {
                 fontSize: screenWidth * 0.034),
           ),
           Obx(
-                () => InkWell(
+            () => InkWell(
               onTap: () async {
                 controller.isResendCode.value = true;
                 try {
@@ -142,12 +141,12 @@ class OtpUserExistScreen extends StatelessWidget {
               child: controller.isResendCode.value
                   ? CircularProgressIndicator()
                   : Text(
-                'Resend a New Code',
-                style: theme.textTheme.bodyMedium?.copyWith(
-                    color: theme.primaryColor,
-                    fontWeight: FontWeight.w500,
-                    fontSize: screenWidth * 0.038),
-              ),
+                      'Resend a New Code',
+                      style: theme.textTheme.bodyMedium?.copyWith(
+                          color: theme.primaryColor,
+                          fontWeight: FontWeight.w500,
+                          fontSize: screenWidth * 0.038),
+                    ),
             ),
           ),
         ],
