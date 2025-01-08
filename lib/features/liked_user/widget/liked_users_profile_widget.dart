@@ -48,7 +48,12 @@ class LikedUserProfileWidget extends StatelessWidget {
     return InkWell(
       onTap: () {
         context.pushNamed(RouteConstants.flat_personal_profile_screen,
-            extra: likedOverallModel as OverallModel);
+            extra: {
+              'user': likedOverallModel as OverallModel,
+              'fromScreen': 'liked', // Pass your string value here
+            }
+        );
+
         // Navigator.pushNamed(context, MaterialPageRoute(builder: FlatPersonalProfileScreen()));
       },
       child: Container(
