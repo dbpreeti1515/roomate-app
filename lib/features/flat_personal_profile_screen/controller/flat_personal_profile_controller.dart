@@ -143,6 +143,7 @@ class FlatPersonalProfileController extends GetxController {
     required List<Profile>? otherUserData,
     required BuildContext context,
     required String otherUserUid,
+    // required String nameOfOtherUser,
   }) async {
     isSaved.value = true;
     try {
@@ -180,12 +181,27 @@ class FlatPersonalProfileController extends GetxController {
         "likedByOther": otherUserFlat, // Add to the list
       });
 
-
-
       await likedUserController.fetchUserDataUid(context);
 
       Future.delayed(Duration( milliseconds: 1000),(){
-        // Navigator.pop(context);
+
+        // ScaffoldMessenger.of(context).showSnackBar(
+        //   SnackBar(
+        //     content: Row(
+        //       children: [
+        //         Icon(Icons.heart_broken, color: Colors.white), // Heart icon
+        //         SizedBox(width: 10),
+        //         Text('${nameOfOtherUser} LIKED!', style: TextStyle(color: Colors.white)),
+        //       ],
+        //     ),
+        //     backgroundColor: Colors.green,  // Green background
+        //     behavior: SnackBarBehavior.floating, // Floating style Snackbar
+        //     duration: Duration(seconds: 1), // Duration for visibility
+        //   ),
+        // );
+
+        Navigator.pop(context);
+        //
       });
 
     } catch (e, stackTrace) {
