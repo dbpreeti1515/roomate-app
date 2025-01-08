@@ -94,11 +94,11 @@ class CurrentUserController extends GetxController {
       likedProfilesUid.assignAll(tempLikedProfiles);
 
       // Sort profiles by timestamp (if present)
-      likedProfilesUid.sort((a, b) => b['timestamp'].compareTo(a['timestamp']));
+      // likedProfilesUid.sort((a, b) => b['timestamp'].compareTo(a['timestamp']));
 
       // log("Liked Profiles: $likedProfilesUid");
-    } catch (e) {
-      log("Error fetching user data: $e");
+    } catch (e,s) {
+      log("Error fetching user data: $e $s");
     } finally {
       isLoading.value = false;
     }
@@ -144,8 +144,8 @@ class CurrentUserController extends GetxController {
       } else {
         print("No user document found for ID: ${currentUser.uid}");
       }
-    } catch (e) {
-      print("Error fetching user data: $e");
+    } catch (e,s) {
+      log("Error fetching user data: $e $s");
     }
   }
 

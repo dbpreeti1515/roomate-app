@@ -70,7 +70,7 @@ class BottomActionBarProfile extends StatelessWidget {
 
          try{
            controller.isLikedSaved.value = true;
-           await exploreRepo.addToLikedProfiles(likedUserId: likedProfileData.userData.userId, context: context) ;
+           // await exploreRepo.addToLikedProfiles(likedUserId: likedProfileData.userData.userId, context: context) ;
            await exploreRepo.addToMatchListProfiles(likedUserId: likedProfileData.userData.userId, context: context) ;
 
            currentUserController.currentUserData;
@@ -78,15 +78,38 @@ class BottomActionBarProfile extends StatelessWidget {
            List<Profile>?  likedProfileList = user?.likedByOther;
            List<Profile>?  otherUserData = likedProfileData.likedByOther;
 
-           if( likedProfileList != null ){
+           //testing lists
+           // if(likedProfileList != null ){
+           //   for(Profile p in likedProfileList){
+           //     log("-------------------lenghth ; ${likedProfileList.length}");
+           //     p.printDetails();
+           //   }
+           // }
+           if(otherUserData != null ){
+             for(Profile p in otherUserData){
+               log("-------------------lenghth ; ${otherUserData.length}");
+               p.printDetails();
+             }
+           }
+
+           if( likedProfileList != null && likedProfileList.isNotEmpty ){
              likedProfileList.removeWhere((profile) => profile.uid == dislikedUid);
-           }if( otherUserData != null ){
+           }if( otherUserData != null  && otherUserData.isNotEmpty ){
              otherUserData.removeWhere((profile) => profile.uid == currentUserController.currentUserData.value!.userData.userId);
            }
-           controller.updateLikedByCurrentAndOther(context : context, currentUserData: otherUserData,otherUserData: otherUserData, otherUserUid: dislikedUid);
 
-           MySnackBar.showSuccess(message: "Done...", context: context, durationInSeconds: 2);
-           Navigator.pop(context);
+           if(likedProfileList != null ){
+             for(Profile p in likedProfileList){
+               log("-------------------lenghth ; ${otherUserData?.length}");
+               p.printDetails();
+             }
+           }
+
+           controller.updateLikedByCurrentAndOther(context : context, currentUserData: likedProfileList,otherUserData: otherUserData, otherUserUid: dislikedUid);
+           //
+           // MySnackBar.showSuccess(message: "Done...", context: context, durationInSeconds: 2);
+           // Navigator.pop(context);
+
          }catch(e){
 
          }finally{

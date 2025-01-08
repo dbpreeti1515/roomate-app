@@ -22,8 +22,9 @@ import '../widget/toggle_details.dart';
 
 class FlatPersonalProfileScreen extends StatefulWidget {
   final OverallModel likeProfileData;
+   final String fromScreen;
 
-  const FlatPersonalProfileScreen({super.key, required this.likeProfileData});
+  const FlatPersonalProfileScreen({super.key, required this.likeProfileData, required this.fromScreen});
 
   @override
   State<FlatPersonalProfileScreen> createState() =>
@@ -86,12 +87,12 @@ class _FlatPersonalProfileScreenState extends State<FlatPersonalProfileScreen> {
           ),
         ),
       ),
-      bottomNavigationBar: BottomActionBarProfile(
+      bottomNavigationBar:  widget.fromScreen == 'liked' ? BottomActionBarProfile(
         screenWidth: screenWidth,
         screenHeight: screenHeight,
         dislikedUid: widget.likeProfileData.userData.userId,
         likedProfileData: widget.likeProfileData,
-      ),
+      ) : SizedBox(),
     );
   }
 }
@@ -186,7 +187,7 @@ class PersonalDetailsSection extends StatelessWidget {
         PersonalDetailsFP(
           controller: controller,
           screenWidth: screenWidth,
-          name: userData.name ?? '',
+          name: likeProfileData.tellUsAboutYourself.fullName ?? userData.name ?? '',
           description: likeProfileData.listYourFlat?.flatDescription ?? '',
           likedProfileData: likeProfileData,
         ),

@@ -132,7 +132,7 @@ class _LikedUsersScreenState extends State<LikedUsersScreen> {
                               name: user_data.name?? 'unknown',  // Accessing user data
                               location: user_data.address?? 'unknown',
                               details:  user_data.email?? 'unknown',
-                              imageUrl: overallModel.profilePic  ?? user_data.userImage ?? 'https://lh3.googleusercontent.com/a/ACg8ocKShIEQMlOjJ1F9mZMdsMDVNfNqOviKSWWSL5IRUxTB3X5tovU=s96-c',
+                              imageUrl: overallModel.profilePic  ??overallModel.tellUsAboutYourself.personalImages.first ?? user_data.userImage ?? 'https://lh3.googleusercontent.com/a/ACg8ocKShIEQMlOjJ1F9mZMdsMDVNfNqOviKSWWSL5IRUxTB3X5tovU=s96-c',
                               likedOverallModel : overallModel,
                             );
                           },

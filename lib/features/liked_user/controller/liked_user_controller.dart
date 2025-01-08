@@ -158,7 +158,7 @@ class LikedUserController extends GetxController {
       likeProfile.assignAll(tempLikedProfiles);
 
       // Sort profiles by timestamp (if present)
-      likeProfile.sort((a, b) => b.updatedAt.compareTo(a.updatedAt));
+      // likeProfile.sort((a, b) => b.updatedAt.compareTo(a.updatedAt));
       //     // Sort profiles by timestamp (if present)
 
 
@@ -320,8 +320,8 @@ class LikedUserController extends GetxController {
       } else {
         print("No user document found for ID: ${currentUser.uid}");
       }
-    } catch (e) {
-      print("Error fetching user data: $e");
+    } catch (e,s) {
+      log("Error fetching user data: $e $s");
     }
   }
 

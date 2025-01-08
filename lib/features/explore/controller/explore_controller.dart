@@ -93,7 +93,6 @@ class ExploreController extends GetxController {
           .where('hasFlat', isEqualTo: !isLookingForFlat)
           .get();
 
-
       log('---------------------$whatAreYouLookingFor => $isLookingForFlat --------------');
 
       // Clear existing swipe items
@@ -102,7 +101,7 @@ class ExploreController extends GetxController {
       for (var doc in usersSnapshot.docs) {
         Map<String, dynamic>? userData = doc.data() as Map<String, dynamic>?;
         if (userData != null) {
-          Map<String, dynamic> jsonEncodableData =
+          Map<String, dynamic>? jsonEncodableData =
               _convertToJsonEncodable(userData);
 
           // log("--------------------------------------------");
@@ -122,8 +121,8 @@ class ExploreController extends GetxController {
           // print("-------------------overall-------------------------");
           // log("-----overall-------${user}");
           // print("--------------------------------------------");
-
-          // print("------------user ${user.userData.userId} ----------------");
+          //
+          // print("------------user ${user.userData.userId} registered = ${jsonEncodableData['isRegistered']} ----------------");
 
           // log("------------likedUser---------------- ${user.likedProfiles?.length}");
           // log("------------filteredUser---------------- ${filteredUser(user: user)}");
@@ -202,8 +201,6 @@ class ExploreController extends GetxController {
       update(); // Notify UI to rebuild
     } catch (e, stackTrace) {
       log("Error fetching user data: $e $stackTrace");
-      print(
-          "------------------------catch-----------------------${isLoading.value}-----------------------------------------------");
     } finally {
       matchEngine = MatchEngine(swipeItems:swipeItems.value );
       isLoading.value = false;
@@ -349,7 +346,7 @@ class ExploreController extends GetxController {
 }
 
 /// Helper function to recursively convert Timestamp objects to DateTime strings
-Map<String, dynamic> _convertToJsonEncodable(Map<String, dynamic> data) {
+Map<String, dynamic> _convertToJsonEncodable(Map<String, dynamic>? data) {
   if (data == null) {
     return {};
   }
