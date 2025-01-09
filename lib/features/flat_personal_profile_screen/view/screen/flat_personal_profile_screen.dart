@@ -22,7 +22,7 @@ import '../widget/toggle_details.dart';
 
 class FlatPersonalProfileScreen extends StatefulWidget {
   final OverallModel likeProfileData;
-   final String fromScreen;
+  final String fromScreen;
 
   const FlatPersonalProfileScreen({super.key, required this.likeProfileData, required this.fromScreen});
 
@@ -69,19 +69,19 @@ class _FlatPersonalProfileScreenState extends State<FlatPersonalProfileScreen> {
               Obx(() {
                 return controller.showFlatDetails.value
                     ? FlatDetailsSection(
-                        controller: controller,
-                        likeProfileData: widget.likeProfileData,
-                        screenWidth: screenWidth,
-                        listYourFlatScreen: ListYourFlatScreen(),
-                      )
+                  controller: controller,
+                  likeProfileData: widget.likeProfileData,
+                  screenWidth: screenWidth,
+                  listYourFlatScreen: ListYourFlatScreen(),
+                )
                     : PersonalDetailsSection(
-                        controller: controller,
-                        userData: userData,
-                        likeProfileData: widget.likeProfileData,
-                        screenWidth: screenWidth,
-                        tellMeAboutUrController:
-                            Get.put(TellMeAboutUrController()),
-                      );
+                  controller: controller,
+                  userData: userData,
+                  likeProfileData: widget.likeProfileData,
+                  screenWidth: screenWidth,
+                  tellMeAboutUrController:
+                  Get.put(TellMeAboutUrController()),
+                );
               }),
             ],
           ),
@@ -120,45 +120,45 @@ class FlatDetailsSection extends StatelessWidget {
 
     return hasFlat
         ? Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              FlatDetailsFP(
-                controller: controller,
-                likedProfileData: likeProfileData,
-                screenWidth: screenWidth,
-              ),
-              const SizedBox(height: 20),
-              RentAndFlatType(
-                screenWidth: screenWidth,
-                overallModel: likeProfileData,
-              ),
-              const SizedBox(height: 20),
-              AmenitiesSectionPersonal(
-                listyourFlatScreen: listYourFlatScreen,
-                overallModel: likeProfileData,
-              ),
-            ],
-          )
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        FlatDetailsFP(
+          controller: controller,
+          likedProfileData: likeProfileData,
+          screenWidth: screenWidth,
+        ),
+        const SizedBox(height: 20),
+        RentAndFlatType(
+          screenWidth: screenWidth,
+          overallModel: likeProfileData,
+        ),
+        const SizedBox(height: 20),
+        AmenitiesSectionPersonal(
+          listyourFlatScreen: listYourFlatScreen,
+          overallModel: likeProfileData,
+        ),
+      ],
+    )
         : Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              SizedBox(height: 20),
-              Center(
-                child: SvgPicture.asset(
-                  'assets/svg/icons/empty-box.svg',
-                  width: 100,
-                  height: 100,
-                ),
-              ),
-              MySubHeadingText(
-                text: 'Flats not available',
-                fontSize: 16,
-                fontWeight: FontWeight.w600,
-                color: Colors.black,
-              ),
-            ],
-          );
+      mainAxisAlignment: MainAxisAlignment.center,
+      crossAxisAlignment: CrossAxisAlignment.center,
+      children: [
+        SizedBox(height: 20),
+        Center(
+          child: SvgPicture.asset(
+            'assets/svg/icons/empty-box.svg',
+            width: 100,
+            height: 100,
+          ),
+        ),
+        MySubHeadingText(
+          text: 'Flats not available',
+          fontSize: 16,
+          fontWeight: FontWeight.w600,
+          color: Colors.black,
+        ),
+      ],
+    );
   }
 }
 
@@ -187,11 +187,7 @@ class PersonalDetailsSection extends StatelessWidget {
         PersonalDetailsFP(
           controller: controller,
           screenWidth: screenWidth,
- 
-       
- 
           name: likeProfileData.tellUsAboutYourself.fullName ?? userData.name ?? '',
- 
           description: likeProfileData.listYourFlat?.flatDescription ?? '',
           likedProfileData: likeProfileData,
         ),

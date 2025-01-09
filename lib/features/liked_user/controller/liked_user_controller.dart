@@ -87,42 +87,42 @@ class LikedUserController extends GetxController {
       // log('-----------allLikedProfiles  ${userData.likedProfiles} ---------------');
 
       // log("Liked Profiles List: $likedProfilesList");
-  //     // Fetch user data for each liked profile
-  //     for (OverallModel likedProfile in data['likedProfiles'] ?? []) {
-  //       String likedUserId = likedProfile.userData.userId;
-  //
-  //       // Fetch liked user data
-  //       DocumentSnapshot likedUserSnapshot = await FirebaseFirestore.instance
-  //           .collection('Users')
-  //           .doc(likedUserId)
-  //           .get();
-  //
-  //       if (likedUserSnapshot.exists) {
-  //         OverallModel likedUserData = likedUserSnapshot.data() as OverallModel;
-  //
-  //         // Add the user data to the liked profile
-  //         // likeProfile.add(likedUserData);
-  //
-  //         // Add this profile with the updated user data to the temporary list
-  //         tempLikedProfiles.add(likedUserData);
-  //       }
-  //     }
-  //
-  //     // Assign all the updated liked profiles to the RxList
-  //     likeProfile.assignAll(tempLikedProfiles);
-  //
-  //     // Sort profiles by timestamp (if present)
-  //     likeProfile.sort((a, b) => b.updatedAt.compareTo(a.updatedAt));
-  //
-  //     // log("Liked Profiles: $likedProfilesUid");
-  //   } catch (e, stacktrace) {
-  //     // log("Error fetching user data: $e");
-  //     debugPrintStack(label: ' error $e stackTrace $stacktrace');
-  //   } finally {
-  //     isLoading.value = false;
-  //   }
-  //
-  // }
+      //     // Fetch user data for each liked profile
+      //     for (OverallModel likedProfile in data['likedProfiles'] ?? []) {
+      //       String likedUserId = likedProfile.userData.userId;
+      //
+      //       // Fetch liked user data
+      //       DocumentSnapshot likedUserSnapshot = await FirebaseFirestore.instance
+      //           .collection('Users')
+      //           .doc(likedUserId)
+      //           .get();
+      //
+      //       if (likedUserSnapshot.exists) {
+      //         OverallModel likedUserData = likedUserSnapshot.data() as OverallModel;
+      //
+      //         // Add the user data to the liked profile
+      //         // likeProfile.add(likedUserData);
+      //
+      //         // Add this profile with the updated user data to the temporary list
+      //         tempLikedProfiles.add(likedUserData);
+      //       }
+      //     }
+      //
+      //     // Assign all the updated liked profiles to the RxList
+      //     likeProfile.assignAll(tempLikedProfiles);
+      //
+      //     // Sort profiles by timestamp (if present)
+      //     likeProfile.sort((a, b) => b.updatedAt.compareTo(a.updatedAt));
+      //
+      //     // log("Liked Profiles: $likedProfilesUid");
+      //   } catch (e, stacktrace) {
+      //     // log("Error fetching user data: $e");
+      //     debugPrintStack(label: ' error $e stackTrace $stacktrace');
+      //   } finally {
+      //     isLoading.value = false;
+      //   }
+      //
+      // }
       // Fetch user data for each liked profile
 
       for (Profile likedProfile in allLikedProfiles ?? []) {
@@ -134,7 +134,7 @@ class LikedUserController extends GetxController {
             .doc(likedUserId)
             .get();
 
-         // log('-----------likeduser uid $likedUserId ---------------');
+        // log('-----------likeduser uid $likedUserId ---------------');
 
         if (likedUserSnapshot.exists) {
           Map<String, dynamic> likedUserData = likedUserSnapshot.data() as Map<String, dynamic>;
@@ -149,7 +149,7 @@ class LikedUserController extends GetxController {
 
           OverallModel parsedLikedProfile = OverallModel.fromJson(jsonEncodableData);
 
-         tempLikedProfiles.add(parsedLikedProfile);
+          tempLikedProfiles.add(parsedLikedProfile);
 
         }
       }

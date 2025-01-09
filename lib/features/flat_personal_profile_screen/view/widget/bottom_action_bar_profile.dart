@@ -40,14 +40,14 @@ class BottomActionBarProfile extends StatelessWidget {
 
               // log("___________________currentUserId = ${user.userData.userId}  listOfLikedBy = ${likedByOtherList.length} ${user?.likedByOther!.length}--------------");
 
-             if( likedByOtherList.isNotEmpty ){
-               likedByOtherList.removeWhere((profile) => profile.uid == dislikedUid);
-               await  controller.updateWhenUserDisliked(context : context, likedByOtherList: likedByOtherList, dislikedUid: dislikedUid );
+              if( likedByOtherList.isNotEmpty ){
+                likedByOtherList.removeWhere((profile) => profile.uid == dislikedUid);
+                await  controller.updateWhenUserDisliked(context : context, likedByOtherList: likedByOtherList, dislikedUid: dislikedUid );
 
-             }
+              }
             },
             child: Obx(
-              ()=> Material(
+                  ()=> Material(
                 elevation: 6,
                 shape: CircleBorder(),
                 shadowColor: Colors.grey.withOpacity(0.5),
@@ -66,81 +66,70 @@ class BottomActionBarProfile extends StatelessWidget {
           SizedBox(width: screenWidth * 0.1),
 
           InkWell(
-          onTap: () async {
+            onTap: () async {
 
-         try{
-           controller.isLikedSaved.value = true;
-           // await exploreRepo.addToLikedProfiles(likedUserId: likedProfileData.userData.userId, context: context) ;
-           await exploreRepo.addToMatchListProfiles(likedUserId: likedProfileData.userData.userId, context: context) ;
+              try{
+                controller.isLikedSaved.value = true;
+                // await exploreRepo.addToLikedProfiles(likedUserId: likedProfileData.userData.userId, context: context) ;
+                await exploreRepo.addToMatchListProfiles(likedUserId: likedProfileData.userData.userId, context: context) ;
 
-           currentUserController.currentUserData;
-           var user = currentUserController.currentUserData.value ;
-           List<Profile>?  likedProfileList = user?.likedByOther;
-           List<Profile>?  otherUserData = likedProfileData.likedByOther;
+                currentUserController.currentUserData;
+                var user = currentUserController.currentUserData.value ;
+                List<Profile>?  likedProfileList = user?.likedByOther;
+                List<Profile>?  otherUserData = likedProfileData.likedByOther;
 
-< 
-           if( likedProfileList != null ){
-             likedProfileList.removeWhere((profile) => profile.uid == dislikedUid);
-           }if( otherUserData != null ){
-             otherUserData.removeWhere((profile) => profile.uid == currentUserController.currentUserData.value!.userData.userId);
-           }
-           controller.updateLikedByCurrentAndOther(context : context, currentUserData: otherUserData,otherUserData: otherUserData, otherUserUid: dislikedUid);
+                //testing lists
+                // if(likedProfileList != null ){
+                //   for(Profile p in likedProfileList){
+                //     log("-------------------lenghth ; ${likedProfileList.length}");
+                //     p.printDetails();
+                //   }
+                // }
+                if(otherUserData != null ){
+                  for(Profile p in otherUserData){
+                    log("-------------------lenghth ; ${otherUserData.length}");
+                    p.printDetails();
+                  }
+                }
 
-           MySnackBar.showSuccess(message: "Done...", context: context, durationInSeconds: 2);
-           Navigator.pop(context);
- 
-           //testing lists
-           // if(likedProfileList != null ){
-           //   for(Profile p in likedProfileList){
-           //     log("-------------------lenghth ; ${likedProfileList.length}");
-           //     p.printDetails();
-           //   }
-           // }
-           if(otherUserData != null ){
-             for(Profile p in otherUserData){
-               log("-------------------lenghth ; ${otherUserData.length}");
-               p.printDetails();
-             }
-           }
+                if( likedProfileList != null && likedProfileList.isNotEmpty ){
+                  likedProfileList.removeWhere((profile) => profile.uid == dislikedUid);
+                }if( otherUserData != null  && otherUserData.isNotEmpty ){
+                  otherUserData.removeWhere((profile) => profile.uid == currentUserController.currentUserData.value!.userData.userId);
+                }
 
-           if( likedProfileList != null && likedProfileList.isNotEmpty ){
-             likedProfileList.removeWhere((profile) => profile.uid == dislikedUid);
-           }if( otherUserData != null  && otherUserData.isNotEmpty ){
-             otherUserData.removeWhere((profile) => profile.uid == currentUserController.currentUserData.value!.userData.userId);
-           }
+                if(likedProfileList != null ){
+                  for(Profile p in likedProfileList){
+                    log("-------------------lenghth ; ${otherUserData?.length}");
+                    p.printDetails();
+                  }
+                }
 
-           if(likedProfileList != null ){
-             for(Profile p in likedProfileList){
-               log("-------------------lenghth ; ${otherUserData?.length}");
-               p.printDetails();
-             }
-           }
+                controller.updateLikedByCurrentAndOther(context : context, currentUserData: likedProfileList,otherUserData: otherUserData, otherUserUid: dislikedUid);
+                //
+                // MySnackBar.showSuccess(message: "Done...", context: context, durationInSeconds: 2);
+                // Navigator.pop(context);
 
-           controller.updateLikedByCurrentAndOther(context : context, currentUserData: likedProfileList,otherUserData: otherUserData, otherUserUid: dislikedUid);
-           //
-           // MySnackBar.showSuccess(message: "Done...", context: context, durationInSeconds: 2);
-           // Navigator.pop(context);
- 
-         }catch(e){
+              }catch(e){
 
-         }finally{
-             controller.isLikedSaved.value = false;
-         }
+              }finally{
+                controller.isLikedSaved.value = false;
+              }
 
 
-          },
-          child: Obx(
-          ()=> Material(
-              elevation: 6,
-              shape: CircleBorder(),
-              shadowColor: Colors.grey.withOpacity(0.5),
-              child: controller.isLikedSaved.value ? CircularProgressIndicator(strokeWidth: 3,) : CircleAvatar(
-                radius: screenWidth * 0.08,
-                backgroundColor: Colors.white,
-                child: SvgPicture.asset(AppSvg.heart_shine, width: 30, height: 30),
+            },
+            child: Obx(
+                  ()=> Material(
+                elevation: 6,
+                shape: CircleBorder(),
+                shadowColor: Colors.grey.withOpacity(0.5),
+                child: controller.isLikedSaved.value ? CircularProgressIndicator(strokeWidth: 3,) : CircleAvatar(
+                  radius: screenWidth * 0.08,
+                  backgroundColor: Colors.white,
+                  child: SvgPicture.asset(AppSvg.heart_shine, width: 30, height: 30),
+                ),
               ),
             ),
-          ),
           ),
         ],
       ),

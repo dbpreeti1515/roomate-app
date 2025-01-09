@@ -11,7 +11,7 @@ class OverallModel {
     // required this.deviceToken,
     required this.roomiePreference,
     required this.whatAreYouLookingFor,
-     this.lifestyleFit,
+    this.lifestyleFit,
     required this.userData,
     required this.status,
     // required this.updatedAt,
@@ -39,7 +39,7 @@ class OverallModel {
   // late final List<dynamic> deviceToken;
   late final RoomiePreference roomiePreference;
   late final String whatAreYouLookingFor;
-    LifestyleFit? lifestyleFit;
+  LifestyleFit? lifestyleFit;
   late final UserData userData;
   late final bool status;
   // late final String updatedAt;
@@ -252,14 +252,14 @@ class ListYourFlat {
   String? uid;
 
   ListYourFlat( {
-     this.flatDescription,
-     this.selectedAmenities,
-     this.flatType,
-     this.rentPerPerson,
-     this.personalImages,
-     this.personalVideo,
-     this.docId,
-     this.uid,
+    this.flatDescription,
+    this.selectedAmenities,
+    this.flatType,
+    this.rentPerPerson,
+    this.personalImages,
+    this.personalVideo,
+    this.docId,
+    this.uid,
   });
 
 
@@ -292,7 +292,7 @@ class ListYourFlat {
       'docId': docId,
       'uid': uid,
     };
-}
+  }
 }
 
 class TellUsAboutYourself {

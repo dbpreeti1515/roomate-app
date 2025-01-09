@@ -43,19 +43,17 @@ class LikedUserProfileWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     String roomiePref =
-        likedOverallModel.roomiePreference.lookingFor.join(", ");
+    likedOverallModel.roomiePreference.lookingFor.join(", ");
 
     return InkWell(
       onTap: () {
         context.pushNamed(RouteConstants.flat_personal_profile_screen,
- 
             extra: {
               'user': likedOverallModel as OverallModel,
               'fromScreen': 'liked', // Pass your string value here
             }
         );
 
- 
         // Navigator.pushNamed(context, MaterialPageRoute(builder: FlatPersonalProfileScreen()));
       },
       child: Container(
@@ -132,8 +130,8 @@ class LikedUserProfileWidget extends StatelessWidget {
                     likedOverallModel.hasFlat == null
                         ? 'Detail : Unavailable'
                         : likedOverallModel.hasFlat!
-                            ? "${likedOverallModel.listYourFlat?.flatType} , ${likedOverallModel.listYourFlat?.rentPerPerson} / month"
-                            : 'Also looking for a flat',
+                        ? "${likedOverallModel.listYourFlat?.flatType} , ${likedOverallModel.listYourFlat?.rentPerPerson} / month"
+                        : 'Also looking for a flat',
 
                     // controller.profiles[0]['details']?.toString() ?? '',
                     style: theme.textTheme.bodySmall?.copyWith(
