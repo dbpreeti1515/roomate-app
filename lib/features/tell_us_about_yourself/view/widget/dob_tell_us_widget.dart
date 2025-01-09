@@ -111,46 +111,15 @@ import 'package:get/get.dart';
 
 
 
-class DobTellUsWidget extends StatefulWidget {
+class DobTellUsWidget extends StatelessWidget {
   final double width;
 
-  const DobTellUsWidget({required this.width, super.key});
+   const DobTellUsWidget({required this.width, super.key});
 
-  @override
-  State<DobTellUsWidget> createState() => _DobTellUsWidgetState();
-}
-
-class _DobTellUsWidgetState extends State<DobTellUsWidget> {
-  // Controllers for text fields
-  late TextEditingController dayController;
-  late TextEditingController monthController;
-  late TextEditingController yearController;
-
-  // Focus nodes for text fields
-  late FocusNode dayFocusNode;
-  late FocusNode monthFocusNode;
-  late FocusNode yearFocusNode;
-
-  @override
-  void initState() {
-    super.initState();
-
-    // Initialize controllers with existing values from the controller
-    final TellMeAboutUrController controller = Get.find();
-    dayController = TextEditingController(text: controller.dayOfBirth.value);
-    monthController =
-        TextEditingController(text: controller.monthOfBirth.value);
-    yearController = TextEditingController(text: controller.yearOfBirth.value);
-
-    // Initialize focus nodes
-    dayFocusNode = FocusNode();
-    monthFocusNode = FocusNode();
-    yearFocusNode = FocusNode();
-  }
-
+  // // Controllers for text fields
   @override
   Widget build(BuildContext context) {
-    final TellMeAboutUrController controller = Get.find();
+    final TellMeAboutUrController controller = Get.find<TellMeAboutUrController>();
 
     // -------------------
     // // Define controllers and focus nodes
@@ -175,137 +144,196 @@ class _DobTellUsWidgetState extends State<DobTellUsWidget> {
           theme.textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.w500),
         ),
         SizedBox(height: 8),
-        Row(
-          children: [
-            // Day Field
-            Column(
-              children: [
-                TextFormFieldWithContainer.buildTextFieldDayMonthYear(
-                  label: "Day",
-                  hintText: "DD",
-                  isKeyboardNum: true,
-                  context: context,
-                  controller: dayController,
-                  focusNode: dayFocusNode,
-                  maxLength: 2,
-                  onChanged: (value) {
-                    controller.updateDayOfBirth(value);
-                    if (value.length == 2) {
-                      FocusScope.of(context).requestFocus(monthFocusNode);
-                    }
-                  },
-                  screenSize: widget.width * 0.135,
-                  style: theme.textTheme.bodyLarge,
-                  validator: (value) {
-                    // Validate full name field
-                    if (controller.dayOfBirth.value.trim().isEmpty) {
-                      return 'Day required';
-                    } else if (int.parse(controller.dayOfBirth.value) > 31) {
-                      //int.parse(controller.dayOfBirth.value) <= 31
-                      return 'Enter valid day';
-                    }
-                    return null;
-                  },
-                ),
-                Obx(() {
-                  return controller.dayError.value.isNotEmpty
-                      ? Align(
-                    alignment: Alignment.topLeft,
-                    child: Text(controller.dayError.value,
-                        textAlign: TextAlign.start,
-                        style: const TextStyle(color: Colors.red)),
-                  )
-                      : const SizedBox.shrink();
-                }),
-              ],
-            ),
-            SizedBox(width: widget.width * 0.02),
-            // Month Field
-            Column(
-              children: [
-                TextFormFieldWithContainer.buildTextFieldDayMonthYear(
-                  label: "Month",
-                  hintText: "MM",
-                  isKeyboardNum: true,
-                  context: context,
-                  controller: monthController,
-                  focusNode: monthFocusNode,
-                  maxLength: 2,
-                  onChanged: (value) {
-                    controller.updateMonthOfBirth(value);
-                    if (value.length == 2) {
-                      FocusScope.of(context).requestFocus(yearFocusNode);
-                    }
-                  },
-                  screenSize: widget.width * 0.140,
-                  style: theme.textTheme.bodyLarge,
-                  validator: (value) {
-                    // Validate full name field
-                    if (controller.monthOfBirth.value.trim().isEmpty) {
-                      return 'Month required';
-                    } else if (int.parse(controller.monthOfBirth.value) > 12) {
-                      //int.parse(controller.monthOfBirth.value) <= 12
-                      return 'Enter valid Month';
-                    }
-                    return null;
-                  },
-                ),
-                Obx(() {
-                  return controller.dayError.value.isNotEmpty
-                      ? Align(
-                    alignment: Alignment.topLeft,
-                    child: Text(controller.dayError.value,
-                        textAlign: TextAlign.start,
-                        style: const TextStyle(color: Colors.red)),
-                  )
-                      : const SizedBox.shrink();
-                }),
-              ],
-            ),
-            SizedBox(width: widget.width * 0.02),
-            // Year Field
-            Column(
-              children: [
-                TextFormFieldWithContainer.buildTextFieldDayMonthYear(
-                  label: "Year",
-                  hintText: "YYYY",
-                  isKeyboardNum: true,
-                  context: context,
-                  controller: yearController,
-                  focusNode: yearFocusNode,
-                  maxLength: 4,
-                  onChanged: (value) {
-                    controller.updateYearOfBirth(value);
-                  },
-                  screenSize: widget.width * 0.180,
-                  validator: (value) {
-                    // Validate full name field
-                    if (controller.yearOfBirth.value.trim().isEmpty) {
-                      return 'Year required';
-                    } else if (controller.yearOfBirth.value.length != 4) {
-                      return 'Enter valid Year';
-                    }
-                    return null;
-                  },
-                ),
-                Obx(() {
-                  return controller.dayError.value.isNotEmpty
-                      ? Align(
-                    alignment: Alignment.topLeft,
-                    child: Text(controller.dayError.value,
-                        textAlign: TextAlign.start,
-                        style: const TextStyle(color: Colors.red)),
-                  )
-                      : const SizedBox.shrink();
-                }),
-              ],
-            ),
-          ],
+        InkWell(
+          onTap: () async {
+            DateTime? pickedDate = await showDatePicker(
+              context: context,
+              initialDate: DateTime.now().subtract(const Duration(days: 6570)), // Default age ~18 years
+              firstDate: DateTime(1900), // Earliest selectable date
+              lastDate: DateTime.now(), // Latest selectable date
+            );
+
+            if (pickedDate != null) {
+              // Update the controller with selected date parts
+              controller.updateDayOfBirth(pickedDate.day.toString());
+              controller.updateMonthOfBirth(pickedDate.month.toString());
+              controller.updateYearOfBirth(pickedDate.year.toString());
+            }
+          },
+          child: Obx(() {
+            // Display the selected date in a readable format
+            String selectedDate = '';
+            if (controller.dayOfBirth.value.isNotEmpty &&
+                controller.monthOfBirth.value.isNotEmpty &&
+                controller.yearOfBirth.value.isNotEmpty) {
+              selectedDate =
+              '${controller.dayOfBirth.value}/${controller.monthOfBirth.value}/${controller.yearOfBirth.value}';
+            } else {
+              selectedDate = 'Tap to select your date of birth';
+            }
+
+            return Container(
+              padding: EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+              decoration: BoxDecoration(
+                border: Border.all(color: Colors.grey),
+                borderRadius: BorderRadius.circular(8),
+              ),
+              child: Text(
+                selectedDate,
+                style: theme.textTheme.bodyMedium?.copyWith(color: Colors.grey),
+              ),
+            );
+          }),
         ),
+        Obx(() {
+          return controller.dayError.value.isNotEmpty ||
+              controller.monthError.value.isNotEmpty ||
+              controller.yearError.value.isNotEmpty
+              ? Align(
+            alignment: Alignment.topLeft,
+            child: Text(
+              'Please enter a valid date of birth',
+              textAlign: TextAlign.start,
+              style: const TextStyle(color: Colors.red),
+            ),
+          )
+              : const SizedBox.shrink();
+        }),
       ],
     );
   }
 }
+        // Row(
+        //   children: [
+        //     // Day Field
+        //     Column(
+        //       children: [
+        //         TextFormFieldWithContainer.buildTextFieldDayMonthYear(
+        //           label: "Day",
+        //           hintText: "DD",
+        //           isKeyboardNum: true,
+        //           context: context,
+        //           controller: dayController,
+        //           focusNode: dayFocusNode,
+        //           maxLength: 2,
+        //           onChanged: (value) {
+        //             controller.updateDayOfBirth(value);
+        //             if (value.length == 2) {
+        //               FocusScope.of(context).requestFocus(monthFocusNode);
+        //             }
+        //           },
+        //           screenSize: width * 0.135,
+        //           style: theme.textTheme.bodyLarge,
+        //           validator: (value) {
+        //             // Validate full name field
+        //             if (controller.dayOfBirth.value.trim().isEmpty) {
+        //               return 'Day required';
+        //             } else if (int.parse(controller.dayOfBirth.value) > 31) {
+        //               //int.parse(controller.dayOfBirth.value) <= 31
+        //               return 'Enter valid day';
+        //             }
+        //             return null;
+        //           },
+        //         ),
+        //         Obx(() {
+        //           return controller.dayError.value.isNotEmpty
+        //               ? Align(
+        //             alignment: Alignment.topLeft,
+        //             child: Text(controller.dayError.value,
+        //                 textAlign: TextAlign.start,
+        //                 style: const TextStyle(color: Colors.red)),
+        //           )
+        //               : const SizedBox.shrink();
+        //         }),
+        //       ],
+        //     ),
+        //     SizedBox(width: width * 0.02),
+        //     // Month Field
+        //     Column(
+        //       children: [
+        //         TextFormFieldWithContainer.buildTextFieldDayMonthYear(
+        //           label: "Month",
+        //           hintText: "MM",
+        //           isKeyboardNum: true,
+        //           context: context,
+        //           controller: monthController,
+        //           focusNode: monthFocusNode,
+        //           maxLength: 2,
+        //           onChanged: (value) {
+        //             controller.updateMonthOfBirth(value);
+        //             if (value.length == 2) {
+        //               FocusScope.of(context).requestFocus(yearFocusNode);
+        //             }
+        //           },
+        //           screenSize: width * 0.140,
+        //           style: theme.textTheme.bodyLarge,
+        //           validator: (value) {
+        //             // Validate full name field
+        //             if (controller.monthOfBirth.value.trim().isEmpty) {
+        //               return 'Month required';
+        //             } else if (int.parse(controller.monthOfBirth.value) > 12) {
+        //               //int.parse(controller.monthOfBirth.value) <= 12
+        //               return 'Enter valid Month';
+        //             }
+        //             return null;
+        //           },
+        //         ),
+        //         Obx(() {
+        //           return controller.dayError.value.isNotEmpty
+        //               ? Align(
+        //             alignment: Alignment.topLeft,
+        //             child: Text(controller.dayError.value,
+        //                 textAlign: TextAlign.start,
+        //                 style: const TextStyle(color: Colors.red)),
+        //           )
+        //               : const SizedBox.shrink();
+        //         }),
+        //       ],
+        //     ),
+        //     SizedBox(width: width * 0.02),
+        //     // Year Field
+        //     Column(
+        //       children: [
+        //         TextFormFieldWithContainer.buildTextFieldDayMonthYear(
+        //           label: "Year",
+        //           hintText: "YYYY",
+        //           isKeyboardNum: true,
+        //           context: context,
+        //           controller: yearController,
+        //           focusNode: yearFocusNode,
+        //           maxLength: 4,
+        //           onChanged: (value) {
+        //             controller.updateYearOfBirth(value);
+        //           },
+        //           screenSize: width * 0.180,
+        //           validator: (value) {
+        //             // Validate full name field
+        //             if (controller.yearOfBirth.value.trim().isEmpty) {
+        //               return 'Year required';
+        //             } else if (controller.yearOfBirth.value.length != 4) {
+        //               return 'Enter valid Year';
+        //             }
+        //             return null;
+        //           },
+        //         ),
+        //         Obx(() {
+        //           return controller.dayError.value.isNotEmpty
+        //               ? Align(
+        //             alignment: Alignment.topLeft,
+        //             child: Text(controller.dayError.value,
+        //                 textAlign: TextAlign.start,
+        //                 style: const TextStyle(color: Colors.red)),
+        //           )
+        //               : const SizedBox.shrink();
+        //         }),
+        //       ],
+        //     ),
+        //   ],
+        // ),
+//       ],
+//     );
+//   }
+// }
 
 class DobProfileWidget extends StatelessWidget {
   final double width;

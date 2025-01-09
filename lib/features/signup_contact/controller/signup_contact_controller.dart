@@ -36,7 +36,7 @@ class SignupContactController extends GetxController {
   }
 
   // Method to send OTP
-  Future<void> sendOtp({required BuildContext context}) async {
+  Future<void> sendOtp({required BuildContext context,  bool skipUserCheck = false}) async {
     String contactNumber = contactController.text.trim();
 
     if (contactNumber.isEmpty || contactError.value.isNotEmpty) {
@@ -47,17 +47,20 @@ class SignupContactController extends GetxController {
     isLoading.value = true;
 
     try {
-      QuerySnapshot userQuery = await _firestore
-          .collection('Users')
-          .where('user_data.phone', isEqualTo: int.tryParse(contactNumber))
-          .limit(1)
-          .get();
 
-      if (userQuery.docs.isNotEmpty) {
-        isLoading.value = false;
-        contactError.value = "User already exists. Please log in instead.";
-        _showSnackbar(message: contactError.value, context: context);
-        return;
+      if (!skipUserCheck) {
+        QuerySnapshot userQuery = await _firestore
+            .collection('Users')
+            .where('user_data.phone', isEqualTo: int.tryParse(contactNumber))
+            .limit(1)
+            .get();
+
+        if (userQuery.docs.isNotEmpty) {
+          isLoading.value = false;
+          contactError.value = "User already exists. Please log in instead.";
+          _showSnackbar(message: contactError.value, context: context);
+          return;
+        }
       }
 
       await _auth.verifyPhoneNumber(
