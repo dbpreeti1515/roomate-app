@@ -187,7 +187,11 @@ class PersonalDetailsSection extends StatelessWidget {
         PersonalDetailsFP(
           controller: controller,
           screenWidth: screenWidth,
+ 
+       
+ 
           name: likeProfileData.tellUsAboutYourself.fullName ?? userData.name ?? '',
+ 
           description: likeProfileData.listYourFlat?.flatDescription ?? '',
           likedProfileData: likeProfileData,
         ),

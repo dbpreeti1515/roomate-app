@@ -35,6 +35,7 @@ class NewConnectionsSection extends GetView<ChatController> {
                 'New Connections',
                 style: theme.textTheme.headlineSmall,
               ),
+ 
               // InkWell(
               //   onTap: () {
               //     // Get.toNamed(Routes.NEWCONNECTION_SCREEN,arguments: controller.newConnectionList);
@@ -49,6 +50,7 @@ class NewConnectionsSection extends GetView<ChatController> {
               //     ),
               //   ),
               // ),
+ 
             ],
           ),
           SizedBox(height: height * 0.02),

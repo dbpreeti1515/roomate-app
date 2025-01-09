@@ -2,20 +2,18 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:flutter_widget_from_html/flutter_widget_from_html.dart';
 import 'package:get/get.dart';
+import 'package:get/get_connect/http/src/utils/utils.dart';
 import 'package:go_router/go_router.dart';
 import 'package:roomate/core/common/common_widget.dart';
-import 'package:roomate/core/common/controller/current_user_controller.dart';
 import 'package:roomate/core/components/buttons/app_button.dart';
 import 'package:roomate/core/components/buttons/sideOutlineButton.dart';
 import 'package:roomate/features/sign_in/view/controller/signin_controller.dart';
-import '../../../../core/components/appbar/inner_app_bar.dart';
-import '../../../../core/constant/app_colors.dart';
 import '../../../../core/constant/app_svg.dart';
 import '../../../../core/routes/route_constant.dart';
 import '../../../../data/repositories/auth_repository.dart';
 import '../../../../theme/theme_helper.dart';
-import '../../../signup_contact/controller/signup_contact_controller.dart';
 
 class SigninScreen extends StatelessWidget {
   const SigninScreen({super.key});
@@ -25,8 +23,6 @@ class SigninScreen extends StatelessWidget {
     final width = MediaQuery.of(context).size.width;
     final height = MediaQuery.of(context).size.height;
     final SigninController controller = Get.put(SigninController());
-    final SignupContactController signupContactController =
-        Get.put(SignupContactController());
     // final SignupController signupController =  Get.put(SignupController());
     // final OtpController otpControlller =  Get.put(OtpController());
     final GoRouter router = GoRouter.of(context);
@@ -84,11 +80,14 @@ class SigninScreen extends StatelessWidget {
               ),
 
               CW.commonTextField(
-                lableText: 'Contact Number',
+                // lableText: 'Contact Number',
+                hintText: 'Enter your contact number',
+                hintStyle: theme.textTheme.bodyLarge
+                    ?.copyWith(color: Colors.grey, fontWeight: FontWeight.w500),
                 maxLength: 13,
                 inputFormatters: [
                   FilteringTextInputFormatter.allow(
-                      RegExp(r'^[+91\d]*$')), // Allow only numbers and "+91"
+                      RegExp(r'^[+\d]*$')), // Allow only numbers and "+91"
                   LengthLimitingTextInputFormatter(
                       13), // Ensure length does not exceed +91 + 10 digits
                 ],
@@ -99,7 +98,7 @@ class SigninScreen extends StatelessWidget {
                     child: Row(
                       children: [
                         SvgPicture.asset(
-                          AppSvg.email_black,
+                          AppSvg.contact,
                           height: height * 0.03,
                         ),
                         SizedBox(
@@ -114,9 +113,20 @@ class SigninScreen extends StatelessWidget {
                     ),
                   ),
                 ),
-                keyboardType: TextInputType.number,
+                keyboardType: TextInputType.phone,
                 controller: controller.contactController,
-                onChanged: (value) => controller.validateContactNumber(),
+                onChanged: (value) {
+                  // Automatically validate and ensure +91 prefix
+                  if (!value.startsWith('+91')) {
+                    controller.contactController.text = '+91';
+                    controller.contactController.selection =
+                        TextSelection.fromPosition(
+                      TextPosition(
+                          offset: controller.contactController.text.length),
+                    );
+                  }
+                  controller.validateContactNumber();
+                },
               ),
 
               Align(
@@ -175,7 +185,7 @@ class SigninScreen extends StatelessWidget {
                           if (userExists) {
                             // User exists, proceed with sending OTP
 
-                            await controller.sendOtp( );
+                            await controller.sendOtp(context: context);
 
                             context.pushNamed(
                                 RouteConstants.otp_user_exist_screen);

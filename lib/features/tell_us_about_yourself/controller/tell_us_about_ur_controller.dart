@@ -10,7 +10,6 @@ import 'package:roomate/core/constant/app_images.dart';
 import 'package:roomate/features/tell_us_about_yourself/repository/tell_me_about_ur_repository.dart';
 
 import '../../../core/routes/route_constant.dart';
-import '../../../data/firebase/firebase_storage/firebase_storage_setup.dart';
 
 class TellMeAboutUrController extends GetxController {
   static TellMeAboutUrController get instance => Get.find();
@@ -270,7 +269,9 @@ class TellMeAboutUrController extends GetxController {
 
         if (await imageFile.exists()) {
           // Define a structured file name
+ 
           String fileName = "userProfilePhotos/${currentUser.uid}/profilePhoto_$i";
+ 
           Reference ref = FirebaseStorage.instance.ref().child(fileName);
 
           // Upload the file and retrieve the download URL

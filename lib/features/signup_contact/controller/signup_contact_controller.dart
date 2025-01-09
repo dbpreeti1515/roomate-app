@@ -1,169 +1,173 @@
-import 'package:firebase_auth/firebase_auth.dart';
-import 'package:flutter/material.dart';
-import 'package:get/get.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:get/get.dart';
+import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import '../../../commonModals/user_model/userModel.dart';
+import '../../../core/constant/app_colors.dart';
+import '../../../core/constant/app_text.dart';
+import '../../../core/network/network_manager.dart';
 import '../../../core/routes/route_constant.dart';
+import '../../../data/repositories/auth_repository.dart';
+import '../../../data/repositories/user_repository.dart';
 
-import 'package:flutter/cupertino.dart';
+class SignupController extends GetxController {
+  static SignupController get instance => Get.find();
+  var email = ''.obs;
+  var userName = ''.obs;
+  var password = ''.obs;
+  RxBool isPasswordVisible = false.obs;
+  RxBool isPasswordIconVisible = false.obs;
+  var isChecked = false.obs;
+  RxBool isLoading = false.obs;
+  Rx<UserModal> user = UserModal.empty().obs;
+  final form_Key = GlobalKey<FormState>();
+  final userRepository = Get.put(UserRepository2());
+  final TextEditingController emailController = TextEditingController();
+  final TextEditingController passwordController = TextEditingController();
+  final TextEditingController userNameController = TextEditingController();
 
-// Controller with additional validation logic
-class SignupContactController extends GetxController {
-  final FirebaseAuth _auth = FirebaseAuth.instance;
-  final FirebaseFirestore _firestore = FirebaseFirestore.instance;
+  final FirebaseFirestore _db = FirebaseFirestore.instance;
 
-  final TextEditingController contactController = TextEditingController();
-  final TextEditingController otpController = TextEditingController();
+  User? get authUser => _auth.currentUser;
 
-  var isLoading = false.obs;
-  var verificationId = ''.obs;
-  var contactError = ''.obs;
-
-  // Method to validate contact number
-  void validateContactNumber() {
-    String contactNumber = contactController.text.trim();
-
-    if (!contactNumber.startsWith('+91')) {
-      contactController.text = '+91' + contactNumber;
-      contactController.selection = TextSelection.fromPosition(
-        TextPosition(offset: contactController.text.length),
-      );
-    } else if (contactNumber.length != 13) {
-      contactError.value = 'Please enter a valid 10-digit number';
-    } else {
-      contactError.value = '';
-    }
+  @override
+  void onInit() {
+    // TODO: implement onInit
+    super.onInit();
   }
 
-  // Method to send OTP
-  Future<void> sendOtp({required BuildContext context}) async {
-    String contactNumber = contactController.text.trim();
+  void togglePasswordFieldVisibility() {
+    isPasswordVisible.value = !isPasswordVisible.value;
+  }
 
-    if (contactNumber.isEmpty || contactError.value.isNotEmpty) {
-      contactError.value = "Enter a valid contact number.";
-      return;
-    }
+  void toggleCheckBox(bool value) {
+    isChecked.value = value;
+  }
 
-    isLoading.value = true;
-
+  Future<void> fetchUserData() async {
     try {
-      QuerySnapshot userQuery = await _firestore
-          .collection('Users')
-          .where('user_data.phone', isEqualTo: int.tryParse(contactNumber))
-          .limit(1)
-          .get();
+      isLoading.value = false;
 
-      if (userQuery.docs.isNotEmpty) {
-        isLoading.value = false;
-        contactError.value = "User already exists. Please log in instead.";
-        _showSnackbar(message: contactError.value, context: context);
+      final isConnected = await NetworkManager.instance.isConnected();
+      if (!isConnected) {
+        // CM.showSnackBar(
+        //   context: context,
+        //     message: AppText.noInternetMessage);
+        user.value = await userRepository.fetchUserDetails();
+        print("User Data : User Controller");
+        // print(
+        //     'User Data : User Controller ${user.value.user!.email}, ${user.value.status}');
+
+        this.user.refresh();
+
         return;
       }
-
-      await _auth.verifyPhoneNumber(
-        phoneNumber: contactNumber,
-        verificationCompleted: (PhoneAuthCredential credential) async {
-          await _auth.signInWithCredential(credential);
-        },
-        verificationFailed: (FirebaseAuthException e) {
-          isLoading.value = false;
-          contactError.value =
-              e.message ?? "Verification failed due to an unknown error.";
-          _showSnackbar(message: contactError.value, context: context);
-        },
-        codeSent: (String verId, int? resendToken) {
-          print('OTP code sent successfully');
-          verificationId.value = verId;
-          isLoading.value = false;
-        },
-        codeAutoRetrievalTimeout: (String verId) {
-          verificationId.value = verId;
-          isLoading.value = false;
-        },
-      );
     } catch (e) {
-      isLoading.value = false;
-      contactError.value = "Error while sending OTP. $e";
-      _showSnackbar(message: contactError.value, context: context);
+      // user(UserModel.empty());
+
+      // CM.showSnackBar(message: e.toString(), context: context);
+    } finally {
+      //userLoading.value = false;
     }
   }
 
-  // Method to verify OTP and create user in Firestore
-  Future<void> verifyOtpAndSignUp(
-      {required BuildContext context,
-      required String otp,
-      required bool alreadyExist}) async {
-    if (otp.isEmpty) {
-      contactError.value = "Enter the OTP.";
-      return;
-    }
+  final FirebaseAuth _auth = FirebaseAuth.instance;
 
-    isLoading.value = true;
-
+  void register(
+      BuildContext context, String name, String email, String password) async {
     try {
-      PhoneAuthCredential credential = PhoneAuthProvider.credential(
-        verificationId: verificationId.value,
-        smsCode: otp,
-      );
-
-      UserCredential userCredential =
-          await _auth.signInWithCredential(credential);
-
-      // Fetch the user's UID and contact number
-      String userId = userCredential.user!.uid;
-      int? contactNumber = int.tryParse(contactController.text.trim());
-
-      // if (contactNumber == null) {
-      //   isLoading.value = false;
-      //   contactError.value = "Invalid contact number.";
-      //   _showSnackbar(context: context, message: contactError.value);
-      //   return;
-      // }
-
-      await _firestore.collection('Users').doc(userCredential.user!.uid).set({
-        'user_data': {
-          'phone': contactNumber,
-          'user_id': userId,
-          'address': 'Unknown Address',
-          'email': 'unknown@gmail.com',
-          'name': 'Unknown',
-          'user_image':
-              'https://st3.depositphotos.com/6672868/13701/v/450/depositphotos_137014128-stock-illustration-user-profile-icon.jpg',
-          'created_at': Timestamp.now(),
-        },
-        'isRegistered': false,
-        'status': true,
-      });
-      isLoading.value = false;
-      if (alreadyExist) {
-        context.pushNamed(RouteConstants.custom_bottom_bar);
-      } else {
-        context.pushNamed(RouteConstants.tell_us_about_ur_screen);
-      }
+      await _auth.createUserWithEmailAndPassword(
+          email: email, password: password);
+      // _navigateToHome(context);
     } catch (e) {
-      isLoading.value = false;
-      contactError.value = "Invalid OTP or sign-up failed. $e";
-      _showSnackbar(context: context, message: contactError.value);
+      _showSnackbar(context, "Error: ${e.toString()}");
     }
   }
 
-  // Method to show Snackbar
-  void _showSnackbar({required String message, required BuildContext context}) {
-    context != null
-        ? ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text(message),
-              backgroundColor: Colors.red,
-            ),
-          )
-        : null;
+  // void clickOnGoogleSignIn(GoRouter router, {required BuildContext context}) async {
+  //   try {
+  //     isLoading.value = true;
+  //     // final isConnected = await NetworkManager.instance.isConnected();
+  //     // if (!isConnected) {
+  //     //   // CM.showSnackBar(
+  //     //   //   message: AppText.noInternetMessage, context: context,
+  //     //   // );
+  //     //   // Remove Loader
+  //     //
+  //     //   isLoading.value = false;
+  //     //   return;
+  //     // }
+  //
+  //     var sign= await AuthRepository.instance.signInWIthGoogle(router, context);
+  //     print('${sign?.user} and ${sign?.credential}');
+  //
+  //
+  //     isLoading.value = false;
+  //
+  //
+  //     // CM.showSnackBar(
+  //     //     message:
+  //     //         'Your account has been blocked. For support, kindly reach out to the Mostly Event Team.',
+  //     //     duration: Duration(seconds: 4));
+  //
+  //   } catch (e) {
+  //     isLoading.value = false;
+  //     // CM.showSnackBar(context:context,message: e.toString());
+  //     print(e.toString());
+  //   }
+  // }
+
+  // void signInWithFacebook(BuildContext context) async {
+  //   final LoginResult result = await FacebookAuth.instance.login();
+  //   if (result.status == LoginStatus.success) {
+  //     final accessToken = result.accessToken;
+  //     if (accessToken != null) {
+  //       final OAuthCredential credential = FacebookAuthProvider.credential(accessToken.tokenString);
+  //       await _auth.signInWithCredential(credential);
+  //       _navigateToHome(context);
+  //     }
+  //   } else {
+  //     _showSnackbar(context, result.message ?? "Login Failed");
+  //   }
+  // }
+
+  void logout(BuildContext context) async {
+    await _auth.signOut();
+
+    context.pushReplacementNamed(RouteConstants.login);
   }
 
-  // Dispose controllers when done
+  void _showSnackbar(BuildContext context, String message) {
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text(message)));
+  }
+
+  Future<void> sendEmailVerification(User user) async {
+    await user.sendEmailVerification();
+    print("Verification email sent.");
+  }
+
   @override
   void dispose() {
-    contactController.dispose();
-    otpController.dispose();
+    // TODO: implement dispose
     super.dispose();
+    form_Key.currentState!.dispose();
+  }
+
+  static void showSnackBar(BuildContext context, String message,
+      {bool isError = false}) {
+    final snackBar = SnackBar(
+      content: Text(
+        message,
+        style: TextStyle(color: isError ? Colors.white : Colors.black),
+      ),
+      backgroundColor: isError ? Colors.red : AppColor.lightGrey,
+      duration: const Duration(seconds: 3),
+      behavior: SnackBarBehavior.floating,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+    );
+
+    ScaffoldMessenger.of(context).showSnackBar(snackBar);
   }
 }

@@ -1,16 +1,14 @@
 // Updated OTP Screen
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
-import 'package:go_router/go_router.dart';
-import 'package:roomate/core/routes/route_constant.dart';
-import 'package:roomate/features/signup_contact/controller/signup_contact_controller.dart';
+import 'package:get/get.dart';  
 import '../../../../../core/components/appbar/inner_app_bar.dart';
 import '../../../../core/common/common_method.dart';
 import '../controller/otp_user_exist_controller.dart';
+import '../controller/signin_controller.dart';
 
 class OtpUserExistScreen extends StatelessWidget {
-  final OtpUserExistController controller = Get.put(OtpUserExistController());
-  final signupController = Get.put(SignupContactController());
+  final OtpUserExistController controller = Get.put(OtpUserExistController()); 
+ final signinController = Get.put(SigninController());
 
   OtpUserExistScreen({super.key});
 
@@ -86,9 +84,9 @@ class OtpUserExistScreen extends StatelessWidget {
                 : ElevatedButton(
                     onPressed: () async {
                       controller.isVerifing.value = true;
-                      await signupController.verifyOtpAndSignUp(
+                      await signinController.verifyOtpAndLogin(
                           context: context,
-                          alreadyExist: true,
+                          // alreadyExist: true,
                           otp: controller.codeControllers
                               .map((controller) => controller.text)
                               .join());
@@ -125,7 +123,7 @@ class OtpUserExistScreen extends StatelessWidget {
                 controller.isResendCode.value = true;
                 try {
                   // Logic to resend the code
-                  await signupController.sendOtp(context: context);
+                  await signinController.sendOtp(context: context);
 
                   CM.showSnackBar(
                       message: 'A new verification code has been sent.',
