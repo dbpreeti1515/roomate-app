@@ -17,7 +17,7 @@ class BottomNavTellUsWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return InkWell(
-      onTap: () async {
+      onTap: () {
         // log('${controller.isProfileComplete()}------- ');
         // log('${controller.saveUserDataToFirebase(context).toString()}');
         controller.isProfileComplete()
@@ -29,10 +29,7 @@ class BottomNavTellUsWidget extends StatelessWidget {
         // context.pushNamed(RouteConstants.room_preference_screen );
 
         // context.pushNamed(RouteConstants.custom_bottom_bar);
-
-
       },
-
       child: Container(
         color: Colors.white,
         height: height * 0.1,
@@ -85,3 +82,20 @@ class BottomNavTellUsWidget extends StatelessWidget {
     );
   }
 }
+
+
+// onTap: ()  {
+//         // log('${controller.isProfileComplete()}------- ');
+//         // log('${controller.saveUserDataToFirebase(context).toString()}');
+//         controller.isProfileComplete()
+//             ?  controller.saveUserDataToFirebase(context)
+//             : MySnackBar.showError(
+//                 message: "Please Fill all the details", context: context);
+//         // context.pushNamed(RouteConstants.upload_your_profile_picture_screen);
+//         // context.pushNamed(RouteConstants.list_your_flat_screen);
+//         // context.pushNamed(RouteConstants.room_preference_screen );
+
+//         // context.pushNamed(RouteConstants.custom_bottom_bar);
+
+
+//       },
