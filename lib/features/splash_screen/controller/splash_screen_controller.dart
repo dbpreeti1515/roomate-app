@@ -38,28 +38,49 @@ class SplashController extends GetxController {
       return;
     }
 
+    // FirebaseAuth.instance.authStateChanges().listen((User? user) async {
+    //   if (user != null) {
+    //     await AuthRepository.instance.sendEmailVerification();
+    //     await FirebaseAuth.instance.signOut();
+    //     router.pushReplacementNamed(RouteConstants.login);
+    //     return;
+    //   }
+    //
+    //   if (user!.emailVerified) {
+    //     await userController.fetchUserData();
+    //     bool? status = userController.user.value.status;
+    //
+    //     if (status == true) {
+    //       bool isRegistered = await checkIsRegistered(user.uid);
+    //       isRegistered
+    //           ? router.goNamed(RouteConstants.custom_bottom_bar)
+    //           : router.goNamed(RouteConstants.tell_us_about_ur_screen);
+    //     } else {
+    //       router.pushReplacementNamed(RouteConstants.login);
+    //     }
+    //   }
     FirebaseAuth.instance.authStateChanges().listen((User? user) async {
-      if (user != null && !user.emailVerified) {
-        await AuthRepository.instance.sendEmailVerification();
-        await FirebaseAuth.instance.signOut();
-        router.pushReplacementNamed(RouteConstants.login);
-        return;
-      }
 
-      if (user!.emailVerified) {
-        await userController.fetchUserData();
-        bool? status = userController.user.value.status;
+      // Fetch user data
+      await userController.fetchUserData();
+      bool? status = userController.user.value.status;
 
-        if (status == true) {
-          bool isRegistered = await checkIsRegistered(user.uid);
-          isRegistered
-              ? router.goNamed(RouteConstants.custom_bottom_bar)
-              : router.goNamed(RouteConstants.tell_us_about_ur_screen);
+      if (status == true) {
+        // Check if the user is registered
+        bool isRegistered = await checkIsRegistered(user!.uid);
+        if (isRegistered) {
+          // Navigate to the home screen
+          router.goNamed(RouteConstants.custom_bottom_bar);
         } else {
-          router.pushReplacementNamed(RouteConstants.login);
+          // Navigate to the registration screen
+          router.goNamed(RouteConstants.tell_us_about_ur_screen);
         }
+      } else {
+        // If the user's status is false, redirect to login
+        router.pushReplacementNamed(RouteConstants.login);
       }
     });
+
 
     // if (user != null) {
     //   FirebaseAuth.instance.authStateChanges().listen((User? user) {

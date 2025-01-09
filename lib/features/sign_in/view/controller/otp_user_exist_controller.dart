@@ -6,13 +6,13 @@ import 'package:roomate/core/common/common_method.dart';
 
 import '../../../signup_contact/controller/signup_contact_controller.dart';
 
-
 class OtpUserExistController extends GetxController {
-  final codeControllers = List.generate(6, (index) => TextEditingController()).obs;
+  final codeControllers =
+      List.generate(6, (index) => TextEditingController()).obs;
   final focusNodes = List.generate(6, (index) => FocusNode()).obs;
 
   var isLoading = false.obs;
-  var isResendCode = false.obs;
+  RxBool isResendCode = false.obs;
   var isVerifing = false.obs;
 
   @override
@@ -54,20 +54,23 @@ class OtpUserExistController extends GetxController {
   // }
   //
 
-  Future<void> resendCode({required BuildContext context, }) async {
-    isLoading.value = true;
+  Future<void> resendCode({required BuildContext context}) async {
+    isResendCode.value = true;
     final signupController = Get.put(SignupContactController());
     try {
       // Logic to resend the code
       await signupController.sendOtp(context: context);
-
-      CM.showSnackBar(message:  'A new verification code has been sent.', context: context);
+      print('A new verification code has been sent.');
+      CM.showSnackBar(
+          message: 'A new verification code has been sent.', context: context);
     } catch (e) {
-      CM.showSnackBar(message:  'Failed to resend code. Please try again.', context: context);
+      CM.showSnackBar(
+          message: 'Failed to resend code. Please try again.',
+          context: context);
+      print('Failed to resend code. Please try again.');
     } finally {
-      isLoading.value = false;
+      isResendCode.value = false;
     }
-
   }
 
   @override

@@ -159,21 +159,18 @@ class TellMeAboutUrController extends GetxController {
     if (day.length <= 2 && int.parse(day) < 31) {
       dayOfBirth.value = day;
     }
-    validateDOB();
   }
 
   void updateMonthOfBirth(String month) {
     if (month.length <= 2) {
       monthOfBirth.value = month;
     }
-    validateDOB();
   }
 
   void updateYearOfBirth(String year) {
     if (year.length <= 4) {
       yearOfBirth.value = year;
     }
-    validateDOB();
   }
 
   void toggleServiceType(String type) {

@@ -1,0 +1,122 @@
+class DobTellUsWidget extends StatelessWidget {
+  final double width;
+
+  const DobTellUsWidget({required this.width, super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final TellMeAboutUrController controller = Get.find<TellMeAboutUrController>();
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        SizedBox(height: 16),
+        Text(
+          'Date Of Birth:',
+          style: theme.textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.w500),
+        ),
+        SizedBox(height: 8),
+        InkWell(
+          onTap: () async {
+            DateTime? pickedDate = await showDatePicker(
+              context: context,
+              initialDate: DateTime.now().subtract(const Duration(days: 6570)), // Default age ~18 years
+              firstDate: DateTime(1900), // Earliest selectable date
+              lastDate: DateTime.now(), // Latest selectable date
+            );
+
+            if (pickedDate != null) {
+              // Update the controller with selected date parts
+              controller.updateDayOfBirth(pickedDate.day.toString());
+              controller.updateMonthOfBirth(pickedDate.month.toString());
+              controller.updateYearOfBirth(pickedDate.year.toString());
+            }
+          },
+          child: Obx(() {
+            // Display the selected date in a readable format
+            String selectedDate = '';
+            if (controller.dayOfBirth.value.isNotEmpty &&
+                controller.monthOfBirth.value.isNotEmpty &&
+                controller.yearOfBirth.value.isNotEmpty) {
+              selectedDate =
+                  '${controller.dayOfBirth.value}/${controller.monthOfBirth.value}/${controller.yearOfBirth.value}';
+            } else {
+              selectedDate = 'Tap to select your date of birth';
+            }
+
+            return Container(
+              padding: EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+              decoration: BoxDecoration(
+                border: Border.all(color: Colors.grey),
+                borderRadius: BorderRadius.circular(8),
+              ),
+              child: Text(
+                selectedDate,
+                style: theme.textTheme.bodyMedium?.copyWith(color: Colors.grey),
+              ),
+            );
+          }),
+        ),
+        Obx(() {
+          return controller.dayError.value.isNotEmpty ||
+                  controller.monthError.value.isNotEmpty ||
+                  controller.yearError.value.isNotEmpty
+              ? Align(
+                  alignment: Alignment.topLeft,
+                  child: Text(
+                    'Please enter a valid date of birth',
+                    textAlign: TextAlign.start,
+                    style: const TextStyle(color: Colors.red),
+                  ),
+                )
+              : const SizedBox.shrink();
+        }),
+      ],
+    );
+  }
+}
+///////
+
+
+class TellMeAboutUrController extends GetxController {
+  static TellMeAboutUrController get instance => Get.find();
+
+  var dayOfBirth = ''.obs;
+  var monthOfBirth = ''.obs;
+  var yearOfBirth = ''.obs;
+
+  void updateDayOfBirth(String day) {
+    if (day.length <= 2 && int.parse(day) <= 31) {
+      dayOfBirth.value = day;
+    }
+  }
+
+  void updateMonthOfBirth(String month) {
+    if (month.length <= 2 && int.parse(month) <= 12) {
+      monthOfBirth.value = month;
+    }
+  }
+
+  void updateYearOfBirth(String year) {
+    if (year.length == 4 && int.parse(year) <= DateTime.now().year) {
+      yearOfBirth.value = year;
+    }
+  }
+}
+///
+
+await _repository.saveUserData(
+  uid: currentUser.uid,
+  fullName: fullName.value,
+  dayOfBirth: dayOfBirth.value,
+  monthOfBirth: monthOfBirth.value,
+  yearOfBirth: yearOfBirth.value,
+  gender: gender.value,
+  bio: bio.value,
+  location: location.value,
+  latitude: latitude.value,
+  longitude: longitude.value,
+  personalImages: imageUrls,
+  selectedServiceTypes: selectedServiceTypes,
+  isSaved: isSaved.value,
+);

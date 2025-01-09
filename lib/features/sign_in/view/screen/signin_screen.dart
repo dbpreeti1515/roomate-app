@@ -81,7 +81,7 @@ class SigninScreen extends StatelessWidget {
 
               CW.commonTextField(
                 // lableText: 'Contact Number',
-                hintText: 'Enter your contact number',
+                hintText: 'Contact Number',
                 hintStyle: theme.textTheme.bodyLarge
                     ?.copyWith(color: Colors.grey, fontWeight: FontWeight.w500),
                 maxLength: 13,

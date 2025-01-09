@@ -131,30 +131,19 @@ class OtpScreen extends StatelessWidget {
             Obx(
               () => InkWell(
                 onTap: () async {
-                  controller.isResendCode.value = true;
-                  try {
-                    // Logic to resend the code
-                    await signupController.sendOtp(context: context);
+                  print('onTap--------resendCode');
 
-                    CM.showSnackBar(
-                        message: 'A new verification code has been sent.',
-                        context: context);
-                  } catch (e) {
-                    CM.showSnackBar(
-                        message: 'Failed to resend code. Please try again.',
-                        context: context);
-                  } finally {
-                    controller.isResendCode.value = false;
-                  }
+                  await controller.resendCode(context: context);
                 },
                 child: controller.isResendCode.value
                     ? CircularProgressIndicator()
                     : Text(
                         'Resend a New Code',
                         style: theme.textTheme.bodyMedium?.copyWith(
-                            color: theme.primaryColor,
-                            fontWeight: FontWeight.w500,
-                            fontSize: screenWidth * 0.038),
+                          color: theme.primaryColor,
+                          fontWeight: FontWeight.w500,
+                          fontSize: screenWidth * 0.038,
+                        ),
                       ),
               ),
             ),

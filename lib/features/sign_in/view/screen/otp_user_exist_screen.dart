@@ -1,14 +1,14 @@
 // Updated OTP Screen
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';  
+import 'package:get/get.dart';
 import '../../../../../core/components/appbar/inner_app_bar.dart';
 import '../../../../core/common/common_method.dart';
 import '../controller/otp_user_exist_controller.dart';
 import '../controller/signin_controller.dart';
 
 class OtpUserExistScreen extends StatelessWidget {
-  final OtpUserExistController controller = Get.put(OtpUserExistController()); 
- final signinController = Get.put(SigninController());
+  final OtpUserExistController controller = Get.put(OtpUserExistController());
+  final signinController = Get.put(SigninController());
 
   OtpUserExistScreen({super.key});
 
@@ -120,21 +120,9 @@ class OtpUserExistScreen extends StatelessWidget {
           Obx(
             () => InkWell(
               onTap: () async {
-                controller.isResendCode.value = true;
-                try {
-                  // Logic to resend the code
-                  await signinController.sendOtp(context: context);
+                print('onTap--------resendCode');
 
-                  CM.showSnackBar(
-                      message: 'A new verification code has been sent.',
-                      context: context);
-                } catch (e) {
-                  CM.showSnackBar(
-                      message: 'Failed to resend code. Please try again.',
-                      context: context);
-                } finally {
-                  controller.isResendCode.value = false;
-                }
+                await controller.resendCode(context: context);
               },
               child: controller.isResendCode.value
                   ? CircularProgressIndicator()
