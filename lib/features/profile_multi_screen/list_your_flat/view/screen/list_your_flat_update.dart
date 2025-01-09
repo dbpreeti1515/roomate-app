@@ -9,6 +9,7 @@ import 'package:roomate/features/tell_us_about_yourself/view/widget/text_form_fi
 import '../../../../../core/common/controller/current_user_controller.dart';
 import '../../../../../core/common/upload_2_photos.dart';
 import '../../../../../core/components/appbar/inner_app_bar.dart';
+import '../../../../../core/components/text/my_textfont.dart';
 import '../../../../../core/constant/app_colors.dart';
 import '../../../../../core/constant/app_svg.dart';
 import '../../../../../data/models/overrall_model.dart';
@@ -34,27 +35,63 @@ class _ListYourFlatUpdateScreenState extends State<ListYourFlatUpdateScreen> {
   final TextEditingController textEditingController = TextEditingController();
 
   ListYourFlat? flatData;
-  bool isFlatDataNull = false;
+
+//
+//   @override
+//   void initState() {
+//     super.initState();
+//     // controller.isInitialized.value = false;
+//     if(currentUserController.currentUserData.value!.hasFlat != null && currentUserController.currentUserData.value!.hasFlat == true){
+//     if(currentUserController.currentUserData.value!.listYourFlat == null ){
+//       isFlatDataNull = true;
+//     }else {
+//       flatData = currentUserController.currentUserData.value?.listYourFlat!;
+//       isFlatDataNull  = false;
+//
+//       controller.selectedFlatType.value = flatData!.flatType! ;
+//       controller.flatDescription.value = flatData!.flatDescription!;
+//       controller.rentPerPersonController.text = flatData!.rentPerPerson!;
+//       controller.selectedAmenities.value = flatData!.selectedAmenities!;
+//       controller.personalImagesUrls.value = flatData!.personalImages!;
+//       controller.personalVideoUrl.value = flatData!.personalVideo!;
+//        log('----------- ${flatData!.rentPerPerson!} -------------');
+//     }
+//   }
+//   }
 
   @override
   void initState() {
     super.initState();
-    // controller.isInitialized.value = false;
-    if(currentUserController.currentUserData.value!.listYourFlat == null ){
-      isFlatDataNull = true;
-    }else {
-      flatData = currentUserController.currentUserData.value?.listYourFlat!;
-      isFlatDataNull  = false;
 
-      controller.selectedFlatType.value = flatData!.flatType! ;
-      controller.flatDescription.value = flatData!.flatDescription!;
-      controller.rentPerPersonController.text = flatData!.rentPerPerson!;
-      controller.selectedAmenities.value = flatData!.selectedAmenities!;
-      controller.personalImagesUrls.value = flatData!.personalImages!;
-      controller.personalVideoUrl.value = flatData!.personalVideo!;
-       log('----------- ${flatData!.rentPerPerson!} -------------');
+    // Delay initialization using WidgetsBinding
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      await _initializeData();
+    });
+  }
+
+  Future<void> _initializeData() async {
+
+    log("----------has flat = ${currentUserController.currentUserData.value!.hasFlat}");
+
+    if (currentUserController.currentUserData.value!.hasFlat != null &&
+        currentUserController.currentUserData.value!.hasFlat == true) {
+      if (currentUserController.currentUserData.value!.listYourFlat == null) {
+        controller.isFlatDataNull.value = true;
+      } else {
+        flatData = currentUserController.currentUserData.value?.listYourFlat!;
+        controller.isFlatDataNull.value = false;
+
+        controller.selectedFlatType.value = flatData!.flatType!;
+        controller.flatDescription.value = flatData!.flatDescription!;
+        controller.rentPerPersonController.text = flatData!.rentPerPerson!;
+        controller.selectedAmenities.value = flatData!.selectedAmenities!;
+        controller.personalImagesUrls.value = flatData!.personalImages!;
+        controller.personalVideoUrl.value = flatData!.personalVideo!;
+        log('----------- ${flatData!.rentPerPerson!} -------------');
+      }
     }
   }
+
 
   @override
   Widget build(BuildContext context) {
@@ -63,10 +100,10 @@ class _ListYourFlatUpdateScreenState extends State<ListYourFlatUpdateScreen> {
     final height = MediaQuery.of(context).size.height;
     final TextEditingController bioController =
         TextEditingController(text: controller.flatDescription.value);
-    return isFlatDataNull ? Center(child: Text('No Data Found')) : Scaffold(
+    return  Scaffold(
       appBar: PreferredSize(
         preferredSize: Size.fromHeight(height * 0.090),
-        child: Column(
+        child:  Column(
           children: [
             InnerAppBar(
               arrowColor: Colors.black,
@@ -78,7 +115,24 @@ class _ListYourFlatUpdateScreenState extends State<ListYourFlatUpdateScreen> {
           ],
         ),
       ),
-      body: SingleChildScrollView(
+      body: controller.isFlatDataNull.value ? Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          Center(
+            child: SvgPicture.asset(
+              'assets/svg/icons/empty-box.svg',
+              width: width * 0.3,
+            ),
+          ),
+          MySubHeadingText(
+            text: 'You Have No Flat Available!',
+            fontSize: width * 0.036,
+            fontWeight: FontWeight.w600,
+            color: Colors.black,
+          ),
+        ],
+      ) : SingleChildScrollView(
         child: Padding(
           padding: EdgeInsets.symmetric(
               vertical: height * 0.01, horizontal: width * 0.05),
@@ -337,7 +391,7 @@ class _ListYourFlatUpdateScreenState extends State<ListYourFlatUpdateScreen> {
           ),
         ),
       ),
-      bottomNavigationBar: Obx(() {
+      bottomNavigationBar:controller.isFlatDataNull.value ? SizedBox() : Obx(() {
         return Padding(
           padding: const EdgeInsets.symmetric(
               horizontal: 16.0), // Adjusts horizontal margin

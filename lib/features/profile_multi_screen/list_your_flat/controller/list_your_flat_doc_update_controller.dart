@@ -29,6 +29,7 @@ class ListYourFlatDocUpdateController extends GetxController {
   final TextEditingController rentPerPersonController = TextEditingController() ;
   var isReadyToSubmit = false.obs;
   var isSaved = false.obs;
+  RxBool isFlatDataNull = true.obs;
   CurrentUserController currentUserController = Get.put(CurrentUserController());
   // var isInitialized = false.obs;
 
