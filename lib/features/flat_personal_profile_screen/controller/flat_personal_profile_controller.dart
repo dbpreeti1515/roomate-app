@@ -124,9 +124,9 @@ class FlatPersonalProfileController extends GetxController {
       await exploreRepo.addToDislikedProfiles(dislikedUserId: dislikedUid, context: context);
       await likedUserController.fetchUserDataUid(context);
 
-     Future.delayed(Duration( milliseconds: 1000),(){
-       Navigator.pop(context);
-     });
+      Future.delayed(Duration( milliseconds: 1000),(){
+        Navigator.pop(context);
+      });
 
     } catch (e, stackTrace) {
       print("Failed to save lifestyle data: $e $stackTrace");
@@ -135,7 +135,7 @@ class FlatPersonalProfileController extends GetxController {
       isSaved.value = false;
       // Navigate to the next screen after successful save
 
-  }
+    }
   }
 
   Future<void> updateLikedByCurrentAndOther({
@@ -143,7 +143,6 @@ class FlatPersonalProfileController extends GetxController {
     required List<Profile>? otherUserData,
     required BuildContext context,
     required String otherUserUid,
-    // required String nameOfOtherUser,
   }) async {
     isSaved.value = true;
     try {
@@ -152,8 +151,8 @@ class FlatPersonalProfileController extends GetxController {
       var _firestore = FirebaseFirestore.instance;
       if (currentUser == null) {
         isSaved.value = false;
-         MySnackBar.showError( message: "User not authenticated", context: context);
-         return;
+        MySnackBar.showError( message: "User not authenticated", context: context);
+        return;
       }
 
       String currentUid = currentUser.uid;
@@ -181,27 +180,12 @@ class FlatPersonalProfileController extends GetxController {
         "likedByOther": otherUserFlat, // Add to the list
       });
 
+
+
       await likedUserController.fetchUserDataUid(context);
 
       Future.delayed(Duration( milliseconds: 1000),(){
-
-        // ScaffoldMessenger.of(context).showSnackBar(
-        //   SnackBar(
-        //     content: Row(
-        //       children: [
-        //         Icon(Icons.heart_broken, color: Colors.white), // Heart icon
-        //         SizedBox(width: 10),
-        //         Text('${nameOfOtherUser} LIKED!', style: TextStyle(color: Colors.white)),
-        //       ],
-        //     ),
-        //     backgroundColor: Colors.green,  // Green background
-        //     behavior: SnackBarBehavior.floating, // Floating style Snackbar
-        //     duration: Duration(seconds: 1), // Duration for visibility
-        //   ),
-        // );
-
-        Navigator.pop(context);
-        //
+        // Navigator.pop(context);
       });
 
     } catch (e, stackTrace) {

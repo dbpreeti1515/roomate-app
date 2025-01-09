@@ -29,7 +29,7 @@ class ExploreController extends GetxController {
   // ].obs;
   ExploreRepository exploreRepository = Get.put(ExploreRepository());
   ExploreFlatRepository exploreFlatRepository =
-      Get.put(ExploreFlatRepository());
+  Get.put(ExploreFlatRepository());
   UserRepository userRepo = UserRepository();
   late FilterExploreController filterController = Get.put(FilterExploreController());
   // Correct Rx variable declaration for OverallModel
@@ -54,7 +54,7 @@ class ExploreController extends GetxController {
   late User? currentUser;
 
   CurrentUserController currentUserController =
-      Get.put(CurrentUserController());
+  Get.put(CurrentUserController());
 
 
   //--------for profile card
@@ -93,7 +93,6 @@ class ExploreController extends GetxController {
           .where('hasFlat', isEqualTo: !isLookingForFlat)
           .get();
 
- 
       log('---------------------$whatAreYouLookingFor => $isLookingForFlat --------------');
 
       // Clear existing swipe items
@@ -102,8 +101,8 @@ class ExploreController extends GetxController {
       for (var doc in usersSnapshot.docs) {
         Map<String, dynamic>? userData = doc.data() as Map<String, dynamic>?;
         if (userData != null) {
- 
-          Map<String, dynamic>? jsonEncodableData =   _convertToJsonEncodable(userData);
+          Map<String, dynamic>? jsonEncodableData =
+          _convertToJsonEncodable(userData);
 
           // log("--------------------------------------------");
           // log("--------------------------------------------");
@@ -150,43 +149,43 @@ class ExploreController extends GetxController {
                   );
                 },
                 superlikeAction: () => log("Superliked: ${user.userData.name}"),
-                  // onSlideUpdate: (SlideRegion? region) async {
-                  //   log("Region : $region ------------------------");
-                  //
-                  //   if (region == SlideRegion.inLikeRegion) {
-                  //     ScaffoldMessenger.of(context).showSnackBar(
-                  //       SnackBar(
-                  //         content: Row(
-                  //           children: [
-                  //             Icon(Icons.favorite, color: Colors.white),
-                  //             SizedBox(width: 10),
-                  //             Text('${user.tellUsAboutYourself.fullName} Liked!', style: TextStyle(color: Colors.white)),
-                  //           ],
-                  //         ),
-                  //         backgroundColor: Colors.green,
-                  //         behavior: SnackBarBehavior.floating,
-                  //         duration: Duration(seconds: 1),
-                  //       ),
-                  //     );
-                  //   } else if (region == SlideRegion.inNopeRegion) {
-                  //     ScaffoldMessenger.of(context).showSnackBar(
-                  //       SnackBar(
-                  //         content: Row(
-                  //           children: [
-                  //             Icon(Icons.close, color: Colors.white),
-                  //             SizedBox(width: 10),
-                  //             Text('${user.tellUsAboutYourself.fullName} Disliked!', style: TextStyle(color: Colors.white)),
-                  //           ],
-                  //         ),
-                  //         backgroundColor: Colors.red,
-                  //         behavior: SnackBarBehavior.floating,
-                  //         duration: Duration(seconds: 1),
-                  //       ),
-                  //     );
-                  //   } else if (region == null) {
-                  //     log("User stopped swiping or returned to center.");
-                  //   }
-                  // }
+                // onSlideUpdate: (SlideRegion? region) async {
+                //   log("Region : $region ------------------------");
+                //
+                //   if (region == SlideRegion.inLikeRegion) {
+                //     ScaffoldMessenger.of(context).showSnackBar(
+                //       SnackBar(
+                //         content: Row(
+                //           children: [
+                //             Icon(Icons.favorite, color: Colors.white),
+                //             SizedBox(width: 10),
+                //             Text('${user.tellUsAboutYourself.fullName} Liked!', style: TextStyle(color: Colors.white)),
+                //           ],
+                //         ),
+                //         backgroundColor: Colors.green,
+                //         behavior: SnackBarBehavior.floating,
+                //         duration: Duration(seconds: 1),
+                //       ),
+                //     );
+                //   } else if (region == SlideRegion.inNopeRegion) {
+                //     ScaffoldMessenger.of(context).showSnackBar(
+                //       SnackBar(
+                //         content: Row(
+                //           children: [
+                //             Icon(Icons.close, color: Colors.white),
+                //             SizedBox(width: 10),
+                //             Text('${user.tellUsAboutYourself.fullName} Disliked!', style: TextStyle(color: Colors.white)),
+                //           ],
+                //         ),
+                //         backgroundColor: Colors.red,
+                //         behavior: SnackBarBehavior.floating,
+                //         duration: Duration(seconds: 1),
+                //       ),
+                //     );
+                //   } else if (region == null) {
+                //     log("User stopped swiping or returned to center.");
+                //   }
+                // }
               ),
             );
           }
@@ -202,10 +201,6 @@ class ExploreController extends GetxController {
       update(); // Notify UI to rebuild
     } catch (e, stackTrace) {
       log("Error fetching user data: $e $stackTrace");
- 
-      print(
-          "------------------------catch-----------------------${isLoading.value}-----------------------------------------------");
- 
     } finally {
       matchEngine = MatchEngine(swipeItems:swipeItems.value );
       isLoading.value = false;
@@ -336,7 +331,7 @@ class ExploreController extends GetxController {
     currentUserController = Get.put(CurrentUserController());
     filterController = Get.put(FilterExploreController());
 
-   ExploreController controller = Get.put(ExploreController());
+    ExploreController controller = Get.put(ExploreController());
 
     // // Listen to changes in isInitialise and trigger setState()
     // ever(filterController.isFilterRequired, (bool value) {
@@ -351,9 +346,7 @@ class ExploreController extends GetxController {
 }
 
 /// Helper function to recursively convert Timestamp objects to DateTime strings
- 
 Map<String, dynamic> _convertToJsonEncodable(Map<String, dynamic>? data) {
- 
   if (data == null) {
     return {};
   }
