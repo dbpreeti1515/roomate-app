@@ -38,14 +38,14 @@ class AccountSettingsScreen extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            SizedBox(height: screenHeight * 0.032),
-            _buildListTile(
-              context,
-              title: 'Change Password',
-              onTap: () {
-                context.pushNamed(RouteConstants.reset_password_screen);
-              },
-            ),
+            // SizedBox(height: screenHeight * 0.032),
+            // _buildListTile(
+            //   context,
+            //   title: 'Change Password',
+            //   onTap: () {
+            //     context.pushNamed(RouteConstants.reset_password_screen);
+            //   },
+            // ),
             SizedBox(height: screenHeight * 0.032),
             _buildListTile(
               context,

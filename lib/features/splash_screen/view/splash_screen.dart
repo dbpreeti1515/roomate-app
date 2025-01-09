@@ -11,18 +11,23 @@ import '../../signup_contact/controller/signup_contact_controller.dart';
 import '../controller/splash_screen_controller.dart';
 
 class SplashScreen extends StatelessWidget {
-   SplashScreen({super.key});
-  final SplashController controller =  Get.put(SplashController());
+  SplashScreen({super.key});
+  final SplashController controller = Get.put(SplashController());
 
   @override
   Widget build(BuildContext context) {
     final GoRouter router = GoRouter.of(context);
     controller.manageSession(router);
     return Scaffold(
-      body: Center(child: SvgPicture.asset(AppSvg.app_icon,width: 120,height: 120,)),
+      body: Center(
+          child: Image.asset(
+        'assets/lottie/splash_gif.gif',
+            width: double.infinity,
+            height: double.infinity,
+            fit : BoxFit.cover,
+      )),
     );
   }
-
-
-
 }
+
+//SvgPicture.asset(AppSvg.app_icon,width: 120,height: 120,)

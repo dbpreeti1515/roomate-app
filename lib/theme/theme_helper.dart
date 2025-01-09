@@ -41,7 +41,6 @@ class ThemeHelper {
     var colorScheme = ColorSchemes.primaryColorScheme;
     // _supportedColorScheme[_appTheme] ?? ColorSchemes.primaryColorScheme;
     return ThemeData(
-      useMaterial3: true,
       scaffoldBackgroundColor: AppColor.white,
       appBarTheme: AppBarTheme(
         backgroundColor: AppColor.white,

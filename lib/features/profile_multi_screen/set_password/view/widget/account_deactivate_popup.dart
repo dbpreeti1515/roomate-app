@@ -148,86 +148,93 @@ void showDeactivateAccountDialog(
           ],
         ),
         actions: [
-          TextButton(
-            onPressed: () {
-              Navigator.of(context).pop();
-            },
-            style: TextButton.styleFrom(
-              side: BorderSide(color: theme.primaryColor),
-              backgroundColor: Colors.white,
-              padding: EdgeInsets.symmetric(horizontal: 24, vertical: 12),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(8),
-              ),
-            ),
-            child: Text(
-              'Cancel',
-              style: theme.textTheme.bodyLarge?.copyWith(
-                color: theme.primaryColor,
-                fontWeight: FontWeight.w500,
-              ),
-            ),
-          ),
-          ElevatedButton(
-            onPressed: () async {
-              // Fetch current user ID from Firebase Authentication
-              String? userId = FirebaseAuth.instance.currentUser?.uid;
-
-              // if (userId != null)
-              if (true){
-                try {
-                  // Delete the user's document from Firestore under Users -> uniqueId
-                  await FirebaseFirestore.instance
-                      .collection('Users')
-                      .doc(userId) //         Using the unique userId
-                      .update({'deactivate': true});
-
-                  // Show success message and confirmation popup
+          Row(
+            children: [
+              TextButton(
+                onPressed: () {
                   Navigator.of(context).pop();
+                },
+                style: TextButton.styleFrom(
+                  side: BorderSide(color: theme.primaryColor),
+                  backgroundColor: Colors.white,
+                  padding: EdgeInsets.symmetric(horizontal: 15, vertical: 12),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                ),
+                child: Text(
+                  'Cancel',
+                  style: theme.textTheme.bodyLarge?.copyWith(
+                    color: theme.primaryColor,
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
+              ),
+              SizedBox(width: 18,),
+              ElevatedButton(
+                onPressed: () async {
+                  // Fetch current user ID from Firebase Authentication
+                  String? userId = FirebaseAuth.instance.currentUser?.uid;
 
-                  titleDescriptionEmojiPopup(
-                    context,
-                    title: 'Account Deleted!',
-                    description:
-                    'Your profile has been successfully deleted. We are sorry to see you go!',
-                    emoji_path: AppSvg.sad_emoji,
-                  );
-                } catch (e) {
-                  // Handle errors here, if any
-                  Navigator.of(context).pop();
-                  titleDescriptionEmojiPopup(
-                    context,
-                    title: 'Error!',
-                    description: 'There was an error deleting your account. Please try again.',
-                    emoji_path: AppSvg.sad_emoji,
-                  );
-                }
-              } else {
-                // Handle case if userId is null (user is not authenticated)
-                Navigator.of(context).pop();
-                titleDescriptionEmojiPopup(
-                  context,
-                  title: 'Error!',
-                  description: 'User not authenticated. Please log in again.',
-                  emoji_path: AppSvg.sad_emoji,
-                );
-              }
-            },
-            style: ElevatedButton.styleFrom(
-              backgroundColor: theme.primaryColor,
-              padding: EdgeInsets.symmetric(horizontal: 24, vertical: 27),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(8),
+                  // if (userId != null)
+                  if (true){
+                    try {
+                      // Delete the user's document from Firestore under Users -> uniqueId
+                      await FirebaseFirestore.instance
+                          .collection('Users')
+                          .doc(userId) //         Using the unique userId
+                          .update({'deactivate': true});
+
+                      // Show success message and confirmation popup
+                      Navigator.of(context).pop();
+
+                      titleDescriptionEmojiPopup(
+                        context,
+                        title: 'Account Deactivated!',
+                        description:
+                        'Your profile has been successfully deactivated',
+                        emoji_path: AppSvg.sad_emoji,
+                      );
+                    } catch (e) {
+                      // Handle errors here, if any
+                      Navigator.of(context).pop();
+                      titleDescriptionEmojiPopup(
+                        context,
+                        title: 'Error!',
+                        description: 'There was an error deleting your account. Please try again.',
+                        emoji_path: AppSvg.sad_emoji,
+                      );
+                    }
+                  } else {
+                    // Handle case if userId is null (user is not authenticated)
+                    Navigator.of(context).pop();
+                    titleDescriptionEmojiPopup(
+                      context,
+                      title: 'Error!',
+                      description: 'User not authenticated. Please log in again.',
+                      emoji_path: AppSvg.sad_emoji,
+                    );
+                  }
+                },
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: theme.primaryColor,
+                  padding: EdgeInsets.symmetric(horizontal: 15, vertical: 27),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                ),
+                child: Text(
+                  'Deactivate',
+                  style: theme.textTheme.bodyLarge?.copyWith(
+                    color: Colors.white,
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
               ),
-            ),
-            child: Text(
-              'Deactivate',
-              style: theme.textTheme.bodyLarge?.copyWith(
-                color: Colors.white,
-                fontWeight: FontWeight.w500,
-              ),
-            ),
+            ],
+
           ),
+
         ],
       );
     },

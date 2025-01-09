@@ -12,11 +12,10 @@ import '../../../../theme/theme_helper.dart';
 import '../../controller/signup_controller.dart';
 
 class SignupScreen extends GetView {
-
   // RxBool isLoading = false.obs;
   final SignupController signupController = Get.put(SignupController());
 
-   SignupScreen({super.key});
+  SignupScreen({super.key});
   @override
   Widget build(BuildContext context) {
     final GoRouter router = GoRouter.of(context);
@@ -34,7 +33,7 @@ class SignupScreen extends GetView {
             Text(
               'Sign Up',
               style: theme.textTheme.titleMedium?.copyWith(
-                fontWeight: FontWeight.w500,
+                fontWeight: FontWeight.w700,
                 color: Colors.black,
               ),
             ),
@@ -68,24 +67,26 @@ class SignupScreen extends GetView {
               iconpath: AppSvg.phone,
               buttonWidth: width * 0.15,
               buttonHeight: height * 0.035,
-
               onPressed: () {
                 context.pushNamed(RouteConstants.signup_contact);
               },
             ),
             SizedBox(height: height * 0.025),
-            Obx(  ()=> signupController.isLoading.value ? SideOutlineButtonWithProgressBar(
-              // buttonWidth: width * 0.229,
-              buttonHeight: height * 0.035,
-            ) : SideOutlineButton(
-                title: "Continue With Gmail",
-                iconpath: AppSvg.email,
-                buttonWidth: width * 0.229,
-                buttonHeight: height * 0.035,
-                onPressed: (){
-                  clickOnGoogleSignIn(router, context);
-                },
-              ),
+            Obx(
+              () => signupController.isLoading.value
+                  ? SideOutlineButtonWithProgressBar(
+                      // buttonWidth: width * 0.229,
+                      buttonHeight: height * 0.035,
+                    )
+                  : SideOutlineButton(
+                      title: "Continue With Gmail",
+                      iconpath: AppSvg.email,
+                      buttonWidth: width * 0.229,
+                      buttonHeight: height * 0.035,
+                      onPressed: () {
+                        clickOnGoogleSignIn(router, context);
+                      },
+                    ),
             ),
             SizedBox(height: height * 0.025),
             SideOutlineButton(
@@ -119,28 +120,25 @@ class SignupScreen extends GetView {
             )),
             SizedBox(height: height * 0.09),
             Padding(
-              padding:  EdgeInsets.all(width*0.01),
-              child: InkWell(
-                onTap: (){
-                  // context.pushNamed(RouteConstants.onboarding);
-                },
-                child: Text(
-                 "By signing up, you agree to our Terms & Conditions and Privacy Policy",
-                  style: theme.textTheme.bodySmall,
-                  textAlign: TextAlign.center,
-                ),
-              )
-            ),
+                padding: EdgeInsets.all(width * 0.01),
+                child: InkWell(
+                  onTap: () {
+                    // context.pushNamed(RouteConstants.onboarding);
+                  },
+                  child: Text(
+                    "By signing up, you agree to our Terms & Conditions and Privacy Policy",
+                    style: theme.textTheme.bodySmall,
+                    textAlign: TextAlign.center,
+                  ),
+                )),
           ],
         ),
       ),
     ));
-
   }
 
   void clickOnGoogleSignIn(GoRouter router, BuildContext context) async {
     try {
-
       signupController.isLoading.value = true;
 
       // final isConnected = await NetworkManager.instance.isConnected();
@@ -154,23 +152,22 @@ class SignupScreen extends GetView {
       //   return;
       // }
 
-      var sign= await AuthRepository.instance.signInWIthGoogle(router, context);
+      var sign = await AuthRepository.instance
+          .signInWIthGoogleUserExistOrNot(router, context);
       print('${sign?.user} and ${sign?.credential}');
 
       signupController.isLoading.value = false;
 
-      if(context.mounted){
-      CM.showSnackBar(
-          message:
-          'Account Created Successfully...',
-          duration: Duration(seconds: 4), context: context);
+      if (context.mounted) {
+        CM.showSnackBar(
+            message: 'Account Created Successfully...',
+            duration: Duration(seconds: 4),
+            context: context);
       }
-
     } catch (e) {
       signupController.isLoading.value = false;
       // CM.showSnackBar(context:context,message: e.toString());
       print(e.toString());
     }
   }
-
 }

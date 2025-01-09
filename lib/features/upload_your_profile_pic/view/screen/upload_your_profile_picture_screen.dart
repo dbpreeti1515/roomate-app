@@ -199,7 +199,6 @@ class UploadYourProfilePictureScreen extends StatelessWidget {
             ),
           ),
         ),
-
         // Positioned Edit Icon at the bottom right
         Positioned(
           bottom: 8, // Adjust the position relative to the image

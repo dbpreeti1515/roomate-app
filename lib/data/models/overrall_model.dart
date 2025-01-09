@@ -4,9 +4,9 @@ import 'package:roomate/features/flat_personal_profile_screen/model/blocked_user
 
 class OverallModel {
   OverallModel({
-    required this.listYourFlat,
+    this.listYourFlat,
     required this.tellUsAboutYourself,
-    required this.deviceToken,
+    // required this.deviceToken,
     required this.roomiePreference,
     required this.whatAreYouLookingFor,
      this.lifestyleFit,
@@ -14,6 +14,7 @@ class OverallModel {
     required this.status,
     required this.updatedAt,
     this.hasFlat,
+    this.deactivate,
     this.viewedProfiles,
     this.profilePic,
     this.likedProfiles,
@@ -23,17 +24,17 @@ class OverallModel {
     this.blockedUsers,
     this.listOFMyFlats,
 
-    this.likedFlat,
-    this.disLikedFlat,
-    this.likedByFlat,
-    this.matchedFlat,
+    // this.likedFlat,
+    // this.disLikedFlat,
+    // this.likedByFlat,
+    // this.ignoredFlat,
 
 
   });
 
-  late final ListYourFlat listYourFlat;
+  ListYourFlat? listYourFlat;
   late final TellUsAboutYourself tellUsAboutYourself;
-  late final List<dynamic> deviceToken;
+  // late final List<dynamic> deviceToken;
   late final RoomiePreference roomiePreference;
   late final String whatAreYouLookingFor;
     LifestyleFit? lifestyleFit;
@@ -47,26 +48,24 @@ class OverallModel {
   List<Profile>? dislikedProfiles;
   List<BlockUserModel>? blockedUsers;
 
-  List<FlatModel>? likedFlat;
-  List<FlatModel>? disLikedFlat;
-  List<FlatModel>? likedByFlat;
-  List<FlatModel>? matchedFlat;
-
   List<FlatModel>? listOFMyFlats;
   String? profilePic;
   bool? hasFlat;
-
+  bool? deactivate;
 
   OverallModel.fromJson(Map<String, dynamic> json) {
-    listYourFlat = ListYourFlat.fromJson(json['list_your_flat']);
+    listYourFlat = json['list_your_flat'] != null
+        ? ListYourFlat.fromJson(json['list_your_flat'] as Map<String, dynamic>)
+        : null;
     tellUsAboutYourself = TellUsAboutYourself.fromJson(json['tell_us_about_yourself']);
-    deviceToken = List.castFrom<dynamic, dynamic>(json['device_token']);
+    // deviceToken = List.castFrom<dynamic, dynamic>(json['device_token']);
     roomiePreference = RoomiePreference.fromJson(json['roomie_preference']);
     whatAreYouLookingFor = json['whatAreYouLookingFor'];
     lifestyleFit = LifestyleFit.fromJson(json['lifestyle_fit']);
     userData = UserData.fromJson(json['user_data']);
     status = json['status'];
     hasFlat = json['hasFlat'];
+    deactivate = json['deactivate'];
     profilePic = json['profilePic'];
     updatedAt = json['updatedAt'];
     viewedProfiles = (json['viewedProfiles'] as List?)
@@ -87,18 +86,6 @@ class OverallModel {
     blockedUsers = (json['blocked_users'] as List?)
         ?.map((e) => BlockUserModel.fromJson(e as Map<String, dynamic>))
         .toList();
-    likedFlat = (json['likedFlat'] as List?)
-        ?.map((e) => FlatModel.fromJson(e as Map<String, dynamic>))
-        .toList();
-    disLikedFlat = (json['disLikedFlat'] as List?)
-        ?.map((e) => FlatModel.fromJson(e as Map<String, dynamic>))
-        .toList();
-    likedByFlat = (json['likedByFlat'] as List?)
-        ?.map((e) => FlatModel.fromJson(e as Map<String, dynamic>))
-        .toList();
-    matchedFlat = (json['matchedFlat'] as List?)
-        ?.map((e) => FlatModel.fromJson(e as Map<String, dynamic>))
-        .toList();
     listOFMyFlats = (json['listOFMyFlats'] as List?)
         ?.map((e) => FlatModel.fromJson(e as Map<String, dynamic>))
         .toList();
@@ -107,15 +94,16 @@ class OverallModel {
 
   Map<String, dynamic> toJson() {
     final _data = <String, dynamic>{};
-    _data['list_your_flat'] = listYourFlat.toJson();
+    _data['list_your_flat'] = listYourFlat?.toJson();
     _data['tell_us_about_yourself'] = tellUsAboutYourself.toJson();
-    _data['device_token'] = deviceToken;
+    // _data['device_token'] = deviceToken;
     _data['roomie_preference'] = roomiePreference.toJson();
     _data['whatAreYouLookingFor'] = whatAreYouLookingFor;
     _data['lifestyle_fit'] = lifestyleFit?.toJson();
     _data['user_data'] = userData.toJson();
     _data['status'] = status;
     _data['hasFlat'] = hasFlat;
+    _data['deactivate'] = deactivate;
     _data['profilePic'] = profilePic;
     _data['updatedAt'] = updatedAt;
     _data['viewedProfiles'] = viewedProfiles?.map((e) => e.toJson()).toList();
@@ -124,10 +112,6 @@ class OverallModel {
     _data['likedByOther'] = likedByOther?.map((e) => e.toJson()).toList();
     _data['dislikedProfiles'] = dislikedProfiles?.map((e) => e.toJson()).toList();
     _data['blockedUsers'] = blockedUsers?.map((e) => e.toJson()).toList();
-    _data['likedByFlat'] = likedByFlat?.map((e) => e.toJson()).toList();
-    _data['likedFlat'] = likedFlat?.map((e) => e.toJson()).toList();
-    _data['disLikedFlat'] = disLikedFlat?.map((e) => e.toJson()).toList();
-    _data['matchedFlat'] = matchedFlat?.map((e) => e.toJson()).toList();
     _data['listOFMyFlats'] = listOFMyFlats?.map((e) => e.toJson()).toList();
     return _data;
   }
@@ -143,6 +127,7 @@ class OverallModel {
     UserData? userData,
     bool? status,
     bool? hasFlat,
+    bool? deactivate,
     String? profilePic,
     String? updatedAt,
     List<Profile>? viewedProfiles,
@@ -153,20 +138,21 @@ class OverallModel {
     List<BlockUserModel>? blockedUsers,
     List<FlatModel>? likedFlat,
     List<FlatModel>? dislikedFlat,
-    List<FlatModel>? matchedFlat,
+    List<FlatModel>? ignoredFlat,
     List<FlatModel>? likedByFlat,
     List<FlatModel>? listOFMyFlats,
   }) {
     return OverallModel(
       listYourFlat: listYourFlat ?? this.listYourFlat,
       tellUsAboutYourself: tellUsAboutYourself ?? this.tellUsAboutYourself,
-      deviceToken: deviceToken ?? this.deviceToken,
+      // deviceToken: deviceToken ?? this.deviceToken,
       roomiePreference: roomiePreference ?? this.roomiePreference,
       whatAreYouLookingFor: whatAreYouLookingFor ?? this.whatAreYouLookingFor,
       lifestyleFit: lifestyleFit ?? this.lifestyleFit,
       userData: userData ?? this.userData,
       status: status ?? this.status,
       hasFlat: hasFlat ?? this.hasFlat,
+      deactivate: deactivate ?? this.deactivate,
       profilePic: profilePic ?? this.profilePic,
       updatedAt: updatedAt ?? this.updatedAt,
       viewedProfiles: viewedProfiles ?? this.viewedProfiles,
@@ -175,10 +161,10 @@ class OverallModel {
       dislikedProfiles: dislikedProfiles ?? this.dislikedProfiles,
       likedByOther: likedByOther ?? this.likedByOther,
       blockedUsers: blockedUsers ?? this.blockedUsers,
-      likedFlat: likedFlat ?? this.likedFlat,
-      disLikedFlat: disLikedFlat ?? this.disLikedFlat,
-      matchedFlat: matchedFlat ?? this.matchedFlat,
-      likedByFlat: likedByFlat ?? this.likedByFlat,
+      // likedFlat: likedFlat ?? this.likedFlat,
+      // disLikedFlat: disLikedFlat ?? this.disLikedFlat,
+      // ignoredFlat: ignoredFlat ?? this.ignoredFlat,
+      // likedByFlat: likedByFlat ?? this.likedByFlat,
       listOFMyFlats: listOFMyFlats ?? this.listOFMyFlats,
     );
   }

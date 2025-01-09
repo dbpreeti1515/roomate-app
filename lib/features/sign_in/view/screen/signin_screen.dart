@@ -1,276 +1,302 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:flutter_widget_from_html/flutter_widget_from_html.dart';
 import 'package:get/get.dart';
+import 'package:get/get_connect/http/src/utils/utils.dart';
 import 'package:go_router/go_router.dart';
 import 'package:roomate/core/common/common_widget.dart';
 import 'package:roomate/core/components/buttons/app_button.dart';
 import 'package:roomate/core/components/buttons/sideOutlineButton.dart';
 import 'package:roomate/features/sign_in/view/controller/signin_controller.dart';
-import '../../../../core/components/appbar/inner_app_bar.dart';
-import '../../../../core/constant/app_colors.dart';
 import '../../../../core/constant/app_svg.dart';
 import '../../../../core/routes/route_constant.dart';
 import '../../../../data/repositories/auth_repository.dart';
 import '../../../../theme/theme_helper.dart';
-import '../../../signup_contact/controller/signup_contact_controller.dart';
 
+class SigninScreen extends StatelessWidget {
+  const SigninScreen({super.key});
 
-class SigninScreen extends StatelessWidget  {
   @override
   Widget build(BuildContext context) {
-
     final width = MediaQuery.of(context).size.width;
     final height = MediaQuery.of(context).size.height;
     final SigninController controller = Get.put(SigninController());
-    final SignupContactController signupContactController =  Get.put(SignupContactController());
     // final SignupController signupController =  Get.put(SignupController());
     // final OtpController otpControlller =  Get.put(OtpController());
     final GoRouter router = GoRouter.of(context);
 
     return Scaffold(
-        appBar: PreferredSize(
-          preferredSize: Size.fromHeight(height * 0.08),
-          child: InnerAppBar(
-              isBack: true,
-              title: 'Sign In',
-              arrowColor: AppColor.black,
-              onTap: () => Navigator.pop(context)),
-        ),
+        // appBar: PreferredSize(
+        //   preferredSize: Size.fromHeight(height * 0.08),
+        //   child: InnerAppBar(
+        //       isBack: true,
+        //       title: 'Sign In',
+        //       arrowColor: AppColor.black,
+        //       onTap: () => context.pushNamed(RouteConstants.signup)),
+        // ),
         body: SingleChildScrollView(
-          child: SafeArea(
-            child: Container(
-              padding: EdgeInsets.symmetric(horizontal: width * 0.05),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.center,
+      child: SafeArea(
+        child: Container(
+          padding: EdgeInsets.symmetric(horizontal: width * 0.05),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              SizedBox(height: height * 0.05),
+              Text(
+                'Sign In',
+                style: theme.textTheme.titleMedium?.copyWith(
+                  fontWeight: FontWeight.w700,
+                  color: Colors.black,
+                ),
+              ),
+              SizedBox(height: height * 0.02),
+              SvgPicture.asset(
+                AppSvg.app_icon,
+                height: height * 0.1,
+                width: width * 0.1,
+              ),
+              SizedBox(height: height * 0.035),
+              RichText(
+                  text: TextSpan(
+                text: 'Welcome to ',
+                style: theme.textTheme.headlineMedium?.copyWith(
+                  color: Colors.black,
+                  fontWeight: FontWeight.w400,
+                ),
                 children: [
-                  SizedBox(height: height * 0.042),
-                  SvgPicture.asset(
-                    AppSvg.app_icon,
-                    height: height * 0.1,
-                    width: width * 0.1,
-                  ),
-                  SizedBox(height: height * 0.035),
-                  RichText(
-                      text: TextSpan(
-                    text: 'Welcome to ',
+                  TextSpan(
+                    text: 'RoomEase',
                     style: theme.textTheme.headlineMedium?.copyWith(
-                      color: Colors.black,
-                      fontWeight: FontWeight.w400,
+                      color: theme.primaryColor,
+                      fontWeight: FontWeight.w600,
                     ),
-                    children: [
-                      TextSpan(
-                        text: 'RoomEase',
-                        style: theme.textTheme.headlineMedium?.copyWith(
-                          color: theme.primaryColor,
-                          fontWeight: FontWeight.w600,
+                  ),
+                ],
+              )),
+              SizedBox(
+                height: height * 0.039,
+              ),
+
+              CW.commonTextField(
+                // lableText: 'Contact Number',
+                hintText: 'Enter your contact number',
+                hintStyle: theme.textTheme.bodyLarge
+                    ?.copyWith(color: Colors.grey, fontWeight: FontWeight.w500),
+                maxLength: 13,
+                inputFormatters: [
+                  FilteringTextInputFormatter.allow(
+                      RegExp(r'^[+\d]*$')), // Allow only numbers and "+91"
+                  LengthLimitingTextInputFormatter(
+                      13), // Ensure length does not exceed +91 + 10 digits
+                ],
+                prefixIcon: Padding(
+                  padding: EdgeInsets.all(width * 0.03),
+                  child: SizedBox(
+                    width: width * 0.080,
+                    child: Row(
+                      children: [
+                        SvgPicture.asset(
+                          AppSvg.contact,
+                          height: height * 0.03,
                         ),
-                      ),
-                    ],
-                  )),
-                  SizedBox(
-                    height: height * 0.039,
-                  ),
-
-                  CW.commonTextField(
-                    lableText: 'Contact Number',
-                    maxLength: 13,
-                    inputFormatters: [
-                      FilteringTextInputFormatter.allow(RegExp(r'^[+91\d]*$')), // Allow only numbers and "+91"
-                      LengthLimitingTextInputFormatter(13), // Ensure length does not exceed +91 + 10 digits
-                    ],
-                    prefixIcon: Padding(
-                      padding: EdgeInsets.all(width * 0.03),
-                      child: SizedBox(
-                        width: width * 0.080,
-                        child: Row(
-                          children: [
-                            SvgPicture.asset(
-                              AppSvg.email_black,
-                              height: height * 0.03,
-                            ),
-                            SizedBox(
-                              width: width * 0.01,
-                            ),
-                            Container(
-                              width: width * 0.001,
-                              height: height * 0.04,
-                              color: Colors.grey,
-                            ),
-
-                          ],
+                        SizedBox(
+                          width: width * 0.01,
                         ),
+                        Container(
+                          width: width * 0.001,
+                          height: height * 0.04,
+                          color: Colors.grey,
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+                keyboardType: TextInputType.phone,
+                controller: controller.contactController,
+                onChanged: (value) {
+                  // Automatically validate and ensure +91 prefix
+                  if (!value.startsWith('+91')) {
+                    controller.contactController.text = '+91';
+                    controller.contactController.selection =
+                        TextSelection.fromPosition(
+                      TextPosition(
+                          offset: controller.contactController.text.length),
+                    );
+                  }
+                  controller.validateContactNumber();
+                },
+              ),
+
+              Align(
+                alignment: Alignment.topLeft,
+                child: Obx(
+                  () => controller.contactError.value.isNotEmpty
+                      ? Text(
+                          controller.contactError.value,
+                          textAlign: TextAlign.start,
+                          style: TextStyle(color: Colors.red, fontSize: 12),
+                        )
+                      : SizedBox(),
+                ),
+              ),
+
+              SizedBox(height: height * 0.029),
+
+              // Obx(
+              //   () => controller.isLoadingContact.value
+              //       ? CircularProgressIndicator()
+              //       : AppButton(
+              //           title: "Sign in",
+              //           onTap: () async {
+              //             controller.isLoadingContact.value = true;
+              //             await signupContactController.sendOtp(
+              //                 context: context);
+              //             // Wait until verificationId is set
+              //             while (signupContactController
+              //                 .verificationId.isEmpty) {
+              //               await Future.delayed(
+              //                   Duration(milliseconds: 100));
+              //             }
+              //             if (signupContactController
+              //                 .verificationId.isNotEmpty) {
+              //               context.pushNamed(RouteConstants.otp_screen);
+              //             }
+              //             controller.isLoadingContact.value = false;
+              //             print(
+              //                 " ==========================  ${signupContactController.verificationId}  ========================== ");
+              //           },
+              //         ),
+              // ),
+
+              Obx(
+                () => controller.isLoadingContact.value
+                    ? CircularProgressIndicator()
+                    : AppButton(
+                        title: "Sign in",
+                        onTap: () async {
+                          print('sign in button clicked');
+
+                          controller.isLoadingContact.value = true;
+                          bool userExists = await controller.checkIfUserExists(
+                              controller.contactController.text.trim());
+
+                          if (userExists) {
+                            // User exists, proceed with sending OTP
+
+                            await controller.sendOtp(context: context);
+
+                            context.pushNamed(
+                                RouteConstants.otp_user_exist_screen);
+
+                            // context.pushNamed(RouteConstants.otp_user_exist_screen);
+                            // Wait until verificationId is set
+                            // while (signupContactController.verificationId.isEmpty) {
+                            //   await Future.delayed(Duration(milliseconds: 100));
+                            // }
+                            // if (signupContactController.verificationId.isNotEmpty) {
+                            //   // OTP verification succeeded, navigate to explore screen
+                            //   context.pushNamed(RouteConstants.explore_screen);
+                            // }
+                          } else {
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              const SnackBar(
+                                content: Text(
+                                    'User not found. Please sign up first.'),
+                                backgroundColor: Colors.red,
+                              ),
+                            );
+                          }
+                          controller.isLoadingContact.value = false;
+                        },
                       ),
-                    ),
-                    keyboardType: TextInputType.number,
-                    controller: controller.contactController,
-                    onChanged: (value) => controller.validateContactNumber(),
-                  ),
+              ),
 
-                  Align(
-                    alignment: Alignment.topLeft,
-                    child: Obx(
-                      () => controller.contactError.value.isNotEmpty
-                          ? Text(
-                            controller.contactError.value,
-                            textAlign: TextAlign.start,
-                            style: TextStyle(color: Colors.red, fontSize: 12),
-                          )
-                          : SizedBox(),
-                    ),
-                  ),
-
-                  SizedBox(height: height * 0.029),
-
-                  // Obx(
-                  //   () => controller.isLoadingContact.value
-                  //       ? CircularProgressIndicator()
-                  //       : AppButton(
-                  //           title: "Sign in",
-                  //           onTap: () async {
-                  //             controller.isLoadingContact.value = true;
-                  //             await signupContactController.sendOtp(
-                  //                 context: context);
-                  //             // Wait until verificationId is set
-                  //             while (signupContactController
-                  //                 .verificationId.isEmpty) {
-                  //               await Future.delayed(
-                  //                   Duration(milliseconds: 100));
-                  //             }
-                  //             if (signupContactController
-                  //                 .verificationId.isNotEmpty) {
-                  //               context.pushNamed(RouteConstants.otp_screen);
-                  //             }
-                  //             controller.isLoadingContact.value = false;
-                  //             print(
-                  //                 " ==========================  ${signupContactController.verificationId}  ========================== ");
-                  //           },
-                  //         ),
-                  // ),
-
-                  Obx(
-                        () => controller.isLoadingContact.value
-                        ? CircularProgressIndicator()
-                        : AppButton(
-                      title: "Sign in",
-                      onTap: () async {
-                        controller.isLoadingContact.value = true;
-                        bool userExists = await controller.checkIfUserExists(controller.contactController.text.trim());
-                        if (userExists) {
-                          // User exists, proceed with sending OTP
-
-                           await signupContactController.sendOtp(context: context);
-                           context.pushNamed(RouteConstants.otp_user_exist_screen);
-                          // Wait until verificationId is set
-                          // while (signupContactController.verificationId.isEmpty) {
-                          //   await Future.delayed(Duration(milliseconds: 100));
-                          // }
-                          // if (signupContactController.verificationId.isNotEmpty) {
-                          //   // OTP verification succeeded, navigate to explore screen
-                          //   context.pushNamed(RouteConstants.explore_screen);
-                          // }
-
-                        } else {
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            const SnackBar(
-                              content: Text('User not found. Please sign up first.'),
-                              backgroundColor: Colors.red,
-                            ),
-                          );
-                        }
-                        controller.isLoadingContact.value = false;
+              SizedBox(height: height * 0.015),
+              RichText(
+                  text: TextSpan(
+                text: 'New Member? ',
+                style: theme.textTheme.bodyMedium?.copyWith(
+                  color: Colors.black,
+                  fontWeight: FontWeight.w400,
+                ),
+                children: [
+                  TextSpan(
+                    text: 'Sign Up',
+                    recognizer: TapGestureRecognizer()
+                      ..onTap = () {
+                        context.pushNamed(RouteConstants.signup);
                       },
-                    ),
-                  ),
-
-                  SizedBox(height: height * 0.015),
-                  RichText(
-                      text: TextSpan(
-                    text: 'New Member? ',
                     style: theme.textTheme.bodyMedium?.copyWith(
-                      color: Colors.black,
-                      fontWeight: FontWeight.w400,
+                      color: theme.primaryColor,
+                      fontWeight: FontWeight.w600,
                     ),
-                    children: [
-                      TextSpan(
-                        text: 'Sign Up',
-                        recognizer: TapGestureRecognizer()..onTap = () {},
-                        style: theme.textTheme.bodyMedium?.copyWith(
-                          color: theme.primaryColor,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                    ],
-                  )),
-                  SizedBox(height: height * 0.03),
-                  Row(
-                    children: [
-                      Container(
-                        height: height * 0.001,
-                        width: width * 0.4,
-                        color: Colors.black26,
-                      ),
-                      Text("  or  "),
-                      Container(
-                        height: height * 0.001,
-                        width: width * 0.4,
-                        color: Colors.grey,
-                      ),
-                    ],
                   ),
-                  SizedBox(height: height * 0.03),
-                  Obx(
-                    () => controller.isLoadingGmail.value
-                        ? SideOutlineButtonWithProgressBar(
-                            // buttonWidth: width * 0.229,
-                            buttonHeight: height * 0.035,
-                            onPressed: () {
-                            },
-                          )
-                        : SideOutlineButton(
-                            title: "Continue With Gmail",
-                            iconpath: AppSvg.email,
-                            buttonWidth: width * 0.229,
-                            buttonHeight: height * 0.035,
-                            onPressed: () {
-                               clickOnGoogleSignIn(router, context);
-                              controller.isLoadingGmail.value= true;
-                            },
-                          ),
+                ],
+              )),
+              SizedBox(height: height * 0.03),
+              Row(
+                children: [
+                  Container(
+                    height: height * 0.001,
+                    width: width * 0.4,
+                    color: Colors.black26,
                   ),
-                  SizedBox(height: height * 0.025),
-                  SideOutlineButton(
-                    title: "Continue With Apple",
-                    iconpath: AppSvg.apple,
-                    buttonWidth: width * 0.23,
-                    buttonHeight: height * 0.035,
+                  Text("  or  "),
+                  Container(
+                    height: height * 0.001,
+                    width: width * 0.4,
+                    color: Colors.grey,
                   ),
                 ],
               ),
-            ),
+              SizedBox(height: height * 0.03),
+              Obx(
+                () => controller.isLoadingGmail.value
+                    ? SideOutlineButtonWithProgressBar(
+                        // buttonWidth: width * 0.229,
+                        buttonHeight: height * 0.035,
+                        onPressed: () {},
+                      )
+                    : SideOutlineButton(
+                        title: "Continue With Gmail",
+                        iconpath: AppSvg.email,
+                        buttonWidth: width * 0.229,
+                        buttonHeight: height * 0.035,
+                        onPressed: () {
+                          clickOnGoogleSignIn(router, context);
+                          controller.isLoadingGmail.value = true;
+                        },
+                      ),
+              ),
+              SizedBox(height: height * 0.025),
+              SideOutlineButton(
+                title: "Continue With Apple",
+                iconpath: AppSvg.apple,
+                buttonWidth: width * 0.23,
+                buttonHeight: height * 0.035,
+              ),
+            ],
           ),
-        ));
-
-
-     }
+        ),
+      ),
+    ));
+  }
 
   void clickOnGoogleSignIn(GoRouter router, BuildContext context) async {
     final SigninController controller = Get.put(SigninController());
     try {
       controller.isLoadingGmail.value = true;
 
-      var sign = await AuthRepository.instance.signInWIthGoogleUserExistOrNot(router, context);
+      var sign = await AuthRepository.instance
+          .signInWIthGoogleUserExistOrNot(router, context);
       print('${sign?.user} and ${sign?.credential}');
 
       controller.isLoadingGmail.value = false;
-
     } catch (e) {
       controller.isLoadingGmail.value = false;
       print(e.toString());
     }
   }
-
-
 }

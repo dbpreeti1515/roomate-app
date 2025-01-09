@@ -52,7 +52,7 @@ class SignupContactScreen extends StatelessWidget {
                   prefixIcon: Padding(
                     padding: EdgeInsets.all(width * 0.03),
                     child: SizedBox(
-                      width: width * 0.075,
+                      width: width * 0.080,
                       child: Row(
                         children: [
                           SvgPicture.asset(
@@ -95,6 +95,7 @@ class SignupContactScreen extends StatelessWidget {
                     onTap: () async {
                       await controller.sendOtp(context: context);
                       // Wait until verificationId is set
+
                       while (controller.verificationId.isEmpty) {
                         await Future.delayed(Duration(milliseconds: 100));
                       }

@@ -1,15 +1,15 @@
 class RouteConstants{
 
   // static const String initialRoute = '/tell_us_about_ur_screen';
-  static const String initialRoute = '/splash_screen';
-  static const String login = 'login';
-  static const String splash_screen = 'splash_screen';
-  static const String onBoarding = 'onboarding_screen';
-  static const String forgetPassword = 'forget_password';
-  static const String onboarding = 'onboarding_screen';
-  static const String resetPassword = 'reset_password_screen';
-  static const String signup = 'signup_screen';
-  static const String signup_contact = 'signup_contact';
+  static const String initialRoute = '/';
+  static const String login = '/login';
+  static const String splash_screen = '/splash_screen';
+  static const String onBoarding = '/onboarding_screen';
+  static const String forgetPassword = '/forget_password';
+  static const String onboarding = '/onboarding_screen';
+  static const String resetPassword = '/reset_password_screen';
+  static const String signup = '/signup_screen';
+  static const String signup_contact = '/signup_contact';
   static const String signin_screen = '/signin_screen';
   static const String tell_us_about_ur_screen = '/tell_us_about_ur_screen';
   static const String upload_your_profile_picture_screen = '/upload_your_profile_picture_screen';
@@ -29,7 +29,7 @@ class RouteConstants{
 
   static const String profile_detail_screen = '/profile_detail_screen';
   static const String gallery_screen = '/gallery_screen';
-  static const String list_your_flat_profile_screen = '/list_your_flat_profile_screen';
+
   static const String notification_screen = '/notification_screen';
   static const String account_settings = '/account_settings';
   static const String reset_password_screen = '/reset_password_screen';
@@ -42,18 +42,21 @@ class RouteConstants{
   static const String lifestyle_fit_update = '/lifestyle_fit_update';
   static const String roomie_preferences_update = '/roomie_preferences_update';
   static const String list_your_flat_update = '/list_your_flat_update';
+  static const String what_are_you_looking_update = '/what_are_you_looking_update';
   static const String new_list_your_flat_screen = '/new_list_your_flat_screen';
   static const String address_pickup_screen = '/address_pickup_screen';
+  static const String flat_detail_screen = '/flat_detail_screen';
+  static const String privacyPolicy = '/privacyPolicy';
 
 }
 
 class AppRoutes {
   static const String initialRoute = '/';
-  static const String onBoarding = '/onboarding_screen.dart';
-  static const String signup = '/signup_screen.dart';
-  static const String signup_contact = '/signup_contact.dart';
-  static const String signin_screen = '/signin_screen.dart';
-  static const String tell_us_about_ur_screen = '/tell_us_about_ur_screen.dart';
+  static const String onBoarding = '/onboarding_screen';
+  static const String signup = '/signup_screen';
+  static const String signup_contact = '/signup_contact';
+  static const String signin_screen = '/signin_screen';
+  static const String tell_us_about_ur_screen = '/tell_us_about_ur_screen';
   static const String upload_your_profile_picture_screen = '/upload_your_profile_picture_screen.dart';
   static const String lifestyle_fit_screen = '/lifestyle_fit_screen.dart';
   static const String what_are_you_looking_for_screen = '/what_are_you_looking_for_screen.dart';
@@ -66,7 +69,6 @@ class AppRoutes {
 
   static const String profile_detail_screen = '/profile_detail_screen.dart';
   static const String gallery_screen = '/gallery_screen.dart';
-  static const String list_your_flat_profile_screen = '/list_your_flat_profile_screen.dart';
   static const String notification_screen = '/notification_screen.dart';
   static const String account_settings = '/account_settings.dart';
   static const String reset_password_screen = '/reset_password_screen.dart';
@@ -78,8 +80,11 @@ class AppRoutes {
   static const String otp_user_exist_screen = '/otp_user_exist_screen.dart';
   static const String lifestyle_fit_update = '/lifestyle_fit_update.dart';
   static const String roomie_preferences_update = '/roomie_preferences_update.dart';
+  static const String what_are_you_looking_update = '/what_are_you_looking_update';
   static const String list_your_flat_update = '/list_your_flat_update.dart';
   static const String new_list_your_flat_screen = '/new_list_your_flat_screen.dart';
   static const String address_pickup_screen = '/address_pickup_screen.dart';
+  static const String flat_detail_screen = '/flat_detail_screen.dart';
+  static const String privacyPolicy = '/privacyPolicy';
 
 }

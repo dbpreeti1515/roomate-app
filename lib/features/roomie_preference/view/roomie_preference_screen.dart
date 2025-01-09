@@ -6,9 +6,10 @@ import '../../../theme/theme_helper.dart';
 import '../controller/roomie_preference_controller.dart';
 
 class RoomiePreferenceScreen extends StatelessWidget {
-  final RoomiePreferenceController controller = Get.put(RoomiePreferenceController());
+  final RoomiePreferenceController controller =
+      Get.put(RoomiePreferenceController());
 
-   RoomiePreferenceScreen({super.key});
+  RoomiePreferenceScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -39,10 +40,13 @@ class RoomiePreferenceScreen extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Padding(
-                    padding:  EdgeInsets.symmetric(horizontal: width*0.05),
+                    padding: EdgeInsets.symmetric(horizontal: width * 0.05),
                     child: Text(
                       'Choose the qualities and habits you value in a roommate to help refine your search.',
-                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: Colors.black87),
+                      style: Theme.of(context)
+                          .textTheme
+                          .bodyMedium
+                          ?.copyWith(color: Colors.black87),
                       textAlign: TextAlign.center,
                     ),
                   ),
@@ -136,7 +140,11 @@ class RoomiePreferenceScreen extends StatelessWidget {
                   buildRadioSection(
                     // context: context,
                     title: 'Music Lover :',
-                    options: ['Music Enthusiast', 'Casual Listener', 'Not Interested'],
+                    options: [
+                      'Music Enthusiast',
+                      'Casual Listener',
+                      'Not Interested'
+                    ],
                     selectedValue: controller.musicLover,
                     onChanged: controller.updateMusicLover,
                   ),
@@ -177,17 +185,26 @@ class RoomiePreferenceScreen extends StatelessWidget {
           child: Align(
             alignment: Alignment.bottomRight,
             child: InkWell(
-               onTap: (){
-                 controller.savePreferences(context);
-               },
+              onTap: () {
+                controller.savePreferences(context);
+              },
               child: Obx(
-                  ()=> CircleAvatar(
-                  backgroundColor: controller.validateForm() && controller.validatePreferredAge() ? Theme.of(context).primaryColor : Colors.black45,
+                () => CircleAvatar(
+                  backgroundColor: controller.validateForm() &&
+                          controller.validatePreferredAge()
+                      ? Theme.of(context).primaryColor
+                      : Colors.black45,
                   radius: width * 0.06,
-                  child: controller.isSaved.value ?  const Padding(
-                    padding: EdgeInsets.all(12.0),
-                    child: CircularProgressIndicator(color : Colors.white,strokeWidth: 2,),
-                  ): const Icon(Icons.arrow_forward_ios, color: Colors.white) ,
+                  child: controller.isSaved.value
+                      ? const Padding(
+                          padding: EdgeInsets.all(12.0),
+                          child: CircularProgressIndicator(
+                            color: Colors.white,
+                            strokeWidth: 2,
+                          ),
+                        )
+                      : const Icon(Icons.arrow_forward_ios,
+                          color: Colors.white),
                 ),
               ),
             ),
@@ -220,7 +237,7 @@ class RoomiePreferenceScreen extends StatelessWidget {
           runSpacing: 4.0, // Space between lines if wrapped
           children: options.map((option) {
             return Obx(
-                  () => Row(
+              () => Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Radio<String>(
@@ -243,12 +260,18 @@ class RoomiePreferenceScreen extends StatelessWidget {
     );
   }
 
-  Widget spacerDivider(double height){
+  Widget spacerDivider(double height) {
     return Column(
       children: [
-        SizedBox(height: height*0.02,),
-        Divider(color: Colors.grey.withOpacity(0.5),),
-        SizedBox(height: height*0.02,),
+        SizedBox(
+          height: height * 0.02,
+        ),
+        Divider(
+          color: Colors.grey.withOpacity(0.5),
+        ),
+        SizedBox(
+          height: height * 0.02,
+        ),
       ],
     );
   }
@@ -265,7 +288,11 @@ class RoomiePreferenceScreen extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(title, style: Theme.of(context).textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.w600)),
+        Text(title,
+            style: Theme.of(context)
+                .textTheme
+                .bodyLarge
+                ?.copyWith(fontWeight: FontWeight.w600)),
         SizedBox(height: 8),
         // Constrain the Row or List to avoid infinite width
         SizedBox(
@@ -274,24 +301,31 @@ class RoomiePreferenceScreen extends StatelessWidget {
             alignment: WrapAlignment.start,
             children: options.map((option) {
               return Obx(() => SizedBox(
-                width: MediaQuery.of(context).size.width * 0.3,
-                child: CheckboxListTile(
-                  contentPadding: EdgeInsets.zero,
-                  dense: true,
-                  materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                  controlAffinity: ListTileControlAffinity.leading, // Align the checkbox next to the text
-                  title: Text(option, style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w500),),
-                  value: selectedValues.contains(option),
-                  checkColor: Colors.white,
-                  onChanged: (bool? value) {
-                    if (value == true) {
-                      onChanged(option);
-                    } else {
-                      selectedValues.remove(option);
-                    }
-                  },
-                ),
-              ));
+                    width: MediaQuery.of(context).size.width * 0.3,
+                    child: CheckboxListTile(
+                      contentPadding: EdgeInsets.zero,
+                      dense: true,
+                      materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                      controlAffinity: ListTileControlAffinity
+                          .leading, // Align the checkbox next to the text
+                      title: Text(
+                        option,
+                        style: Theme.of(context)
+                            .textTheme
+                            .bodyMedium
+                            ?.copyWith(fontWeight: FontWeight.w500),
+                      ),
+                      value: selectedValues.contains(option),
+                      checkColor: Colors.white,
+                      onChanged: (bool? value) {
+                        if (value == true) {
+                          onChanged(option);
+                        } else {
+                          selectedValues.remove(option);
+                        }
+                      },
+                    ),
+                  ));
             }).toList(),
           ),
         ),
@@ -299,18 +333,22 @@ class RoomiePreferenceScreen extends StatelessWidget {
     );
   }
 
-  Widget buildAgeRangeSection(BuildContext context, RoomiePreferenceController controller) {
+  Widget buildAgeRangeSection(
+      BuildContext context, RoomiePreferenceController controller) {
     final width = MediaQuery.of(context).size.width;
     final height = MediaQuery.of(context).size.height;
-    final FocusNode minAgeFocusNode = FocusNode();
-    final FocusNode maxAgeFocusNode = FocusNode();
+    final  minAgeFocusNode = FocusNode();
+    final  maxAgeFocusNode = FocusNode();
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
           'Preferred Age:',
-          style: Theme.of(context).textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.w600),
+          style: Theme.of(context)
+              .textTheme
+              .bodyLarge
+              ?.copyWith(fontWeight: FontWeight.w600),
         ),
         SizedBox(height: 8),
         Row(
@@ -324,13 +362,14 @@ class RoomiePreferenceScreen extends StatelessWidget {
                 keyboardType: TextInputType.number,
                 maxLength: 2,
                 decoration: InputDecoration(
-                  counterText: '', // Remove length counter
+                  counterText: '',
                   hintText: '18',
                   hintStyle: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                    color: Colors.grey,
-                    fontWeight: FontWeight.w500,
-                  ),
-                  contentPadding: EdgeInsets.symmetric(vertical: 10, horizontal: 10),
+                        color: Colors.grey,
+                        fontWeight: FontWeight.w500,
+                      ),
+                  contentPadding:
+                      EdgeInsets.symmetric(vertical: 10, horizontal: 10),
                   border: OutlineInputBorder(),
                 ),
                 onChanged: (value) {
@@ -350,7 +389,11 @@ class RoomiePreferenceScreen extends StatelessWidget {
             ),
             SizedBox(width: 8),
 
-            Text('Years', style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w500)),
+            Text('Years',
+                style: Theme.of(context)
+                    .textTheme
+                    .bodyMedium
+                    ?.copyWith(fontWeight: FontWeight.w500)),
 
             SizedBox(width: 8),
             Text('to', style: Theme.of(context).textTheme.bodyMedium),
@@ -367,8 +410,12 @@ class RoomiePreferenceScreen extends StatelessWidget {
                 decoration: InputDecoration(
                   counterText: '',
                   hintText: '27',
-                  hintStyle: Theme.of(context).textTheme.bodyLarge?.copyWith(color: Colors.grey),
-                  contentPadding: EdgeInsets.symmetric(vertical: 10, horizontal: 10),
+                  hintStyle: Theme.of(context)
+                      .textTheme
+                      .bodyLarge
+                      ?.copyWith(color: Colors.grey),
+                  contentPadding:
+                      EdgeInsets.symmetric(vertical: 10, horizontal: 10),
                   border: OutlineInputBorder(),
                 ),
                 onChanged: (value) {
@@ -382,13 +429,14 @@ class RoomiePreferenceScreen extends StatelessWidget {
                           context: context);
                       return;
                     }
-                    if (parsedValue < (int.tryParse(controller.minAgeValue.value) ?? 13)) {
+                    if (parsedValue <
+                        (int.tryParse(controller.minAgeValue.value) ?? 13)) {
                       MySnackBar.showError(
-                          message: "Maximum age must be greater than or equal to minimum age.",
+                          message:
+                              "Maximum age must be greater than or equal to minimum age.",
                           context: context);
                       return;
                     }
-
                   }
                 },
               ),
@@ -396,7 +444,11 @@ class RoomiePreferenceScreen extends StatelessWidget {
 
             SizedBox(width: 8),
 
-            Text('Years', style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w500)),
+            Text('Years',
+                style: Theme.of(context)
+                    .textTheme
+                    .bodyMedium
+                    ?.copyWith(fontWeight: FontWeight.w500)),
           ],
         ),
       ],

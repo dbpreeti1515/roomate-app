@@ -163,13 +163,13 @@ class ListYourFlatScreen extends StatelessWidget {
 
                   SizedBox(height: height * 0.02),
                   Text(
-                    'Upload Personal Images : ',
+                    'Upload Flat Images : ',
                     style: theme.textTheme.bodyLarge
                         ?.copyWith(fontWeight: FontWeight.w400),
                   ),
                   SizedBox(height: height * 0.005),
                   Text(
-                    '*Upload 2 Personal Photos',
+                    '*Upload 2 Flat Photos',
                     style: theme.textTheme.bodySmall,
                   ),
                   SizedBox(
@@ -344,7 +344,7 @@ class ListYourFlatScreen extends StatelessWidget {
                   icon,
                   width: width * 0.15,
                   height: height * 0.07,
-                  color: controller.selectedAmenities.contains(amenity)
+                  color : controller.selectedAmenities.contains(amenity)
                       ? theme.primaryColor
                       : Colors.black,
                 ),
@@ -355,6 +355,7 @@ class ListYourFlatScreen extends StatelessWidget {
                   amenity,
                   textAlign: TextAlign.center,
                   style: theme.textTheme.bodyMedium?.copyWith(
+                    fontSize: width * 0.035,
                     color: controller.selectedAmenities.contains(amenity)
                         ? theme.primaryColor
                         : Colors.black,

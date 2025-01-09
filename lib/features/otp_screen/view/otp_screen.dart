@@ -12,6 +12,8 @@ class OtpScreen extends StatelessWidget {
   final OtpController controller = Get.put(OtpController());
   final signupController = Get.put(SignupContactController());
 
+  OtpScreen({super.key});
+
   @override
   Widget build(BuildContext context) {
     final screenWidth = MediaQuery.of(context).size.width;
@@ -34,9 +36,7 @@ class OtpScreen extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-
             SizedBox(height: screenHeight * 0.02),
-
             Padding(
               padding: EdgeInsets.symmetric(horizontal: screenWidth * 0.1),
               child: Text(
@@ -89,7 +89,6 @@ class OtpScreen extends StatelessWidget {
               () => controller.isVerifing.value
                   ? CircularProgressIndicator()
                   : ElevatedButton(
-
                       onPressed: () async {
                         controller.isVerifing.value = true;
                         await signupController.verifyOtpAndSignUp(
@@ -101,7 +100,8 @@ class OtpScreen extends StatelessWidget {
                         controller.isVerifing.value = false;
                       },
                       style: ElevatedButton.styleFrom(
-                        fixedSize: Size(screenWidth * 0.85,screenHeight * 0.049),
+                        fixedSize:
+                            Size(screenWidth * 0.85, screenHeight * 0.049),
                         backgroundColor: theme.primaryColor,
                         // padding: EdgeInsets.symmetric(
                         //     vertical: screenHeight * 0.032,
@@ -158,7 +158,6 @@ class OtpScreen extends StatelessWidget {
                       ),
               ),
             ),
-
           ],
         ),
       ),

@@ -1,9 +1,13 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:roomate/core/components/appbar/inner_app_bar.dart';
 import 'package:roomate/core/routes/route_constant.dart';
 import 'package:roomate/features/explore/controller/explore_controller.dart';
+import 'package:roomate/features/explore/view/screen/explore_screen.dart';
+import 'package:roomate/features/explore/widget/roomie_flat_selection_widget.dart';
 import 'package:roomate/features/tell_us_about_yourself/controller/tell_us_about_ur_controller.dart';
 import '../../../../core/common/common_widget.dart';
 import '../../../../theme/theme_helper.dart';
@@ -13,6 +17,7 @@ import 'my_choice_clip_filter.dart';
 
 class FilterExploreController extends GetxController {
 
+  static FilterExploreController get instance => Get.find();
   // Reactive variables for range sliders (min and max values)
   Rx<RangeValues> locationRange = RangeValues(0, 20).obs; // Default range for location slider
   Rx<RangeValues> rentRange = RangeValues(2000, 10000).obs;   // Default range for rent slider
@@ -34,6 +39,10 @@ class FilterExploreController extends GetxController {
   RxBool isNonBinarySelected = false.obs;
   // RxBool appliedFilter = false.obs;
   RxBool isFilterRequired = false.obs;
+  RxString selectedOption = 'Roomie'.obs;
+
+  RxBool isLoadingApply = false.obs;
+
 
   // Form fields
   var fullName = ''.obs;
@@ -83,6 +92,8 @@ class FilterExploreController extends GetxController {
   void clearAllFilters() {
     // Reset location slider range and controllers
 
+    minAgeController.clear();
+    maxAgeController.clear();
     locationRange.value = RangeValues(1, 20);
     locationMinController.text = locationRange.value.start.toStringAsFixed(0);
     locationMaxController.text = locationRange.value.end.toStringAsFixed(0);
@@ -96,7 +107,6 @@ class FilterExploreController extends GetxController {
     isMaleSelected.value = false;
     isFemaleSelected.value = false;
     isNonBinarySelected.value = false;
-
     // Reset selected services (if any)
     services.forEach((service) => service['selected'] = false);
     selectedServiceTypes.clear();
@@ -122,6 +132,10 @@ class FilterExploreController extends GetxController {
     location.value = loc;
   }
 
+  void setSelectedOption(String value) {
+    selectedOption.value = value;
+  }
+
   void addImage(String imagePath) {
     if (personalImages.length < 2) {
       personalImages.add(imagePath);
@@ -142,6 +156,8 @@ class FilterExploreScreen extends StatelessWidget {
 
   final FilterExploreController controller = Get.put(FilterExploreController());
   final TellMeAboutUrController tellMeAboutUrController = Get.put(TellMeAboutUrController());
+
+   FilterExploreScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -194,7 +210,7 @@ class FilterExploreScreen extends StatelessWidget {
               CW.buildAgeRangeSection(context, title: 'Age Range', minAgeController: controller.minAgeController, maxAgeController : controller.maxAgeController),
 
               Divider(
-                height: height*0.1,
+                height: height*0.05,
                 color: Colors.grey.withOpacity(0.4),
               ),
 
@@ -202,17 +218,25 @@ class FilterExploreScreen extends StatelessWidget {
               // Location Range Section with Sliders and Input Fields
               buildRangeSection(
                 context,
-                'Location',
+                'Location (in km) : ',
                 controller.locationRange,
                 controller.locationMinController,
                 controller.locationMaxController,
                 unit: 'km',
                 minRange: 0,
-                maxRange: 20,
+                maxRange: 100,
               ),
 
               Divider(
-                height: height*0.1,
+                height: height*0.05,
+                color: Colors.grey.withOpacity(0.4),
+
+              ),
+
+              RoomieFlatSelectionWidget(),
+
+              Divider(
+                height: height*0.05,
                 color: Colors.grey.withOpacity(0.4),
 
               ),
@@ -226,11 +250,11 @@ class FilterExploreScreen extends StatelessWidget {
                 controller.rentMaxController,
                 unit: 'Rs',
                 minRange: 1000,
-                maxRange: 20000,
+                maxRange: 99000,
               ),
 
               Divider(
-                height: height*0.1,
+                height: height*0.05,
                 color: Colors.grey.withOpacity(0.4),
 
               ),
@@ -289,7 +313,7 @@ class FilterExploreScreen extends StatelessWidget {
 
               // Search by Interests Section
               Text(
-                'Search By Interests :',
+                'Search By Interests : ',
                 style: theme.textTheme.bodyLarge?.copyWith(
                   fontWeight: FontWeight.w600,
                   fontSize: width * 0.041,
@@ -319,22 +343,36 @@ class FilterExploreScreen extends StatelessWidget {
 
       bottomNavigationBar: InkWell(
         onTap: () async {
-          ExploreController exploreController = Get.put(ExploreController());
+          controller.isLoadingApply.value= true;
+
+          ExploreController exploreController = Get.put( ExploreController() );
+          exploreController.swipeItems.value = [];
           // controller.appliedFilter.value = true ;
           controller.isFilterRequired.value = true ;
+          log("apply filter triggered _____________________________");
+          exploreController.isLoading.value = true ;
 
-          exploreController.isLoading = true.obs ;
-          context.pushReplacementNamed(RouteConstants.custom_bottom_bar);
-          // Navigator.pop(context);
+          await exploreController.initilisation(context);
+
+          // context.pushReplacementNamed(RouteConstants.custom_bottom_bar);
+
+          Future.delayed(Duration(seconds: 4), (){
+            controller.isLoadingApply.value= false;
+
+            Navigator.pop(context);
+          },);
         },
         child: Container(
           color: theme.primaryColor,
           height: 60,
-          child: const Center(
-            child: Text(
-              'Apply Filters',
-              style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
-            ),
+          child: Obx(
+             () =>  Center(
+                child:controller.isLoadingApply.value ? CircularProgressIndicator(color: Colors.white,) : Text(
+                  'Apply Filters',
+                  style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+                ),
+              ),
+
           ),
         ),
       ),
@@ -536,13 +574,13 @@ class FilterExploreScreen extends StatelessWidget {
                 max: maxRange,
                 divisions: (maxRange - minRange).toInt(),
                 labels: RangeLabels(
-                  '${rangeValues.value.start.toStringAsFixed(0)}',
-                  '${rangeValues.value.end.toStringAsFixed(0)}',
+                  rangeValues.value.start.toStringAsFixed(0),
+                  rangeValues.value.end.toStringAsFixed(0),
                 ),
                 onChanged: (RangeValues values) {
                   rangeValues.value = values;
-                  minController.text = '${values.start.toStringAsFixed(0)}';
-                  maxController.text = '${values.end.toStringAsFixed(0)}';
+                  minController.text = values.start.toStringAsFixed(0);
+                  maxController.text = values.end.toStringAsFixed(0);
                 },
               ),
             ),
@@ -642,8 +680,8 @@ class FilterExploreScreen extends StatelessWidget {
   }
 
 
-  void showFilterExploreScreen(BuildContext context) {
-    showModalBottomSheet(
+  Future<void> showFilterExploreScreen(BuildContext context) async {
+    await showModalBottomSheet(
       context: context,
       isScrollControlled: true,
       shape: RoundedRectangleBorder(
@@ -657,5 +695,6 @@ class FilterExploreScreen extends StatelessWidget {
       },
     );
   }
+
 
 }

@@ -2,12 +2,14 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:roomate/core/routes/route_constant.dart';
+import 'package:roomate/data/models/flat_overall_model.dart';
 import 'package:roomate/data/models/overrall_model.dart';
 import 'package:roomate/data/services/location_rk/address_pickup_screen.dart';
 import 'package:roomate/features/chat/views/screen/chat_screen.dart';
 import 'package:roomate/features/chateDetailScreen/views/chate_detail_screen_view.dart';
 import 'package:roomate/features/explore/view/screen/explore_screen.dart';
 import 'package:roomate/features/explore/widget/custom_bottom_bar.dart';
+import 'package:roomate/features/flat_personal_profile_screen/view/screen/flat_detail_screen.dart';
 import 'package:roomate/features/flat_personal_profile_screen/view/screen/flat_personal_profile_screen.dart';
 import 'package:roomate/features/lifestyle_fit/view/lifestyle_fit_screen.dart';
 import 'package:roomate/features/list_your_flat_screen/view/screen/list_your_flat_screen.dart';
@@ -30,8 +32,10 @@ import 'package:roomate/features/splash_screen/view/splash_screen.dart';
 import 'package:roomate/features/tell_us_about_yourself/view/screen/tell_us_about_ur_screen.dart';
 import 'package:roomate/features/upload_your_profile_pic/view/screen/upload_your_profile_picture_screen.dart';
 import 'package:roomate/features/what_are_you_looking_for/view/what_are_you_looking_for_screen.dart';
+import 'package:roomate/features/what_are_you_looking_for/view/what_are_you_looking_update.dart';
 
 import '../../features/onboarding_screen/view/onboarding_screen.dart';
+import '../../features/privacy_policy/privacy_policy.dart';
 import '../../features/profile_multi_screen/gallery/view/screen/gallery_screen.dart';
 import '../../features/profile_multi_screen/lifestyle_fit_update/screen/lifestyle_fit_update.dart';
 import '../../features/profile_multi_screen/list_your_flat/view/screen/list_your_flat_profile_screen.dart';
@@ -150,11 +154,11 @@ class AppRouter {
       builder: (context, state) => GalleryScreen(),
     ),
 
-    GoRoute(
-      name: RouteConstants.list_your_flat_profile_screen,
-      path: AppRoutes.list_your_flat_profile_screen,
-      builder: (context, state) => ListYourFlatProfileScreen(),
-    ),
+    // GoRoute(
+    //   name: RouteConstants.list_your_flat_profile_screen,
+    //   path: AppRoutes.list_your_flat_profile_screen,
+    //   builder: (context, state) => ListYourFlatProfileScreen(),
+    // ),
 
     GoRoute(
       name: RouteConstants.notification_screen,
@@ -210,6 +214,26 @@ class AppRouter {
           }
         }),
 
+    // GoRoute(
+    //     name: RouteConstants.flat_detail_screen,
+    //     path: AppRoutes.flat_detail_screen,
+    //     builder: (context, state) {
+    //       // Check if state.extra is of type OverallModel
+    //       if (state.extra is FlatOverallModel) {
+    //         final likeProfileData = state.extra as FlatOverallModel;
+    //         return FlatDetailScreen(
+    //           flatOverallModel: likeProfileData,
+    //         );
+    //       } else {
+    //         // Handle the case where state.extra is not an OverallModel
+    //         return Center(
+    //             child: Text(
+    //           'Error',
+    //           style: TextStyle(color: Colors.red, fontSize: 30),
+    //         )); // Or any error handling widget
+    //       }
+    //     }),
+
     GoRoute(
       name: RouteConstants.otp_screen,
       path: AppRoutes.otp_screen,
@@ -234,12 +258,17 @@ class AppRouter {
       builder: (context, state) => RoomiePreferencesUpdate(),
     ),
 
+ GoRoute(
+      name: RouteConstants.what_are_you_looking_update,
+      path: AppRoutes.what_are_you_looking_update,
+      builder: (context, state) => WhatAreYouLookingUpdate(),
+    ),
+
     GoRoute(
       path: AppRoutes.list_your_flat_update,
       name: RouteConstants.list_your_flat_update,
       builder: (context, state) {
-        final docId = state.extra as String;
-        return ListYourFlatUpdateScreen(docId: docId);
+        return ListYourFlatUpdateScreen();
       },
     ),
 
@@ -249,13 +278,14 @@ class AppRouter {
       builder: (context, state) => NewListYourFlatScreen(),
     ),
 
-
     GoRoute(
       name: RouteConstants.chate_detail_screen_view,
-      path: AppRoutes.chate_detail_screen_view,  // You can define the path for the route here
+      path: AppRoutes
+          .chate_detail_screen_view, // You can define the path for the route here
       builder: (context, state) {
         // Extract parameters from state.extra
-        final Map<String, dynamic> arguments = state.extra as Map<String, dynamic>;
+        final Map<String, dynamic> arguments =
+            state.extra as Map<String, dynamic>;
 
         final chatRoom = arguments['Value'];
         final userName = arguments['UserName'];
@@ -266,7 +296,22 @@ class AppRouter {
         );
       },
     ),
-   //     GoRoute(
+
+    GoRoute(
+      name: RouteConstants.privacyPolicy,
+      path: AppRoutes.privacyPolicy,
+      builder: (context, state) {
+        final title = state.extra is Map ? (state.extra as Map)['title'] : '';
+        final filePath =
+            state.extra is Map ? (state.extra as Map)['filePath'] : '';
+
+        return PrivacyPolicy(
+          title: title ?? 'Details',
+          filePath: filePath ?? '',
+        );
+      },
+    ),
+    //     GoRoute(
 //       name: RouteConstants.login,
 //       path: AppRoutes.login,
 //       builder: (context, state) => LoginScreen(),
@@ -412,7 +457,5 @@ class AppRouter {
 //       path: AppRoutes.requestQuoteScreen,
 //       builder: (context, state) =>  RequestQuoteScreen(),
 //     ),
-
-
   ]);
 }

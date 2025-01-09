@@ -14,11 +14,11 @@ class AppText {
   static const String onboarding3HeadingText =
       "Know Before You Meet";
   static const String onboarding1Content =
-      "Swipe and match with roommates based on your preferences";
+      "Swipe and match with roommates based on your preferences.";
   static const String onboarding2Content =
       "Tell others about your routine, hobbies, and lifestyle to find roommates who vibe with your way of living.";
   static const String onboarding3Content =
-      "Trust verified roommates and ensure your safety with secure chats";
+      "Trust verified roommates and ensure your safety with secure chats.";
   static const String onboardingExtra =
       "Trust verified roommates and ensure your safety with secure chats.";
 

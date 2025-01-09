@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:roomate/data/models/overrall_model.dart';
 import 'package:roomate/features/tell_us_about_yourself/controller/tell_us_about_ur_controller.dart';
 
+import '../../../../core/components/text/my_textfont.dart';
 import '../../../list_your_flat_screen/view/screen/list_your_flat_screen.dart';
 import '../../controller/flat_personal_profile_controller.dart';
 import '../widget/ammenities_section.dart';
@@ -40,7 +42,8 @@ class _FlatPersonalProfileScreenState extends State<FlatPersonalProfileScreen> {
 
     // Initialize the FlatDetails visibility state here
     controller.initializeFlatDetails(
-        widget.likeProfileData.listYourFlat.flatDescription ?? 'description not available');
+        widget.likeProfileData.listYourFlat?.flatDescription ??
+            'description not available');
   }
 
   @override
@@ -56,7 +59,7 @@ class _FlatPersonalProfileScreenState extends State<FlatPersonalProfileScreen> {
         child: SingleChildScrollView(
           child: Column(
             children: [
-              ProfileCarousel(),
+              ProfileCarousel( likeProfileData: widget.likeProfileData),
               const SizedBox(height: 20),
               ToggleDetails(controller: controller),
               const SizedBox(height: 20),
@@ -65,19 +68,19 @@ class _FlatPersonalProfileScreenState extends State<FlatPersonalProfileScreen> {
               Obx(() {
                 return controller.showFlatDetails.value
                     ? FlatDetailsSection(
-                  controller: controller,
-                  likeProfileData: widget.likeProfileData,
-                  screenWidth: screenWidth,
-                  listYourFlatScreen: ListYourFlatScreen(),
-                )
+                        controller: controller,
+                        likeProfileData: widget.likeProfileData,
+                        screenWidth: screenWidth,
+                        listYourFlatScreen: ListYourFlatScreen(),
+                      )
                     : PersonalDetailsSection(
-                  controller: controller,
-                  userData: userData,
-                  likeProfileData: widget.likeProfileData,
-                  screenWidth: screenWidth,
-                  tellMeAboutUrController:
-                  Get.put(TellMeAboutUrController()),
-                );
+                        controller: controller,
+                        userData: userData,
+                        likeProfileData: widget.likeProfileData,
+                        screenWidth: screenWidth,
+                        tellMeAboutUrController:
+                            Get.put(TellMeAboutUrController()),
+                      );
               }),
             ],
           ),
@@ -110,26 +113,51 @@ class FlatDetailsSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        FlatDetailsFP(
-          controller: controller,
-          likedProfileData: likeProfileData,
-          screenWidth: screenWidth,
-        ),
-        const SizedBox(height: 20),
-        RentAndFlatType(
-          screenWidth: screenWidth,
-          overallModel: likeProfileData,
-        ),
-        const SizedBox(height: 20),
-        AmenitiesSection2(
-          listyourFlatScreen: listYourFlatScreen,
-          overallModel: likeProfileData,
-        ),
-      ],
-    );
+    final hasFlat = likeProfileData.hasFlat ?? false;
+
+    print('----checking hasFlat---- $hasFlat');
+
+    return hasFlat
+        ? Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              FlatDetailsFP(
+                controller: controller,
+                likedProfileData: likeProfileData,
+                screenWidth: screenWidth,
+              ),
+              const SizedBox(height: 20),
+              RentAndFlatType(
+                screenWidth: screenWidth,
+                overallModel: likeProfileData,
+              ),
+              const SizedBox(height: 20),
+              AmenitiesSectionPersonal(
+                listyourFlatScreen: listYourFlatScreen,
+                overallModel: likeProfileData,
+              ),
+            ],
+          )
+        : Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              SizedBox(height: 20),
+              Center(
+                child: SvgPicture.asset(
+                  'assets/svg/icons/empty-box.svg',
+                  width: 100,
+                  height: 100,
+                ),
+              ),
+              MySubHeadingText(
+                text: 'Flats not available',
+                fontSize: 16,
+                fontWeight: FontWeight.w600,
+                color: Colors.black,
+              ),
+            ],
+          );
   }
 }
 
@@ -159,7 +187,7 @@ class PersonalDetailsSection extends StatelessWidget {
           controller: controller,
           screenWidth: screenWidth,
           name: userData.name ?? '',
-          description: likeProfileData.listYourFlat.flatDescription ?? '',
+          description: likeProfileData.listYourFlat?.flatDescription ?? '',
           likedProfileData: likeProfileData,
         ),
         const SizedBox(height: 20),

@@ -1,11 +1,18 @@
+import 'dart:developer';
+
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
+import 'package:go_router/go_router.dart';
 import 'package:lottie/lottie.dart';
+import 'package:roomate/core/common/controller/current_user_controller.dart';
+import 'package:roomate/core/routes/route_constant.dart';
 import 'package:roomate/features/explore/controller/profile_card_controller.dart';
 import 'package:roomate/features/explore/repo/explore_repository.dart';
+import 'package:roomate/repository/userRepository.dart';
+import 'package:shimmer/shimmer.dart';
 import 'package:swipe_cards/swipe_cards.dart';
 
 import '../../../core/constant/app_images.dart';
@@ -22,24 +29,25 @@ class ProfileCard extends StatefulWidget {
   final Function onLike;
   final Function onNope;
 
-  ProfileCard({
+  const ProfileCard({
     required this.user,
     required this.onLike,
     required this.onNope,
-    Key? key,
-  }) : super(key: key);
+    super.key,
+  });
 
   @override
   State<ProfileCard> createState() => _ProfileCardState();
-
 }
 
-class _ProfileCardState extends State<ProfileCard> with SingleTickerProviderStateMixin{
+class _ProfileCardState extends State<ProfileCard>
+    with SingleTickerProviderStateMixin {
   ExploreRepository exploreRepository = ExploreRepository();
+
+  ExploreController exploreController = Get.put(ExploreController());
 
   // List<SwipeItem> swipeItems = [];
   // List<Profile> profiles = [];
-
 
   @override
   void initState() {
@@ -67,10 +75,8 @@ class _ProfileCardState extends State<ProfileCard> with SingleTickerProviderStat
   Widget build(BuildContext context) {
     final width = MediaQuery.of(context).size.width;
     final height = MediaQuery.of(context).size.height;
-
     String roomiePref = widget.user.roomiePreference.lookingFor.join(", ");
-    ProfileCardController profileController = Get.put(ProfileCardController());
-
+    // bool hasFlat = widget.user.hasFlat == null ? false : widget.user.hasFlat!;
     // return Container(
     //   width: width * 0.88,
     //   height: height * 0.71,
@@ -115,175 +121,213 @@ class _ProfileCardState extends State<ProfileCard> with SingleTickerProviderStat
     //     ],
     //   ),
     // );
-
-        return Center(
-          child: Stack(
-              children: [
-                Container(
-                  width: width * 0.88,
-                  height: height * 0.71,
-                  padding: EdgeInsets.all(10),
-                  child: Stack(
-                    children: [
-                      // Background Image
-                      Container(
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(width * 0.06),
-                          gradient: LinearGradient(
-                            begin: Alignment.topCenter,
-                            end: Alignment.bottomCenter,
-                            colors: [
-                              Colors.transparent,
-                              Colors.black.withOpacity(0.3),
-                            ],
-                          ),
-                          boxShadow: [
-                            BoxShadow(
-                              color: Colors.black.withOpacity(0.15),
-                              offset: Offset(2, 2),
-                              blurRadius: 20,
-                              spreadRadius: 6,
-                            ),
-                          ],
-                        ),
-                        child: Container(
-                          padding: EdgeInsets.all(width * 0.007),
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(width * 0.06),
-                            color: Colors.white,
-                          ),
-                          child: ClipRRect(
-                            borderRadius: BorderRadius.circular(20),
-                            child: Image.network(
-                              widget.user.profilePic ?? widget.user.userData.userImage, // Dynamically loaded user image
-                              fit: BoxFit.cover,
-                              height: height * 0.65,
-                              width: double.infinity,
-                            ),
-                          ),
-                        ),
-                      ),
-
-                      // Gradient Overlay
-                      Container(
-                        alignment: Alignment.center,
-                        margin: EdgeInsets.only(left: width * 0.0091),
-                        height: height * 0.654,
-                        width: width * 0.814,
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(width * 0.06),
-                          gradient: LinearGradient(
-                            begin: Alignment.topCenter,
-                            end: Alignment.bottomCenter,
-                            colors: [
-                              Colors.transparent,
-                              Colors.transparent,
-                              Colors.transparent,
-                              Colors.black.withOpacity(0.5),
-                              Colors.black.withOpacity(0.6),
-                            ],
-                          ),
-                          boxShadow: [
-                            BoxShadow(
-                              color: Colors.black.withOpacity(0.15),
-                              offset: Offset(2, 2),
-                              blurRadius: 20,
-                              spreadRadius: 6,
-                            ),
-                          ],
-                        ),
-                      ),
-
-                      // User Details
-                      Positioned(
-                        bottom: width * 0.26,
-                        left: width * 0.03,
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            // Name and Age
-                            Text(
-                              '${widget.user.tellUsAboutYourself.fullName}, ${calculateAge(int.parse(widget.user.tellUsAboutYourself.dayOfBirth),int.parse(widget.user.tellUsAboutYourself.monthOfBirth),int.parse(widget.user.tellUsAboutYourself.yearOfBirth))}', // Modify as needed
-                              style: theme.textTheme.headlineMedium?.copyWith(
-                                fontWeight: FontWeight.w500,
-                                color: Colors.white,
-                              ),
-                            ),
-                            SizedBox(height: 4),
-                            // Address
-                            Text(
-                              'Lived in '+ widget.user.tellUsAboutYourself.location,
-                              style: theme.textTheme.bodyMedium?.copyWith(
-                                fontWeight: FontWeight.w400,
-                                color: Colors.white,
-                              ),
-                            ),
-                            SizedBox(height: 4),
-                            // Lifestyle Fit (e.g., Cleanliness, Smoking)
-                            Text( widget.user.hasFlat == null ? 'Detail : Unavailable' : widget.user.hasFlat! ?
-                              "${widget.user.listYourFlat.flatType} , ${widget.user.listYourFlat.rentPerPerson} / month" : 'Also looking for a flat',
-                              style: theme.textTheme.bodyMedium?.copyWith(
-                                fontWeight: FontWeight.w500,
-                                color: Colors.white,
-                              ),
-                            ),
-                            SizedBox(height: 4),
-                            // Lifestyle Fit (e.g., Cleanliness, Smoking)
-                            Text(
-                              'Looking for $roomiePref rommate',
-                              style: theme.textTheme.bodyMedium?.copyWith(
-                                color: Colors.white,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-
-                      // Action Buttons (e.g., Like, Dislike)
-                      Positioned(
-                        left: width * 0.2,
-                        right: width * 0.2,
-                        bottom: width * 0.00,
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            InkWell(
-                              onTap : (){
-                                widget.onNope();
-                              },
-                              child: CircleAvatar(
-                                radius: width * 0.08,
-                                backgroundColor: Colors.white,
-                                child: Icon(Icons.close, color: Colors.red, size: 32),
-                              ),
-                            ),
-                            InkWell(
-                              onTap : (){
-                                widget.onLike();
-                                },
-
-                              child: CircleAvatar(
-                                radius: width * 0.08,
-                                backgroundColor: Colors.white,
-                                child: SvgPicture.asset(AppSvg.heart_shine),
-                              ),)
-                          ],
-                        ),
-                      ),
-                    ],
+    return Obx(
+      () => exploreController.isProfileLoadRequired.value
+          ? Center(
+              child: InkWell(
+                onTap: (){
+                  log("-------------ON TAPPPP : ${exploreController.isProfileLoadRequired.value}");
+                },
+                child: Shimmer.fromColors(
+                  baseColor: Colors.grey[300]!,
+                  highlightColor: Colors.grey[100]!,
+                  child: Container(
+                    width: width * 0.88,
+                    height: height * 0.65,
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(width * 0.06),
+                    ),
                   ),
                 ),
-                Obx(()=>
-                profileController.showHeart.value ? Center(
-                  child: Lottie.asset('assets/lottie/heart_splash.json', repeat: false),
-                ) : const SizedBox(),
-                ), ]
-          ),
-        );
+              ),
+            )
+          : InkWell(
+            onTap: (){
+              // log("-------------ON TAPPPP : ${exploreController.isProfileLoadRequired.value}");
+              context.pushNamed(RouteConstants.flat_personal_profile_screen,
+                  extra: widget.user  as OverallModel);
+            },
+            child: Center(
+                child: Stack(children: [
+                    Container(
+                    width: width * 0.88,
+                    height: height * 0.71,
+                    padding: EdgeInsets.all(10),
+                    child: Stack(
+                      children: [
+                        // Background Image
+                        Container(
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(width * 0.06),
+                            gradient: LinearGradient(
+                              begin: Alignment.topCenter,
+                              end: Alignment.bottomCenter,
+                              colors: [
+                                Colors.transparent,
+                                Colors.black.withOpacity(0.3),
+                              ],
+                            ),
+                            boxShadow: [
+                              BoxShadow(
+                                color: Colors.black.withOpacity(0.15),
+                                offset: Offset(2, 2),
+                                blurRadius: 20,
+                                spreadRadius: 6,
+                              ),
+                            ],
+                          ),
+                          child: Container(
+                            padding: EdgeInsets.all(width * 0.007),
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(width * 0.06),
+                              color: Colors.white,
+                            ),
+                            child: ClipRRect(
+                              borderRadius: BorderRadius.circular(20),
+                              child: Image.network(
+                                widget.user.profilePic ??
+                                    widget.user.userData
+                                        .userImage, // Dynamically loaded user image
+                                fit: BoxFit.cover,
+                                height: height * 0.65,
+                                width: double.infinity,
+                              ),
+                            ),
+                          ),
+                        ),
 
+                        // Gradient Overlay
+                        Container(
+                          alignment: Alignment.center,
+                          margin: EdgeInsets.only(left: width * 0.0091),
+                          height: height * 0.654,
+                          width: width * 0.814,
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(width * 0.06),
+                            gradient: LinearGradient(
+                              begin: Alignment.topCenter,
+                              end: Alignment.bottomCenter,
+                              colors: [
+                                Colors.transparent,
+                                Colors.transparent,
+                                Colors.transparent,
+                                Colors.black.withOpacity(0.5),
+                                Colors.black.withOpacity(0.6),
+                              ],
+                            ),
+                            boxShadow: [
+                              BoxShadow(
+                                color: Colors.black.withOpacity(0.15),
+                                offset: Offset(2, 2),
+                                blurRadius: 20,
+                                spreadRadius: 6,
+                              ),
+                            ],
+                          ),
+                        ),
+
+                        // User Details
+                        Positioned(
+                          bottom: width * 0.26,
+                          left: width * 0.03,
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              // Name and Age
+                              Text(
+                                '${widget.user.tellUsAboutYourself.fullName}, ${calculateAge(int.parse(widget.user.tellUsAboutYourself.dayOfBirth), int.parse(widget.user.tellUsAboutYourself.monthOfBirth), int.parse(widget.user.tellUsAboutYourself.yearOfBirth))}', // Modify as needed
+                                style: theme.textTheme.headlineMedium?.copyWith(
+                                  fontWeight: FontWeight.w500,
+                                  color: Colors.white,
+                                ),
+                              ),
+                              SizedBox(height: 4),
+                              // Address
+                              Text(
+                                'Lived in ' +
+                                    widget.user.tellUsAboutYourself.location,
+                                maxLines: 2,
+                                overflow: TextOverflow.ellipsis,
+                                style: theme.textTheme.bodyMedium?.copyWith(
+                                  fontWeight: FontWeight.w400,
+                                  color: Colors.white,
+                                ),
+                              ),
+                              SizedBox(height: 4),
+                              // Lifestyle Fit (e.g., Cleanliness, Smoking)
+                              Text(
+                                widget.user.hasFlat == null
+                                    ? 'Detail : Unavailable'
+                                    : widget.user.hasFlat!
+                                        ? "${widget.user.listYourFlat?.flatType} , ${widget.user.listYourFlat?.rentPerPerson} / month"
+                                        : 'No Flat Available',
+                                style: theme.textTheme.bodyMedium?.copyWith(
+                                  fontWeight: FontWeight.w500,
+                                  color: Colors.white,
+                                ),
+                              ),
+                              SizedBox(height: 4),
+                              // Lifestyle Fit (e.g., Cleanliness, Smoking)
+                              Text(
+                                'Looking for $roomiePref rommate',
+                                style: theme.textTheme.bodyMedium?.copyWith(
+                                  color: Colors.white,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+
+                        // Action Buttons (e.g., Like, Dislike)
+                        Positioned(
+                          left: width * 0.2,
+                          right: width * 0.2,
+                          bottom: width * 0.00,
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              InkWell(
+                                onTap: () {
+                                  widget.onNope();
+                                },
+                                child: CircleAvatar(
+                                  radius: width * 0.08,
+                                  backgroundColor: Colors.white,
+                                  child: Icon(Icons.close,
+                                      color: Colors.red, size: 32),
+                                ),
+                              ),
+                              InkWell(
+                                onTap: () {
+                                  widget.onLike();
+                                },
+                                child: CircleAvatar(
+                                  radius: width * 0.08,
+                                  backgroundColor: Colors.white,
+                                  child: SvgPicture.asset(AppSvg.heart_shine),
+                                ),
+                              )
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  Obx(
+                    () => exploreController.showHeart.value
+                        ? Center(
+                            child: Lottie.asset('assets/lottie/heart_splash.json',
+                                repeat: false),
+                          )
+                        : const SizedBox(),
+                  ),
+                ]),
+              ),
+          ),
+    );
 
   }
-
 }
 // class ProfileCard extends StatelessWidget {
 //   const ProfileCard({super.key});

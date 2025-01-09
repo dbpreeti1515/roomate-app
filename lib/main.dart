@@ -84,7 +84,7 @@ void main() async {
   // final NotificationServices notificationServices = NotificationServices();
   FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
   // Hide the status bar
-  SystemChrome.setEnabledSystemUIMode(SystemUiMode.manual, overlays: [SystemUiOverlay.bottom]);
+  // SystemChrome.setEnabledSystemUIMode(SystemUiMode.manual, overlays: [SystemUiOverlay.bottom]);
 
   await GetStorage.init();
 
@@ -94,10 +94,10 @@ void main() async {
   ]);
 
   // Configure status bar visibility and color
-  SystemChrome.setEnabledSystemUIMode(
-      SystemUiMode.manual, overlays: SystemUiOverlay.values);
-  SystemChrome.setSystemUIOverlayStyle(
-      SystemUiOverlayStyle(statusBarColor: Colors.transparent));
+  // SystemChrome.setEnabledSystemUIMode(
+  //     SystemUiMode.manual, overlays: SystemUiOverlay.values);
+  // SystemChrome.setSystemUIOverlayStyle(
+  //     SystemUiOverlayStyle(statusBarColor: Colors.transparent));
 
   // await FirebaseAppCheck.instance.activate(
   //   androidProvider: AndroidProvider.debug,

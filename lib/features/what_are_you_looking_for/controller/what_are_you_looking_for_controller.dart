@@ -11,7 +11,8 @@ class WhatAreYouLookingForController extends GetxController {
   var selectedOption = ''.obs;
   var isSaved = false.obs;
   var hasFlat = false.obs;
-
+  var isRegistered = false.obs;
+  var isInitialised = false.obs;
   final WhatAreYouLookingForRepository _repository =
       WhatAreYouLookingForRepository();
 
@@ -23,6 +24,10 @@ class WhatAreYouLookingForController extends GetxController {
     hasFlat.value = value;
   }
 
+  void updateIsRegistered(bool value) {
+    isRegistered.value = value;
+  }
+
   Future<void> saveWhatAreYouLookingFor(BuildContext context) async {
     if (selectedOption.value.isEmpty) {
       MySnackBar.showError(
@@ -32,19 +37,45 @@ class WhatAreYouLookingForController extends GetxController {
     }
     try {
       isSaved.value = true;
+      var isRegistered = selectedOption.value == 'Flat' ? true : false;
+      print('isRegistered: $isRegistered');
       await _repository.saveWhatAreYouLookingFor(
-          selectedOption.value, hasFlat.value, context);
+          selectedOption.value, hasFlat.value, isRegistered, context);
 
-      // updated by tushar
+      // commented by tushar
       // navigation logic
-
       if (selectedOption.value == 'Flat') {
-        context.pushNamed(RouteConstants.custom_bottom_bar);
+        context.pushNamed(RouteConstants.room_preference_screen);
       } else if (selectedOption.value == 'Roomie' && hasFlat.value) {
         context.pushNamed(RouteConstants.list_your_flat_screen);
       } else if (selectedOption.value == 'Roomie' && !hasFlat.value) {
         context.pushNamed(RouteConstants.room_preference_screen);
+      } else if (selectedOption.value == 'Both') {
+        context.pushNamed(RouteConstants.room_preference_screen);
       }
+    } catch (e) {
+      CM.showSnackBar(message: "Failed to save lifestyle data: $e", context: context);
+    } finally {
+      isSaved.value = false;
+    }
+  }
+
+  Future<void> updateWhatAreYouLookingFor(BuildContext context) async {
+    if (selectedOption.value.isEmpty) {
+      MySnackBar.showError(
+          message: "Please select an option before proceeding",
+          context: context);
+      return;
+    }
+    try {
+      isSaved.value = true;
+      var isRegistered = selectedOption.value == 'Flat' ? true : false;
+
+      await _repository.saveWhatAreYouLookingFor(
+          selectedOption.value, hasFlat.value, isRegistered, context);
+
+
+      CM.showSnackBar(message: "Save changes successfully", context: context);
     } catch (e) {
       CM.showSnackBar(
           message: "Failed to save lifestyle data: $e", context: context);

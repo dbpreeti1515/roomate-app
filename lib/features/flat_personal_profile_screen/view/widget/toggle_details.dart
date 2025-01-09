@@ -7,7 +7,7 @@ import '../../controller/flat_personal_profile_controller.dart';
 class ToggleDetails extends StatelessWidget {
   final FlatPersonalProfileController controller;
 
-  ToggleDetails({required this.controller});
+  const ToggleDetails({super.key, required this.controller});
 
   @override
   Widget build(BuildContext context) {
@@ -18,7 +18,7 @@ class ToggleDetails extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           GestureDetector(
-            onTap: () => controller.showFlatDetails.value = true,
+            onTap: () => controller.showFlatDetails.value = true ,
             child: Container(
               padding: EdgeInsets.symmetric(vertical: 8, horizontal: screenWidth * 0.08),
               decoration: BoxDecoration(

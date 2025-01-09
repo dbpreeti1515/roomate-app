@@ -45,12 +45,12 @@ class ChatController extends GetxController {
         if (newConnectionList.isNotEmpty) {
           print('First new connection: ${newConnectionList[0].tellUsAboutYourself.fullName}');
         }
-      } catch (e) {
-        print('Error fetching new connections: $e');
+      } catch (e,stackTrace) {
+        print('Error fetching new connections: $e $stackTrace');
       }
       isLoading.value = false;
-    }).onError((error) {
-      print('Failed to get new connection list: $error');
+    }).onError((error,stackTrace) {
+      print('Failed to get new connection list: $error $stackTrace');
       isLoading.value = false;
     });
   }
@@ -133,9 +133,8 @@ class ChatController extends GetxController {
             ChatRoomDisplayModel updatedChatDisplay = ChatRoomDisplayModel(
               chatRoom: chatRoom, // Passing the full ChatRoomModel
               userName: oppositeUser.tellUsAboutYourself.fullName,
-              userProfileUrl: oppositeUser.tellUsAboutYourself.personalImages.isNotEmpty
-                  ? oppositeUser.tellUsAboutYourself.personalImages.first
-                  : 'https://via.placeholder.com/150',
+              userProfileUrl: oppositeUser.profilePic ?? oppositeUser.userData.userImage ??
+                   'https://via.placeholder.com/150',
               unreadCount: unreadCount,
             );
 

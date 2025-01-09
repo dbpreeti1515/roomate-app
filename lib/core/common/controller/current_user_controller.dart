@@ -70,11 +70,6 @@ class CurrentUserController extends GetxController {
       List<Map<String, dynamic>> tempDislikedProfiles = [];
       List<Map<String, dynamic>> tempRecentlyViewedProfiles = [];
 
-      // Fetch liked profiles if available
-      // List likedProfilesList = data['likedProfiles'] ?? [];
-      // log("Liked Profiles List: $likedProfilesList");
-
-      // Fetch user data for each liked profile
       for (var likedProfile in data['likedProfiles'] ?? []) {
         String likedUserId = likedProfile['uid'];
 

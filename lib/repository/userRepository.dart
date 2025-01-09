@@ -201,7 +201,7 @@ print(hobbiesList);
   /// Helper function to recursively convert Timestamp objects to DateTime strings
   Map<String, dynamic> _convertToJsonEncodable(Map<String, dynamic> data) {
     return data.map((key, value) {
-      if (value is Timestamp) {
+      if (value != null && value is Timestamp) {
         // Convert Timestamp to ISO8601 string
         return MapEntry(key, value.toDate().toIso8601String());
       } else if (value is Map) {

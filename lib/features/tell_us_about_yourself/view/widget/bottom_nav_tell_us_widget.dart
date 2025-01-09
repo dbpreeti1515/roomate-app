@@ -1,9 +1,9 @@
-
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:roomate/features/tell_us_about_yourself/controller/tell_us_about_ur_controller.dart';
 import '../../../../core/routes/route_constant.dart';
+import '../../../../core/snackBar/mySncakBar.dart';
 import '../../../../theme/theme_helper.dart';
 
 class BottomNavTellUsWidget extends StatelessWidget {
@@ -15,17 +15,18 @@ class BottomNavTellUsWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return InkWell(
-
       onTap: () async {
-
-       // controller.isProfileComplete()  ?
-        //    controller.saveUserDataToFirebase(context)
-        //     : MySnackBar.showError(message: "Please Fill all the details", context: context);
+        print('${controller.isProfileComplete()}------- ');
+        print('${controller.saveUserDataToFirebase(context).toString()}');
+        controller.isProfileComplete()
+            ? controller.saveUserDataToFirebase(context)
+            : MySnackBar.showError(
+                message: "Please Fill all the details", context: context);
         // context.pushNamed(RouteConstants.upload_your_profile_picture_screen);
         // context.pushNamed(RouteConstants.list_your_flat_screen);
-       // context.pushNamed(RouteConstants.room_preference_screen );
+        // context.pushNamed(RouteConstants.room_preference_screen );
 
-       context.pushNamed(RouteConstants.custom_bottom_bar);
+        // context.pushNamed(RouteConstants.custom_bottom_bar);
 
 
       },
@@ -38,16 +39,23 @@ class BottomNavTellUsWidget extends StatelessWidget {
           child: Align(
             alignment: Alignment.bottomRight,
             child: Obx(
-                  ()=> CircleAvatar(
-                backgroundColor:  controller.isProfileComplete() ? theme.primaryColor : Colors.black87,
+              () => CircleAvatar(
+                backgroundColor: controller.isProfileComplete()
+                    ? theme.primaryColor
+                    : Colors.black87,
                 radius: width * 0.06,
-                child: controller.isSaved.value ?  const Padding(
-                  padding: EdgeInsets.all(12.0),
-                  child: CircularProgressIndicator(color: Colors.white,strokeWidth: 2,),
-                ): const Icon(
-                  Icons.arrow_forward_ios,
-                  color: Colors.white ,
-                ),
+                child: controller.isSaved.value
+                    ? const Padding(
+                        padding: EdgeInsets.all(12.0),
+                        child: CircularProgressIndicator(
+                          color: Colors.white,
+                          strokeWidth: 2,
+                        ),
+                      )
+                    : const Icon(
+                        Icons.arrow_forward_ios,
+                        color: Colors.white,
+                      ),
               ),
             ),
           ),
@@ -72,8 +80,6 @@ class BottomNavTellUsWidget extends StatelessWidget {
       //     ),
       //   ),
       // ),
-
     );
   }
-
 }
