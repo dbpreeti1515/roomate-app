@@ -2,48 +2,64 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:go_router/go_router.dart';
-import 'package:roomate/core/components/appbar/inner_app_bar.dart';
-
-
-import 'package:flutter/cupertino.dart';
-import 'package:roomate/features/sign_up/controller/signup_controller.dart';
+import 'package:go_router/go_router.dart'; 
 
 import '../../../../core/routes/route_constant.dart';
-import '../../../signup_contact/controller/signup_contact_controller.dart';
 
 // Controller with additional validation logic
 class SigninController extends GetxController {
-    static SigninController get instance => Get.find();
+  static SigninController get instance => Get.find();
   final TextEditingController contactController = TextEditingController();
   final TextEditingController otpController = TextEditingController();
   final FirebaseAuth _auth = FirebaseAuth.instance;
-  final FirebaseFirestore _firestore = FirebaseFirestore.instance;
-  final SignupController signupController = Get.put(SignupController());
-  final SignupContactController signupContactController = Get.put(SignupContactController());
+  final FirebaseFirestore _firestore = FirebaseFirestore.instance; 
 
   var isLoadingContact = false.obs;
   var isLoadingGmail = false.obs;
+  var verificationId = ''.obs;
   // var verificationId = ''.obs;
   var contactError = ''.obs;
 
   // Method to validate contact number
+  // void validateContactNumber() {
+  //   String contactNumber = contactController.text.trim();
+
+  //   if (!contactNumber.startsWith('+91')) {
+  //     contactController.text = '+91' + contactNumber;
+  //     // contactController.selection = TextSelection.fromPosition(
+  //     //   TextPosition(offset: contactController.text.length),
+  //     // );
+  //   }
+
+  //   if (contactNumber.length != 13 ||
+  //       !RegExp(r'^\+91\d{10}$').hasMatch(contactController.text)) {
+  //     contactError.value = 'Please enter a valid 10-digit number';
+  //   } else {
+  //     contactError.value = '';
+  //   }
+  // }
+
   void validateContactNumber() {
-    String contactNumber = contactController.text.trim();
+  String contactNumber = contactController.text.trim();
 
-    if (!contactNumber.startsWith('+91')) {
-      contactController.text = '+91' + contactNumber;
-      // contactController.selection = TextSelection.fromPosition(
-      //   TextPosition(offset: contactController.text.length),
-      // );
-    }
-
-    if (contactNumber.length != 13 || !RegExp(r'^\+91\d{10}$').hasMatch(contactController.text)) {
-      contactError.value = 'Please enter a valid 10-digit number';
-    } else {
-      contactError.value = '';
-    }
+  // Ensure the input always starts with +91
+  if (!contactNumber.startsWith('+91')) {
+    contactController.text = '+91';
+    contactController.selection = TextSelection.fromPosition(
+      TextPosition(offset: contactController.text.length),
+    );
   }
+
+  // Validate the number length and format
+  if (contactNumber.length < 13) {
+    contactError.value = 'Please enter a valid 10-digit number';
+  } else if (!RegExp(r'^\+91\d{10}$').hasMatch(contactNumber)) {
+    contactError.value = 'Please enter a valid 10-digit number';
+  } else {
+    contactError.value = '';
+  }
+}
+
 
   // Method to check if the user already exists
   Future<bool> checkIfUserExists(String contactNumber) async {
@@ -65,13 +81,10 @@ class SigninController extends GetxController {
       print('Phone number does not exist.');
     }
     return result.docs.isNotEmpty;
-
   }
 
-
-
   // Method to send OTP
-  Future<void> sendOtp() async {
+  Future<void> sendOtp({required BuildContext context}) async {
     String contactNumber = contactController.text.trim();
 
     if (contactNumber.isEmpty || contactError.value.isNotEmpty) {
@@ -88,21 +101,81 @@ class SigninController extends GetxController {
       },
       verificationFailed: (FirebaseAuthException e) {
         isLoadingContact.value = false;
-        contactError.value = e.message ?? "Verification failed due to an unknown error.";
-        _showSnackbar(message: contactError.value);
+        contactError.value =
+            e.message ?? "Verification failed due to an unknown error.";
+        _showSnackbar(message: contactError.value, context: context);
       },
       codeSent: (String verId, int? resendToken) {
-        signupContactController.verificationId.value = verId;
+        verificationId.value = verId;
         isLoadingContact.value = false;
       },
       codeAutoRetrievalTimeout: (String verId) {
-        signupContactController.verificationId.value = verId;
+        verificationId.value = verId;
         isLoadingContact.value = false;
       },
     );
   }
+
+  Future<void> verifyOtpAndLogin({
+    required BuildContext context,
+    required String otp,
+  }) async {
+    if (otp.isEmpty) {
+      contactError.value = "Enter the OTP.";
+      return;
+    }
+
+    isLoadingContact.value = true;
+
+    try {
+      // Verify the OTP and get the credentials
+      PhoneAuthCredential credential = PhoneAuthProvider.credential(
+        verificationId: verificationId.value,
+        smsCode: otp,
+      );
+
+      // Sign in the user with the credentials
+      UserCredential userCredential =
+          await _auth.signInWithCredential(credential);
+
+      if (userCredential.user != null) {
+        // User successfully logged in
+        String userId = userCredential.user!.uid;
+
+        // Check if the user is registered in Firestore
+        DocumentSnapshot userDoc =
+            await _firestore.collection('Users').doc(userId).get();
+
+        if (userDoc.exists) {
+          Map<String, dynamic> userData = userDoc.data() as Map<String, dynamic>;
+          if (userData['isRegistered'] == true) {
+            // If the user is registered, navigate to the home screen
+            context.pushNamed(RouteConstants.custom_bottom_bar);
+          } else {
+            // If the user is not registered, show error
+            contactError.value = "Account not exists. Please sign up instead.";
+            _showSnackbar(message: contactError.value, context: context);
+          }
+        } else {
+          // If user document doesn't exist, show error
+          contactError.value = "Account not exists. Please sign up instead.";
+          _showSnackbar(message: contactError.value, context: context);
+        }
+      } else {
+        // Handle case where userCredential.user is null
+        throw Exception("Failed to log in. User not found.");
+      }
+
+      isLoadingContact.value = false;
+    } catch (e) {
+      isLoadingContact.value = false;
+      contactError.value = "Invalid OTP or login failed. $e";
+      _showSnackbar(context: context, message: contactError.value);
+    }
+  }
+
   // Method to show Snackbar
-  void _showSnackbar({required String message}) {
+  void _showSnackbar({required String message, required BuildContext context}) {
     ScaffoldMessenger.of(Get.context!).showSnackBar(
       SnackBar(
         content: Text(message),
@@ -110,6 +183,7 @@ class SigninController extends GetxController {
       ),
     );
   }
+
   @override
   void dispose() {
     contactController.dispose();

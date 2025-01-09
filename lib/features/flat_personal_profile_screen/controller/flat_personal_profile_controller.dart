@@ -151,8 +151,12 @@ class FlatPersonalProfileController extends GetxController {
       var _firestore = FirebaseFirestore.instance;
       if (currentUser == null) {
         isSaved.value = false;
+ 
+        throw Exception("User not authenticated");
+ 
          MySnackBar.showError( message: "User not authenticated", context: context);
          return;
+ 
       }
 
       String currentUid = currentUser.uid;
@@ -161,6 +165,25 @@ class FlatPersonalProfileController extends GetxController {
         return profile.toJson();
       }).toList() ?? [];
 
+ 
+      List<Map<String, dynamic>> likedOtherUserFlat = otherUserData?.map((profile) {
+        return profile.toJson();
+      }).toList() ?? [];
+
+      // log("--------------- $likedFlat ---");
+
+      await _firestore.collection("Users").doc(currentUid).update({
+        "likedByOther": likedCurrentFlat, // Add to the list
+      });
+
+      await _firestore.collection("Users").doc(otherUserUid).update({
+        "likedByOther": likedOtherUserFlat, // Add to the list
+      });
+      await likedUserController.fetchUserDataUid(context);
+
+      Future.delayed(Duration( milliseconds: 1000),(){
+        Navigator.pop(context);
+ 
       List<Map<String, dynamic>> otherUserFlat = otherUserData?.map((profile) {
         return profile.toJson();
       }).toList() ?? [];
@@ -186,6 +209,7 @@ class FlatPersonalProfileController extends GetxController {
 
       Future.delayed(Duration( milliseconds: 1000),(){
         // Navigator.pop(context);
+ 
       });
 
     } catch (e, stackTrace) {

@@ -126,7 +126,9 @@ class _ProfileCardState extends State<ProfileCard>
           ? Center(
               child: InkWell(
                 onTap: (){
+ 
                   // log("-------------ON TAPPPP : ${exploreController.isProfileLoadRequired.value}");
+ 
                 },
                 child: Shimmer.fromColors(
                   baseColor: Colors.grey[300]!,
@@ -146,11 +148,13 @@ class _ProfileCardState extends State<ProfileCard>
             onTap: (){
               // log("-------------ON TAPPPP : ${exploreController.isProfileLoadRequired.value}");
               context.pushNamed(RouteConstants.flat_personal_profile_screen,
+ 
                 extra: {
                   'user': widget.user as OverallModel,
                   'fromScreen': 'explore', // Pass your string value here
                 },
               );
+ 
             },
             child: Center(
                 child: Stack(children: [
