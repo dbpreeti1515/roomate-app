@@ -532,7 +532,7 @@ class Profile {
     };
   }
 
-  // Method to print Profile details
+  // // Method to print Profile details
   void printDetails() {
     log('Profile Details:');
     log('UID: ${uid ?? "Not available"}');
