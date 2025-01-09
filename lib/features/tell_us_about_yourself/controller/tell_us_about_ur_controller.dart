@@ -227,12 +227,12 @@ class TellMeAboutUrController extends GetxController {
     // print("-----------6------- ${selectedServiceTypes.isNotEmpty} ----------------");
     //
     var isValidDob = validateDOB();
-    var isValidLocation = validateLocation(); 
+    // var isValidLocation = validateLocation(); 
     var ans = validateFullName() &&
         validateBio() &&
         isValidDob &&
         gender.isNotEmpty &&
-        isValidLocation &&
+        // isValidLocation &&
         personalImages.length == 2 &&
         selectedServiceTypes.isNotEmpty;
     isInitialized.value = true;

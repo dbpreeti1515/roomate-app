@@ -1,12 +1,19 @@
-import 'dart:developer';
-import 'package:flutter/material.dart';
-import 'package:flutter_svg/svg.dart';
-import 'package:get/get.dart';
-import 'package:roomate/core/constant/app_colors.dart';
-import 'package:roomate/data/services/location_rk/address_pickup_screen.dart';
-import 'package:roomate/features/tell_us_about_yourself/controller/tell_us_about_ur_controller.dart';
-import '../../../../core/constant/app_svg.dart';
-import '../../../../theme/theme_helper.dart';
+import 'dart:developer'; 
+import 'package:flutter/cupertino.dart'; 
+import 'package:flutter/material.dart'; 
+import 'package:flutter_svg/svg.dart'; 
+import 'package:geolocator/geolocator.dart'; 
+import 'package:get/get.dart'; 
+import 'package:get/get_core/src/get_main.dart'; 
+import 'package:roomate/core/constant/app_colors.dart'; 
+import 'package:roomate/data/data%20sources/local/app_local_storage.dart'; 
+import 'package:roomate/data/services/location_rk/address_pickup_screen.dart'; 
+import 'package:roomate/features/tell_us_about_yourself/controller/tell_us_about_ur_controller.dart'; 
+import 'package:roomate/features/tell_us_about_yourself/view/widget/text_form_field.dart'; 
+import '../../../../core/constant/app_svg.dart'; 
+import '../../../../data/services/location/location_service.dart'; 
+import '../../../../theme/theme_helper.dart'; 
+import '../../../profile_multi_screen/profile_details/controller/profile_detail_controller.dart';
 
 class LocationsFieldTellUsWidget extends StatelessWidget {
   const LocationsFieldTellUsWidget({super.key});
@@ -26,26 +33,13 @@ class LocationsFieldTellUsWidget extends StatelessWidget {
                 fontWeight: FontWeight.w500, fontSize: width * 0.041)),
         const SizedBox(height: 8),
         Obx(() {
-          return controller.isLocationLoading.value
-              ? CircularProgressIndicator()
-              : Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    buildTextContainerWithPrefix(
-                      hintText: 'Location',
-                      context: context,
-                      svgIcon: AppSvg.location_circle,
-                    ),
-                    if (controller.locationError.value.isNotEmpty)
-                      Padding(
-                        padding: const EdgeInsets.only(top: 8.0),
-                        child: Text(
-                          controller.locationError.value,
-                          style: const TextStyle(color: Colors.red),
-                        ),
-                      ),
-                  ],
-                );
+          final lat = controller.location.value;
+
+          return buildTextContainerWithPrefix(
+            hintText: 'Location',
+            context: context,
+            svgIcon: AppSvg.location_circle,
+          );
         }),
       ],
     );
@@ -101,18 +95,16 @@ class LocationsFieldTellUsWidget extends StatelessWidget {
                   ),
                 );
               },
-              child: Obx(() {
-                return controller.isLocationLoading.value
-                    ? CircularProgressIndicator()
-                    : Text(
-                        controller.location.value,
-                        style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                              color: controller.location.value.isNotEmpty
-                                  ? Colors.black
-                                  : AppColor.grey,
-                            ),
-                      );
-              }),
+              child: Obx(
+                () => Text(
+                  controller.location.value,
+                  style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                        color: controller.location.value.isNotEmpty
+                            ? Colors.black
+                            : AppColor.grey,
+                      ),
+                ),
+              ),
             ),
           ),
         ],
@@ -406,3 +398,13 @@ class BuildTextContainerWithPrefix extends StatelessWidget {
 
 // }
 
+
+//   //       ],
+
+//   //     ),
+
+//   //   );
+
+//   // }
+
+// }
