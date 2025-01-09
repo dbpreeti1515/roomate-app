@@ -44,6 +44,8 @@ class TellMeAboutUrController extends GetxController {
   RxBool isSaved = false.obs;
   RxBool isInitialized = false.obs;
 
+
+
   TextEditingController fullNameController = TextEditingController();
 
   // Firebase Auth instance to get current user's UID
@@ -75,6 +77,7 @@ class TellMeAboutUrController extends GetxController {
     bioError.value = '';
     return true;
   }
+
 
   bool validateDOB() {
     // print("----------------------------------");
@@ -266,8 +269,9 @@ class TellMeAboutUrController extends GetxController {
 
         if (await imageFile.exists()) {
           // Define a structured file name
-          String fileName =
-              "userProfilePhotos/${currentUser.uid}/profilePhoto_$i";
+ 
+          String fileName = "userProfilePhotos/${currentUser.uid}/profilePhoto_$i";
+ 
           Reference ref = FirebaseStorage.instance.ref().child(fileName);
 
           // Upload the file and retrieve the download URL

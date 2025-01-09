@@ -196,23 +196,75 @@ class AppRouter {
       builder: (context, state) => InstagramVerificationScreen(),
     ),
 
+    // GoRoute(
+    //     name: RouteConstants.flat_personal_profile_screen,
+    //     path: AppRoutes.flat_personal_profile_screen,
+    //     builder: (context, state) {
+    //       // Check if state.extra is of type OverallModel
+    //       if (state.extra is OverallModel) {
+    //         final likeProfileData = state.extra as OverallModel;
+    //         return FlatPersonalProfileScreen(likeProfileData: likeProfileData);
+    //       } else {
+    //         // Handle the case where state.extra is not an OverallModel
+    //         return Center(
+    //             child: Text(
+    //           'Error',
+    //           style: TextStyle(color: Colors.red, fontSize: 30),
+    //         )); // Or any error handling widget
+    //       }
+    //     }),
+
     GoRoute(
-        name: RouteConstants.flat_personal_profile_screen,
-        path: AppRoutes.flat_personal_profile_screen,
-        builder: (context, state) {
-          // Check if state.extra is of type OverallModel
-          if (state.extra is OverallModel) {
-            final likeProfileData = state.extra as OverallModel;
-            return FlatPersonalProfileScreen(likeProfileData: likeProfileData);
-          } else {
-            // Handle the case where state.extra is not an OverallModel
-            return Center(
-                child: Text(
-              'Error',
-              style: TextStyle(color: Colors.red, fontSize: 30),
-            )); // Or any error handling widget
+      name: RouteConstants.flat_personal_profile_screen,
+      path: AppRoutes.flat_personal_profile_screen,
+      builder: (context, state) {
+        // Check if state.extra is a Map with the expected structure
+        if (state.extra is Map<String, dynamic>) {
+          final extra = state.extra as Map<String, dynamic>;
+
+          // Extract OverallModel and fromScreen from the map
+          final likeProfileData = extra['user'] as OverallModel?;
+          final fromScreen = extra['fromScreen'] as String?;
+
+          // Validate the extracted values
+          if (likeProfileData != null && fromScreen != null) {
+            return FlatPersonalProfileScreen(
+              likeProfileData: likeProfileData,
+              fromScreen: fromScreen,
+            );
           }
-        }),
+        }
+
+        // Handle the error case if parameters are missing or invalid
+        return Center(
+          child: Text(
+            'Error',
+            style: TextStyle(color: Colors.red, fontSize: 30),
+          ),
+        );
+      },
+    ),
+
+
+    // GoRoute(
+    //     name: RouteConstants.flat_detail_screen,
+    //     path: AppRoutes.flat_detail_screen,
+    //     builder: (context, state) {
+    //       // Check if state.extra is of type OverallModel
+    //       if (state.extra is FlatOverallModel) {
+    //         final likeProfileData = state.extra as FlatOverallModel;
+    //         return FlatDetailScreen(
+    //           flatOverallModel: likeProfileData,
+    //         );
+    //       } else {
+    //         // Handle the case where state.extra is not an OverallModel
+    //         return Center(
+    //             child: Text(
+    //           'Error',
+    //           style: TextStyle(color: Colors.red, fontSize: 30),
+    //         )); // Or any error handling widget
+    //       }
+    //     }),
 
     // GoRoute(
     //     name: RouteConstants.flat_detail_screen,

@@ -5,6 +5,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:roomate/core/snackBar/mySncakBar.dart';
 import 'package:roomate/features/explore/repo/explore_repository.dart';
 import 'package:roomate/features/liked_user/controller/liked_user_controller.dart';
 
@@ -150,7 +151,12 @@ class FlatPersonalProfileController extends GetxController {
       var _firestore = FirebaseFirestore.instance;
       if (currentUser == null) {
         isSaved.value = false;
+ 
         throw Exception("User not authenticated");
+ 
+         MySnackBar.showError( message: "User not authenticated", context: context);
+         return;
+ 
       }
 
       String currentUid = currentUser.uid;
@@ -159,6 +165,7 @@ class FlatPersonalProfileController extends GetxController {
         return profile.toJson();
       }).toList() ?? [];
 
+ 
       List<Map<String, dynamic>> likedOtherUserFlat = otherUserData?.map((profile) {
         return profile.toJson();
       }).toList() ?? [];
@@ -176,6 +183,33 @@ class FlatPersonalProfileController extends GetxController {
 
       Future.delayed(Duration( milliseconds: 1000),(){
         Navigator.pop(context);
+ 
+      List<Map<String, dynamic>> otherUserFlat = otherUserData?.map((profile) {
+        return profile.toJson();
+      }).toList() ?? [];
+
+      log("-------------- likedCurentFlat = ${likedCurrentFlat} likedOtherUserFlat = ${otherUserFlat}   otherUserUid = ${otherUserUid}");
+
+      await _firestore.collection("Users").doc(currentUid).update({
+        "likedByOther": FieldValue.delete(),
+      });
+      await _firestore.collection("Users").doc(currentUid).update({
+        "likedByOther": likedCurrentFlat, // Add to the list
+      });
+      await _firestore.collection("Users").doc(otherUserUid).update({
+        "likedByOther": FieldValue.delete(),
+      });
+      await _firestore.collection("Users").doc(otherUserUid).update({
+        "likedByOther": otherUserFlat, // Add to the list
+      });
+
+
+
+      await likedUserController.fetchUserDataUid(context);
+
+      Future.delayed(Duration( milliseconds: 1000),(){
+        // Navigator.pop(context);
+ 
       });
 
     } catch (e, stackTrace) {

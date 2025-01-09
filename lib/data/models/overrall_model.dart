@@ -1,4 +1,6 @@
 
+import 'dart:developer';
+
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:roomate/features/flat_personal_profile_screen/model/blocked_user_model.dart';
 
@@ -12,7 +14,7 @@ class OverallModel {
      this.lifestyleFit,
     required this.userData,
     required this.status,
-    required this.updatedAt,
+    // required this.updatedAt,
     this.hasFlat,
     this.deactivate,
     this.viewedProfiles,
@@ -40,7 +42,7 @@ class OverallModel {
     LifestyleFit? lifestyleFit;
   late final UserData userData;
   late final bool status;
-  late final String updatedAt;
+  // late final String updatedAt;
   List<Profile>? viewedProfiles;
   List<Profile>? likedProfiles;
   List<Profile>? likedByOther;
@@ -67,7 +69,7 @@ class OverallModel {
     hasFlat = json['hasFlat'];
     deactivate = json['deactivate'];
     profilePic = json['profilePic'];
-    updatedAt = json['updatedAt'];
+    // updatedAt = json['updatedAt'];
     viewedProfiles = (json['viewedProfiles'] as List?)
         ?.map((e) => Profile.fromJson(e as Map<String, dynamic>))
         .toList();
@@ -105,7 +107,7 @@ class OverallModel {
     _data['hasFlat'] = hasFlat;
     _data['deactivate'] = deactivate;
     _data['profilePic'] = profilePic;
-    _data['updatedAt'] = updatedAt;
+    // _data['updatedAt'] = updatedAt;
     _data['viewedProfiles'] = viewedProfiles?.map((e) => e.toJson()).toList();
     _data['likedProfiles'] = likedProfiles?.map((e) => e.toJson()).toList();
     _data['ignoredList'] = ignoredList?.map((e) => e.toJson()).toList();
@@ -154,7 +156,7 @@ class OverallModel {
       hasFlat: hasFlat ?? this.hasFlat,
       deactivate: deactivate ?? this.deactivate,
       profilePic: profilePic ?? this.profilePic,
-      updatedAt: updatedAt ?? this.updatedAt,
+      // updatedAt: updatedAt ?? this.updatedAt,
       viewedProfiles: viewedProfiles ?? this.viewedProfiles,
       likedProfiles: likedProfiles ?? this.likedProfiles,
       ignoredList: ignoredList ?? this.ignoredList,
@@ -529,6 +531,15 @@ class Profile {
       'timestamp': timestamp,
     };
   }
+
+  // Method to print Profile details
+  void printDetails() {
+    log('Profile Details:');
+    log('UID: ${uid ?? "Not available"}');
+    log('Timestamp: ${timestamp ?? "Not available"}');
+    log('---------------------------------------');
+  }
+
 }
 
 class FlatModel {

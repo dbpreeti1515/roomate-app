@@ -35,20 +35,22 @@ class NewConnectionsSection extends GetView<ChatController> {
                 'New Connections',
                 style: theme.textTheme.headlineSmall,
               ),
-              InkWell(
-                onTap: () {
-                  // Get.toNamed(Routes.NEWCONNECTION_SCREEN,arguments: controller.newConnectionList);
-                },
-                child: Padding(
-                  padding: EdgeInsets.only(right: height * 0.011),
-                  child: Text(
-                    'See All',
-                    style: theme.textTheme.titleMedium!.copyWith(
-                        color: AppChatColor.appColorDartPink,
-                        fontWeight: FontWeight.bold),
-                  ),
-                ),
-              ),
+ 
+              // InkWell(
+              //   onTap: () {
+              //     // Get.toNamed(Routes.NEWCONNECTION_SCREEN,arguments: controller.newConnectionList);
+              //   },
+              //   child: Padding(
+              //     padding: EdgeInsets.only(right: height * 0.011),
+              //     child: Text(
+              //       'See All',
+              //       style: theme.textTheme.titleMedium!.copyWith(
+              //           color: AppChatColor.appColorDartPink,
+              //           fontWeight: FontWeight.bold),
+              //     ),
+              //   ),
+              // ),
+ 
             ],
           ),
           SizedBox(height: height * 0.02),

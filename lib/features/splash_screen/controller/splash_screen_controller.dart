@@ -17,15 +17,15 @@ class SplashController extends GetxController {
     print("SplashController initialized");
   }
 
-  @override
-  void onReady() {
-    // Delay to simulate splash screen delay
-    Future.delayed(const Duration(milliseconds: 3500), () {
-      // Call manageSession once the splash delay is over
-      // manageSession will be called with the router passed in from the widget
-    });
-    super.onReady();
-  }
+  // @override
+  // void onReady() {
+  //   // Delay to simulate splash screen delay
+  //   Future.delayed(const Duration(milliseconds: 8000), () {
+  //     // Call manageSession once the splash delay is over
+  //     // manageSession will be called with the router passed in from the widget
+  //   });
+  //   super.onReady();
+  // }
 
   // Pass GoRouter to this function instead of using context directly
   Future<void> manageSession(GoRouter router) async {
