@@ -30,6 +30,7 @@ class ChatController extends GetxController {
     isLoading.value = true;
     ChatRepository().getMatchedUserListStream().listen((matchesList) async {
       try {
+
         newConnectionList.clear();
 
         for (String matchedUserId in matchesList) {
@@ -97,7 +98,7 @@ class ChatController extends GetxController {
   RxList<ChatRoomDisplayModel> chatRoomDisplayList =
       <ChatRoomDisplayModel>[].obs;
 
-  void loadChatRoomsInRealTime(BuildContext context) {
+  Future<void> loadChatRoomsInRealTime(BuildContext context) async {
 
     try {
       chatRepository
@@ -320,13 +321,17 @@ class ChatController extends GetxController {
 
   @override
   Future<void> onInit() async {
+
     super.onInit();
+    isInitilized.value = false;
     await getNewConnections(context);
-     loadChatRoomsInRealTime(context);
-     isInitilized.value = true;
+    await loadChatRoomsInRealTime(context);
+    Future.delayed(Duration(seconds: 1),(){
+      isInitilized.value = true;
+    });
   }
 
-  //final instance = Get.find<ChatController>();
+
   var connections = List.generate(
     7,
     (index) => 'assets/images/new_connection_user.png',

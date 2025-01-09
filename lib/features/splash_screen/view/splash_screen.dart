@@ -6,6 +6,7 @@ import 'package:get/get_core/src/get_main.dart';
 import 'package:go_router/go_router.dart';
 import 'package:roomate/core/constant/app_images.dart';
 import 'package:roomate/core/constant/app_svg.dart';
+import 'package:roomate/core/network/network_manager.dart';
 
 import '../../signup_contact/controller/signup_contact_controller.dart';
 import '../controller/splash_screen_controller.dart';
@@ -16,6 +17,7 @@ class SplashScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    Get.put(NetworkManager());
     final GoRouter router = GoRouter.of(context);
     controller.manageSession(router);
     return Scaffold(
@@ -27,6 +29,7 @@ class SplashScreen extends StatelessWidget {
             fit : BoxFit.cover,
       )),
     );
+
   }
 }
 

@@ -8,9 +8,14 @@ import '../../controllers/chat_controller.dart';
 import '../widgets/chat_list.dart';
 import '../widgets/new_connection.dart';
 
-class ChatScreen extends GetView<ChatController> {
+class ChatScreen extends StatefulWidget {
   ChatScreen({super.key});
 
+  @override
+  State<ChatScreen> createState() => _ChatScreenState();
+}
+
+class _ChatScreenState extends State<ChatScreen> {
 
 
   @override

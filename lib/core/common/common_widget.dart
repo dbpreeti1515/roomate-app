@@ -396,27 +396,65 @@ class CW {
               width: width*0.11, // Set a fixed width to make it small
               height: height*0.0451, // Set a fixed width to make it small
 
-              child: TextFormField(
-                keyboardType: TextInputType.number,
-                onChanged: onChanged ??
-                        (value) {
-                      value = value.trim();
-                      if (value.isEmpty || value.replaceAll(" ", "").isEmpty) {
-                        minAgeController?.text = "";
-                      }
-                    },
-                validator: validator,
-                maxLength: maxLength,
-                controller : minAgeController,
-                maxLines: maxLines,
-                decoration: InputDecoration(
-                  hintText: '20',
-                  hintStyle: theme.textTheme.bodyLarge?.copyWith(
-                      color: Colors.grey,
-                      fontWeight: FontWeight.w500
+              // child: TextFormField(
+              //   keyboardType: TextInputType.number,
+              //   onChanged: onChanged ??
+              //           (value) {
+              //         value = value.trim();
+              //         if (value.isEmpty || value.replaceAll(" ", "").isEmpty) {
+              //           minAgeController?.text = "";
+              //         }
+              //       },
+              //   validator: validator,
+              //   maxLength: maxLength,
+              //   controller : minAgeController,
+              //   maxLines: maxLines,
+              //   decoration: InputDecoration(
+              //     hintText: '20',
+              //     hintStyle: theme.textTheme.bodyLarge?.copyWith(
+              //         color: Colors.grey,
+              //         fontWeight: FontWeight.w500
+              //     ),
+              //     contentPadding: EdgeInsets.symmetric(vertical: 10, horizontal: 10),
+              //     border: OutlineInputBorder(),
+              //   ),
+              // ),
+              child:   Container(
+                width: width * 0.24,
+                height: height * 0.0451,
+                padding: EdgeInsets.symmetric(horizontal: width * 0.01),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(width * 0.03),
+                  border: Border.all(
+                    color: Colors.grey,
                   ),
-                  contentPadding: EdgeInsets.symmetric(vertical: 10, horizontal: 10),
-                  border: OutlineInputBorder(),
+                ),
+                child: TextFormField(
+                  controller: minAgeController,
+                  keyboardType: TextInputType.number,
+
+                  decoration: InputDecoration(
+                    hintText: '20',
+                    border: InputBorder.none,
+                    counterStyle: const TextStyle(height: double.minPositive),
+                    counterText: "",
+                    hintStyle: theme.textTheme.bodyLarge?.copyWith(
+                      color: Colors.grey,
+                      fontWeight: FontWeight.w500,
+                    ),
+                    contentPadding: EdgeInsets.only(
+                        top: width * 0.01, bottom: width * 0.026, left: width * 0.012),
+                  ),
+                  onChanged: onChanged ??
+                          (value) {
+                        value = value.trim();
+                        if (value.isEmpty || value.replaceAll(" ", "").isEmpty) {
+                          minAgeController?.text = "";
+                        }
+                      },
+                  validator: validator,
+                  maxLength: 2,
+             //     maxLines: 1,
                 ),
               ),
             ),
@@ -437,19 +475,37 @@ class CW {
 
             // TextFormField for maximum age
             Container(
-              width: width*0.11, // Set a fixed width to make it small
-              height: height*0.0451, // Set a fixed width to make it small
+              width: width * 0.18,
+              height: height * 0.0451,
+              padding: EdgeInsets.symmetric(horizontal: width * 0.01),
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(width * 0.03),
+                border: Border.all(
+                  color: Colors.grey,
+                ),
+              ),
               child: TextFormField(
                 keyboardType: TextInputType.number,
                 controller : maxAgeController,
+                maxLength: 2,
                 decoration:  InputDecoration(
-                  hintText: '45',
-                  hintStyle: theme.textTheme.bodyLarge?.copyWith(
-                    color: Colors.grey,
-                  ),
-                  contentPadding: const EdgeInsets.symmetric(vertical: 10, horizontal: 10),
-                  border: const OutlineInputBorder(),
+                    hintText: '45',
+                    border: InputBorder.none,
+                    counterStyle: const TextStyle(height: double.minPositive),
+                    counterText: "",
+                    hintStyle: theme.textTheme.bodyLarge?.copyWith(
+                      color: Colors.grey,
+                      fontWeight: FontWeight.w500,
+                    ),
+                    contentPadding: const EdgeInsets.symmetric(vertical: 10, horizontal: 10),
                 ),
+                  onChanged: onChanged ??
+                          (value) {
+                        value = value.trim();
+                        if (value.isEmpty || value.replaceAll(" ", "").isEmpty) {
+                          maxAgeController?.text = "";
+                        }
+                      }
               ),
             ),
 

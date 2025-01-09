@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
@@ -83,17 +85,18 @@ void showDeleteAccountDialog(
               ElevatedButton(
                 onPressed: () async {
                   // Fetch current user ID from Firebase Authentication
-                  String? userId = FirebaseAuth.instance.currentUser?.uid;
-
-                  // if (userId != null)
-                  if (true) {
+                  User? currentUser = FirebaseAuth.instance.currentUser;
+                  String? userId = currentUser?.uid;
+                  log("--------------- $userId");
+                  if (currentUser != null)
+                  {
                     try {
                       // Delete the user's document from Firestore under Users -> uniqueId
                       await FirebaseFirestore.instance
                           .collection('Users')
-                          .doc(currentUserController.currentUserData.value!.userData!.userId) // Using the unique userId
+                          .doc(userId) // Using the unique userId
                           .delete();
-
+                      await currentUser.delete();
                       // Show success message and confirmation popup
                       Navigator.of(context).pop();
                       titleDescriptionEmojiPopup(
@@ -103,7 +106,8 @@ void showDeleteAccountDialog(
                             'Your profile has been successfully deleted. We are sorry to see you go!',
                         emoji_path: AppSvg.sad_emoji,
                       );
-                    } catch (e) {
+                      Navigator.pop(context);
+                    } catch (e,s) {
                       // Handle errors here, if any
                       Navigator.of(context).pop();
                       titleDescriptionEmojiPopup(
@@ -113,6 +117,7 @@ void showDeleteAccountDialog(
                             'There was an error deleting your account. Please try again.',
                         emoji_path: AppSvg.sad_emoji,
                       );
+                      log("catch ======= $e $s");
                     }
                   } else {
                     // Handle case if userId is null (user is not authenticated)
@@ -125,6 +130,7 @@ void showDeleteAccountDialog(
                       emoji_path: AppSvg.sad_emoji,
                     );
                   }
+
                 },
                 style: ElevatedButton.styleFrom(
                   backgroundColor: theme.primaryColor,
@@ -148,3 +154,41 @@ void showDeleteAccountDialog(
     },
   );
 }
+
+
+
+Future<void> deleteUserAccount() async {
+  try {
+    // Get the current Firebase user
+    User? currentUser = FirebaseAuth.instance.currentUser;
+
+    if (currentUser == null) {
+      print('No user is currently signed in.');
+      return;
+    }
+
+    // Get the UID of the current user
+    final uid = currentUser.uid;
+
+    // Delete the user document from Firestore
+    await FirebaseFirestore.instance
+        .collection('Users')
+        .doc(uid) // Assuming the document ID matches the UID
+        .delete();
+    print('User document deleted from Firestore.');
+
+    // Delete the user from Firebase Authentication
+    await currentUser.delete();
+    print('User deleted from Firebase Authentication.');
+  } on FirebaseAuthException catch (e) {
+    if (e.code == 'requires-recent-login') {
+      print('The user must reauthenticate to delete their account.');
+      // Handle reauthentication (you might prompt the user to sign in again)
+    } else {
+      print('FirebaseAuthException: ${e.message}');
+    }
+  } catch (e) {
+    print('An error occurred: $e');
+  }
+}
+
