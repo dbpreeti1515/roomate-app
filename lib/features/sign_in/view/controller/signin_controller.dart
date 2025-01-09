@@ -150,7 +150,7 @@ class SigninController extends GetxController {
           Map<String, dynamic> userData = userDoc.data() as Map<String, dynamic>;
           if (userData['isRegistered'] == true) {
             // If the user is registered, navigate to the home screen
-            context.pushNamed(RouteConstants.custom_bottom_bar);
+            context.goNamed(RouteConstants.custom_bottom_bar);
           } else {
             // If the user is not registered, show error
             contactError.value = "Account not exists. Please sign up instead.";

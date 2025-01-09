@@ -1,7 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
-import 'package:roomate/core/common/controller/current_user_controller.dart';
 import 'package:roomate/core/routes/route_constant.dart';
 import 'package:roomate/core/snackBar/mySncakBar.dart';
 import '../../../core/common/common_method.dart';
@@ -37,10 +36,8 @@ class WhatAreYouLookingForController extends GetxController {
     }
     try {
       isSaved.value = true;
-      var isRegistered = selectedOption.value == 'Flat' ? true : false;
-      print('isRegistered: $isRegistered');
       await _repository.saveWhatAreYouLookingFor(
-          selectedOption.value, hasFlat.value, isRegistered, context);
+          selectedOption.value, hasFlat.value, context);
 
       // commented by tushar
       // navigation logic
@@ -54,7 +51,8 @@ class WhatAreYouLookingForController extends GetxController {
         context.pushNamed(RouteConstants.room_preference_screen);
       }
     } catch (e) {
-      CM.showSnackBar(message: "Failed to save lifestyle data: $e", context: context);
+      CM.showSnackBar(
+          message: "Failed to save lifestyle data: $e", context: context);
     } finally {
       isSaved.value = false;
     }
@@ -69,11 +67,9 @@ class WhatAreYouLookingForController extends GetxController {
     }
     try {
       isSaved.value = true;
-      var isRegistered = selectedOption.value == 'Flat' ? true : false;
 
       await _repository.saveWhatAreYouLookingFor(
-          selectedOption.value, hasFlat.value, isRegistered, context);
-
+          selectedOption.value, hasFlat.value, context);
 
       CM.showSnackBar(message: "Save changes successfully", context: context);
     } catch (e) {

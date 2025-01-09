@@ -139,9 +139,9 @@ class SignupContactController extends GetxController {
       }, SetOptions(merge: true));
       isLoading.value = false;
       if (alreadyExist) {
-        context.pushNamed(RouteConstants.custom_bottom_bar);
+        context.goNamed(RouteConstants.custom_bottom_bar);
       } else {
-        context.pushNamed(RouteConstants.tell_us_about_ur_screen);
+        context.goNamed(RouteConstants.tell_us_about_ur_screen);
       }
     } catch (e) {
       isLoading.value = false;

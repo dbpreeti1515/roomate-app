@@ -488,7 +488,7 @@ class AuthRepository extends GetxController {
             'Account Created Successfully...',
             isError: false,
           );
-          context.pushNamed(RouteConstants.tell_us_about_ur_screen);
+          context.goNamed(RouteConstants.tell_us_about_ur_screen);
         }
       }
     } on FirebaseAuthException catch (e) {

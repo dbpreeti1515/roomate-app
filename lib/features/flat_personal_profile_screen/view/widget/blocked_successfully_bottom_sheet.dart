@@ -45,7 +45,7 @@ class BlockedSuccessfullyBottomSheet extends StatelessWidget {
           ElevatedButton(
             onPressed: () {
 
-              context.pushReplacementNamed(RouteConstants.custom_bottom_bar); // Dismiss the bottom sheet
+              context.goNamed(RouteConstants.custom_bottom_bar); // Dismiss the bottom sheet
 
             },
             style: ElevatedButton.styleFrom(
