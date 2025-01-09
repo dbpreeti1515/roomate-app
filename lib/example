@@ -1,122 +1,155 @@
-class DobTellUsWidget extends StatelessWidget {
-  final double width;
-
-  const DobTellUsWidget({required this.width, super.key});
+class LocationsFieldTellUsWidget extends StatelessWidget {
+  const LocationsFieldTellUsWidget({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final TellMeAboutUrController controller = Get.find<TellMeAboutUrController>();
+    TellMeAboutUrController controller = Get.put(TellMeAboutUrController());
+
+    final width = MediaQuery.of(context).size.width;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         SizedBox(height: 16),
         Text(
-          'Date Of Birth:',
-          style: theme.textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.w500),
+          'Location : ',
+          style: theme.textTheme.bodyLarge?.copyWith(
+              fontWeight: FontWeight.w500, fontSize: width * 0.041),
         ),
-        SizedBox(height: 8),
-        InkWell(
-          onTap: () async {
-            DateTime? pickedDate = await showDatePicker(
-              context: context,
-              initialDate: DateTime.now().subtract(const Duration(days: 6570)), // Default age ~18 years
-              firstDate: DateTime(1900), // Earliest selectable date
-              lastDate: DateTime.now(), // Latest selectable date
-            );
-
-            if (pickedDate != null) {
-              // Update the controller with selected date parts
-              controller.updateDayOfBirth(pickedDate.day.toString());
-              controller.updateMonthOfBirth(pickedDate.month.toString());
-              controller.updateYearOfBirth(pickedDate.year.toString());
-            }
-          },
-          child: Obx(() {
-            // Display the selected date in a readable format
-            String selectedDate = '';
-            if (controller.dayOfBirth.value.isNotEmpty &&
-                controller.monthOfBirth.value.isNotEmpty &&
-                controller.yearOfBirth.value.isNotEmpty) {
-              selectedDate =
-                  '${controller.dayOfBirth.value}/${controller.monthOfBirth.value}/${controller.yearOfBirth.value}';
-            } else {
-              selectedDate = 'Tap to select your date of birth';
-            }
-
-            return Container(
-              padding: EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-              decoration: BoxDecoration(
-                border: Border.all(color: Colors.grey),
-                borderRadius: BorderRadius.circular(8),
-              ),
-              child: Text(
-                selectedDate,
-                style: theme.textTheme.bodyMedium?.copyWith(color: Colors.grey),
-              ),
-            );
-          }),
-        ),
+        const SizedBox(height: 8),
         Obx(() {
-          return controller.dayError.value.isNotEmpty ||
-                  controller.monthError.value.isNotEmpty ||
-                  controller.yearError.value.isNotEmpty
-              ? Align(
-                  alignment: Alignment.topLeft,
-                  child: Text(
-                    'Please enter a valid date of birth',
-                    textAlign: TextAlign.start,
-                    style: const TextStyle(color: Colors.red),
-                  ),
-                )
-              : const SizedBox.shrink();
+          return controller.isLocationLoading.value
+              ? CircularProgressIndicator()
+              : Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    buildTextContainerWithPrefix(
+                      hintText: 'Location',
+                      context: context,
+                      svgIcon: AppSvg.location_circle,
+                    ),
+                    if (controller.locationError.value.isNotEmpty)
+                      Padding(
+                        padding: const EdgeInsets.only(top: 8.0),
+                        child: Text(
+                          controller.locationError.value,
+                          style: const TextStyle(color: Colors.red),
+                        ),
+                      ),
+                  ],
+                );
         }),
       ],
     );
   }
+
+  Widget buildTextContainerWithPrefix({
+    required String hintText,
+    required BuildContext context,
+    required String svgIcon,
+  }) {
+    final controller = TellMeAboutUrController.instance;
+
+    final width = MediaQuery.of(context).size.width;
+    final height = MediaQuery.of(context).size.height;
+
+    return Container(
+      padding: EdgeInsets.symmetric(
+        horizontal: width * 0.02,
+        vertical: height * 0.01,
+      ),
+      decoration: BoxDecoration(
+        border: Border.all(color: Colors.grey.shade400, width: 1),
+        borderRadius: BorderRadius.circular(8),
+      ),
+      child: Row(
+        children: [
+          Padding(
+            padding: EdgeInsets.only(right: width * 0.02),
+            child: SvgPicture.asset(
+              svgIcon,
+              width: width * 0.05,
+              height: width * 0.05,
+            ),
+          ),
+          Expanded(
+            child: InkWell(
+              onTap: () async {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => AddressPickupScreen(
+                      selectedAddress: '',
+                    ),
+                  ),
+                );
+              },
+              child: Obx(() {
+                return Text(
+                  controller.location.value,
+                  style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                        color: controller.location.value.isNotEmpty
+                            ? Colors.black
+                            : AppColor.grey,
+                      ),
+                );
+              }),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
 }
-///////
+/////
+class BottomNavTellUsWidget extends StatelessWidget {
+  final double width;
+  final double height;
+  TellMeAboutUrController controller = Get.put(TellMeAboutUrController());
 
+  BottomNavTellUsWidget({super.key, required this.width, required this.height});
 
-class TellMeAboutUrController extends GetxController {
-  static TellMeAboutUrController get instance => Get.find();
-
-  var dayOfBirth = ''.obs;
-  var monthOfBirth = ''.obs;
-  var yearOfBirth = ''.obs;
-
-  void updateDayOfBirth(String day) {
-    if (day.length <= 2 && int.parse(day) <= 31) {
-      dayOfBirth.value = day;
-    }
-  }
-
-  void updateMonthOfBirth(String month) {
-    if (month.length <= 2 && int.parse(month) <= 12) {
-      monthOfBirth.value = month;
-    }
-  }
-
-  void updateYearOfBirth(String year) {
-    if (year.length == 4 && int.parse(year) <= DateTime.now().year) {
-      yearOfBirth.value = year;
-    }
+  @override
+  Widget build(BuildContext context) {
+    return InkWell(
+      onTap: () async {
+        if (controller.isProfileComplete()) {
+          await controller.saveUserDataToFirebase(context);
+        } else {
+          MySnackBar.showError(
+              message: "Please fill all the details", context: context);
+        }
+      },
+      child: Container(
+        color: Colors.white,
+        height: height * 0.1,
+        child: Container(
+          margin: EdgeInsets.only(right: width * 0.05, bottom: width * 0.06),
+          child: Align(
+            alignment: Alignment.bottomRight,
+            child: Obx(
+              () => CircleAvatar(
+                backgroundColor: controller.isProfileComplete()
+                    ? theme.primaryColor
+                    : Colors.grey, // Change to grey if not complete
+                radius: width * 0.06,
+                child: controller.isSaved.value
+                    ? const Padding(
+                        padding: EdgeInsets.all(12.0),
+                        child: CircularProgressIndicator(
+                          color: Colors.white,
+                          strokeWidth: 2,
+                        ),
+                      )
+                    : const Icon(
+                        Icons.arrow_forward_ios,
+                        color: Colors.white,
+                      ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
   }
 }
-///
-
-await _repository.saveUserData(
-  uid: currentUser.uid,
-  fullName: fullName.value,
-  dayOfBirth: dayOfBirth.value,
-  monthOfBirth: monthOfBirth.value,
-  yearOfBirth: yearOfBirth.value,
-  gender: gender.value,
-  bio: bio.value,
-  location: location.value,
-  latitude: latitude.value,
-  longitude: longitude.value,
-  personalImages: imageUrls,
-  selectedServiceTypes: selectedServiceTypes,
-  isSaved: isSaved.value,
-);

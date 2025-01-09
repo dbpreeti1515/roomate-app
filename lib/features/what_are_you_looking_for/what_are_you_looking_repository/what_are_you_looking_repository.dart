@@ -6,8 +6,8 @@ import 'package:roomate/features/what_are_you_looking_for/controller/what_are_yo
 
 class WhatAreYouLookingForRepository {
   final FirebaseFirestore _firestore = FirebaseFirestore.instance;
-  Future<void> saveWhatAreYouLookingFor(String selectedOption, bool hasFlat,
-      bool isRegistered, BuildContext context) async {
+  Future<void> saveWhatAreYouLookingFor(
+      String selectedOption, bool hasFlat, BuildContext context) async {
     try {
       // Get the current Firebase user
       final User? currentUser = FirebaseAuth.instance.currentUser;
@@ -22,18 +22,17 @@ class WhatAreYouLookingForRepository {
       await docRef.update({
         'whatAreYouLookingFor': selectedOption,
         'hasFlat': hasFlat,
-        'isRegistered': isRegistered,
+
         'updatedAt': FieldValue.serverTimestamp(), // Add timestamp for tracking
       }).catchError((error) async {
         // Handle case where the document might not exist
         await docRef.set({
           'whatAreYouLookingFor': selectedOption,
           'hasFlat': hasFlat,
-          'isRegistered': isRegistered,
           'updatedAt': FieldValue.serverTimestamp(),
         });
 
-        print('-------->>>><<<<<<--------- $isRegistered');
+        // print('-------->>>><<<<<<--------- $isRegistered');
       });
       // commented by tushar
       // context.pushNamed(RouteConstants.list_your_flat_screen);

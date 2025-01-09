@@ -285,21 +285,17 @@ import '../../../../../core/components/appbar/inner_app_bar.dart';
 import '../../../../../core/routes/route_constant.dart';
 import '../../../../../core/snackBar/mySncakBar.dart';
 import '../../../../../theme/theme_helper.dart';
-import '../../../../tell_us_about_yourself/view/widget/appbar_tell_us_widget.dart';
 import '../../../../tell_us_about_yourself/view/widget/bio_field_tell_us_screen.dart';
-import '../../../../tell_us_about_yourself/view/widget/bottom_nav_tell_us_widget.dart';
 import '../../../../tell_us_about_yourself/view/widget/dob_tell_us_widget.dart';
 import '../../../../tell_us_about_yourself/view/widget/full_name_field_tell_us_widget.dart';
 import '../../../../tell_us_about_yourself/view/widget/gender_section_tell_us_widget.dart';
 import '../../../../tell_us_about_yourself/view/widget/interests_selection_tell_us_widget.dart';
-import '../../../../tell_us_about_yourself/view/widget/locations_field_tell_us_Widget.dart';
-import '../../../../tell_us_about_yourself/view/widget/profile_completion_text_tell_us_widget.dart';
 import '../../../../tell_us_about_yourself/view/widget/upload_personal_images_tell_us_widget.dart';
 import '../../controller/profile_detail_controller.dart';
-import '../widget/profile_updated_dialog.dart';
-
 
 class ProfileDetailScreen extends StatefulWidget {
+  const ProfileDetailScreen({super.key});
+
   @override
   State<ProfileDetailScreen> createState() => _ProfileDetailScreenState();
 }
@@ -311,7 +307,6 @@ class _ProfileDetailScreenState extends State<ProfileDetailScreen> {
   @override
   void initState() {
     super.initState();
-    // Delay the execution until after the build is complete
       try {
 
         var tellUsList = currentUserController.currentUserData.value?.tellUsAboutYourself;

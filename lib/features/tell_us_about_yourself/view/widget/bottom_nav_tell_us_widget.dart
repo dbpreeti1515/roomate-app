@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
@@ -16,8 +18,8 @@ class BottomNavTellUsWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return InkWell(
       onTap: () async {
-        print('${controller.isProfileComplete()}------- ');
-        print('${controller.saveUserDataToFirebase(context).toString()}');
+        // log('${controller.isProfileComplete()}------- ');
+        // log('${controller.saveUserDataToFirebase(context).toString()}');
         controller.isProfileComplete()
             ? controller.saveUserDataToFirebase(context)
             : MySnackBar.showError(

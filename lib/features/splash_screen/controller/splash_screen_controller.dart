@@ -77,7 +77,7 @@ class SplashController extends GetxController {
         }
       } else {
         // If the user's status is false, redirect to login
-        router.pushReplacementNamed(RouteConstants.login);
+        router.pushReplacementNamed(RouteConstants.signup);
       }
     });
 

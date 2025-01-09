@@ -266,24 +266,21 @@ class ProfileDetailController extends GetxController {
   }
 
   void updateDayOfBirth(String day) {
-    if (day.length <= 2 && int.parse(day) < 31) {
+    if (day.isNotEmpty && int.tryParse(day) != null && int.parse(day) <= 31) {
       dayOfBirth.value = day;
     }
-    validateDOB();
   }
 
   void updateMonthOfBirth(String month) {
-    if (month.length <= 2) {
+    if (month.isNotEmpty && int.tryParse(month) != null && int.parse(month) <= 12) {
       monthOfBirth.value = month;
     }
-    validateDOB();
   }
 
   void updateYearOfBirth(String year) {
-    if (year.length <= 4) {
+    if (year.isNotEmpty && int.tryParse(year) != null && year.length == 4) {
       yearOfBirth.value = year;
     }
-    validateDOB();
   }
 
   void toggleServiceType(String type) {

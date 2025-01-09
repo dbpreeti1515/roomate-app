@@ -55,7 +55,7 @@ class RoomiePreferenceRepository {
       await _firestore.collection('Users').doc(currentUser.uid).update({
         "roomie_preference": preferences, // Save the object directly
         "updatedAt": FieldValue.serverTimestamp(),
-        "isRegistered": true // Optional: track the latest update timestamp
+        "isRegistered": true 
       });
 
       // Navigate to the next screen

@@ -40,16 +40,17 @@ class TellMeAboutUrController extends GetxController {
   var dayError = ''.obs;
   var monthError = ''.obs;
   var yearError = ''.obs;
+  var locationError = ''.obs;
 
   RxBool isSaved = false.obs;
   RxBool isInitialized = false.obs;
+  RxBool isLocationLoading = false.obs;
 
 
 
   TextEditingController fullNameController = TextEditingController();
 
   // Firebase Auth instance to get current user's UID
-  final FirebaseAuth _auth = FirebaseAuth.instance;
   final TellUsAboutYourselfRepository _repository =
       TellUsAboutYourselfRepository();
 
@@ -124,6 +125,15 @@ class TellMeAboutUrController extends GetxController {
     return true;
   }
 
+   bool validateLocation() {
+    if (location.value.trim().isEmpty || location.value == "Location") {
+      locationError.value = 'Location is required';
+      return false;
+    }
+    locationError.value = '';
+    return true;
+  }
+
   // Methods to update fields
   void updateFullName(String name) {
     fullName.value = name;
@@ -156,22 +166,23 @@ class TellMeAboutUrController extends GetxController {
   }
 
   void updateDayOfBirth(String day) {
-    if (day.length <= 2 && int.parse(day) < 31) {
+    if (day.length <= 2 && int.parse(day) <= 31) {
       dayOfBirth.value = day;
     }
   }
 
   void updateMonthOfBirth(String month) {
-    if (month.length <= 2) {
+    if (month.length <= 2 && int.parse(month) <= 12) {
       monthOfBirth.value = month;
     }
   }
 
   void updateYearOfBirth(String year) {
-    if (year.length <= 4) {
+    if (year.length == 4 && int.parse(year) <= DateTime.now().year) {
       yearOfBirth.value = year;
     }
   }
+
 
   void toggleServiceType(String type) {
     if (selectedServiceTypes.contains(type)) {
@@ -216,11 +227,12 @@ class TellMeAboutUrController extends GetxController {
     // print("-----------6------- ${selectedServiceTypes.isNotEmpty} ----------------");
     //
     var isValidDob = validateDOB();
+    var isValidLocation = validateLocation(); 
     var ans = validateFullName() &&
         validateBio() &&
         isValidDob &&
         gender.isNotEmpty &&
-        // location.isNotEmpty &&
+        isValidLocation &&
         personalImages.length == 2 &&
         selectedServiceTypes.isNotEmpty;
     isInitialized.value = true;
