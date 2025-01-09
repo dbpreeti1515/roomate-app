@@ -42,16 +42,18 @@ class BottomActionBarProfile extends StatelessWidget {
 
               if( likedByOtherList.isNotEmpty ){
                 likedByOtherList.removeWhere((profile) => profile.uid == dislikedUid);
-                await  controller.updateWhenUserDisliked(context : context, likedByOtherList: likedByOtherList, dislikedUid: dislikedUid );
-
+                await  controller.updateWhenUserDisliked(context : context, likedByOtherList: likedByOtherList, dislikedUid: dislikedUid, fullName : likedProfileData.tellUsAboutYourself.fullName  );
               }
+
+              // log("___________________currentUserId = ${user.userData.userId}  listOfLikedBy = ${likedByOtherList.length} ${user?.likedByOther!.length}--------------");
+
             },
             child: Obx(
                   ()=> Material(
                 elevation: 6,
                 shape: CircleBorder(),
                 shadowColor: Colors.grey.withOpacity(0.5),
-                child:controller.isSaved.value ? const Padding(
+                child:controller.isDisLikedSaved.value ? const Padding(
                   padding: EdgeInsets.all(8.0),
                   child: CircularProgressIndicator(strokeWidth: 3,),
                 ) :  CircleAvatar(
@@ -85,12 +87,12 @@ class BottomActionBarProfile extends StatelessWidget {
                 //     p.printDetails();
                 //   }
                 // }
-                if(otherUserData != null ){
-                  for(Profile p in otherUserData){
-                    log("-------------------lenghth ; ${otherUserData.length}");
-                    p.printDetails();
-                  }
-                }
+                // if(otherUserData != null ){
+                //   for(Profile p in otherUserData){
+                //     log("-------------------lenghth ; ${otherUserData.length}");
+                //     p.printDetails();
+                //   }
+                // }
 
                 if( likedProfileList != null && likedProfileList.isNotEmpty ){
                   likedProfileList.removeWhere((profile) => profile.uid == dislikedUid);
@@ -98,17 +100,14 @@ class BottomActionBarProfile extends StatelessWidget {
                   otherUserData.removeWhere((profile) => profile.uid == currentUserController.currentUserData.value!.userData.userId);
                 }
 
-                if(likedProfileList != null ){
-                  for(Profile p in likedProfileList){
-                    log("-------------------lenghth ; ${otherUserData?.length}");
-                    p.printDetails();
-                  }
-                }
+                // if(likedProfileList != null ){
+                //   for(Profile p in likedProfileList){
+                //     log("-------------------lenghth ; ${otherUserData?.length}");
+                //     p.printDetails();
+                //   }
+                // }
 
-                controller.updateLikedByCurrentAndOther(context : context, currentUserData: likedProfileList,otherUserData: otherUserData, otherUserUid: dislikedUid);
-                //
-                // MySnackBar.showSuccess(message: "Done...", context: context, durationInSeconds: 2);
-                // Navigator.pop(context);
+                controller.updateLikedByCurrentAndOther(context : context, currentUserData: likedProfileList,otherUserData: otherUserData, otherUserUid: dislikedUid,fullName: likedProfileData!.tellUsAboutYourself.fullName);
 
               }catch(e){
 

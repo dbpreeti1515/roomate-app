@@ -16,8 +16,9 @@ import '../../../data/models/overrall_model.dart';
 class FlatPersonalProfileController extends GetxController {
   var showFlatDetails = false.obs;
   var isExpanded = false.obs;
-  RxBool isSaved = false.obs;
+  RxBool isDisLikedSaved = false.obs;
   RxBool isLikedSaved = false.obs;
+
 
   var services = [
     {'title': 'Skin Care', 'icon': AppImage.skin_care},
@@ -97,42 +98,66 @@ class FlatPersonalProfileController extends GetxController {
   Future<void> updateWhenUserDisliked({
     required List<Profile>? likedByOtherList,
     required BuildContext context,
-    required String dislikedUid
+    required String dislikedUid,
+    required String fullName
   }) async {
-    isSaved.value = true;
+    isDisLikedSaved.value = true;
     try {
 
-      User? currentUser = FirebaseAuth.instance.currentUser;
-      var _firestore = FirebaseFirestore.instance;
+      User? currentUser =   FirebaseAuth.instance.currentUser;
+      var _firestore =  FirebaseFirestore.instance;
+
       if (currentUser == null) {
-        isSaved.value = false;
-        throw Exception("User not authenticated");
+        isDisLikedSaved.value = false;
+        MySnackBar.showError(message : "User not authenticated", context : context);
+        return;
       }
 
       String uid = currentUser.uid;
+
       // Convert Profile objects to Map format before storing in Firestore
       List<Map<String, dynamic>> likedProfileMapList = likedByOtherList?.map((profile) {
         return profile.toJson();
       }).toList() ?? [];
+//
+//       log("-------------- profile list now :  $likedProfileMapList ---");
+//       print("-------------- profile list now :  $likedProfileMapList ---");
 
-      // log("--------------- $likedProfileMapList ---");
+      await _firestore.collection("Users").doc(uid).update({
+        "likedByOther": FieldValue.delete(),
+      });
 
       await _firestore.collection("Users").doc(uid).update({
         "likedByOther": likedProfileMapList, // Add to the list
-        "updatedAt": FieldValue.serverTimestamp(), // Optional: track the latest update timestamp
       });
+
       await exploreRepo.addToDislikedProfiles(dislikedUserId: dislikedUid, context: context);
+
       await likedUserController.fetchUserDataUid(context);
 
-      Future.delayed(Duration( milliseconds: 1000),(){
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Row(
+            children: [
+              Icon(Icons.favorite, color: Colors.white), // Heart icon
+              SizedBox(width: 10),
+              Text('$fullName DisLiked!', style: TextStyle(color: Colors.white)),
+            ],
+          ),
+          backgroundColor: Colors.red,  // Green background
+          behavior: SnackBarBehavior.floating, // Floating style Snackbar
+          duration: Duration(seconds: 2), // Duration for visibility
+        ),
+      );
+      if(context.mounted){
         Navigator.pop(context);
-      });
+      }
 
     } catch (e, stackTrace) {
       print("Failed to save lifestyle data: $e $stackTrace");
       // throw Exception("Error saving lifestyle data: $e");
     } finally{
-      isSaved.value = false;
+      isDisLikedSaved.value = false;
       // Navigate to the next screen after successful save
 
     }
@@ -143,14 +168,15 @@ class FlatPersonalProfileController extends GetxController {
     required List<Profile>? otherUserData,
     required BuildContext context,
     required String otherUserUid,
+    required String fullName,
   }) async {
-    isSaved.value = true;
+    isLikedSaved.value = true;
     try {
 
       User? currentUser = FirebaseAuth.instance.currentUser;
       var _firestore = FirebaseFirestore.instance;
       if (currentUser == null) {
-        isSaved.value = false;
+        isLikedSaved.value = false;
         MySnackBar.showError( message: "User not authenticated", context: context);
         return;
       }
@@ -180,20 +206,33 @@ class FlatPersonalProfileController extends GetxController {
         "likedByOther": otherUserFlat, // Add to the list
       });
 
-
-
       await likedUserController.fetchUserDataUid(context);
 
-      Future.delayed(Duration( milliseconds: 1000),(){
-        // Navigator.pop(context);
-      });
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Row(
+            children: [
+              Icon(Icons.favorite, color: Colors.white), // Heart icon
+              SizedBox(width: 10),
+              Text('$fullName Liked : Lets Chat!', style: TextStyle(color: Colors.white)),
+            ],
+            //
+          ),
+          backgroundColor: Colors.green,  // Green background
+          behavior: SnackBarBehavior.floating, // Floating style Snackbar
+          duration: Duration(seconds: 4), // Duration for visibility
+        ),
+      );
+      if(context.mounted){
+        Navigator.pop(context);
+      }
 
     } catch (e, stackTrace) {
       print("Failed to save lifestyle data: $e $stackTrace");
       // throw Exception("Error saving lifestyle data: $e");
 
     }finally{
-      isSaved.value = false;
+      isLikedSaved.value = false;
       // Navigate to the next screen after successful save
 
     }

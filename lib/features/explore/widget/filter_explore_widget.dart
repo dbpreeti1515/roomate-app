@@ -183,10 +183,18 @@ class FilterExploreScreen extends StatelessWidget {
             padding: EdgeInsets.all(8.0),
             child: Center(
               child: GestureDetector(
-                onTap: () {
-                  // Call the clearAllFilters method when CLEAR ALL is clicked
+                onTap: () async {
                   controller.clearAllFilters();
-                },
+                  controller.isFilterRequired.value = false;
+                  ExploreController exploreController = Get.put( ExploreController() );
+                  exploreController.swipeItems.value = [];
+                  // controller.appliedFilter.value = true ;
+                  controller.isFilterRequired.value = true ;
+                  // log("apply filter triggered _____________________________");
+                  exploreController.isLoading.value = true ;
+
+                  await exploreController.initilisation(context);
+                },//
                 child: Text(
                   'CLEAR ALL',
                   style: theme.textTheme.bodyMedium?.copyWith(
@@ -349,7 +357,7 @@ class FilterExploreScreen extends StatelessWidget {
           exploreController.swipeItems.value = [];
           // controller.appliedFilter.value = true ;
           controller.isFilterRequired.value = true ;
-          log("apply filter triggered _____________________________");
+          // log("apply filter triggered _____________________________");
           exploreController.isLoading.value = true ;
 
           await exploreController.initilisation(context);
