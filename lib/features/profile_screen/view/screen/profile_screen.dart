@@ -289,9 +289,11 @@ class ProfileScreen extends StatelessWidget {
                     },
                   ),
 
+
                   // SizedBox(
                   //   height: screenHeight * 0.0151,
                   // ),
+
                   // _buildProfileOption(
                   //   svgIcon: AppSvg.asking,
                   //   title: 'What are you looking for?',
@@ -301,10 +303,12 @@ class ProfileScreen extends StatelessWidget {
                   //         RouteConstants.what_are_you_looking_update);
                   //   },
                   // ),
-//
+
                   SizedBox(
                     height: screenHeight * 0.0151,
                   ),
+
+
                   _buildProfileOption(
                     svgIcon: AppSvg.notifications,
                     title: 'Notifications',
