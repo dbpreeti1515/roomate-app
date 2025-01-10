@@ -34,19 +34,10 @@ class _ExploreScreenState extends State<ExploreScreen> {
 
     currentUserController = Get.put(CurrentUserController());
     filterController = Get.put(FilterExploreController());
-
     controller = Get.put(ExploreController());
-
-    // // Listen to changes in isInitialise and trigger setState()
-    // ever(filterController.isFilterRequired, (bool value) {
-    //   setState(() {}); // Rebuilds the screen when the RxBool changes
-    // });
-
     currentUserController.fetchUserDataUid(context);
-
     // controller.fetchCurrentUser(context);
     controller.fetchUserData(context);
-
     super.initState();
   }
   // @override
@@ -176,7 +167,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                       (){
                         // log("%%%%%%%%%% ${controller.stackFinished.value}");
                         return controller.stackFinished.value ||
-                            controller.swipeItems.value.isEmpty
+                            controller.swipeItems.isEmpty
                             ? Column(
                           mainAxisAlignment: MainAxisAlignment.center,
                           crossAxisAlignment: CrossAxisAlignment.center,
@@ -191,9 +182,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                               ),
                             ),
                             MySubHeadingText(
-                              text: controller.swipeItems.value == null
-                                  ? 'Unknown Error'
-                                  : (controller.stackFinished.value)
+                              text: (controller.stackFinished.value)
                                   ? 'No Profile available'
                                   : 'No more Profile available',
                               fontSize: width * 0.036,

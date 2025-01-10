@@ -74,10 +74,13 @@ class ExploreController extends GetxController {
   Future<void> fetchUserData(BuildContext context) async {
 
     try {
+      stackFinished.value = false;
+      isLoading.value = true;
       isProfileLoadRequired.value = true;
       isUserFetched.value = false;
       currentUser = FirebaseAuth.instance.currentUser;
       var currentUserData = currentUserController.currentUserData.value;
+
       if(currentUserData == null){ await currentUserController.fetchUserDataUid(context); }
       String? whatAreYouLookingFor = currentUserController.currentUserData.value?.whatAreYouLookingFor;
 
@@ -85,15 +88,27 @@ class ExploreController extends GetxController {
         whatAreYouLookingFor = filterController.selectedOption.value;
       }
 
-      bool isLookingForFlat = whatAreYouLookingFor == 'Roomie' ||whatAreYouLookingFor == 'Both' ? false : true;
-      // Fetch the user document from Firestore
-      QuerySnapshot usersSnapshot = await FirebaseFirestore.instance
-          .collection('Users')
-          .where('isRegistered', isEqualTo: true)
-          .where('hasFlat', isEqualTo: !isLookingForFlat)
-          .get();
+      bool hasFlat = false;
 
-      log('---------------------$whatAreYouLookingFor => $isLookingForFlat --------------');
+      if(whatAreYouLookingFor == 'Flat'){
+        hasFlat = true;
+      }
+
+        QuerySnapshot usersSnapshot = await FirebaseFirestore.instance
+            .collection('Users')
+            .where('isRegistered', isEqualTo: true)
+            .get();
+
+      if(hasFlat){
+        usersSnapshot = await FirebaseFirestore.instance
+            .collection('Users')
+            .where('isRegistered', isEqualTo: true)
+            .where('hasFlat', isEqualTo: true)
+            .get();
+      }
+
+
+      // log('---------------------$whatAreYouLookingFor => $hasFlat --------------');
 
       // Clear existing swipe items
       swipeItems.value.clear();
@@ -133,6 +148,7 @@ class ExploreController extends GetxController {
           if (currentUserController.currentUserData.value!.userData.userId != user.userData.userId
               && !deactivate &&
               filteredUser(user: user) ) {
+
             swipeItems.value.add(
               SwipeItem(
                 content: user,
@@ -188,6 +204,7 @@ class ExploreController extends GetxController {
                 // }
               ),
             );
+            log("========We ARE IN ${user.userData.userId} ${swipeItems.length}");
           }
 
           // print("------------ swipe items ${swipeItems.length} ----------------");
@@ -197,6 +214,7 @@ class ExploreController extends GetxController {
         }
       }
       matchEngine = MatchEngine(swipeItems: swipeItems.value);
+
       swipeItems.refresh();
       update(); // Notify UI to rebuild
     } catch (e, stackTrace) {
