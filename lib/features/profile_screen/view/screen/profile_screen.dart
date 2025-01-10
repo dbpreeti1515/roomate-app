@@ -194,7 +194,6 @@ class ProfileScreen extends StatelessWidget {
                   children: [
                     SvgPicture.asset(
                       AppSvg.location_circle,
-                      color: Colors.grey,
                       height: screenHeight * 0.025,
                     ),
                     Flexible(
@@ -272,8 +271,7 @@ class ProfileScreen extends StatelessWidget {
                     title: 'List Your Flat',
                     context: context,
                     onTap: () {
-                      context.pushNamed(
-                          RouteConstants.list_your_flat_update);
+                      context.pushNamed(RouteConstants.list_your_flat_update);
                     },
                   ),
                   SizedBox(
@@ -288,7 +286,6 @@ class ProfileScreen extends StatelessWidget {
                           .pushNamed(RouteConstants.roomie_preferences_update);
                     },
                   ),
-
 
                   // SizedBox(
                   //   height: screenHeight * 0.0151,
@@ -307,7 +304,6 @@ class ProfileScreen extends StatelessWidget {
                   SizedBox(
                     height: screenHeight * 0.0151,
                   ),
-
 
                   _buildProfileOption(
                     svgIcon: AppSvg.notifications,

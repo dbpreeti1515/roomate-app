@@ -1,4 +1,3 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -15,11 +14,14 @@ import '../../../../theme/theme_helper.dart';
 import '../../controller/signup_contact_controller.dart';
 
 class SignupContactScreen extends StatelessWidget {
+  const SignupContactScreen({super.key});
+
   @override
   Widget build(BuildContext context) {
     final width = MediaQuery.of(context).size.width;
     final height = MediaQuery.of(context).size.height;
-    final SignupContactController controller = Get.put(SignupContactController());
+    final SignupContactController controller =
+        Get.put(SignupContactController());
 
     return Scaffold(
       appBar: PreferredSize(
@@ -71,40 +73,56 @@ class SignupContactScreen extends StatelessWidget {
                   ),
                   maxLength: 13,
                   inputFormatters: [
-                    FilteringTextInputFormatter.allow(RegExp(r'^[+91\d]*$')), // Allow only numbers and "+91"
-                    LengthLimitingTextInputFormatter(13), // Ensure length does not exceed +91 + 10 digits
+                    FilteringTextInputFormatter.allow(
+                        RegExp(r'^[+91\d]*$')), // Allow only numbers and "+91"
+                    LengthLimitingTextInputFormatter(
+                        13), // Ensure length does not exceed +91 + 10 digits
                   ],
-                  onChanged: (value) => controller.validateContactNumber(),
+                  onChanged: (value) {
+                    // Automatically validate and ensure +91 prefix
+                    if (!value.startsWith('+91')) {
+                      controller.contactController.text = '+91';
+                      controller.contactController.selection =
+                          TextSelection.fromPosition(
+                        TextPosition(
+                            offset: controller.contactController.text.length),
+                      );
+                    }
+                    controller.validateContactNumber();
+                  },
                 ),
                 Obx(
-                      () => controller.contactError.value.isNotEmpty
+                  () => controller.contactError.value.isNotEmpty
                       ? Align(
-                     alignment: Alignment.topLeft,
-                    child: Text(
-                      controller.contactError.value,
-                      style: TextStyle(color: Colors.red, fontSize: 12),
-                    ),
-                  ) : SizedBox(),
+                          alignment: Alignment.topLeft,
+                          child: Text(
+                            controller.contactError.value,
+                            style: TextStyle(color: Colors.red, fontSize: 12),
+                          ),
+                        )
+                      : SizedBox(),
                 ),
                 SizedBox(height: height * 0.023),
                 Obx(
-                      () => controller.isLoading.value && controller.contactError.value==''
+                  () => controller.isLoading.value &&
+                          controller.contactError.value == ''
                       ? CircularProgressIndicator()
                       : AppButton(
-                    title: "Send OTP",
-                    onTap: () async {
-                      await controller.sendOtp(context: context);
-                      // Wait until verificationId is set
+                          title: "Send OTP",
+                          onTap: () async {
+                            await controller.sendOtp(context: context);
+                            // Wait until verificationId is set
 
-                      while (controller.verificationId.isEmpty) {
-                        await Future.delayed(Duration(milliseconds: 100));
-                      }
-                      if (controller.verificationId.isNotEmpty) {
-                        context.pushNamed(RouteConstants.otp_screen);
-                      }
-                      print(" ==========================  ${controller.verificationId}  ========================== ");
-                    },
-                  ),
+                            while (controller.verificationId.isEmpty) {
+                              await Future.delayed(Duration(milliseconds: 100));
+                            }
+                            if (controller.verificationId.isNotEmpty) {
+                              context.pushNamed(RouteConstants.otp_screen);
+                            }
+                            print(
+                                " ==========================  ${controller.verificationId}  ========================== ");
+                          },
+                        ),
                 ),
                 SizedBox(height: height * 0.015),
                 RichText(
@@ -138,4 +156,3 @@ class SignupContactScreen extends StatelessWidget {
     );
   }
 }
-

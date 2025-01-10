@@ -297,7 +297,7 @@ class ListYourFlat {
 
 class TellUsAboutYourself {
   TellUsAboutYourself({
-    required this.createdAt,
+    // required this.createdAt,
     required this.gender,
     required this.dayOfBirth,
     required this.selectedServiceTypes,
@@ -310,7 +310,7 @@ class TellUsAboutYourself {
     required this.monthOfBirth,
     required this.yearOfBirth,
   });
-  late final String createdAt;
+  // late final String createdAt;
   late final String gender;
   late final String dayOfBirth;
   late final List<String> selectedServiceTypes;
@@ -325,7 +325,7 @@ class TellUsAboutYourself {
 
   TellUsAboutYourself.fromJson(Map<String, dynamic> json){
 
-    createdAt = json['createdAt'];
+    // createdAt = json['createdAt'];
     gender = json['gender'];
     dayOfBirth = json['dayOfBirth'];
     selectedServiceTypes = List.castFrom<dynamic, String>(json['selectedServiceTypes']);
@@ -342,7 +342,7 @@ class TellUsAboutYourself {
 
   Map<String, dynamic> toJson() {
     final _data = <String, dynamic>{};
-    _data['createdAt'] = createdAt;
+    // _data['createdAt'] = createdAt;
     _data['gender'] = gender;
     _data['dayOfBirth'] = dayOfBirth;
     _data['selectedServiceTypes'] = selectedServiceTypes;

@@ -1,154 +1,105 @@
-class LocationsFieldTellUsWidget extends StatelessWidget {
-  const LocationsFieldTellUsWidget({super.key});
+class SignupContactController extends GetxController {
+  final FirebaseAuth _auth = FirebaseAuth.instance;
+  final FirebaseFirestore _firestore = FirebaseFirestore.instance;
 
-  @override
-  Widget build(BuildContext context) {
-    TellMeAboutUrController controller = Get.put(TellMeAboutUrController());
+  final TextEditingController contactController = TextEditingController();
+  final TextEditingController otpController = TextEditingController();
 
-    final width = MediaQuery.of(context).size.width;
+  var isLoading = false.obs;
+  var verificationId = ''.obs;
+  var contactError = ''.obs;
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        SizedBox(height: 16),
-        Text(
-          'Location : ',
-          style: theme.textTheme.bodyLarge?.copyWith(
-              fontWeight: FontWeight.w500, fontSize: width * 0.041),
-        ),
-        const SizedBox(height: 8),
-        Obx(() {
-          return controller.isLocationLoading.value
-              ? CircularProgressIndicator()
-              : Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    buildTextContainerWithPrefix(
-                      hintText: 'Location',
-                      context: context,
-                      svgIcon: AppSvg.location_circle,
-                    ),
-                    if (controller.locationError.value.isNotEmpty)
-                      Padding(
-                        padding: const EdgeInsets.only(top: 8.0),
-                        child: Text(
-                          controller.locationError.value,
-                          style: const TextStyle(color: Colors.red),
-                        ),
-                      ),
-                  ],
-                );
-        }),
-      ],
-    );
+  // Method to validate contact number
+  void validateContactNumber() {
+    String contactNumber = contactController.text.trim();
+
+    if (!contactNumber.startsWith('+91')) {
+      contactController.text = '+91' + contactNumber;
+      contactController.selection = TextSelection.fromPosition(
+        TextPosition(offset: contactController.text.length),
+      );
+    } else if (contactNumber.length != 13) {
+      contactError.value = 'Please enter a valid 10-digit number';
+    } else {
+      contactError.value = '';
+    }
   }
 
-  Widget buildTextContainerWithPrefix({
-    required String hintText,
-    required BuildContext context,
-    required String svgIcon,
-  }) {
-    final controller = TellMeAboutUrController.instance;
+  // Method to send OTP
+  Future<void> sendOtp({required BuildContext context, bool skipUserCheck = false}) async {
+    String contactNumber = contactController.text.trim();
 
-    final width = MediaQuery.of(context).size.width;
-    final height = MediaQuery.of(context).size.height;
+    if (contactNumber.isEmpty || contactError.value.isNotEmpty) {
+      contactError.value = "Enter a valid contact number.";
+      return;
+    }
 
-    return Container(
-      padding: EdgeInsets.symmetric(
-        horizontal: width * 0.02,
-        vertical: height * 0.01,
-      ),
-      decoration: BoxDecoration(
-        border: Border.all(color: Colors.grey.shade400, width: 1),
-        borderRadius: BorderRadius.circular(8),
-      ),
-      child: Row(
-        children: [
-          Padding(
-            padding: EdgeInsets.only(right: width * 0.02),
-            child: SvgPicture.asset(
-              svgIcon,
-              width: width * 0.05,
-              height: width * 0.05,
-            ),
-          ),
-          Expanded(
-            child: InkWell(
-              onTap: () async {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) => AddressPickupScreen(
-                      selectedAddress: '',
-                    ),
-                  ),
-                );
-              },
-              child: Obx(() {
-                return Text(
-                  controller.location.value,
-                  style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                        color: controller.location.value.isNotEmpty
-                            ? Colors.black
-                            : AppColor.grey,
-                      ),
-                );
-              }),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-/////
-class BottomNavTellUsWidget extends StatelessWidget {
-  final double width;
-  final double height;
-  TellMeAboutUrController controller = Get.put(TellMeAboutUrController());
+    isLoading.value = true;
 
-  BottomNavTellUsWidget({super.key, required this.width, required this.height});
+    try {
+      if (!skipUserCheck) {
+        QuerySnapshot userQuery = await _firestore
+            .collection('Users')
+            .where('user_data.phone', isEqualTo: int.tryParse(contactNumber))
+            .limit(1)
+            .get();
 
-  @override
-  Widget build(BuildContext context) {
-    return InkWell(
-      onTap: () async {
-        if (controller.isProfileComplete()) {
-          await controller.saveUserDataToFirebase(context);
-        } else {
-          MySnackBar.showError(
-              message: "Please fill all the details", context: context);
+        if (userQuery.docs.isNotEmpty) {
+          isLoading.value = false;
+          contactError.value = "User already exists. Please log in instead.";
+          _showSnackbar(message: contactError.value, context: context);
+          return;
         }
-      },
-      child: Container(
-        color: Colors.white,
-        height: height * 0.1,
-        child: Container(
-          margin: EdgeInsets.only(right: width * 0.05, bottom: width * 0.06),
-          child: Align(
-            alignment: Alignment.bottomRight,
-            child: Obx(
-              () => CircleAvatar(
-                backgroundColor: controller.isProfileComplete()
-                    ? theme.primaryColor
-                    : Colors.grey, // Change to grey if not complete
-                radius: width * 0.06,
-                child: controller.isSaved.value
-                    ? const Padding(
-                        padding: EdgeInsets.all(12.0),
-                        child: CircularProgressIndicator(
-                          color: Colors.white,
-                          strokeWidth: 2,
-                        ),
-                      )
-                    : const Icon(
-                        Icons.arrow_forward_ios,
-                        color: Colors.white,
-                      ),
-              ),
-            ),
-          ),
-        ),
+      }
+
+      await _auth.verifyPhoneNumber(
+        phoneNumber: contactNumber,
+        verificationCompleted: (PhoneAuthCredential credential) async {
+          await _auth.signInWithCredential(credential);
+        },
+        verificationFailed: (FirebaseAuthException e) {
+          isLoading.value = false;
+          contactError.value =
+              e.message ?? "Verification failed due to an unknown error.";
+          _showSnackbar(message: contactError.value, context: context);
+        },
+        codeSent: (String verId, int? resendToken) {
+          print('OTP code sent successfully');
+          verificationId.value = verId;
+          isLoading.value = false;
+        },
+        codeAutoRetrievalTimeout: (String verId) {
+          verificationId.value = verId;
+          isLoading.value = false;
+        },
+      );
+    } catch (e) {
+      isLoading.value = false;
+      contactError.value = "Error while sending OTP. $e";
+      _showSnackbar(message: contactError.value, context: context);
+    }
+  }
+
+  @override
+  void onInit() {
+    super.onInit();
+    clearData(); // Clear the data whenever the controller is initialized
+  }
+
+  // Method to clear data
+  void clearData() {
+    contactController.clear();
+    verificationId.value = '';
+    contactError.value = '';
+    isLoading.value = false;
+  }
+
+  // Method to show Snackbar
+  void _showSnackbar({required String message, required BuildContext context}) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(message),
+        backgroundColor: Colors.red,
       ),
     );
   }
