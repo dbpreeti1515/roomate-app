@@ -26,7 +26,7 @@ class RoomiePreferenceRepository {
       // Directly update the `roomie_preference` field with the preferences map
       await _firestore.collection('Users').doc(currentUser.uid).update({
         "roomie_preference": preferences, // Save the object directly
-        "updatedAt": FieldValue.serverTimestamp(),
+        //"updatedAt": FieldValue.serverTimestamp(),
         "isRegistered": true // Optional: track the latest update timestamp
       });
 
@@ -54,7 +54,7 @@ class RoomiePreferenceRepository {
       // Directly update the `roomie_preference` field with the preferences map
       await _firestore.collection('Users').doc(currentUser.uid).update({
         "roomie_preference": preferences, // Save the object directly
-        "updatedAt": FieldValue.serverTimestamp(),
+       // "updatedAt": FieldValue.serverTimestamp(),
         "isRegistered": true 
       });
 

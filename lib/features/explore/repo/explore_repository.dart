@@ -75,19 +75,19 @@ class ExploreRepository {
       User? currentUser = _auth.currentUser;
 
       if (currentUser == null) {
-        throw Exception('User not authenticated');
+        MySnackBar.showError(message: "User Not Authorised", context: context);
+        return;
       }
 
       // Create a map to store both userId and timestamp
       Map<String, dynamic> profileData = {
         'uid': userId,
-        'timestamp': DateTime.now(),// Timestamp of when the user was added
+        'timestamp': DateTime.now().toIso8601String(),// Timestamp of when the user was added
       };
 
       // Update the Firestore document for the current user
       await _firestore.collection('Users').doc(currentUser.uid).update({
         key: FieldValue.arrayUnion([profileData]), // Add the map to the array
-        "updatedAt": FieldValue.serverTimestamp(), // Optional: update the document's timestamp
       });
 
     } catch (e) {
@@ -184,13 +184,12 @@ class ExploreRepository {
       // Create a map to store both userId and timestamp
       Map<String, dynamic> profileData = {
         'uid': currentUser.uid,
-        'timestamp': FieldValue.serverTimestamp().toString(),// Timestamp of when the user was added
+        'timestamp': DateTime.now().toIso8601String(),// Timestamp of when the user was added
       };
 
       // Update the Firestore document for the current user
       await _firestore.collection('Users').doc(userId).update({
         key: FieldValue.arrayUnion([profileData]), // Add the map to the array
-        "updatedAt": FieldValue.serverTimestamp().toString(), // Optional: update the document's timestamp
       });
     } catch (e) {
       MySnackBar.showError(message: "Error: $e", context: context, durationInSeconds: 5);
@@ -214,13 +213,13 @@ class ExploreRepository {
       // Update the Firestore document for the current user
       await _firestore.collection('Users').doc(currentUser.uid).update({
         key: FieldValue.arrayUnion([userId]), // Add the map to the array
-        "updatedAt": FieldValue.serverTimestamp().toString(), // Optional: update the document's timestamp
+        "updatedAt": DateTime.now().toIso8601String(), // Optional: update the document's timestamp
       });
 
       // Update the Firestore document for the liked user
       await _firestore.collection('Users').doc(userId).update({
         key: FieldValue.arrayUnion([currentUser.uid]), // Add the map to the array
-        "updatedAt": FieldValue.serverTimestamp().toString(), // Optional: update the document's timestamp
+        "updatedAt": DateTime.now().toIso8601String(), // Optional: update the document's timestamp
       });
 
     } catch (e) {
