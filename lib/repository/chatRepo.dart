@@ -92,14 +92,134 @@ class ChatRepository {
   //     return null;
   //   }
   // }
+//
+//working code for me
+//   Future<ChatRoomModel?> createChatRoom(String secondUserId) async {
+//     try {
+//       User? currentUser = FirebaseAuth.instance.currentUser;
+//       if (currentUser == null) {
+//         log('No current user found.');
+//         return null;
+//       }
+//
+//       String currentUserId = currentUser.uid;
+//
+//       // Step 1: Fetch current user's chatRoomsIdList
+//       DocumentSnapshot currentUserDoc = await FirebaseFirestore.instance
+//           .collection('Users')
+//           .doc(currentUserId)
+//           .get();
+//
+//       // Safely access `chatRoomsIdList` or initialize as an empty list
+//
+//       List<String> currentUserChatRooms = List<String>.from((currentUserDoc
+//               .data() as Map<String, dynamic>?)?['chatRoomsIdList'] ??
+//           []);
+//
+//       // Step 2: Check existing chat rooms for both users
+//       for (String chatRoomId in currentUserChatRooms) {
+//         DocumentSnapshot chatRoomDoc = await FirebaseFirestore.instance
+//             .collection('chatRooms')
+//             .doc(chatRoomId)
+//             .get();
+//
+//         if (chatRoomDoc.exists) {
+//           Map<String, dynamic> chatRoomData =
+//               chatRoomDoc.data() as Map<String, dynamic>;
+//           List<Map<String, dynamic>> participants =
+//               List<Map<String, dynamic>>.from(chatRoomData['participants']);
+//           bool isSecondUserInRoom = participants
+//               .any((participant) => participant['userId'] == secondUserId);
+//           bool isCurrentUserInRoom = participants
+//               .any((participant) => participant['userId'] == currentUserId);
+//
+//           if (isSecondUserInRoom && isCurrentUserInRoom) {
+//             // Remove users from matchedUserList
+//             await FirebaseFirestore.instance
+//                 .collection('Users')
+//                 .doc(currentUserId)
+//                 .update({
+//               'matchedUserList': FieldValue.arrayRemove([secondUserId])
+//             });
+//             await FirebaseFirestore.instance
+//                 .collection('Users')
+//                 .doc(secondUserId)
+//                 .update({
+//               'matchedUserList': FieldValue.arrayRemove([currentUserId])
+//             });
+//
+//             return ChatRoomModel.fromMap(chatRoomData);
+//           }
+//         }
+//       }
+//
+//
+//
+//       // Step 3: If no chat room exists, create a new chat room
+//
+//       DocumentReference docRef =
+//           FirebaseFirestore.instance.collection('chatRooms').doc();
+//       String chatRoomId = docRef.id;
+//
+//       ChatRoomModel newChatRoom = ChatRoomModel(
+//         chatRoomId: chatRoomId,
+//         lastMessage: LastMessage(
+//           createdAt: DateTime.now().toIso8601String(),
+//           message: 'No Messages yet',
+//           senderID: '',
+//         ),
+//         participants: [
+//           Participant(isUserBlock: false, userId: currentUserId),
+//           Participant(isUserBlock: false, userId: secondUserId),
+//         ],
+//       );
+//
+//       await docRef.set(newChatRoom.toMap());
+//
+//       // Step 4: Update chatRoomsIdList for both users
+//       await FirebaseFirestore.instance
+//           .collection('Users')
+//           .doc(currentUserId)
+//           .set({
+//         'chatRoomsIdList': FieldValue.arrayUnion([chatRoomId])
+//       }, SetOptions(merge: true));
+//
+//       await FirebaseFirestore.instance
+//           .collection('Users')
+//           .doc(secondUserId)
+//           .set({
+//         'chatRoomsIdList': FieldValue.arrayUnion([chatRoomId])
+//       }, SetOptions(merge: true));
+//
+//       // Step 5: Remove users from matchedUserList
+//       await FirebaseFirestore.instance
+//           .collection('Users')
+//           .doc(currentUserId)
+//           .set({
+//         'matchedUserList': FieldValue.arrayRemove([secondUserId])
+//       }, SetOptions(merge: true));
+//
+//       await FirebaseFirestore.instance
+//           .collection('Users')
+//           .doc(secondUserId)
+//           .set({
+//         'matchedUserList': FieldValue.arrayRemove([currentUserId])
+//       }, SetOptions(merge: true));
+//
+//       return newChatRoom;
+//     } catch (e, stackTrace) {
+//       print('Error creating chat room: $e $stackTrace');
+//       return null;
+//     }
+//   }
 
 
+  //updated code by trilok sir on 10 jan 2025
   Future<ChatRoomModel?> createChatRoom(String secondUserId) async {
     try {
       User? currentUser = FirebaseAuth.instance.currentUser;
       if (currentUser == null) {
-        log('No current user found.');
-        return null;
+        throw Exception('No current user found.');
       }
 
       String currentUserId = currentUser.uid;
@@ -110,13 +230,13 @@ class ChatRepository {
           .doc(currentUserId)
           .get();
 
-      // Safely access `chatRoomsIdList` or initialize as an empty list
 
-      List<String> currentUserChatRooms = List<String>.from((currentUserDoc
-              .data() as Map<String, dynamic>?)?['chatRoomsIdList'] ??
-          []);
 
-      // Step 2: Check existing chat rooms for both users
+      List<String> currentUserChatRooms = List<String>.from(currentUserDoc['chatRoomsIdList'] ?? []);
+
+
+
+      // Step 2: Check each chat room to see if both users are participants
       for (String chatRoomId in currentUserChatRooms) {
         DocumentSnapshot chatRoomDoc = await FirebaseFirestore.instance
             .collection('chatRooms')
@@ -125,16 +245,17 @@ class ChatRepository {
 
         if (chatRoomDoc.exists) {
           Map<String, dynamic> chatRoomData =
-              chatRoomDoc.data() as Map<String, dynamic>;
+          chatRoomDoc.data() as Map<String, dynamic>;
           List<Map<String, dynamic>> participants =
-              List<Map<String, dynamic>>.from(chatRoomData['participants']);
+          List<Map<String, dynamic>>.from(chatRoomData['participants']);
+
           bool isSecondUserInRoom = participants
               .any((participant) => participant['userId'] == secondUserId);
           bool isCurrentUserInRoom = participants
               .any((participant) => participant['userId'] == currentUserId);
 
+          // If both users are in the room, return the existing chat room
           if (isSecondUserInRoom && isCurrentUserInRoom) {
-            // Remove users from matchedUserList
             await FirebaseFirestore.instance
                 .collection('Users')
                 .doc(currentUserId)
@@ -153,12 +274,13 @@ class ChatRepository {
         }
       }
 
-  
+
+
+      print("+++++++++++++++++++++++++++++++++Chat room created");
 
       // Step 3: If no chat room exists, create a new chat room
- 
       DocumentReference docRef =
-          FirebaseFirestore.instance.collection('chatRooms').doc();
+      FirebaseFirestore.instance.collection('chatRooms').doc();
       String chatRoomId = docRef.id;
 
       ChatRoomModel newChatRoom = ChatRoomModel(
@@ -176,39 +298,40 @@ class ChatRepository {
 
       await docRef.set(newChatRoom.toMap());
 
-      // Step 4: Update chatRoomsIdList for both users
+      // Step 4: Update both users' chatRoomsIdList
       await FirebaseFirestore.instance
           .collection('Users')
           .doc(currentUserId)
-          .set({
+          .update({
         'chatRoomsIdList': FieldValue.arrayUnion([chatRoomId])
-      }, SetOptions(merge: true));
+
+      });
 
       await FirebaseFirestore.instance
           .collection('Users')
           .doc(secondUserId)
-          .set({
+          .update({
         'chatRoomsIdList': FieldValue.arrayUnion([chatRoomId])
-      }, SetOptions(merge: true));
+      });
 
-      // Step 5: Remove users from matchedUserList
+      // Step 5: Remove the users from each other's matchedUserList
       await FirebaseFirestore.instance
           .collection('Users')
           .doc(currentUserId)
-          .set({
+          .update({
         'matchedUserList': FieldValue.arrayRemove([secondUserId])
-      }, SetOptions(merge: true));
+      });
 
       await FirebaseFirestore.instance
           .collection('Users')
           .doc(secondUserId)
-          .set({
+          .update({
         'matchedUserList': FieldValue.arrayRemove([currentUserId])
-      }, SetOptions(merge: true));
+      });
 
       return newChatRoom;
-    } catch (e, stackTrace) {
-      print('Error creating chat room: $e $stackTrace');
+    } catch (e,S) {
+      print('Error creating chat room : STACK TRACE - $e  $S');
       return null;
     }
   }
