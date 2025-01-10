@@ -2,6 +2,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
+import 'package:roomate/core/common/controller/current_user_controller.dart';
 import '../../../../core/components/appbar/inner_app_bar.dart';
 import '../../../../core/components/text/my_textfont.dart';
 import '../../controllers/chat_controller.dart';
@@ -16,15 +17,20 @@ class ChatScreen extends StatefulWidget {
 }
 
 class _ChatScreenState extends State<ChatScreen> {
+  late ChatController controller ;
 
+  @override
+  void initState() {
+     controller = Get.put(ChatController(context));
+    controller.onInit();
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {
 
-    @override
-    final controller = Get.put(ChatController(context));
 
-
+    final currentUserController = Get.put(CurrentUserController());
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
 
@@ -45,7 +51,7 @@ class _ChatScreenState extends State<ChatScreen> {
         ),
       ),
       body: Obx(
-        () => controller.isInitilized.value ? Column(
+        () => controller.isInitilized.value && currentUserController.currentUserData.value!=null ? Column(
           children: [
             controller.newConnectionList.value.isNotEmpty
                 ? NewConnectionsSection()

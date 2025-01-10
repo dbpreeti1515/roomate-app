@@ -153,15 +153,19 @@ class ProfileScreen extends StatelessWidget {
               ),
             ),
             SizedBox(height: screenHeight * 0.02),
-            Text(
-              currentUserController
-                      .currentUserData.value?.tellUsAboutYourself.fullName ??
-                  'Unknown User',
-              style: theme.textTheme.bodyLarge?.copyWith(
-                fontSize: screenWidth * 0.045,
-                fontWeight: FontWeight.bold,
-                color: Colors.black,
-              ),
+            Obx(
+               () {
+                return Text(
+                  currentUserController
+                          .currentUserData.value?.tellUsAboutYourself.fullName ??
+                      'Unknown User',
+                  style: theme.textTheme.bodyLarge?.copyWith(
+                    fontSize: screenWidth * 0.045,
+                    fontWeight: FontWeight.bold,
+                    color: Colors.black,
+                  ),
+                );
+              }
             ),
             SizedBox(height: 8),
             Column(
