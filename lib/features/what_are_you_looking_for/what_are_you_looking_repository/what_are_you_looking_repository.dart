@@ -23,13 +23,13 @@ class WhatAreYouLookingForRepository {
         'whatAreYouLookingFor': selectedOption,
         'hasFlat': hasFlat,
 
-        'updatedAt': FieldValue.serverTimestamp(), // Add timestamp for tracking
+        // 'updatedAt': FieldValue.serverTimestamp(), // Add timestamp for tracking
       }).catchError((error) async {
         // Handle case where the document might not exist
         await docRef.set({
           'whatAreYouLookingFor': selectedOption,
           'hasFlat': hasFlat,
-          'updatedAt': FieldValue.serverTimestamp(),
+          // 'updatedAt': FieldValue.serverTimestamp(),
         });
 
         // print('-------->>>><<<<<<--------- $isRegistered');

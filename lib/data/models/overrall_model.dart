@@ -131,7 +131,7 @@ class OverallModel {
     bool? hasFlat,
     bool? deactivate,
     String? profilePic,
-    String? updatedAt,
+    // String? updatedAt,
     List<Profile>? viewedProfiles,
     List<Profile>? likedProfiles,
     List<Profile>? ignoredList,

@@ -49,7 +49,6 @@ class LifestyleFitRepository {
       // Update Firestore under Users -> uid
       await _firestore.collection("Users").doc(uid).update({
         "lifestyle_fit": lifestyleData, // Add to the list
-        "updatedAt": FieldValue.serverTimestamp(), // Optional: track the latest update timestamp
       });
 
       // Handle the `isSaved` parameter to perform additional logic if needed
