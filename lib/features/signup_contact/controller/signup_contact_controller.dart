@@ -36,7 +36,8 @@ class SignupContactController extends GetxController {
   }
 
   // Method to send OTP
-  Future<void> sendOtp({required BuildContext context,  bool skipUserCheck = false}) async {
+  Future<void> sendOtp(
+      {required BuildContext context, bool skipUserCheck = false}) async {
     String contactNumber = contactController.text.trim();
 
     if (contactNumber.isEmpty || contactError.value.isNotEmpty) {
@@ -47,7 +48,6 @@ class SignupContactController extends GetxController {
     isLoading.value = true;
 
     try {
-
       if (!skipUserCheck) {
         QuerySnapshot userQuery = await _firestore
             .collection('Users')
@@ -94,8 +94,8 @@ class SignupContactController extends GetxController {
   // Method to verify OTP and create user in Firestore
   Future<void> verifyOtpAndSignUp(
       {required BuildContext context,
-        required String otp,
-        required bool alreadyExist}) async {
+      required String otp,
+      required bool alreadyExist}) async {
     if (otp.isEmpty) {
       contactError.value = "Enter the OTP.";
       return;
@@ -110,7 +110,7 @@ class SignupContactController extends GetxController {
       );
 
       UserCredential userCredential =
-      await _auth.signInWithCredential(credential);
+          await _auth.signInWithCredential(credential);
 
       // Fetch the user's UID and contact number
       String userId = userCredential.user!.uid;
@@ -131,7 +131,7 @@ class SignupContactController extends GetxController {
           'email': 'unknown@gmail.com',
           'name': 'Unknown',
           'user_image':
-          'https://st3.depositphotos.com/6672868/13701/v/450/depositphotos_137014128-stock-illustration-user-profile-icon.jpg',
+              'https://st3.depositphotos.com/6672868/13701/v/450/depositphotos_137014128-stock-illustration-user-profile-icon.jpg',
           'created_at': DateTime.now().toIso8601String(),
         },
         'isRegistered': false,
@@ -150,37 +150,29 @@ class SignupContactController extends GetxController {
     }
   }
 
+  @override
+  void onInit() {
+    super.onInit();
+    clearData();
+  }
+
+  // Method to clear data
+  void clearData() {
+    contactController.clear();
+    verificationId.value = '';
+    contactError.value = '';
+    isLoading.value = false;
+  }
+
   // Method to show Snackbar
   void _showSnackbar({required String message, required BuildContext context}) {
     context != null
         ? ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(message),
-        backgroundColor: Colors.red,
-      ),
-    )
+            SnackBar(
+              content: Text(message),
+              backgroundColor: Colors.red,
+            ),
+          )
         : null;
   }
-
-  // Dispose controllers when done
-  @override
-  void dispose() {
-    contactController.dispose();
-    otpController.dispose();
-    super.dispose();
-  }
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
