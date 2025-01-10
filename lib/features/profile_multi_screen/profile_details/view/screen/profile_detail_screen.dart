@@ -388,42 +388,36 @@ class _ProfileDetailScreenState extends State<ProfileDetailScreen> {
       ),
 
       bottomNavigationBar: Obx(
-            ()=>controller.isInitialised.value ? InkWell(
-          onTap: (){
-            context.pushNamed(RouteConstants.upload_your_profile_picture_screen);
-          },
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16.0), // Adjusts horizontal margin
-            child: ElevatedButton(
-              style: ElevatedButton.styleFrom(
-                backgroundColor: theme.primaryColor, // Replace with your preferred button color
-                padding: EdgeInsets.symmetric(vertical: width*0.07), // Adjusts vertical padding
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(8), // Rounded corners
+            ()=>controller.isInitialised.value ? Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16.0), // Adjusts horizontal margin
+              child: ElevatedButton(
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: theme.primaryColor, // Replace with your preferred button color
+                  padding: EdgeInsets.symmetric(vertical: width*0.07), // Adjusts vertical padding
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(8), // Rounded corners
+                  ),
+                ),
+                onPressed: () {
+                  controller.isProfileComplete()  ?
+                     controller.saveUserDataToFirebase(context)
+                      : MySnackBar.showError(message: "Please Fill all the details", context: context);
+
+                  },
+                child: controller.isSaved.value ?
+
+                   CircularProgressIndicator(color: Colors.white,strokeWidth: 3,)
+                :  const Text(
+                  'Save Changes',
+                  style: TextStyle(
+                    fontSize: 18,
+                    color: Colors.white,
+                    fontWeight: FontWeight.w400, // Optional, if you want bold text
+                  ),
+
                 ),
               ),
-              onPressed: () {
-
-                controller.isProfileComplete()  ?
-                   controller.saveUserDataToFirebase(context)
-                    : MySnackBar.showError(message: "Please Fill all the details", context: context);
-
-                },
-              child: controller.isSaved.value ?
-
-                 CircularProgressIndicator(color: Colors.white,strokeWidth: 3,)
-              :  const Text(
-                'Save Changes',
-                style: TextStyle(
-                  fontSize: 18,
-                  color: Colors.white,
-                  fontWeight: FontWeight.w400, // Optional, if you want bold text
-                ),
-
-              ),
-            ),
-          ),
-        ) : const SizedBox(),
+            ) : const SizedBox(),
       ),
 
     );

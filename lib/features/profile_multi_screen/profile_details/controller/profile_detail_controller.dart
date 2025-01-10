@@ -121,8 +121,10 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:roomate/core/common/common_method.dart';
 import 'package:roomate/core/constant/app_images.dart';
+import 'package:roomate/core/snackBar/mySncakBar.dart';
 import 'package:roomate/features/tell_us_about_yourself/repository/tell_me_about_ur_repository.dart';
 
+import '../../../../core/common/controller/current_user_controller.dart';
 import '../../../../core/routes/route_constant.dart';
 import '../../../../data/firebase/firebase_storage/firebase_storage_setup.dart';
 import '../view/widget/profile_updated_dialog.dart';
@@ -163,10 +165,12 @@ class ProfileDetailController extends GetxController {
 
   RxBool isSaved = false.obs;
 
+
   TextEditingController fullNameController = TextEditingController();
 
   // Firebase Auth instance to get current user's UID
   final TellUsAboutYourselfRepository _repository = TellUsAboutYourselfRepository();
+  final currentUserController = Get.put(CurrentUserController());
 
   // Validation logic
   bool validateFullName() {
@@ -355,7 +359,8 @@ class ProfileDetailController extends GetxController {
       final FirebaseAuth _auth = FirebaseAuth.instance;
       User? currentUser = _auth.currentUser;
       if (currentUser == null) {
-        throw Exception('User not authenticated');
+        MySnackBar.showError(message: "User not authenticated", context: context);
+        return;
       }
 
       if (personalImages.length != 2 && personalImagesUrls.isEmpty) {
@@ -438,20 +443,21 @@ class ProfileDetailController extends GetxController {
           isSaved: isSaved.value
       );
 
-      CM.showSnackBar(
-
-          message: 'User data saved successfully!', context: context);
          showProfileUpdatedDialog(context,"Profile Updated !","Your profile details have been successfully updated.");
 
     } catch (e) {
       print('Error saving user data: $e');
       CM.showSnackBar(message: 'Error ${e.toString()}', context: context);
     } finally{
-      isSaved.value = false;
+
+     await currentUserController.fetchUserDataUid(context);
+//
+     Future.delayed(Duration(seconds: 2),(){
+       isSaved.value = false;
+     Navigator.pop(context);});
       Navigator.pop(context);
     }
   }
-
 
 // Usage Example in Widgets:
 // Use Obx() to listen to changes in the controller fields and display validation messages.
