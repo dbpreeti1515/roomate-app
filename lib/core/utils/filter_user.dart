@@ -22,18 +22,22 @@ bool filteredUser({required OverallModel user}) {
   List<Profile>? ignoredProfiles = curUser.ignoredList;
 
   // isIgnore = true -> this user is allowed for further checking else false -> return false
-  var isIgnore = isUidAllowed(user.userData.userId, blockedUsers, ignoredProfiles);
+  var isUidAllow = isUidAllowed(user.userData.userId, blockedUsers, ignoredProfiles);
   // log('~~~~~~~~~~~~ B ~~~~~~~~~~~~ ${blockedUsers?.length}');
   // log('~~~~~~~~~~~~ I ~~~~~~~~~~~~ ${ignoredProfiles?.first.uid}');
   // log('~~~~~~~~~~~~~~~~~~~~~~~~ $isIgnore');
   // log('~~~~~~~~~~~~~~~~~~~~~~~~ $isIgnore');
   // log('~~~~~~~~~~~~~~~~~~~~~~~~ $isIgnore');
-  if(isIgnore == false )return false;
+  if(isUidAllow == false )return false;
 
-  if (filterController.isFilterRequired.value==false) return true;
+  log("isFilterRequired =================== ${filterController.isFilterRequired.value}");
+  if (filterController.isFilterRequired.value==false ){
+    return filteredByRoomiePreference(user: user);
+  }
 
   // print("----------01-- $minRent $maxRent------ $minAge   $maxAge $male------ $female ------------>-----------");
   // print("----------02-- $nonBinary ${genders.toString()}------ ${interests.toString()} ----------->-----------");
+
   int minRent = filterController.rentMinController.value.text == '' ? 0 : int.parse(filterController.rentMinController.value.text);
   int maxRent = filterController.rentMaxController.value.text == '' ? 0 : int.parse(filterController.rentMaxController.value.text);
   double minArea = filterController.locationMinController.value.text == '' ? 0 : double.parse(filterController.locationMinController.value.text);
@@ -67,7 +71,7 @@ bool filteredUser({required OverallModel user}) {
   // log(" ");
   // log("$latA $lonA $latB $lonB $minArea $maxArea");
 
-  if(minRent != 0 && maxRent != 20000 ) {
+  if(minRent != 0 && maxRent != 20000 && rent != 0 ) {
     result = rent>= minRent && rent <= maxRent  ;
     // log("----------01--minRent $minRent rent $rent maxRent $maxRent------ minAge---------$result--->-----------------------");
   }
@@ -135,4 +139,82 @@ bool isUidAllowed(String uid, List<BlockUserModel>? blockedUsers, List<Profile>?
   }
 
   return true; // UID not found in either list
+}
+
+bool filteredByRoomiePreference({required OverallModel user}) {
+
+  // late FilterExploreController filterController = Get.put(FilterExploreController());
+  late CurrentUserController currentUserController = Get.put(CurrentUserController());
+
+
+  var curUser = currentUserController.currentUserData.value;
+  if(curUser == null) return false;
+
+  var roomiePreference = curUser.roomiePreference;
+
+  //current user data
+  int minAge = roomiePreference.minPreferredValue == '' ? 0 : int.parse(roomiePreference.minPreferredValue);
+  int maxAge = roomiePreference.maxPreferredValue == '' ? 0 : int.parse(roomiePreference.maxPreferredValue);
+  List<String> lookingForGenderList = roomiePreference.lookingFor;
+  // String drinking = roomiePreference.drinking;
+  // String smoking = roomiePreference.smoking;
+  // String diet = roomiePreference.diet;
+  // String cleanliness = roomiePreference.cleanliness;
+  // String outgoingness = roomiePreference.outgoingness;
+  // String relationshipStatus = roomiePreference.relationshipStatus;
+  // String musicLover = roomiePreference.musicLover;
+  // String sleepingSchedule = roomiePreference.sleepingSchedule;
+  // String spendingHabits = roomiePreference.spendingHabits;
+
+  //other user data
+
+
+   var tellUsOther = user.tellUsAboutYourself;
+   int ageOther = int.parse (calculateAge(int.parse(tellUsOther.dayOfBirth), int.parse(tellUsOther.monthOfBirth), int.parse(tellUsOther.yearOfBirth)) );
+  String genderOther = tellUsOther.gender;
+  // String drinkingOther = roomiePreferenceOther.drinking;
+  // String smokingOther = roomiePreferenceOther.smoking;
+  // String dietOther = roomiePreferenceOther.diet;
+  // String cleanlinessOther = roomiePreferenceOther.cleanliness;
+  // String outgoingnessOther = roomiePreferenceOther.outgoingness;
+  // String relationshipStatusOther = roomiePreferenceOther.relationshipStatus;
+  // String musicLoverOther = roomiePreferenceOther.musicLover;
+  // String sleepingScheduleOther = roomiePreferenceOther.sleepingSchedule;
+  // String spendingHabitsOther = roomiePreferenceOther.spendingHabits;
+
+
+
+  // int userAge = int.parse(calculateAge(int.parse(user.tellUsAboutYourself.dayOfBirth),int.parse(user.tellUsAboutYourself.monthOfBirth),int.parse(user.tellUsAboutYourself.yearOfBirth)));
+  // String location = user.tellUsAboutYourself.location;
+  // int rent = int.parse(user.listYourFlat?.rentPerPerson==null ? "0" : user.listYourFlat!.rentPerPerson!);
+  // String userGender = user.tellUsAboutYourself.gender;
+  // List<String> userInterests = user.tellUsAboutYourself.selectedServiceTypes;
+  // double latB = double.parse(user.tellUsAboutYourself.latitude);
+  // double lonB = double.parse(user.tellUsAboutYourself.longitude);
+
+
+  bool result = true ;
+
+  // log("-----------*************************************------------------");
+  // log(" ");
+  // log(" ");
+  // log("$latA $lonA $latB $lonB $minArea $maxArea");
+
+
+
+  if(result &&  minAge != 0 && maxAge != 0){
+    result = ageOther >= minAge && ageOther <= maxAge  ;
+    log("----------02 AGE  OTHER --$minAge userAge $ageOther  maxAge $maxAge -------$result----->-----------------------");
+  }
+
+  // log("-----------isInRange ----------------- $result");
+  // log("----------02-- $minAge $maxAge------ $result ----------->----------");
+
+  if(result && lookingForGenderList.isNotEmpty ){
+    result = lookingForGenderList.contains(genderOther)  ;
+    log("----------01--result OTHER = genders.contains(userGender) $result------------>-----------------------");
+  }
+
+  return result;
+
 }

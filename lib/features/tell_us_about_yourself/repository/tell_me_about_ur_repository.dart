@@ -35,7 +35,7 @@ class TellUsAboutYourselfRepository {
         'longitude': longitude,
         'personalImages': personalImages,
         'selectedServiceTypes': selectedServiceTypes,
-        'createdAt': FieldValue.serverTimestamp(),
+        'createdAt': DateTime.now().toIso8601String(),
       };
 
       // Save to Firestore under Users -> uid -> user_detail
@@ -87,7 +87,7 @@ class TellUsAboutYourselfRepository {
         'longitude': longitude,
         'personalImages': personalImages,
         'selectedServiceTypes': selectedServiceTypes,
-        'createdAt': FieldValue.serverTimestamp(),
+        'createdAt': DateTime.now().toIso8601String(),
       };
 
       // Save to Firestore under Users -> uid -> user_detail
