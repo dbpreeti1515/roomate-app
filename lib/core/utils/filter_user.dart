@@ -215,6 +215,7 @@ bool filteredByRoomiePreference({required OverallModel user}) {
     log("----------01--result OTHER = genders.contains(userGender) $result------------>-----------------------");
   }
 
+  log("------userid - ${user.userData.userId}----01--result OTHER = genders.contains(userGender) $result------------>-----------------------");
   return result;
 
 }

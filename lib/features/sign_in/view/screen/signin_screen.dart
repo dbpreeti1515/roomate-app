@@ -16,6 +16,7 @@ import '../../../../data/repositories/auth_repository.dart';
 import '../../../../theme/theme_helper.dart';
 
 class SigninScreen extends StatelessWidget {
+
   const SigninScreen({super.key});
 
   @override
@@ -299,4 +300,5 @@ class SigninScreen extends StatelessWidget {
       print(e.toString());
     }
   }
+
 }

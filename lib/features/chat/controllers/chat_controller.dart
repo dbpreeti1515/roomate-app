@@ -19,7 +19,7 @@ import '../../../repository/userRepository.dart';
 
 class ChatController extends GetxController {
   BuildContext context ;
-  ChatController(this.context);
+  ChatController(this.context) ;
 
   // RxList<UserModel> newConnectionList = <UserModel>[].obs;
   RxList<OverallModel> newConnectionList = <OverallModel>[].obs;

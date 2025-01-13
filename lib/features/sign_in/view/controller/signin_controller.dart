@@ -60,7 +60,6 @@ class SigninController extends GetxController {
   }
 }
 
-
   // Method to check if the user already exists
   Future<bool> checkIfUserExists(String contactNumber) async {
     String normalizedContact = contactNumber.replaceFirst('+91', '91');

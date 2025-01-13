@@ -193,6 +193,7 @@ class ProfileScreen extends StatelessWidget {
                 //     ),
                 //   ],
                 // ),
+
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
@@ -421,6 +422,7 @@ class ProfileScreen extends StatelessWidget {
         ),
       ),
     );
+
   }
 
   Widget _buildProfileOption(
@@ -467,6 +469,7 @@ class ProfileScreen extends StatelessWidget {
             TextButton(
               onPressed: () async {
                 await AuthRepository().logout(context);
+                 Get.deleteAll();
                 Navigator.pop(context);
               },
               style: TextButton.styleFrom(
