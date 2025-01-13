@@ -2,6 +2,7 @@ import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:roomate/core/common/controller/current_user_controller.dart';
 import 'package:roomate/core/constant/app_svg.dart';
 import 'package:roomate/data/models/flat_overall_model.dart';
@@ -81,7 +82,6 @@ class _ExploreScreenState extends State<ExploreScreen> {
                   "Hi, ${currentUserController.currentUserData.value?.tellUsAboutYourself.fullName.split(' ').first}",
                   style: theme.textTheme.headlineMedium?.copyWith(
                     fontWeight: FontWeight.w400,
-                    fontFamily: 'Poppins'
                   ),
                 )
                     : SizedBox(
@@ -109,7 +109,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                          ),
                          children: [
                            TextSpan(
-                             text: "Roomie",
+                             text: "Roomie!",
                              style: theme.textTheme.bodyLarge?.copyWith(
                                color: theme.primaryColor,
                                fontWeight: FontWeight.w400,

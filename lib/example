@@ -1,64 +1,131 @@
-class TellMeAboutUrScreen extends StatefulWidget {
-  const TellMeAboutUrScreen({super.key});
+import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 
-  @override
-  State<TellMeAboutUrScreen> createState() => _TellMeAboutUrScreenState();
+class TextThemes {
+  static TextTheme textTheme(ColorScheme colorScheme, BuildContext context) {
+    final double screenWidth = MediaQuery.of(context).size.width;
+
+    return TextTheme(
+      bodyLarge: GoogleFonts.poppins(
+        color: AppColor.black,
+        fontSize: screenWidth * 0.041, // Dynamically set font size (16)
+        fontWeight: FontWeight.w400,
+      ),
+      bodyMedium: GoogleFonts.poppins(
+        color: AppColor.black,
+        fontSize: screenWidth * 0.036, // Dynamically set font size (14)
+        fontWeight: FontWeight.w400,
+      ),
+      bodySmall: GoogleFonts.poppins(
+        color: AppColor.black,
+        fontSize: screenWidth * 0.031, // Dynamically set font size (12)
+        fontWeight: FontWeight.w400,
+      ),
+      headlineLarge: GoogleFonts.poppins(
+        color: AppColor.black,
+        fontSize: screenWidth * 0.075, // Dynamically set font size (30)
+        fontWeight: FontWeight.w700,
+      ),
+      headlineMedium: GoogleFonts.poppins(
+        color: AppColor.black,
+        fontSize: screenWidth * 0.061, // Dynamically set font size (24)
+        fontWeight: FontWeight.w700,
+      ),
+      headlineSmall: GoogleFonts.poppins(
+        color: AppColor.black,
+        fontSize: screenWidth * 0.051, // Dynamically set font size (20)
+        fontWeight: FontWeight.w700,
+      ),
+      labelLarge: GoogleFonts.poppins(
+        color: AppColor.black,
+        fontSize: screenWidth * 0.031, // Dynamically set font size (12)
+        fontWeight: FontWeight.w500,
+      ),
+      labelMedium: GoogleFonts.poppins(
+        color: AppColor.black,
+        fontSize: screenWidth * 0.031, // Dynamically set font size (12)
+        fontWeight: FontWeight.w400,
+      ),
+      titleLarge: GoogleFonts.poppins(
+        color: AppColor.black,
+        fontSize: screenWidth * 0.046, // Dynamically set font size (18)
+        fontWeight: FontWeight.w500,
+      ),
+      titleMedium: GoogleFonts.poppins(
+        color: AppColor.black,
+        fontSize: screenWidth * 0.041, // Dynamically set font size (16)
+        fontWeight: FontWeight.w500,
+      ),
+      titleSmall: GoogleFonts.poppins(
+        color: AppColor.black,
+        fontSize: screenWidth * 0.036, // Dynamically set font size (14)
+        fontWeight: FontWeight.w500,
+      ),
+    );
+  }
 }
 
-class _TellMeAboutUrScreenState extends State<TellMeAboutUrScreen> {
-  final TellMeAboutUrController controller = Get.put(TellMeAboutUrController());
-
-  @override
-  void initState() {
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      controller.isProfileComplete();
-      controller.isInitialized.value = true;
-    });
-    super.initState();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final width = MediaQuery.of(context).size.width;
-    final height = MediaQuery.of(context).size.height;
-
-    return Obx(() {
-      return Scaffold(
-        appBar: AppBarTellUsWidget(height: height),
-        body: Stack(
-          children: [
-            SingleChildScrollView(
-              padding: EdgeInsets.symmetric(horizontal: width * 0.034),
-              child: Form(
-                key: controller.formKey,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    ProfileCompletionTextTellUsWidget(),
-                    FullNameFieldTellUsWidget(),
-                    DobTellUsWidget(width: width),
-                    GenderSelectionTellUsWidget(controller: controller),
-                    BioFieldTellUsWidget(width: width),
-                    LocationsFieldTellUsWidget(),
-                    UploadPersonalImagesTellUsWidget(controller: controller),
-                    InterestsSelectionTellUsWidget(controller: controller),
-                  ],
-                ),
-              ),
-            ),
-            if (controller.isSaved.value)
-              Container(
-                color: Colors.black.withOpacity(0.5),
-                child: const Center(
-                  child: CircularProgressIndicator(color: Colors.white),
-                ),
-              ),
-          ],
-        ),
-        bottomNavigationBar: controller.isInitialized.value
-            ? BottomNavTellUsWidget(width: width, height: height)
-            : const SizedBox(),
-      );
-    });
+///
+class TextThemes {
+  static TextTheme textTheme(ColorScheme colorScheme, double widthMultiplier) {
+    return TextTheme(
+      bodyLarge: GoogleFonts.poppins(
+        color: AppColor.black,
+        fontSize: widthMultiplier * 16, // Dynamically set font size (16)
+        fontWeight: FontWeight.w400,
+      ),
+      bodyMedium: GoogleFonts.poppins(
+        color: AppColor.black,
+        fontSize: widthMultiplier * 14, // Dynamically set font size (14)
+        fontWeight: FontWeight.w400,
+      ),
+      bodySmall: GoogleFonts.poppins(
+        color: AppColor.black,
+        fontSize: widthMultiplier * 12, // Dynamically set font size (12)
+        fontWeight: FontWeight.w400,
+      ),
+      headlineLarge: GoogleFonts.poppins(
+        color: AppColor.black,
+        fontSize: widthMultiplier * 30, // Dynamically set font size (30)
+        fontWeight: FontWeight.w700,
+      ),
+      headlineMedium: GoogleFonts.poppins(
+        color: AppColor.black,
+        fontSize: widthMultiplier * 24, // Dynamically set font size (24)
+        fontWeight: FontWeight.w700,
+      ),
+      headlineSmall: GoogleFonts.poppins(
+        color: AppColor.black,
+        fontSize: widthMultiplier * 20, // Dynamically set font size (20)
+        fontWeight: FontWeight.w700,
+      ),
+      labelLarge: GoogleFonts.poppins(
+        color: AppColor.black,
+        fontSize: widthMultiplier * 12, // Dynamically set font size (12)
+        fontWeight: FontWeight.w500,
+      ),
+      labelMedium: GoogleFonts.poppins(
+        color: AppColor.black,
+        fontSize: widthMultiplier * 12, // Dynamically set font size (12)
+        fontWeight: FontWeight.w400,
+      ),
+      titleLarge: GoogleFonts.poppins(
+        color: AppColor.black,
+        fontSize: widthMultiplier * 18, // Dynamically set font size (18)
+        fontWeight: FontWeight.w500,
+      ),
+      titleMedium: GoogleFonts.poppins(
+        color: AppColor.black,
+        fontSize: widthMultiplier * 16, // Dynamically set font size (16)
+        fontWeight: FontWeight.w500,
+      ),
+      titleSmall: GoogleFonts.poppins(
+        color: AppColor.black,
+        fontSize: widthMultiplier * 14, // Dynamically set font size (14)
+        fontWeight: FontWeight.w500,
+      ),
+    );
   }
 }
+
+

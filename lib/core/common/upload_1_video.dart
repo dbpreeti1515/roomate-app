@@ -100,12 +100,14 @@ class _VideoPlayerWidgetState extends State<VideoPlayerWidget> {
             child: Stack(
               children: [
                 // Video player that plays the local video file
-                FittedBox(
-                  fit: BoxFit.contain, // Ensures the video fits within the card
-                  child: SizedBox(
-                    width: _controller.value.size.width,
-                    height: _controller.value.size.height,
-                    child: VideoPlayer(_controller),
+                Positioned.fill(
+                  child: FittedBox(
+                    fit: BoxFit.cover, // Ensures the video covers the container
+                    child: SizedBox(
+                      width: _controller.value.size.width,
+                      height: _controller.value.size.height,
+                      child: VideoPlayer(_controller),
+                    ),
                   ),
                 ),
                 Align(

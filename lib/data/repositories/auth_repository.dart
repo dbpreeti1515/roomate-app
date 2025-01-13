@@ -446,12 +446,12 @@ class AuthRepository extends GetxController {
             }
 
             // Navigate to the home screen only on successful login
-            ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(
-                content: Text('Account Logged in Successfully...'),
-                duration: Duration(seconds: 4),
-              ),
-            );
+            // ScaffoldMessenger.of(context).showSnackBar(
+            //   const SnackBar(
+            //     content: Text('Account Logged in Successfully...'),
+            //     duration: Duration(seconds: 4),
+            //   ),
+            // );
 
             router.goNamed(RouteConstants.custom_bottom_bar);
             return userCredential;
