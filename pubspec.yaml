@@ -87,6 +87,12 @@ dependencies:
   firebase_app_check: ^0.3.1+6
   device_preview: ^1.2.0
 
+  #pull to refresh
+  pull_to_refresh_flutter3: ^2.0.2
+
+
+
+
 
 
 

@@ -4,6 +4,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
+import 'package:pull_to_refresh/pull_to_refresh.dart';
 import 'package:roomate/features/profile_multi_screen/gallery/view/widget/video_player_update.dart';
 import 'package:roomate/features/tell_us_about_yourself/view/widget/text_form_field.dart';
 import '../../../../../core/common/controller/current_user_controller.dart';
@@ -32,7 +33,7 @@ class _ListYourFlatUpdateScreenState extends State<ListYourFlatUpdateScreen> {
 
   final CurrentUserController currentUserController =
       Get.put(CurrentUserController());
-  final TextEditingController textEditingController = TextEditingController();
+  // final TextEditingController textEditingController = TextEditingController();
 
   ListYourFlat? flatData;
 
@@ -59,6 +60,25 @@ class _ListYourFlatUpdateScreenState extends State<ListYourFlatUpdateScreen> {
 //   }
 //   }
 
+  RefreshController _refreshController =
+  RefreshController(initialRefresh: false);
+
+  void _onRefresh() async{
+    await _initializeData();
+  }
+
+  void _onLoading() async{
+    // monitor network fetch
+    await Future.delayed(Duration(milliseconds: 1000));
+    // if failed,use loadFailed(),if no data return,use LoadNodata()
+
+    if(mounted)
+      setState(() {
+
+      });
+    _refreshController.loadComplete();
+  }
+  
   @override
   void initState() {
     super.initState();
@@ -90,6 +110,7 @@ class _ListYourFlatUpdateScreenState extends State<ListYourFlatUpdateScreen> {
         log('----------- ${flatData!.rentPerPerson!} -------------');
       }
     }
+
   }
 
 
@@ -115,279 +136,287 @@ class _ListYourFlatUpdateScreenState extends State<ListYourFlatUpdateScreen> {
           ],
         ),
       ),
-      body: controller.isFlatDataNull.value ? Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: [
-          Center(
-            child: SvgPicture.asset(
-              'assets/svg/icons/empty-box.svg',
-              width: width * 0.3,
-            ),
-          ),
-          MySubHeadingText(
-            text: 'You Have No Flat Available!',
-            fontSize: width * 0.036,
-            fontWeight: FontWeight.w600,
-            color: Colors.black,
-          ),
-        ],
-      ) : SingleChildScrollView(
-        child: Padding(
-          padding: EdgeInsets.symmetric(
-              vertical: height * 0.01, horizontal: width * 0.05),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Container(
-                margin: EdgeInsets.symmetric(horizontal: width * 0.14),
-                child: Text(
-                  'Specify the key features of your flat.',
-                  style: theme.textTheme.bodyMedium
-                      ?.copyWith(color: AppColor.grey.withOpacity(0.9)),
-                  textAlign: TextAlign.center,
-                ),
+      body: SmartRefresher(
+      enablePullDown: true,
+      enablePullUp: true,
+      // header: WaterDropHeader(),
+      controller: _refreshController,
+      onRefresh: _onRefresh,
+      onLoading: _onLoading,
+        child: controller.isFlatDataNull.value ? Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            Center(
+              child: SvgPicture.asset(
+                'assets/svg/icons/empty-box.svg',
+                width: width * 0.3,
               ),
-              SizedBox(height: height * 0.03),
-
-              Text('Flat Description',
-                  style: theme.textTheme.headlineSmall
-                      ?.copyWith(fontWeight: FontWeight.bold)),
-              SizedBox(height: 8),
-              // Flat Type Dropdown
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text('Flat Type', style: theme.textTheme.bodyLarge),
-                  SizedBox(height: 8),
-                  Obx(() => Container(
-                    padding: EdgeInsets.symmetric(horizontal: 10),
-                    decoration: BoxDecoration(
-                      border: Border.all(
-                          color: AppColor.grey
-                              .withOpacity(0.5)), // Grey border
-                      borderRadius: BorderRadius.circular(
-                          10), // Rounded corners
-                    ),
-                    child: DropdownButton<String>(
-                      isExpanded: true,
-                      value: controller.selectedFlatType.value == ''
-                          ? null
-                          : controller.selectedFlatType.value,
-                      hint: Text(
-                        'Flat Type',
-                        style: theme.textTheme.bodyLarge,
+            ),
+            MySubHeadingText(
+              text: 'You Have No Flat Available!',
+              fontSize: width * 0.036,
+              fontWeight: FontWeight.w600,
+              color: Colors.black,
+            ),
+          ],
+        ) : SingleChildScrollView(
+          child: Padding(
+            padding: EdgeInsets.symmetric(
+                vertical: height * 0.01, horizontal: width * 0.05),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Container(
+                  margin: EdgeInsets.symmetric(horizontal: width * 0.14),
+                  child: Text(
+                    'Specify the key features of your flat.',
+                    style: theme.textTheme.bodyMedium
+                        ?.copyWith(color: AppColor.grey.withOpacity(0.9)),
+                    textAlign: TextAlign.center,
+                  ),
+                ),
+                SizedBox(height: height * 0.03),
+        
+                Text('Flat Description',
+                    style: theme.textTheme.headlineSmall
+                        ?.copyWith(fontWeight: FontWeight.bold)),
+                SizedBox(height: 8),
+                // Flat Type Dropdown
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text('Flat Type', style: theme.textTheme.bodyLarge),
+                    SizedBox(height: 8),
+                    Obx(() => Container(
+                      padding: EdgeInsets.symmetric(horizontal: 10),
+                      decoration: BoxDecoration(
+                        border: Border.all(
+                            color: AppColor.grey
+                                .withOpacity(0.5)), // Grey border
+                        borderRadius: BorderRadius.circular(
+                            10), // Rounded corners
                       ),
-                      underline: SizedBox(),
-                      items: ['1 RK', '1 BHK', '2 BHK', '3 BHK']
-                          .map((String type) {
-                        return DropdownMenuItem<String>(
-                          value: type,
-                          child: Text(type),
-                        );
-                      }).toList(),
-                      borderRadius: BorderRadius.circular(10),
+                      child: DropdownButton<String>(
+                        isExpanded: true,
+                        value: controller.selectedFlatType.value == ''
+                            ? null
+                            : controller.selectedFlatType.value,
+                        hint: Text(
+                          'Flat Type',
+                          style: theme.textTheme.bodyLarge,
+                        ),
+                        underline: SizedBox(),
+                        items: ['1 RK', '1 BHK', '2 BHK', '3 BHK']
+                            .map((String type) {
+                          return DropdownMenuItem<String>(
+                            value: type,
+                            child: Text(type),
+                          );
+                        }).toList(),
+                        borderRadius: BorderRadius.circular(10),
+                        onChanged: (value) {
+                          controller.updateIsReadyToSubmit();
+                          controller.updateFlatType(value!);
+                          controller.updateIsReadyToSubmit();
+                        },
+                      ),
+                    )),
+                    SizedBox(height: height * 0.03),
+        
+                    // Flat Description
+                    Text('Flat Description',
+                        style: theme.textTheme.bodyLarge),
+                    SizedBox(height: width * 0.001),
+                    Text(
+                      'Briefly describe your flat in 300 characters.',
+                      style: theme.textTheme.bodyMedium?.copyWith(
+                          color: AppColor.grey.withOpacity(0.9)),
+                    ),
+                    SizedBox(height: 8),
+                    TextFormFieldWithContainer.buildTextFieldDescription(
+                      maxLine: 5,
+                      hintText:
+                      'Write a short description about your flat...',
+                      context: context,
                       onChanged: (value) {
+                        controller.updateFlatDescription(value);
                         controller.updateIsReadyToSubmit();
-                        controller.updateFlatType(value!);
+                      },
+                      controller: bioController,
+                    ),
+        
+                    SizedBox(height: height * 0.03),
+        
+                    // Monthly Rent Per Person
+                    Text('Monthly Rent Per Person:',
+                        style: theme.textTheme.bodyLarge),
+                    SizedBox(height: 8),
+                    RentPerPerson(
+                      controller: controller.rentPerPersonController,
+                      onChanged: (value) {
                         controller.updateIsReadyToSubmit();
                       },
                     ),
-                  )),
-                  SizedBox(height: height * 0.03),
-
-                  // Flat Description
-                  Text('Flat Description',
-                      style: theme.textTheme.bodyLarge),
-                  SizedBox(height: width * 0.001),
-                  Text(
-                    'Briefly describe your flat in 300 characters.',
-                    style: theme.textTheme.bodyMedium?.copyWith(
-                        color: AppColor.grey.withOpacity(0.9)),
-                  ),
-                  SizedBox(height: 8),
-                  TextFormFieldWithContainer.buildTextFieldDescription(
-                    maxLine: 5,
-                    hintText:
-                    'Write a short description about your flat...',
-                    context: context,
-                    onChanged: (value) {
-                      controller.updateFlatDescription(value);
-                      controller.updateIsReadyToSubmit();
-                    },
-                    controller: bioController,
-                  ),
-
-                  SizedBox(height: height * 0.03),
-
-                  // Monthly Rent Per Person
-                  Text('Monthly Rent Per Person:',
-                      style: theme.textTheme.bodyLarge),
-                  SizedBox(height: 8),
-                  RentPerPerson(
-                    controller: controller.rentPerPersonController,
-                    onChanged: (value) {
-                      controller.updateIsReadyToSubmit();
-                    },
-                  ),
-                  SizedBox(height: height * 0.03),
-
-                  // Amenities Section
-                  Text('Amenities', style: theme.textTheme.bodyLarge),
-                  SizedBox(height: height * 0.01),
-                  Wrap(
-                    crossAxisAlignment: WrapCrossAlignment.center,
-                    spacing: 10, // Adjust the spacing between items
-                    runSpacing: 10, // Adjust the spacing between rows
-                    children: [
-                      buildAmenityIcon(
-                          'Parking', AppSvg.parking, context),
-                      buildAmenityIcon('Lift', AppSvg.lift, context),
-                      buildAmenityIcon(
-                          'Balcony', AppSvg.balcony, context),
-                      buildAmenityIcon(
-                          'Bathroom', AppSvg.bathroom, context),
-                      buildAmenityIcon(
-                          'Laundry', AppSvg.laundary, context),
-                      buildAmenityIcon(
-                          'Furniture', AppSvg.furniture, context),
-                      buildAmenityIcon('Gym', AppSvg.gym, context),
-                      buildAmenityIcon(
-                          'Internet', AppSvg.internet, context),
-                      buildAmenityIcon(
-                          'Swimming', AppSvg.swimming_pool, context),
-                      buildAmenityIcon(
-                          'Pet Friendly', AppSvg.pet_friendly, context),
-                      buildAmenityIcon('Air Conditioner',
-                          AppSvg.air_conditioner, context),
-                      buildAmenityIcon('Safety and Security',
-                          AppSvg.safety_and_security, context),
-                    ],
-                  ),
-
-                  SizedBox(height: height * 0.02),
-                  Text(
-                    'Upload Flat Images : ',
-                    style: theme.textTheme.bodyLarge
-                        ?.copyWith(fontWeight: FontWeight.w400),
-                  ),
-                  SizedBox(height: height * 0.005),
-                  Text(
-                    '*Upload 2 Flat Photos',
-                    style: theme.textTheme.bodySmall,
-                  ),
-                  SizedBox(
-                    height: height * 0.01,
-                  ),
-
-                  // Obx(() => Row(
-                  //   children: List.generate(
-                  //     2,
-                  //     (index) => GestureDetector(
-                  //         onTap: () {
-                  //           // Implement image picker functionality
-                  //         },
-                  //         child: Padding(
-                  //           padding: EdgeInsets.symmetric(horizontal: width*0.02),
-                  //           child: Card(
-                  //             elevation: 2,
-                  //             child: Container(
-                  //               height: height * 0.2,
-                  //               width: width * 0.37,
-                  //               child: Stack(
-                  //                 children: [
-                  //                   Container(
-                  //                     height: height * 0.2,
-                  //                     width: width * 0.37,
-                  //                     decoration: BoxDecoration(
-                  //                       color: Colors.grey.withOpacity(0.1),
-                  //                       border: Border.all(color: Colors.white),
-                  //                       borderRadius: BorderRadius.circular(8),
-                  //                     ),
-                  //                     child: controller.personalImages.length > index
-                  //                         ? Image.network(controller.personalImages[index])
-                  //                         : Padding(padding: EdgeInsets.all(width*0.12),child: SvgPicture.asset(AppSvg.upload_photos),),
-                  //                   ),
-                  //                   Align(alignment: Alignment.topRight,  child: Icon(Icons.more_vert, color: Colors.grey,))
-                  //                 ],
-                  //               ),
-                  //             )
-                  //           ),
-                  //         ),
-                  //       ),
-                  //   ),
-                  // )),
-
-                  // Upload2PhotosFlatWidget(personalImages: controller.personalImages,),
-
-                  Upload2PhotosFlatUpdateWidget(
-                      personalImages: controller.personalImages,
-                      personalImagesUrls:
-                      controller.personalImagesUrls),
-
-                  SizedBox(height: height * 0.02),
-
-                  Text(
-                    'Upload Flat Video : ',
-                    style: theme.textTheme.bodyLarge
-                        ?.copyWith(fontWeight: FontWeight.w400),
-                  ),
-                  SizedBox(height: height * 0.005),
-                  Text(
-                    '*Upload 1 Video',
-                    style: theme.textTheme.bodySmall,
-                  ),
-                  SizedBox(
-                    height: height * 0.01,
-                  ),
-
-                  // Obx(() => Row(
-                  //   children: List.generate(
-                  //     2,
-                  //     (index) => GestureDetector(
-                  //         onTap: () {
-                  //           // Implement image picker functionality
-                  //         },
-                  //         child: Padding(
-                  //           padding: EdgeInsets.symmetric(horizontal: width*0.02),
-                  //           child: Card(
-                  //             elevation: 2,
-                  //             child: Container(
-                  //               height: height * 0.2,
-                  //               width: width * 0.37,
-                  //               child: Stack(
-                  //                 children: [
-                  //                   Container(
-                  //                     height: height * 0.2,
-                  //                     width: width * 0.37,
-                  //                     decoration: BoxDecoration(
-                  //                       color: Colors.grey.withOpacity(0.1),
-                  //                       border: Border.all(color: Colors.white),
-                  //                       borderRadius: BorderRadius.circular(8),
-                  //                     ),
-                  //                     child: controller.personalImages.length > index
-                  //                         ? Image.network(controller.personalImages[index])
-                  //                         : Padding(padding: EdgeInsets.all(width*0.12),child: SvgPicture.asset(AppSvg.upload_photos),),
-                  //                   ),
-                  //                   Align(alignment: Alignment.topRight,  child: Icon(Icons.more_vert, color: Colors.grey,))
-                  //                 ],
-                  //               ),
-                  //             )
-                  //           ),
-                  //         ),
-                  //       ),
-                  //   ),
-                  // )),
-
-                  // Upload1VideoWidget(),
-                  Upload1VideoWidgetUp(
-                      personalVideo: controller.personalVideo,
-                      personalVideoUrl: controller.personalVideoUrl),
-
-                  SizedBox(height: height * 0.02),
-                ],
-              ),
-            ],
+                    SizedBox(height: height * 0.03),
+        
+                    // Amenities Section
+                    Text('Amenities', style: theme.textTheme.bodyLarge),
+                    SizedBox(height: height * 0.01),
+                    Wrap(
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      spacing: 10, // Adjust the spacing between items
+                      runSpacing: 10, // Adjust the spacing between rows
+                      children: [
+                        buildAmenityIcon(
+                            'Parking', AppSvg.parking, context),
+                        buildAmenityIcon('Lift', AppSvg.lift, context),
+                        buildAmenityIcon(
+                            'Balcony', AppSvg.balcony, context),
+                        buildAmenityIcon(
+                            'Bathroom', AppSvg.bathroom, context),
+                        buildAmenityIcon(
+                            'Laundry', AppSvg.laundary, context),
+                        buildAmenityIcon(
+                            'Furniture', AppSvg.furniture, context),
+                        buildAmenityIcon('Gym', AppSvg.gym, context),
+                        buildAmenityIcon(
+                            'Internet', AppSvg.internet, context),
+                        buildAmenityIcon(
+                            'Swimming', AppSvg.swimming_pool, context),
+                        buildAmenityIcon(
+                            'Pet Friendly', AppSvg.pet_friendly, context),
+                        buildAmenityIcon('Air Conditioner',
+                            AppSvg.air_conditioner, context),
+                        buildAmenityIcon('Safety and Security',
+                            AppSvg.safety_and_security, context),
+                      ],
+                    ),
+        
+                    SizedBox(height: height * 0.02),
+                    Text(
+                      'Upload Flat Images : ',
+                      style: theme.textTheme.bodyLarge
+                          ?.copyWith(fontWeight: FontWeight.w400),
+                    ),
+                    SizedBox(height: height * 0.005),
+                    Text(
+                      '*Upload 2 Flat Photos',
+                      style: theme.textTheme.bodySmall,
+                    ),
+                    SizedBox(
+                      height: height * 0.01,
+                    ),
+        
+                    // Obx(() => Row(
+                    //   children: List.generate(
+                    //     2,
+                    //     (index) => GestureDetector(
+                    //         onTap: () {
+                    //           // Implement image picker functionality
+                    //         },
+                    //         child: Padding(
+                    //           padding: EdgeInsets.symmetric(horizontal: width*0.02),
+                    //           child: Card(
+                    //             elevation: 2,
+                    //             child: Container(
+                    //               height: height * 0.2,
+                    //               width: width * 0.37,
+                    //               child: Stack(
+                    //                 children: [
+                    //                   Container(
+                    //                     height: height * 0.2,
+                    //                     width: width * 0.37,
+                    //                     decoration: BoxDecoration(
+                    //                       color: Colors.grey.withOpacity(0.1),
+                    //                       border: Border.all(color: Colors.white),
+                    //                       borderRadius: BorderRadius.circular(8),
+                    //                     ),
+                    //                     child: controller.personalImages.length > index
+                    //                         ? Image.network(controller.personalImages[index])
+                    //                         : Padding(padding: EdgeInsets.all(width*0.12),child: SvgPicture.asset(AppSvg.upload_photos),),
+                    //                   ),
+                    //                   Align(alignment: Alignment.topRight,  child: Icon(Icons.more_vert, color: Colors.grey,))
+                    //                 ],
+                    //               ),
+                    //             )
+                    //           ),
+                    //         ),
+                    //       ),
+                    //   ),
+                    // )),
+        
+                    // Upload2PhotosFlatWidget(personalImages: controller.personalImages,),
+        
+                    Upload2PhotosFlatUpdateWidget(
+                        personalImages: controller.personalImages,
+                        personalImagesUrls:
+                        controller.personalImagesUrls),
+        
+                    SizedBox(height: height * 0.02),
+        
+                    Text(
+                      'Upload Flat Video : ',
+                      style: theme.textTheme.bodyLarge
+                          ?.copyWith(fontWeight: FontWeight.w400),
+                    ),
+                    SizedBox(height: height * 0.005),
+                    Text(
+                      '*Upload 1 Video',
+                      style: theme.textTheme.bodySmall,
+                    ),
+                    SizedBox(
+                      height: height * 0.01,
+                    ),
+        
+                    // Obx(() => Row(
+                    //   children: List.generate(
+                    //     2,
+                    //     (index) => GestureDetector(
+                    //         onTap: () {
+                    //           // Implement image picker functionality
+                    //         },
+                    //         child: Padding(
+                    //           padding: EdgeInsets.symmetric(horizontal: width*0.02),
+                    //           child: Card(
+                    //             elevation: 2,
+                    //             child: Container(
+                    //               height: height * 0.2,
+                    //               width: width * 0.37,
+                    //               child: Stack(
+                    //                 children: [
+                    //                   Container(
+                    //                     height: height * 0.2,
+                    //                     width: width * 0.37,
+                    //                     decoration: BoxDecoration(
+                    //                       color: Colors.grey.withOpacity(0.1),
+                    //                       border: Border.all(color: Colors.white),
+                    //                       borderRadius: BorderRadius.circular(8),
+                    //                     ),
+                    //                     child: controller.personalImages.length > index
+                    //                         ? Image.network(controller.personalImages[index])
+                    //                         : Padding(padding: EdgeInsets.all(width*0.12),child: SvgPicture.asset(AppSvg.upload_photos),),
+                    //                   ),
+                    //                   Align(alignment: Alignment.topRight,  child: Icon(Icons.more_vert, color: Colors.grey,))
+                    //                 ],
+                    //               ),
+                    //             )
+                    //           ),
+                    //         ),
+                    //       ),
+                    //   ),
+                    // )),
+        
+                    // Upload1VideoWidget(),
+                    Upload1VideoWidgetUp(
+                        personalVideo: controller.personalVideo,
+                        personalVideoUrl: controller.personalVideoUrl),
+        
+                    SizedBox(height: height * 0.02),
+                  ],
+                ),
+              ],
+            ),
           ),
         ),
       ),
