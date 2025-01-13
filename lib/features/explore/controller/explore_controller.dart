@@ -205,6 +205,7 @@ class ExploreController extends GetxController {
               ),
             );
             log("========We ARE IN ${user.userData.userId} ${swipeItems.length}");
+            print("========We ARE IN ${user.userData.userId} ${swipeItems.length}");
           }
 
           // print("------------ swipe items ${swipeItems.length} ----------------");

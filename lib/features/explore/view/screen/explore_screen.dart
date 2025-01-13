@@ -81,6 +81,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                   "Hi, ${currentUserController.currentUserData.value?.tellUsAboutYourself.fullName.split(' ').first}",
                   style: theme.textTheme.headlineMedium?.copyWith(
                     fontWeight: FontWeight.w400,
+                    fontFamily: 'Poppins'
                   ),
                 )
                     : SizedBox(

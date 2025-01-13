@@ -1,177 +1,186 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:go_router/go_router.dart';
 import 'package:roomate/features/lifestyle_fit/view/widget/lifestyle_bottom_nav.dart';
 import 'package:roomate/features/lifestyle_fit/view/widget/radio_section_lifestyle_widget.dart';
 import 'package:roomate/features/lifestyle_fit/view/widget/spacer_widet.dart';
 import 'package:roomate/theme/theme_helper.dart';
 import '../../../core/components/appbar/inner_app_bar.dart';
-import '../../../core/routes/route_constant.dart';
 import '../controller/lifestyle_fit_controller.dart';
 
 class LifestyleFitScreen extends StatelessWidget {
   final LifestyleFitController controller = Get.put(LifestyleFitController());
+
+  LifestyleFitScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
     final width = MediaQuery.of(context).size.width;
     final height = MediaQuery.of(context).size.height;
 
-    return Scaffold(
-      appBar: PreferredSize(
-        preferredSize: Size.fromHeight(height * 0.095),
-        child: Column(
-          children: [
-            InnerAppBar(
-              arrowColor: Colors.black,
-              title: 'Lifestyle Fit',
-              isBack: true,
-              centerTitle: true,
-              onTap: () => Navigator.pop(context),
-            ),
-          ],
-        ),
-      ),
-      body: SingleChildScrollView(
-        padding: EdgeInsets.all(width * 0.05),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              'Let others know more about your lifestyle preferences.',
-              style: theme.textTheme.bodyLarge?.copyWith(color: Colors.black87),
-              textAlign: TextAlign.center,
-            ),
-
-
-            SizedBox(height: height*0.02,),
-
-            // Drinking Section
-            BuildRadioSectionWidget(
-              title: 'Drinking :',
-              options: ['Yes', 'Sometimes', 'No'],
-              selectedValue: controller.drinking, // Pass RxString directly
-              onChanged: controller.updateDrinking,
-            ),
-
-            SpacerDividerWidget(height),
-
-            // Smoking Section
-            BuildRadioSectionWidget(
-              title: 'Smoking :',
-              options: ['Yes', 'Sometimes', 'No'],
-              selectedValue: controller.smoking, // Pass RxString directly
-              onChanged: controller.updateSmoking,
-            ),
-
-            SpacerDividerWidget(height),
-
-            // Diet Section
-            BuildRadioSectionWidget(
-              title: 'Diet :',
-              options: ['Veg', 'Non-Veg', 'Both'],
-              selectedValue: controller.diet, // Pass RxString directly
-              onChanged: controller.updateDiet,
-            ),
-
-            SpacerDividerWidget(height),
-
-            // Cleanliness Section
-            BuildRadioSectionWidget(
-              title: 'Cleanliness :',
-              options: ['Super Tidy', 'Clean', 'Slob'],
-              selectedValue: controller.cleanliness, // Pass RxString directly
-              onChanged: controller.updateCleanliness,
-            ),
-
-            SpacerDividerWidget(height),
-
-            // Outgoingness Section
-            BuildRadioSectionWidget(
-              title: 'Outgoingness :',
-              options: ['Extrovert', 'Ambivert', 'Introvert'],
-              selectedValue: controller.outgoingness, // Pass RxString directly
-              onChanged: controller.updateOutgoingness,
-            ),
-
-            SpacerDividerWidget(height),
-
-            // Relationship Status Section
-            BuildRadioSectionWidget(
-              title: 'Relationship Status :',
-              options: ['Single', 'Committed', 'Married'],
-              selectedValue:
-                  controller.relationshipStatus, // Pass RxString directly
-              onChanged: controller.updateRelationshipStatus,
-            ),
-
-            SpacerDividerWidget(height),
-
-            // Music Lover Section
-            BuildRadioSectionWidget(
-              title: 'Music Lover :',
-              options: [
-                'Music Enthusiast',
-                'Casual Listener',
-                'Not Interested'
+    return Obx(
+      () => Stack(children: [
+        Scaffold(
+          appBar: PreferredSize(
+            preferredSize: Size.fromHeight(height * 0.095),
+            child: Column(
+              children: [
+                InnerAppBar(
+                  arrowColor: Colors.black,
+                  title: 'Lifestyle Fit',
+                  isBack: true,
+                  centerTitle: true,
+                  onTap: () => Navigator.pop(context),
+                ),
               ],
-              selectedValue: controller.musicLover, // Pass RxString directly
-              onChanged: controller.updateMusicLover,
             ),
-            SpacerDividerWidget(height),
-
-            // Music Lover Section
-            BuildRadioSectionWidget(
-              title: 'Sleeping Schedule :',
-              options: ['Night Owl', 'Morning Bird'],
-              selectedValue:
-                  controller.sleepingSchedule, // Pass RxString directly
-              onChanged: controller.updatesleepingSchedule,
+          ),
+          body: SingleChildScrollView(
+            padding: EdgeInsets.all(width * 0.05),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'Let others know more about your lifestyle preferences.',
+                  style:
+                      theme.textTheme.bodyLarge?.copyWith(color: Colors.black87),
+                  textAlign: TextAlign.center,
+                ),
+      
+                SizedBox(
+                  height: height * 0.02,
+                ),
+      
+                // Drinking Section
+                BuildRadioSectionWidget(
+                  title: 'Drinking :',
+                  options: ['Yes', 'Sometimes', 'No'],
+                  selectedValue: controller.drinking, // Pass RxString directly
+                  onChanged: controller.updateDrinking,
+                ),
+      
+                SpacerDividerWidget(height),
+      
+                // Smoking Section
+                BuildRadioSectionWidget(
+                  title: 'Smoking :',
+                  options: ['Yes', 'Sometimes', 'No'],
+                  selectedValue: controller.smoking, // Pass RxString directly
+                  onChanged: controller.updateSmoking,
+                ),
+      
+                SpacerDividerWidget(height),
+      
+                // Diet Section
+                BuildRadioSectionWidget(
+                  title: 'Diet :',
+                  options: ['Veg', 'Non-Veg', 'Both'],
+                  selectedValue: controller.diet, // Pass RxString directly
+                  onChanged: controller.updateDiet,
+                ),
+      
+                SpacerDividerWidget(height),
+      
+                // Cleanliness Section
+                BuildRadioSectionWidget(
+                  title: 'Cleanliness :',
+                  options: ['Super Tidy', 'Clean', 'Slob'],
+                  selectedValue: controller.cleanliness, // Pass RxString directly
+                  onChanged: controller.updateCleanliness,
+                ),
+      
+                SpacerDividerWidget(height),
+      
+                // Outgoingness Section
+                BuildRadioSectionWidget(
+                  title: 'Outgoingness :',
+                  options: ['Extrovert', 'Ambivert', 'Introvert'],
+                  selectedValue:
+                      controller.outgoingness, // Pass RxString directly
+                  onChanged: controller.updateOutgoingness,
+                ),
+      
+                SpacerDividerWidget(height),
+      
+                // Relationship Status Section
+                BuildRadioSectionWidget(
+                  title: 'Relationship Status :',
+                  options: ['Single', 'Committed', 'Married'],
+                  selectedValue:
+                      controller.relationshipStatus, // Pass RxString directly
+                  onChanged: controller.updateRelationshipStatus,
+                ),
+      
+                SpacerDividerWidget(height),
+      
+                // Music Lover Section
+                BuildRadioSectionWidget(
+                  title: 'Music Lover :',
+                  options: [
+                    'Music Enthusiast',
+                    'Casual Listener',
+                    'Not Interested'
+                  ],
+                  selectedValue: controller.musicLover, // Pass RxString directly
+                  onChanged: controller.updateMusicLover,
+                ),
+                SpacerDividerWidget(height),
+      
+                // Music Lover Section
+                BuildRadioSectionWidget(
+                  title: 'Sleeping Schedule :',
+                  options: ['Night Owl', 'Morning Bird'],
+                  selectedValue:
+                      controller.sleepingSchedule, // Pass RxString directly
+                  onChanged: controller.updatesleepingSchedule,
+                ),
+                SpacerDividerWidget(height),
+      
+                // Music Lover Section
+                BuildRadioSectionWidget(
+                  title: 'Spending Habits :',
+                  options: ['High', 'On a Budget'],
+                  selectedValue:
+                      controller.spendingHabits, // Pass RxString directly
+                  onChanged: controller.updatespendingHabits,
+                ),
+      
+                SizedBox(
+                  height: height * 0.01,
+                ),
+              ],
             ),
-            SpacerDividerWidget(height),
-
-            // Music Lover Section
-            BuildRadioSectionWidget(
-              title: 'Spending Habits :',
-              options: ['High', 'On a Budget'],
-              selectedValue:
-                  controller.spendingHabits, // Pass RxString directly
-              onChanged: controller.updatespendingHabits,
-            ),
-
-            SizedBox(height: height*0.01,),
-
-          ],
+          ),
+          // bottomNavigationBar: InkWell(
+          //   onTap: () async {
+          //     await controller.saveLifestyleData(context);
+          //     context.pushNamed(RouteConstants.what_are_you_looking_for_screen);
+          //   },
+          //   child: Container(
+          //     color: Colors.white,
+          //     height: height * 0.1,
+          //     child: Container(
+          //       margin: EdgeInsets.only(right: width * 0.05, bottom: width * 0.06),
+          //       child: Align(
+          //         alignment: Alignment.bottomRight,
+          //         child: CircleAvatar(
+          //           backgroundColor: theme.primaryColor,
+          //           radius: width * 0.06,
+          //           child: Icon(
+          //             Icons.arrow_forward_ios,
+          //             color: Colors.white,
+          //           ),
+          //         ),
+          //       ),
+          //     ),
+          //   ),
+          // ),
+          bottomNavigationBar: LifestyleFitBottomNav(),
         ),
-      ),
-      // bottomNavigationBar: InkWell(
-      //   onTap: () async {
-      //     await controller.saveLifestyleData(context);
-      //     context.pushNamed(RouteConstants.what_are_you_looking_for_screen);
-      //   },
-      //   child: Container(
-      //     color: Colors.white,
-      //     height: height * 0.1,
-      //     child: Container(
-      //       margin: EdgeInsets.only(right: width * 0.05, bottom: width * 0.06),
-      //       child: Align(
-      //         alignment: Alignment.bottomRight,
-      //         child: CircleAvatar(
-      //           backgroundColor: theme.primaryColor,
-      //           radius: width * 0.06,
-      //           child: Icon(
-      //             Icons.arrow_forward_ios,
-      //             color: Colors.white,
-      //           ),
-      //         ),
-      //       ),
-      //     ),
-      //   ),
-      // ),
-      bottomNavigationBar: LifestyleFitBottomNav(),
-
+        if (controller.isSaved.value)
+          Container(
+            color: Colors.black.withOpacity(0.5),
+          ),
+      ]),
     );
   }
-
-
 }

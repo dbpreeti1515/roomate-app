@@ -31,6 +31,7 @@ bool filteredUser({required OverallModel user}) {
   if(isUidAllow == false )return false;
 
   log("isFilterRequired =================== ${filterController.isFilterRequired.value}");
+  print("isFilterRequired =================== ${filterController.isFilterRequired.value}");
   if (filterController.isFilterRequired.value==false ){
     return filteredByRoomiePreference(user: user);
   }
@@ -76,10 +77,12 @@ bool filteredUser({required OverallModel user}) {
     // log("----------01--minRent $minRent rent $rent maxRent $maxRent------ minAge---------$result--->-----------------------");
   }
   log("----------01 Rent : -- $minRent $rent $maxRent------ $result ----------->----------");
+  print("----------01 Rent : -- $minRent $rent $maxRent------ $result ----------->----------");
 
   if(result &&  minAge != 0 && maxAge != 0){
     result = userAge >= minAge && userAge <= maxAge  ;
     log("----------02 AGE --$minAge userAge $userAge  maxAge $maxAge -------$result----->-----------------------");
+    print("----------02 AGE --$minAge userAge $userAge  maxAge $maxAge -------$result----->-----------------------");
   }
 
   // log("-----------isInRange ----------------- $result");
@@ -88,7 +91,9 @@ bool filteredUser({required OverallModel user}) {
   if(result && genders.isNotEmpty ){
     result = genders.contains(userGender)  ;
     log("----------01--result = genders.contains(userGender) $result------------>-----------------------");
+    print("----------01--result = genders.contains(userGender) $result------------>-----------------------");
   }
+
 
   // // log("----------03----${genders.toString()}---- $result -----------.>----------");
 
@@ -98,19 +103,24 @@ bool filteredUser({required OverallModel user}) {
       if(checker == false){
         result =  false;
         log("----------interests----${interests.toString()}---- $result-------------.>--------");
+        print("----------interests----${interests.toString()}---- $result-------------.>--------");
         break;
       }
+
     }
+
   }
+
 
   if(result){
     result = isInRange(latA: latA, lonA: lonA, latB: latB, lonB: lonB, minDistance: minArea, maxDistance: maxArea);
     log("-----------InisInRange -----$result  ---- ${user.tellUsAboutYourself.location}------------ ");
   }
-
+  // print("-------CHECKING FALSE CONDITION---interests----InisInRange -----$result  ---- ${user.tellUsAboutYourself.location}-------------.>--------");
   log("");
 
   log("---------FILTERED USER : ${ user.userData.userId } :  $result");
+  print("---------FILTERED USER : ${ user.userData.userId } :  $result");
   return result;
 
 }
@@ -205,6 +215,7 @@ bool filteredByRoomiePreference({required OverallModel user}) {
   if(result &&  minAge != 0 && maxAge != 0){
     result = ageOther >= minAge && ageOther <= maxAge  ;
     log("----------02 AGE  OTHER --$minAge userAge $ageOther  maxAge $maxAge -------$result----->-----------------------");
+    print("----------02 AGE  OTHER --$minAge userAge $ageOther  maxAge $maxAge -------$result----->-----------------------");
   }
 
   // log("-----------isInRange ----------------- $result");
@@ -213,6 +224,7 @@ bool filteredByRoomiePreference({required OverallModel user}) {
   if(result && lookingForGenderList.isNotEmpty ){
     result = lookingForGenderList.contains(genderOther)  ;
     log("----------01--result OTHER = genders.contains(userGender) $result------------>-----------------------");
+    print("----------01--result OTHER = genders.contains(userGender) $result------------>-----------------------");
   }
 
   log("------userid - ${user.userData.userId}----01--result OTHER = genders.contains(userGender) $result------------>-----------------------");
