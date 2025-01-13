@@ -327,6 +327,11 @@ class ChatController extends GetxController {
   Future<void> onInit() async {
 
     super.onInit();
+    initialisation();
+
+  }
+
+  Future<void> initialisation()async {
     isInitilized.value = false;
     await getNewConnections(context);
     await loadChatRoomsInRealTime(context);

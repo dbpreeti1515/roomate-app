@@ -278,7 +278,7 @@ class _ProfileCardState extends State<ProfileCard>
                               SizedBox(height: 4),
                               // Lifestyle Fit (e.g., Cleanliness, Smoking)
                               Text(
-                                'Looking for $roomiePref rommate',
+                                'Looking for $roomiePref roommate',
                                 style: theme.textTheme.bodyMedium?.copyWith(
                                   color: Colors.white,
                                 ),

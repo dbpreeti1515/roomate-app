@@ -1,6 +1,9 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
+import 'package:pull_to_refresh/pull_to_refresh.dart';
 import 'package:roomate/core/common/controller/current_user_controller.dart';
 import 'package:roomate/core/constant/app_colors.dart';
 import 'package:roomate/theme/theme_helper.dart';
@@ -27,10 +30,35 @@ class _ChatScreenState extends State<ChatScreen> {
     super.initState();
   }
 
+  RefreshController _refreshController =
+  RefreshController(initialRefresh: false);
+
+  void _onRefresh() async{
+
+    await controller.initialisation();
+
+    await Future.delayed(Duration(milliseconds: 1000));
+    // if failed,use refreshFailed()
+    _refreshController.refreshCompleted();
+  }
+
+  void _onLoading() async{
+    // monitor network fetch
+    await Future.delayed(Duration(milliseconds: 1000));
+    // if failed,use loadFailed(),if no data return,use LoadNodata()
+
+    if(mounted)
+      setState(() {
+
+      });
+    _refreshController.loadComplete();
+  }
+
+
   @override
   Widget build(BuildContext context) {
 
-    print('----------Chat screen runing again');
+    log('----------Chat screen runing again');
 
     final currentUserController = Get.put(CurrentUserController());
     final height = MediaQuery.sizeOf(context).height;
@@ -53,41 +81,51 @@ class _ChatScreenState extends State<ChatScreen> {
           ],
         ),
       ),
-      body: Obx(
-        () => controller.isInitilized.value && currentUserController.currentUserData.value!=null ? Column(
-          children: [
-            controller.newConnectionList.value.isNotEmpty
-                ? NewConnectionsSection()
-                : Container(),
+      body : SmartRefresher(
+        enablePullDown: true,
+        enablePullUp: true,
+        // header: WaterDropHeader(),
+        controller: _refreshController,
+        onRefresh: _onRefresh,
+        onLoading: _onLoading,
+        child: Obx(
+          () => controller.isInitilized.value && currentUserController.currentUserData.value!=null ?
+          Column(
+            children: [
+              controller.newConnectionList.value.isNotEmpty
+                  ? NewConnectionsSection()
+                  : Container(),
 
-            SizedBox(height: height * 0.02),
-            controller.newConnectionList.value.isNotEmpty
-                ? Divider()
-                : Container(),
+              SizedBox(height: height * 0.02),
+              controller.newConnectionList.value.isNotEmpty
+                  ? Divider()
+                  : Container(),
 
-            controller.chatRoomDisplayList.value.isNotEmpty
-                ? Expanded(child: ChatList())
-                : Expanded(
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: [
-                      SvgPicture.asset(
-                        'assets/svg/icons/empty-box.svg',
-                        width: width * 0.3,
-                      ),
-                      MySubHeadingText(
-                        text: 'No Chat Found',
-                        fontSize: width * 0.036,
-                        fontWeight: FontWeight.w600,
-                        color: Colors.black,
-                      ),
-                    ],
+              controller.chatRoomDisplayList.value.isNotEmpty
+                  ? Expanded(child: ChatList())
+                  : Expanded(
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        SvgPicture.asset(
+                          'assets/svg/icons/empty-box.svg',
+                          width: width * 0.3,
+                        ),
+                        MySubHeadingText(
+                          text: 'No Chat Found',
+                          fontSize: width * 0.036,
+                          fontWeight: FontWeight.w600,
+                          color: Colors.black,
+                        ),
+                      ],
+                    ),
                   ),
-                ),
-          ],
-        ) : Center(child: CircularProgressIndicator()),
+            ],
+          ) : Center(child: CircularProgressIndicator()),
+        ),
       ),
     );
   }
+
 }
