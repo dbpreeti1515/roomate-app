@@ -26,22 +26,26 @@ class ChatController extends GetxController {
   CurrentUserController currentUserController = Get.put(CurrentUserController());
   RxBool isLoading = false.obs;
   RxBool isInitilized = false.obs;
+
+
+
   Future getNewConnections(BuildContext context) async{
     isLoading.value = true;
     ChatRepository().getMatchedUserListStream().listen((matchesList) async {
       try {
-
         newConnectionList.clear();
+        print('------------length---${matchesList.length}');
 
         for (String matchedUserId in matchesList) {
-          OverallModel? matchedUser = await UserRepository().fetchUserById(matchedUserId, context);
+          print('88888888');
+           OverallModel? matchedUser = await UserRepository().fetchUserById(matchedUserId, context);
           if (matchedUser != null) {
             newConnectionList.value.add(matchedUser);
           }
         }
         // newConnectionList.add(currentUserController.currentUserData.value!);
 
-        print('New connections list : ${newConnectionList.length} users found ');
+        print('New connections list  : ${newConnectionList.length} users found ');
         newConnectionList.refresh();
         if (newConnectionList.isNotEmpty) {
           print('First new connection: ${newConnectionList[0].tellUsAboutYourself.fullName}');

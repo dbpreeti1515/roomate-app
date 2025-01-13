@@ -21,13 +21,14 @@ class _ChatScreenState extends State<ChatScreen> {
   @override
   void initState() {
      controller = Get.put(ChatController(context));
-    controller.onInit();
+    // controller.onInit();
     super.initState();
   }
 
   @override
   Widget build(BuildContext context) {
 
+    print('----------Chat screen runing again');
 
     final currentUserController = Get.put(CurrentUserController());
     final height = MediaQuery.sizeOf(context).height;

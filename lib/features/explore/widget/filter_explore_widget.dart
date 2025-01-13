@@ -20,7 +20,7 @@ class FilterExploreController extends GetxController {
   static FilterExploreController get instance => Get.find();
   // Reactive variables for range sliders (min and max values)
   Rx<RangeValues> locationRange = RangeValues(0, 20).obs; // Default range for location slider
-  Rx<RangeValues> rentRange = RangeValues(2000, 10000).obs;   // Default range for rent slider
+  Rx<RangeValues> rentRange = RangeValues(1000, 10000).obs;   // Default range for rent slider
 
   // Text controllers for manual input
 
@@ -94,12 +94,12 @@ class FilterExploreController extends GetxController {
 
     minAgeController.clear();
     maxAgeController.clear();
-    locationRange.value = RangeValues(1, 20);
+    locationRange.value = RangeValues(0, 20);
     locationMinController.text = locationRange.value.start.toStringAsFixed(0);
     locationMaxController.text = locationRange.value.end.toStringAsFixed(0);
 
     // Reset rent slider range and controllers
-    rentRange.value = RangeValues(2000, 10000);
+    rentRange.value = RangeValues(1000, 10000);
     rentMinController.text = rentRange.value.start.toStringAsFixed(0);
     rentMaxController.text = rentRange.value.end.toStringAsFixed(0);
 

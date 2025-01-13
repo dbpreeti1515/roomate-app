@@ -231,8 +231,9 @@ class ChatRepository {
           .get();
 
 
-
-      List<String> currentUserChatRooms = List<String>.from(currentUserDoc['chatRoomsIdList'] ?? []);
+      List<String> currentUserChatRooms =
+          (currentUserDoc.data() as Map<String, dynamic>?)?['chatRoomsIdList']?.cast<String>() ?? [];
+      // List<String> currentUserChatRooms = List<String>.from(currentUserDoc['chatRoomsIdList'] ?? []);
 
 
 

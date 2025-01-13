@@ -24,6 +24,8 @@ class AppImage {
   static String camping = '$interestPath/camping.png';
   static String gym = '$interestPath/gym.png';
   static String reading_video_game = '$interestPath/reading.png';
+  static String writing = '$interestPath/writing.png';
+  static String video_game = '$interestPath/video_game.png';
   static String cooking = '$interestPath/cooking.png';
   static String trading = '$interestPath/trading.png';
   static String card_game = '$interestPath/card_game.png';
@@ -36,7 +38,6 @@ class AppImage {
   static String riding = '$interestPath/riding.png';
   static String fashion = '$interestPath/fashion.png';
   static String reading = '$interestPath/reading.png';
-  static String writing = '$interestPath/writing.png';
 
   //upload your profile picture
   static String user = '$interestPath/user.png';
