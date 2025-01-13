@@ -29,7 +29,8 @@ class AppColor {
   static const Color successColor = Color(0xFF008000); // Green
 
   // Selecting textbox color
-  static const Color select_text_box_color = Color(0xFF188CA3); // Yellow
+  static const Color select_text_box_color = Color(0xFF188CA3);
+  static const Color primaryColor = Color(0xFF188CA3);
 }
 
 class AppChatColor{

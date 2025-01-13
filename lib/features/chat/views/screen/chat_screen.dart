@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:roomate/core/common/controller/current_user_controller.dart';
+import 'package:roomate/core/constant/app_colors.dart';
+import 'package:roomate/theme/theme_helper.dart';
 import '../../../../core/components/appbar/inner_app_bar.dart';
 import '../../../../core/components/text/my_textfont.dart';
 import '../../controllers/chat_controller.dart';
@@ -9,7 +11,7 @@ import '../widgets/chat_list.dart';
 import '../widgets/new_connection.dart';
 
 class ChatScreen extends StatefulWidget {
-  ChatScreen({super.key});
+  const ChatScreen({super.key});
 
   @override
   State<ChatScreen> createState() => _ChatScreenState();
@@ -42,6 +44,7 @@ class _ChatScreenState extends State<ChatScreen> {
           children: [
             InnerAppBar(
               arrowColor: Colors.black,
+              textColor: AppColor.primaryColor,
               title: 'Chat Screen',
               isBack: false,
               centerTitle: true,

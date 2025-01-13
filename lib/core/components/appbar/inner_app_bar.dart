@@ -13,6 +13,7 @@ class InnerAppBar extends StatelessWidget {
       this.onTap,
       this.arrowColor,
       this.isBack,
+        this.textColor,
       this.centerTitle,
       this.heightPadding,
       this.widthPadding
@@ -24,6 +25,8 @@ class InnerAppBar extends StatelessWidget {
   bool? centerTitle;
   double? heightPadding;
   double? widthPadding;
+  Color?  textColor;
+
   @override
   Widget build(BuildContext context) {
     final height = MediaQuery.sizeOf(context).height;
@@ -69,7 +72,7 @@ class InnerAppBar extends StatelessWidget {
         title:  Text(
           title,
           style: theme.textTheme.headlineMedium!.copyWith(
-            color: Colors.black,
+            color: textColor ?? Colors.black ,
             fontWeight: FontWeight.w500,
           ),
           maxLines: 2,
