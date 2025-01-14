@@ -31,8 +31,6 @@ class FilterExploreController extends GetxController {
   TextEditingController minAgeController = TextEditingController();
   TextEditingController maxAgeController = TextEditingController();
 
-
-
   // Reactive variables for gender checkboxes
   RxBool isMaleSelected = false.obs;
   RxBool isFemaleSelected = false.obs;
@@ -42,7 +40,6 @@ class FilterExploreController extends GetxController {
   RxString selectedOption = 'Roomie'.obs;
 
   RxBool isLoadingApply = false.obs;
-
 
   // Form fields
   var fullName = ''.obs;
@@ -61,10 +58,10 @@ class FilterExploreController extends GetxController {
     {'title': 'Traveling', 'icon': AppImage.traveling, 'selected': false},
     {'title': 'Camping', 'icon': AppImage.camping, 'selected': false},
     {'title': 'Gym', 'icon': AppImage.gym, 'selected': false},
-    {'title': 'Writing', 'icon': AppImage.reading_video_game, 'selected': false},
+    {'title': 'Writing', 'icon': AppImage.writing, 'selected': false},
     {'title': 'Reading', 'icon': AppImage.reading_video_game, 'selected': false},
     {'title': 'Cooking', 'icon': AppImage.cooking, 'selected': false},
-    {'title': 'Video Game', 'icon': AppImage.reading_video_game, 'selected': false},
+    {'title': 'Video Game', 'icon': AppImage.video_game, 'selected': false},
     {'title': 'Trading', 'icon': AppImage.trading, 'selected': false},
     {'title': 'Card Game', 'icon': AppImage.card_game, 'selected': false},
     {'title': 'Music', 'icon': AppImage.music, 'selected': false},

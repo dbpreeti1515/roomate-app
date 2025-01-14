@@ -390,6 +390,8 @@ class CW {
         const SizedBox(height: 8),
 
         Row(
+          crossAxisAlignment: cupertino.CrossAxisAlignment.center,
+          mainAxisAlignment: cupertino.MainAxisAlignment.center,
           children: [
             // TextFormField for minimum age
             Container(
@@ -469,7 +471,10 @@ class CW {
             SizedBox(width: 8),
 
             // 'to' text
-            Text('to', style: Theme.of(context).textTheme.bodyMedium),
+            Text('to', style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                fontWeight: FontWeight.w500
+            )
+            ),
 
             SizedBox(width: 8),
 

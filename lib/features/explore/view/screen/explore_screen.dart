@@ -55,7 +55,6 @@ class _ExploreScreenState extends State<ExploreScreen> {
   //   });
   // }
 
-
   @override
   Widget build(BuildContext context) {
     ExploreRepository exploreRepository = ExploreRepository();
@@ -107,6 +106,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                            color: Colors.black,
                            fontWeight: FontWeight.w400,
                          ),
+
                          children: [
                            TextSpan(
                              text: "Roomie!",

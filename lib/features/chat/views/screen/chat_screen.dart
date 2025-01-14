@@ -33,7 +33,7 @@ class _ChatScreenState extends State<ChatScreen> {
   RefreshController _refreshController =
   RefreshController(initialRefresh: false);
 
-  void _onRefresh() async{
+  void _onRefresh() async {
 
     await controller.initialisation();
 
