@@ -18,6 +18,7 @@ class FlatPersonalProfileController extends GetxController {
   var isExpanded = false.obs;
   RxBool isDisLikedSaved = false.obs;
   RxBool isLikedSaved = false.obs;
+  RxBool isSaved = false.obs;
 
 
   var services = [

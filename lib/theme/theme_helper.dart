@@ -128,10 +128,7 @@ class ThemeHelper {
 /// Class containing the supported text theme styles.
 class TextThemes {
   static TextTheme textTheme(ColorScheme colorScheme) {
-    // final double screenWidth = MediaQuery
-    //     .of(context)
-    //     .size
-    //     .width;
+ 
     return TextTheme(
       bodyLarge: GoogleFonts.poppins(
         color: AppColor.black,

@@ -279,8 +279,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
-import 'package:roomate/core/common/controller/current_user_controller.dart';
-
+import 'package:roomate/core/common/controller/current_user_controller.dart'; 
 import '../../../../../core/components/appbar/inner_app_bar.dart';
 import '../../../../../core/routes/route_constant.dart';
 import '../../../../../core/snackBar/mySncakBar.dart';
@@ -344,82 +343,91 @@ class _ProfileDetailScreenState extends State<ProfileDetailScreen> {
     final width = MediaQuery.of(context).size.width;
     final height = MediaQuery.of(context).size.height;
 
-    return Scaffold(
-        appBar: PreferredSize(
-        preferredSize: Size.fromHeight(height * 0.08),
-    child: InnerAppBar(
-    title: 'Profile Details',
-    isBack: true,
-    arrowColor: Colors.black,
-    centerTitle: true,
-    onTap: () => Navigator.pop(context),
-    ),
-    ),
-
-      body: Obx(
-          ()=>controller.isInitialised.value ? SingleChildScrollView(
-          padding: EdgeInsets.symmetric(horizontal: width * 0.034),
-          child: Form(
-            key: controller.formKey,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                SizedBox(height: height * 0.02),
-
-                Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 40),
-                  child: Text(
-                      textAlign: TextAlign.center,
-                      style: theme.textTheme.bodyLarge,
-                      "Complete Your Profile to help others know you better"
-                  ),
-                ),
-                FullNameFieldProfileWidget(),
-                DobProfileWidget(width: width),
-                GenderSelectionProfileWidget(controller: controller),
-                BioFieldProfileWidget(width: width),
-                // LocationsFieldProfileWidget(),
-                UploadPersonalImagesProfileWidget(controller: controller),
-                InterestsSelectionProfileWidget(controller: controller),
-              ],
-            ),
-          ),
-        ) : Center(child: CircularProgressIndicator(),),
-      ),
-
-      bottomNavigationBar: Obx(
-            ()=>controller.isInitialised.value ? Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16.0), // Adjusts horizontal margin
-              child: ElevatedButton(
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: theme.primaryColor, // Replace with your preferred button color
-                  padding: EdgeInsets.symmetric(vertical: width*0.07), // Adjusts vertical padding
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(8), // Rounded corners
-                  ),
-                ),
-                onPressed: () {
-                  controller.isProfileComplete()  ?
-                     controller.saveUserDataToFirebase(context)
-                      : MySnackBar.showError(message: "Please Fill all the details", context: context);
-
-                  },
-                child: controller.isSaved.value ?
-
-                   CircularProgressIndicator(color: Colors.white,strokeWidth: 3,)
-                :  const Text(
-                  'Save Changes',
-                  style: TextStyle(
-                    fontSize: 18,
-                    color: Colors.white,
-                    fontWeight: FontWeight.w400, // Optional, if you want bold text
-                  ),
-
+    return Obx(
+      () => Stack(
+        children: [
+      Scaffold(
+            appBar: PreferredSize(
+            preferredSize: Size.fromHeight(height * 0.08),
+        child: InnerAppBar(
+        title: 'Profile Details',
+        isBack: true,
+        arrowColor: Colors.black,
+        centerTitle: true,
+        onTap: () => Navigator.pop(context),
+        ),
+        ),
+        
+          body: Obx(
+              ()=>controller.isInitialised.value ? SingleChildScrollView(
+              padding: EdgeInsets.symmetric(horizontal: width * 0.034),
+              child: Form(
+                key: controller.formKey,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    SizedBox(height: height * 0.02),
+        
+                    Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 40),
+                      child: Text(
+                          textAlign: TextAlign.center,
+                          style: theme.textTheme.bodyLarge,
+                          "Complete Your Profile to help others know you better"
+                      ),
+                    ),
+                    FullNameFieldProfileWidget(),
+                    DobProfileWidget(width: width),
+                    GenderSelectionProfileWidget(controller: controller),
+                    BioFieldProfileWidget(width: width),
+                    // LocationsFieldProfileWidget(),
+                    UploadPersonalImagesProfileWidget(controller: controller),
+                    InterestsSelectionProfileWidget(controller: controller),
+                  ],
                 ),
               ),
-            ) : const SizedBox(),
+            ) : Center(child: CircularProgressIndicator(),),
+          ),
+        
+          bottomNavigationBar: Obx(
+                ()=>controller.isInitialised.value ? Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 16.0), // Adjusts horizontal margin
+                  child: ElevatedButton(
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: theme.primaryColor, // Replace with your preferred button color
+                      padding: EdgeInsets.symmetric(vertical: width*0.07), // Adjusts vertical padding
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(8), // Rounded corners
+                      ),
+                    ),
+                    onPressed: () {
+                      controller.isProfileComplete()  ?
+                         controller.saveUserDataToFirebase(context)
+                          : MySnackBar.showError(message: "Please Fill all the details", context: context);
+        
+                      },
+                    child: controller.isSaved.value ?
+        
+                       CircularProgressIndicator(color: Colors.white,strokeWidth: 3,)
+                    :  const Text(
+                      'Save Changes',
+                      style: TextStyle(
+                        fontSize: 18,
+                        color: Colors.white,
+                        fontWeight: FontWeight.w400, // Optional, if you want bold text
+                      ),
+        
+                    ),
+                  ),
+                ) : const SizedBox(),
+          ),
+        ),
+        if (controller.isSaved.value)
+            Container(
+              color: Colors.black.withOpacity(0.5),
+            ),
+        ] 
       ),
-
     );
 
   }
