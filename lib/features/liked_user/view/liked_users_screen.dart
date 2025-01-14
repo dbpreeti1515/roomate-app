@@ -1,13 +1,10 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
-import 'package:pull_to_refresh/pull_to_refresh.dart';
-import 'package:roomate/data/models/flat_overall_model.dart';
+import 'package:get/get.dart'; 
+import 'package:pull_to_refresh/pull_to_refresh.dart'; 
 import 'package:roomate/data/models/overrall_model.dart';
-import 'package:roomate/features/liked_user/controller/liked_user_controller.dart';
-import 'package:roomate/features/liked_user/widget/liked_flats_card_widget.dart';
+import 'package:roomate/features/liked_user/controller/liked_user_controller.dart'; 
 import '../../../core/components/text/my_textfont.dart';
 import '../../../theme/theme_helper.dart';
 import '../widget/liked_users_profile_widget.dart';
@@ -28,7 +25,7 @@ class _LikedUsersScreenState extends State<LikedUsersScreen> {
     controller.fetchUserDataUid(context) ;
   }
 
-  RefreshController _refreshController =
+  final RefreshController _refreshController =
   RefreshController(initialRefresh: false);
 
   void _onRefresh() async{
@@ -45,10 +42,11 @@ class _LikedUsersScreenState extends State<LikedUsersScreen> {
     await Future.delayed(Duration(milliseconds: 1000));
     // if failed,use loadFailed(),if no data return,use LoadNodata()
 
-    if(mounted)
+    if(mounted) {
       setState(() {
 
       });
+    }
     _refreshController.loadComplete();
   }
 

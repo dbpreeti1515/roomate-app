@@ -60,6 +60,25 @@ class _ListYourFlatUpdateScreenState extends State<ListYourFlatUpdateScreen> {
 //   }
 //   }
 
+  final RefreshController _refreshController =
+  RefreshController(initialRefresh: false);
+
+  void _onRefresh() async{
+    await _initializeData();
+  }
+
+  void _onLoading() async{
+    // monitor network fetch
+    await Future.delayed(Duration(milliseconds: 1000));
+    // if failed,use loadFailed(),if no data return,use LoadNodata()
+
+    if(mounted) {
+      setState(() {
+
+      });
+    }
+    _refreshController.loadComplete();
+  }
   
   @override
   void initState() {
@@ -84,7 +103,7 @@ class _ListYourFlatUpdateScreenState extends State<ListYourFlatUpdateScreen> {
         controller.isFlatDataNull.value = false;
 
         controller.selectedFlatType.value = flatData!.flatType!;
-        controller.bioController.text  = flatData!.flatDescription!;
+        controller.flatDescription.value = flatData!.flatDescription!;
         controller.rentPerPersonController.text = flatData!.rentPerPerson!;
         controller.selectedAmenities.value = flatData!.selectedAmenities!;
         controller.personalImagesUrls.value = flatData!.personalImages!;
@@ -101,26 +120,33 @@ class _ListYourFlatUpdateScreenState extends State<ListYourFlatUpdateScreen> {
 
     final width = MediaQuery.of(context).size.width;
     final height = MediaQuery.of(context).size.height;
-
-    return  Scaffold(
-      appBar: PreferredSize(
-        preferredSize: Size.fromHeight(height * 0.090),
-        child:  Column(
-          children: [
-            InnerAppBar(
-              arrowColor: Colors.black,
-              title: 'List Your Flat',
-              isBack: true,
-              centerTitle: true,
-              onTap: () => Navigator.pop(context),
+    final TextEditingController bioController =
+        TextEditingController(text: controller.flatDescription.value);
+    return  Obx(
+      () => Stack(
+        children: [ Scaffold(
+          appBar: PreferredSize(
+            preferredSize: Size.fromHeight(height * 0.090),
+            child:  Column(
+              children: [
+                InnerAppBar(
+                  arrowColor: Colors.black,
+                  title: 'List Your Flat',
+                  isBack: true,
+                  centerTitle: true,
+                  onTap: () => Navigator.pop(context),
+                ),
+              ],
             ),
-          ],
-        ),
-      ),
-      body: Builder(
-        builder: (context) {
-          return Obx((){
-            return controller.isFlatDataNull.value ? Column(
+          ),
+          body: SmartRefresher(
+          enablePullDown: true,
+          enablePullUp: true,
+          // header: WaterDropHeader(),
+          controller: _refreshController,
+          onRefresh: _onRefresh,
+          onLoading: _onLoading,
+            child: controller.isFlatDataNull.value ? Column(
               mainAxisAlignment: MainAxisAlignment.center,
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
@@ -154,7 +180,7 @@ class _ListYourFlatUpdateScreenState extends State<ListYourFlatUpdateScreen> {
                       ),
                     ),
                     SizedBox(height: height * 0.03),
-
+            
                     Text('Flat Description',
                         style: theme.textTheme.headlineSmall
                             ?.copyWith(fontWeight: FontWeight.bold)),
@@ -200,7 +226,7 @@ class _ListYourFlatUpdateScreenState extends State<ListYourFlatUpdateScreen> {
                           ),
                         )),
                         SizedBox(height: height * 0.03),
-
+            
                         // Flat Description
                         Text('Flat Description',
                             style: theme.textTheme.bodyLarge),
@@ -220,11 +246,11 @@ class _ListYourFlatUpdateScreenState extends State<ListYourFlatUpdateScreen> {
                             controller.updateFlatDescription(value);
                             controller.updateIsReadyToSubmit();
                           },
-                          controller: controller.bioController,
+                          controller: bioController,
                         ),
-
+            
                         SizedBox(height: height * 0.03),
-
+            
                         // Monthly Rent Per Person
                         Text('Monthly Rent Per Person:',
                             style: theme.textTheme.bodyLarge),
@@ -236,7 +262,7 @@ class _ListYourFlatUpdateScreenState extends State<ListYourFlatUpdateScreen> {
                           },
                         ),
                         SizedBox(height: height * 0.03),
-
+            
                         // Amenities Section
                         Text('Amenities', style: theme.textTheme.bodyLarge),
                         SizedBox(height: height * 0.01),
@@ -269,7 +295,7 @@ class _ListYourFlatUpdateScreenState extends State<ListYourFlatUpdateScreen> {
                                 AppSvg.safety_and_security, context),
                           ],
                         ),
-
+            
                         SizedBox(height: height * 0.02),
                         Text(
                           'Upload Flat Images : ',
@@ -284,7 +310,7 @@ class _ListYourFlatUpdateScreenState extends State<ListYourFlatUpdateScreen> {
                         SizedBox(
                           height: height * 0.01,
                         ),
-
+            
                         // Obx(() => Row(
                         //   children: List.generate(
                         //     2,
@@ -322,16 +348,16 @@ class _ListYourFlatUpdateScreenState extends State<ListYourFlatUpdateScreen> {
                         //       ),
                         //   ),
                         // )),
-
+            
                         // Upload2PhotosFlatWidget(personalImages: controller.personalImages,),
-
+            
                         Upload2PhotosFlatUpdateWidget(
                             personalImages: controller.personalImages,
                             personalImagesUrls:
                             controller.personalImagesUrls),
-
+            
                         SizedBox(height: height * 0.02),
-
+            
                         Text(
                           'Upload Flat Video : ',
                           style: theme.textTheme.bodyLarge
@@ -345,7 +371,7 @@ class _ListYourFlatUpdateScreenState extends State<ListYourFlatUpdateScreen> {
                         SizedBox(
                           height: height * 0.01,
                         ),
-
+            
                         // Obx(() => Row(
                         //   children: List.generate(
                         //     2,
@@ -383,70 +409,74 @@ class _ListYourFlatUpdateScreenState extends State<ListYourFlatUpdateScreen> {
                         //       ),
                         //   ),
                         // )),
-
+            
                         // Upload1VideoWidget(),
                         Upload1VideoWidgetUp(
                             personalVideo: controller.personalVideo,
                             personalVideoUrl: controller.personalVideoUrl),
-
+            
                         SizedBox(height: height * 0.02),
                       ],
                     ),
                   ],
                 ),
               ),
-            );
-          });
-        }
-      ),
-      bottomNavigationBar:controller.isFlatDataNull.value ? SizedBox() : Obx(() {
-        return Padding(
-          padding: const EdgeInsets.symmetric(
-              horizontal: 16.0), // Adjusts horizontal margin
-          child: ElevatedButton(
-            style: ElevatedButton.styleFrom(
-              backgroundColor: controller.isReadyToSubmit.value
-                  ? theme.primaryColor
-                  : Colors.grey, // Replace with your preferred button color
-              padding: EdgeInsets.symmetric(
-                  vertical: width * 0.07), // Adjusts vertical padding
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(8), // Rounded corners
-              ),
-            ),
-            onPressed: controller.isReadyToSubmit.value
-                ? () async {
-                    try {
-                      await controller.saveFlatData(context,
-                          docId: "widget.docId"
-                      );
-                    } catch (e) {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(content: Text(e.toString())),
-                      );
-                    }
-                  }
-                : () {},
-            child: Obx(
-              () => controller.isSaved.value
-                  ? const CircularProgressIndicator(
-                      color: Colors.white,
-                    )
-                  : const Text(
-                      'Save Changes',
-                      style: TextStyle(
-                        fontSize: 18,
-                        color: Colors.white,
-                        fontWeight:
-                            FontWeight.w400, // Optional, if you want bold text
-                      ),
-                    ),
             ),
           ),
-        );
-      }),
+          bottomNavigationBar:controller.isFlatDataNull.value ? SizedBox() : Obx(() {
+            return Padding(
+              padding: const EdgeInsets.symmetric(
+                  horizontal: 16.0), // Adjusts horizontal margin
+              child: ElevatedButton(
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: controller.isReadyToSubmit.value
+                      ? theme.primaryColor
+                      : Colors.grey, // Replace with your preferred button color
+                  padding: EdgeInsets.symmetric(
+                      vertical: width * 0.07), // Adjusts vertical padding
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(8), // Rounded corners
+                  ),
+                ),
+                onPressed: controller.isReadyToSubmit.value
+                    ? () async {
+                        try {
+                          await controller.saveFlatData(context,
+                              docId: "widget.docId"
+                          );
+                        } catch (e) {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(content: Text(e.toString())),
+                          );
+                        }
+                      }
+                    : () {},
+                child: Obx(
+                  () => controller.isSaved.value
+                      ? const CircularProgressIndicator(
+                          color: Colors.white,
+                        )
+                      : const Text(
+                          'Save Changes',
+                          style: TextStyle(
+                            fontSize: 18,
+                            color: Colors.white,
+                            fontWeight:
+                                FontWeight.w400, // Optional, if you want bold text
+                          ),
+                        ),
+                ),
+              ),
+            );
+          }),
+        ),
+        if (controller.isSaved.value)
+          Container(
+            color: Colors.black.withOpacity(0.5),
+          ),
+        ],
+      ),
     );
-
   }
 
   // Helper method to build amenity icons with toggling
@@ -489,7 +519,6 @@ class _ListYourFlatUpdateScreenState extends State<ListYourFlatUpdateScreen> {
           )),
     );
   }
-
 }
 
 // Future<void> fetchFlatData() async {
