@@ -141,6 +141,7 @@ class ChatController extends GetxController {
               userProfileUrl: oppositeUser.profilePic ?? oppositeUser.userData.userImage ??
                    'https://via.placeholder.com/150',
               unreadCount: unreadCount,
+              overallModel: oppositeUser,
             );
 
             if (existingIndex != -1) {

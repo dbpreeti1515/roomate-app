@@ -44,6 +44,8 @@ class ChatList extends GetView<ChatController> {
                   controller.chatRoomDisplayList.value[index].chatRoom,
                   'UserName':
                   controller.chatRoomDisplayList.value[index].userName,
+                  'overallModel':
+                  controller.chatRoomDisplayList.value[index].overallModel,
                 },
             );
 

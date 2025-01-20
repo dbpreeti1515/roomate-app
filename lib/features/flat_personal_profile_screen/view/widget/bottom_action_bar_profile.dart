@@ -13,6 +13,7 @@ import 'package:roomate/features/flat_personal_profile_screen/controller/flat_pe
 import '../../../../core/constant/app_svg.dart';
 import '../../../../core/snackBar/mySncakBar.dart';
 import '../../../../data/models/overrall_model.dart';
+import '../../../chat/controllers/chat_controller.dart';
 
 class BottomActionBarProfile extends StatelessWidget {
   final double screenWidth;
@@ -112,10 +113,9 @@ class BottomActionBarProfile extends StatelessWidget {
               }catch(e){
 
               }finally{
+                await Get.put(ChatController(context)).initialisation();
                 controller.isLikedSaved.value = false;
               }
-
-
             },
             child: Obx(
                   ()=> Material(

@@ -31,6 +31,7 @@ class ListYourFlatScreen extends StatelessWidget {
             preferredSize: Size.fromHeight(height * 0.090),
             child: Column(
               children: [
+
                 InnerAppBar(
                   arrowColor: Colors.black,
                   title: 'List Your Flat',

@@ -1,5 +1,9 @@
+import 'dart:developer';
 import 'dart:io';
+import 'package:go_router/go_router.dart';
+import 'package:roomate/core/routes/route_constant.dart';
 
+import '../../../../theme/theme_helper.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/foundation.dart';
@@ -16,15 +20,17 @@ import '../../../commonModals/chatRoomModel.dart';
 import '../../../core/common/common_widget.dart';
 import '../../../core/components/text/my_textfont.dart';
 import '../../../core/constant/app_colors.dart';
+import '../../../data/models/overrall_model.dart';
 import '../../../repository/chatRepo.dart';
 import '../controllers/chate_detail_screen_controller.dart';
 
 class ChateDetailScreenView extends StatefulWidget {
 
-  ChateDetailScreenView({super.key, required this.chatRoom, required this.userName});
+  ChateDetailScreenView({super.key, required this.chatRoom,required this.overallModel, required this.userName});
 
   ChatRoomModel chatRoom;
   String userName;
+  OverallModel overallModel ;
 
   @override
   State<ChateDetailScreenView> createState() => _ChateDetailScreenViewState();
@@ -85,8 +91,6 @@ class _ChateDetailScreenViewState extends State<ChateDetailScreenView> {
     });
   }
 
-
-
   @override
   Widget build(BuildContext context) {
 
@@ -95,177 +99,210 @@ class _ChateDetailScreenViewState extends State<ChateDetailScreenView> {
     // controller.getOppUser(oppositeParticipant.userId);
 
     return Scaffold(
-      appBar: AppBar(
-        leading : IconButton(
-          icon: Icon(Icons.arrow_back_ios_new, size: width * 0.05),
-          onPressed: () => Navigator.pop(context),
-        ),
-        title  : Obx(
-          () => controller.isInitilized.value ?  Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(controller.userName.value,
-                    style: TextStyle(
-                    color: Colors.black,
-                    fontWeight: FontWeight.bold, fontSize: width * 0.045)),
-                    Text('Today', style: TextStyle(fontSize: width * 0.03)),
+      // appBar: AppBar(
+      //   toolbarHeight: width*0.275,
+      //   backgroundColor: theme.primaryColor,
+      //   leading : IconButton(
+      //     icon: Icon(Icons.arrow_back_ios_new, size: width * 0.05, color: Colors.white,),
+      //     onPressed: () => Navigator.pop(context),
+      //   ),
+      //   title  : Obx(
+      //     () => controller.isInitilized.value ?  Container(
+      //       padding: EdgeInsets.only(top : height * 0.022),
+      //       child: Row(
+      //         crossAxisAlignment: CrossAxisAlignment.start,
+      //         mainAxisAlignment: MainAxisAlignment.start,
+      //         children: [
+      //           CircleAvatar(
+      //             radius: 30.0, // Profile picture size
+      //             backgroundImage: NetworkImage('https://picsum.photos/250?image=9',),
+      //           ),
+      //           SizedBox(width: 12,),
+      //           Text(controller.userName.value,
+      //               style: TextStyle(
+      //                   color: Colors.white,
+      //                   fontWeight: FontWeight.bold, fontSize: width * 0.045)),
+      //         ],
+      //       ),
+      //     ) : CircularProgressIndicator(),
+      //   ),
+      //   // actions: [
+      //   //   // Video call button
+      //   //   IconButton(
+      //   //     icon: SvgPicture.asset('assets/svg/icons/Call_icon.svg'),
+      //   //     onPressed: () async {
+      //   //       // Fetch the opposite user
+      //   //       await controller.getOppUser();
+      //   //
+      //   //       // Check if oppositeUser is non-null before proceeding
+      //   //       if (controller.oppositeUser.value != null) {
+      //   //         Get.to(
+      //   //           CallAcceptDeclinePage(
+      //   //             user: controller.oppositeUser.value!,
+      //   //             callType: CallType.audio,
+      //   //           ),
+      //   //           // arguments: {
+      //   //           //   'user': controller.oppositeUser.value!,      // Pass the user model
+      //   //           //   'callType': CallType.audio,     // or CallType.audio based on your requirement
+      //   //           //   'callStatus': DuringCallStatus.calling, // Set call status
+      //   //           //   'roomId': 'your-room-id-here',  // If joining an existing room
+      //   //           // },
+      //   //         );
+      //   //         // Navigator.push(
+      //   //         //   context,
+      //   //         //   MaterialPageRoute(
+      //   //         //     builder: (context) => CallAcceptDeclinePage(
+      //   //         //       user: controller.oppositeUser.value!,
+      //   //         //       callType: CallType.audio,
+      //   //         //     ),
+      //   //         //   ),
+      //   //         // );
+      //   //       } else {
+      //   //         // Handle the case where the user could not be fetched
+      //   //         print('Opposite user is null. Cannot initiate video call.');
+      //   //       }
+      //   //     },
+      //   //   ),
+      //   //
+      //   //   IconButton(
+      //   //     icon: SvgPicture.asset('assets/svg/icons/Video_Icon.svg'),
+      //   //     onPressed: () async {
+      //   //       // Fetch the opposite user
+      //   //       await controller.getOppUser();
+      //   //
+      //   //       // Check if oppositeUser is non-null before proceeding
+      //   //       if (controller.oppositeUser.value != null) {
+      //   //         Get.to(
+      //   //           CallAcceptDeclinePage(
+      //   //             user: controller.oppositeUser.value!,
+      //   //             callType: CallType.video,
+      //   //           ),
+      //   //           // arguments: {
+      //   //           //   'user': controller.oppositeUser.value!,      // Pass the user model
+      //   //           //   'callType': CallType.video,     // or CallType.audio based on your requirement
+      //   //           //   'callStatus': DuringCallStatus.calling, // Set call status
+      //   //           //   'roomId': 'your-room-id-here',  // If joining an existing room
+      //   //           // },
+      //   //         );
+      //   //         // Navigator.push(
+      //   //         //   context,
+      //   //         //   MaterialPageRoute(
+      //   //         //     builder: (context) => CallAcceptDeclinePage(
+      //   //         //       user: controller.oppositeUser.value!,
+      //   //         //       callType: CallType.video,
+      //   //         //     ),
+      //   //         //   ),
+      //   //         // );
+      //   //       } else {
+      //   //         // Handle the case where the user could not be fetched
+      //   //         print('Opposite user is null. Cannot initiate video call.');
+      //   //       }
+      //   //     },
+      //   //   ),
+      //   //   SizedBox(
+      //   //     width: width * 0.03,
+      //   //   )
+      //   //
+      //   //   // IconButton(onPressed: (){}, icon: Icon)
+      //   //
+      //   //   // IconButton(
+      //   //   //   icon: Icon(Icons.video_call),
+      //   //   //   onPressed: () {
+      //   //   //     String currentUserId = FirebaseAuth.instance.currentUser!.uid;
+      //   //   //     //String chatRoomId = controller.chatRoomData.value.chatRoomId!;  // Replace with your logic to get chatRoomId
+      //   //   //    // String receiverUserId = oppositeParticipant.userId;  // Replace with the ID of the user you're chatting with
+      //   //   //     // Get.to(
+      //   //   //     //   VideoCallScreen(
+      //   //   //     //     currentUserId: currentUserId,  // Current user ID
+      //   //   //     //     chatId: chatRoomId,         // Chat or call session ID
+      //   //   //     //     receiverUserId: receiverUserId, // Receiver's user ID
+      //   //   //     //     isCaller: true,             // Whether this user is the caller
+      //   //   //     //   ),
+      //   //   //     // );
+      //   //   //     // Navigator.push(
+      //   //   //     //   context,
+      //   //   //     //   MaterialPageRoute(
+      //   //   //     //     builder: (context) => VideoCallScreen(
+      //   //   //     //       currentUserId: currentUserId,
+      //   //   //     //       chatId: chatRoomId,
+      //   //   //     //       receiverUserId: receiverUserId,
+      //   //   //     //       isCaller: true,
+      //   //   //     //
+      //   //   //     //       // Optional, if you want to handle it
+      //   //   //     //     ),
+      //   //   //     //   ),
+      //   //   //     // );
+      //   //   //   },
+      //   //   // ),
+      //   // ],
+      // ),
 
-            ],
-          ) : CircularProgressIndicator(),
+      appBar : PreferredSize(
+        preferredSize: Size.fromHeight(height * 0.12), // Custom height for AppBar
+        child: ClipRRect(
+          borderRadius: BorderRadius.only(
+            bottomLeft: Radius.circular(20.0), // Left curve
+            bottomRight: Radius.circular(20.0), // Right curve
+          ),
+          child: AppBar(
+            backgroundColor: theme.primaryColor, // AppBar background color
+            automaticallyImplyLeading: false, // Disable default back button
+            flexibleSpace: Padding(
+              padding: EdgeInsets.only(top: height * 0.04), // Adjust top padding
+              child: Obx(
+                    () => controller.isInitilized.value
+                    ? Row(
+                  crossAxisAlignment: CrossAxisAlignment.center, // Align items vertically
+                  children: [
+                    IconButton(
+                      icon: Icon(
+                        Icons.arrow_back_ios_new,
+                        size: width * 0.05,
+                        color: Colors.white,
+                      ),
+                      onPressed: () => Navigator.pop(context),
+                    ),
+                    InkWell(
+                      onTap: () {
+                        log("---------------------------overallModel is ${widget.overallModel.userData.name}");
+                        context.pushNamed(RouteConstants.flat_personal_profile_screen, extra : {'user' : widget.overallModel, 'fromScreen' : 'explore'});
+                      },
+                      child: Container(
+                        width: 42,
+                        child : CircleAvatar(
+                          radius: 22.0, // Profile picture size
+                          backgroundImage: NetworkImage(
+                            widget.overallModel.profilePic ?? widget.overallModel.tellUsAboutYourself.personalImages.first,
+                          ),
+                        ),
+                      ),),
+                    SizedBox(width: 12), // Space between avatar and text
+                    Column(
+                      mainAxisAlignment: MainAxisAlignment.center, // Center text vertically
+                      crossAxisAlignment: CrossAxisAlignment.start, // Align text to the left
+                      children: [
+                        Text(
+                          controller.userName.value,
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontWeight: FontWeight.bold,
+                            fontSize: width * 0.045,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                )
+                    : Center(
+                  child: CircularProgressIndicator(color: Colors.white),
+                ),
+              ),
+            ),
+          ),
         ),
-        // actions: [
-        //   // Video call button
-        //   IconButton(
-        //     icon: SvgPicture.asset('assets/svg/icons/Call_icon.svg'),
-        //     onPressed: () async {
-        //       // Fetch the opposite user
-        //       await controller.getOppUser();
-        //
-        //       // Check if oppositeUser is non-null before proceeding
-        //       if (controller.oppositeUser.value != null) {
-        //         Get.to(
-        //           CallAcceptDeclinePage(
-        //             user: controller.oppositeUser.value!,
-        //             callType: CallType.audio,
-        //           ),
-        //           // arguments: {
-        //           //   'user': controller.oppositeUser.value!,      // Pass the user model
-        //           //   'callType': CallType.audio,     // or CallType.audio based on your requirement
-        //           //   'callStatus': DuringCallStatus.calling, // Set call status
-        //           //   'roomId': 'your-room-id-here',  // If joining an existing room
-        //           // },
-        //         );
-        //         // Navigator.push(
-        //         //   context,
-        //         //   MaterialPageRoute(
-        //         //     builder: (context) => CallAcceptDeclinePage(
-        //         //       user: controller.oppositeUser.value!,
-        //         //       callType: CallType.audio,
-        //         //     ),
-        //         //   ),
-        //         // );
-        //       } else {
-        //         // Handle the case where the user could not be fetched
-        //         print('Opposite user is null. Cannot initiate video call.');
-        //       }
-        //     },
-        //   ),
-        //
-        //   IconButton(
-        //     icon: SvgPicture.asset('assets/svg/icons/Video_Icon.svg'),
-        //     onPressed: () async {
-        //       // Fetch the opposite user
-        //       await controller.getOppUser();
-        //
-        //       // Check if oppositeUser is non-null before proceeding
-        //       if (controller.oppositeUser.value != null) {
-        //         Get.to(
-        //           CallAcceptDeclinePage(
-        //             user: controller.oppositeUser.value!,
-        //             callType: CallType.video,
-        //           ),
-        //           // arguments: {
-        //           //   'user': controller.oppositeUser.value!,      // Pass the user model
-        //           //   'callType': CallType.video,     // or CallType.audio based on your requirement
-        //           //   'callStatus': DuringCallStatus.calling, // Set call status
-        //           //   'roomId': 'your-room-id-here',  // If joining an existing room
-        //           // },
-        //         );
-        //         // Navigator.push(
-        //         //   context,
-        //         //   MaterialPageRoute(
-        //         //     builder: (context) => CallAcceptDeclinePage(
-        //         //       user: controller.oppositeUser.value!,
-        //         //       callType: CallType.video,
-        //         //     ),
-        //         //   ),
-        //         // );
-        //       } else {
-        //         // Handle the case where the user could not be fetched
-        //         print('Opposite user is null. Cannot initiate video call.');
-        //       }
-        //     },
-        //   ),
-        //   SizedBox(
-        //     width: width * 0.03,
-        //   )
-        //
-        //   // IconButton(onPressed: (){}, icon: Icon)
-        //
-        //   // IconButton(
-        //   //   icon: Icon(Icons.video_call),
-        //   //   onPressed: () {
-        //   //     String currentUserId = FirebaseAuth.instance.currentUser!.uid;
-        //   //     //String chatRoomId = controller.chatRoomData.value.chatRoomId!;  // Replace with your logic to get chatRoomId
-        //   //    // String receiverUserId = oppositeParticipant.userId;  // Replace with the ID of the user you're chatting with
-        //   //     // Get.to(
-        //   //     //   VideoCallScreen(
-        //   //     //     currentUserId: currentUserId,  // Current user ID
-        //   //     //     chatId: chatRoomId,         // Chat or call session ID
-        //   //     //     receiverUserId: receiverUserId, // Receiver's user ID
-        //   //     //     isCaller: true,             // Whether this user is the caller
-        //   //     //   ),
-        //   //     // );
-        //   //     // Navigator.push(
-        //   //     //   context,
-        //   //     //   MaterialPageRoute(
-        //   //     //     builder: (context) => VideoCallScreen(
-        //   //     //       currentUserId: currentUserId,
-        //   //     //       chatId: chatRoomId,
-        //   //     //       receiverUserId: receiverUserId,
-        //   //     //       isCaller: true,
-        //   //     //
-        //   //     //       // Optional, if you want to handle it
-        //   //     //     ),
-        //   //     //   ),
-        //   //     // );
-        //   //   },
-        //   // ),
-        // ],
       ),
-      body: Column(
+        body: Column(
         children: [
-
-          // TextFormField(
-          //   controller: addController,
-          // ),
-          // ElevatedButton(onPressed: ()async{
-          //       // Navigator.push(
-          //       //   context,
-          //       //   MaterialPageRoute(
-          //       //     builder: (context) => CallAcceptDeclinePage(
-          //       //       user: controller.oppositeUser.value!,
-          //       //       callStatus: DuringCallStatus.accepted,
-          //       //       roomId: addController.text,
-          //       //       callType: CallType.video,
-          //       //
-          //       //       // Optional, if you want to handle it
-          //       //     ),
-          //       //   ),
-          //       // );
-          //   // Fetch the opposite user
-          //   await controller.getOppUser();
-          //
-          //   // Check if oppositeUser is non-null before proceeding
-          //   if (controller.oppositeUser.value != null) {
-          //     Navigator.push(
-          //       context,
-          //       MaterialPageRoute(
-          //         builder: (context) => CallAcceptDeclinePage(
-          //           user: controller.oppositeUser.value!,
-          //           callType: CallType.video,
-          //                 callStatus: DuringCallStatus.accepted,
-          //               roomId: addController.text,
-          //             ),
-          //       ),
-          //     );
-          //   } else {
-          //     // Handle the case where the user could not be fetched
-          //     print('Opposite user is null. Cannot initiate video call.');
-          //   }
-          //
-          // }, child: MySubHeadingText(text: 'Add',)),
-
           Expanded(
             child: Obx(
               () {

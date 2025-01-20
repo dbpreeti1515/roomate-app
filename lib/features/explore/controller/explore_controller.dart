@@ -107,7 +107,6 @@ class ExploreController extends GetxController {
             .get();
       }
 
-
       // log('---------------------$whatAreYouLookingFor => $hasFlat --------------');
 
       // Clear existing swipe items

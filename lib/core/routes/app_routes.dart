@@ -321,10 +321,11 @@ class AppRouter {
 
         final chatRoom = arguments['Value'];
         final userName = arguments['UserName'];
-
+        final overallModel = arguments['overallModel'];
         return ChateDetailScreenView(
           chatRoom: chatRoom,
           userName: userName,
+          overallModel: overallModel,
         );
       },
     ),
