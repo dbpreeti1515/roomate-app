@@ -696,299 +696,299 @@ class _ChateDetailScreenViewState extends State<ChateDetailScreenView> {
                     : SizedBox(),
               ),
               Container(
+                padding: EdgeInsets.all(width*0.03),
                 color: AppChatColor.chatScreenBlue.withOpacity(0.3),
                 height: height * 0.1,
-                child: Padding(
-                  padding: EdgeInsets.symmetric(horizontal: width * 0.02),
-                  child: Row(
-                    children: [
-                      Expanded(
-                        child: Container(
-                          decoration: BoxDecoration(
-                            color: Colors.white,
-                            borderRadius: BorderRadius.circular(width * 0.1),
-                          ),
-                          child: TextField(
-                            controller: controller.textController.value,
-                            onChanged: (value) {
-                              controller.messageText.value = value;
-                            },
-                            decoration: InputDecoration(
-                              // suffixIcon: Obx(() {
-                              //   return controller.messageText.value.isEmpty
-                              //       ? SizedBox(
-                              //           width: width * 0.16,
-                              //           child: Row(
-                              //             mainAxisAlignment:
-                              //                 MainAxisAlignment.end,
-                              //             children: [
-                              //               IconButton(
-                              //                 onPressed: () {
-                              //                   _showAttachmentOptions(
-                              //                       context,
-                              //                       width,
-                              //                       controller.chatRoomData
-                              //                           .value.chatRoomId!);
-                              //                 },
-                              //                 icon: SvgPicture.asset(
-                              //                     'assets/svg/icons/chatDetailScreen/clipIcon.svg'),
-                              //               ),
-                              //               SizedBox(
-                              //                 width: width * 0.035,
-                              //               ),
-                              //
-                              //               // IconButton(
-                              //               //   onPressed: () {
-                              //               //     if (controller.textController.value.text
-                              //               //         .isNotEmpty) {
-                              //               //       controller.sendMessage(controller
-                              //               //           .textController.value.text);
-                              //               //       controller.textController.value
-                              //               //           .clear();
-                              //               //       _scrollController.animateTo(
-                              //               //         _scrollController
-                              //               //             .position.minScrollExtent,
-                              //               //         duration: const Duration(
-                              //               //             milliseconds: 300),
-                              //               //         curve: Curves.easeOut,
-                              //               //       );
-                              //               //     }
-                              //               //   },
-                              //               //   icon: SvgPicture.asset(
-                              //               //       'assets/svg/icons/chatDetailScreen/Send.svg'),
-                              //               // ),
-                              //             ],
-                              //           ),
-                              //         )
-                              //       : SizedBox();
-                              // }),
-                              fillColor: Colors.white,
-                              hintText: 'Start typing...',
-                              border: OutlineInputBorder(
-                                borderRadius: BorderRadius.circular(15),
-                                borderSide: BorderSide.none,
-                              ),
-                              contentPadding: const EdgeInsets.symmetric(
-                                  horizontal: 16.0, vertical: 14.0),
-                              hintStyle: TextStyle(fontSize: width * 0.04),
+                child: Container(
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(width * 0.1),
+                  ),
+                  child: Padding(
+                    padding: EdgeInsets.symmetric(horizontal: width * 0.02),
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: Container(
+                            decoration: BoxDecoration(
+                              color: Colors.white,
+                              borderRadius: BorderRadius.circular(width * 0.1),
                             ),
-                            style: TextStyle(fontSize: width * 0.04),
+                            child: TextField(
+                              controller: controller.textController.value,
+                              onChanged: (value) {
+                                controller.messageText.value = value;
+                              },
+                              decoration: InputDecoration(
+                                // suffixIcon: Obx(() {
+                                //   return controller.messageText.value.isEmpty
+                                //       ? SizedBox(
+                                //           width: width * 0.16,
+                                //           child: Row(
+                                //             mainAxisAlignment:
+                                //                 MainAxisAlignment.end,
+                                //             children: [
+                                //               IconButton(
+                                //                 onPressed: () {
+                                //                   _showAttachmentOptions(
+                                //                       context,
+                                //                       width,
+                                //                       controller.chatRoomData
+                                //                           .value.chatRoomId!);
+                                //                 },
+                                //                 icon: SvgPicture.asset(
+                                //                     'assets/svg/icons/chatDetailScreen/clipIcon.svg'),
+                                //               ),
+                                //               SizedBox(
+                                //                 width: width * 0.035,
+                                //               ),
+                                //
+                                //               // IconButton(
+                                //               //   onPressed: () {
+                                //               //     if (controller.textController.value.text
+                                //               //         .isNotEmpty) {
+                                //               //       controller.sendMessage(controller
+                                //               //           .textController.value.text);
+                                //               //       controller.textController.value
+                                //               //           .clear();
+                                //               //       _scrollController.animateTo(
+                                //               //         _scrollController
+                                //               //             .position.minScrollExtent,
+                                //               //         duration: const Duration(
+                                //               //             milliseconds: 300),
+                                //               //         curve: Curves.easeOut,
+                                //               //       );
+                                //               //     }
+                                //               //   },
+                                //               //   icon: SvgPicture.asset(
+                                //               //       'assets/svg/icons/chatDetailScreen/Send.svg'),
+                                //               // ),
+                                //             ],
+                                //           ),
+                                //         )
+                                //       : SizedBox();
+                                // }),
+                                fillColor: Colors.white,
+                                hintText: 'Start typing...',
+                                border: OutlineInputBorder(
+                                  borderRadius: BorderRadius.circular(15),
+                                  borderSide: BorderSide.none,
+                                ),
+                                contentPadding: const EdgeInsets.symmetric(
+                                    horizontal: 16.0, vertical: 14.0),
+                                hintStyle: TextStyle(fontSize: width * 0.04),
+                              ),
+                              style: TextStyle(fontSize: width * 0.04),
+                            ),
                           ),
                         ),
-                      ),
 
-                      // Obx(() => AnimatedContainer(
-                      //       duration: const Duration(milliseconds: 500),
-                      //       width:
-                      //           controller.isRecording.value ? width * 0.2 : 0,
-                      //       height:
-                      //           controller.isRecording.value ? height * 0.1 : 0,
-                      //       child: Lottie.asset(
-                      //         'assets/lottieFiles/soundAnimation1.json',
-                      //         height: height * 0.5,
-                      //       ),
-                      //     )),
-                      // Obx(() => AnimatedContainer(
-                      //       // color: Colors.green,
-                      //       duration: const Duration(milliseconds: 500),
-                      //       width:
-                      //           controller.isRecording.value ? width * 0.18 : 0,
-                      //       // Pulsing effect
-                      //       height:
-                      //           controller.isRecording.value ? height * 0.1 : 0,
-                      //
-                      //       child: Center(
-                      //         child: MySubHeadingText(
-                      //           text: controller.recordingDuration.value,
-                      //           color: Colors.black,
-                      //           fontSize: width * 0.04,
-                      //           fontWeight: FontWeight.w700,
-                      //         ),
-                      //       ),
-                      //     )),
+                        // Obx(() => AnimatedContainer(
+                        //       duration: const Duration(milliseconds: 500),
+                        //       width:
+                        //           controller.isRecording.value ? width * 0.2 : 0,
+                        //       height:
+                        //           controller.isRecording.value ? height * 0.1 : 0,
+                        //       child: Lottie.asset(
+                        //         'assets/lottieFiles/soundAnimation1.json',
+                        //         height: height * 0.5,
+                        //       ),
+                        //     )),
+                        // Obx(() => AnimatedContainer(
+                        //       // color: Colors.green,
+                        //       duration: const Duration(milliseconds: 500),
+                        //       width:
+                        //           controller.isRecording.value ? width * 0.18 : 0,
+                        //       // Pulsing effect
+                        //       height:
+                        //           controller.isRecording.value ? height * 0.1 : 0,
+                        //
+                        //       child: Center(
+                        //         child: MySubHeadingText(
+                        //           text: controller.recordingDuration.value,
+                        //           color: Colors.black,
+                        //           fontSize: width * 0.04,
+                        //           fontWeight: FontWeight.w700,
+                        //         ),
+                        //       ),
+                        //     )),
 
-                      Obx(() {
-                        return controller.messageText.value.isNotEmpty
-                            ? Padding(
-                                padding: EdgeInsets.symmetric(
-                                    vertical: height * 0.01,
-                                    horizontal: width * 0.03),
-                                child: Obx(() {
-                                  return GestureDetector(
-                                    onTap: () {
-                                      if (controller.textController.value.text
-                                          .isNotEmpty) {
-                                        controller.sendMessage(controller
-                                            .textController.value.text);
+                        Obx(() {
+                          return controller.messageText.value.isNotEmpty
+                              ? Padding(
+                                  padding: EdgeInsets.symmetric(
+                                      vertical: height * 0.01,
+                                      horizontal: width * 0.03),
+                                  child: Obx(() {
+                                    return GestureDetector(
+                                      onTap: () {
+                                        if (controller.textController.value.text
+                                            .isNotEmpty) {
+                                          controller.sendMessage(controller
+                                              .textController.value.text);
 
-                                        controller.messageText.value = '';
-                                        print(controller.messageText.value);
-                                        controller.textController.value.clear();
-                                        _scrollController.animateTo(
-                                          _scrollController
-                                              .position.minScrollExtent,
-                                          duration:
-                                              const Duration(milliseconds: 300),
-                                          curve: Curves.easeOut,
-                                        );
-                                      }
-                                    },
-                                    child: Container(
+                                          controller.messageText.value = '';
+                                          print(controller.messageText.value);
+                                          controller.textController.value.clear();
+                                          _scrollController.animateTo(
+                                            _scrollController
+                                                .position.minScrollExtent,
+                                            duration:
+                                                const Duration(milliseconds: 300),
+                                            curve: Curves.easeOut,
+                                          );
+                                        }
+                                      },
+                                      child:  Container(
                                       width: width * 0.13,
-                                      height: height * 0.1,
-                                      decoration: BoxDecoration(
-                                        color: AppChatColor.appColorPurple,
-                                        shape: BoxShape.circle,
-                                      ),
-                                      child: Padding(
-                                        padding: EdgeInsets.all(width * 0.035),
-                                        child: SvgPicture.asset(
-                                          'assets/svg/icons/chatDetailScreen/sendicon_white.svg',
-                                        ),
-                                      ),
+                                    height: height * 0.1,
+                                    decoration: BoxDecoration(
+                                    color: theme.primaryColor,
+                                    shape: BoxShape.circle,
                                     ),
-                                  );
-                                }),
-                              )
-                            : Padding(
-                                padding: EdgeInsets.symmetric(
-                                    vertical: height * 0.01,
-                                    horizontal: width * 0.03),
-                                child: Obx(() {
-                                  return GestureDetector(
-                                    onTapDown: (_) async {
-                                      // controller.isRecording.value = true;
-                                      // await controller.startRecording();
-                                      print('tttttttt');
-                                    },
-                                    onTapUp: (_) async {
-                                      // Stop recording and send the audio when button is released
-                                      print('ttttyyyyyyyyyyy');
-
-                                      print(controller.durationToSeconds(
-                                          controller.audioDuration.value));
-
-                                      // if (!controller.isCancelled.value) {
-                                      //   print(
-                                      //       '{{{{{{{{{{{{{{{{{{{{{{{{{{{{{object}}}}}}}}}}}}}}}}}}}}}}}}}}}}}');
-                                      //   await controller.stopAndSendAudio(
-                                      //       controller.chatRoomData.value
-                                      //           .chatRoomId!);
-                                      // }
-
-                                      // controller.isRecording.value = false;
-                                    },
-                                    onPanUpdate: (details) {
-                                      // Detect swipe up gesture to cancel the recording
-
-                                      if (details.delta.dy < -10) {
-                                        // controller.cancelRecording();
-                                        print(
-                                            'Swipe up detected, cancelling recording');
-                                        print(
-                                            '+++++++++++++++++++++++++++++++++++++++++++++++++');
-                                      }
-                                    },
-                                    onPanEnd: (_) {
-                                      if (controller.isCancelled.value) {
-                                        // Handle cancel action if swipe up is confirmed
-                                        print(
-                                            'Recording cancelled due to swipe up');
-                                      }
-                                    },
-                                    // onLongPressUp: () {
-                                    //   controller.cancelRecording();
-                                    // },
-                                    child: AnimatedContainer(
-                                      duration:
-                                          const Duration(milliseconds: 500),
-                                      width: controller.isRecording.value
-                                          ? width * 0.16
-                                          : width * 0.13,
-                                      height: controller.isRecording.value
-                                          ? height * 0.1
-                                          : height * 0.1,
-                                      decoration: BoxDecoration(
-                                        color: AppChatColor.appColorPurple,
-                                        shape: BoxShape.circle,
-                                        boxShadow: [
-                                          BoxShadow(
-                                            color: controller.isRecording.value
-                                                ? Colors.green
-                                                : Colors.grey,
-                                            blurRadius:
-                                                controller.isRecording.value
-                                                    ? width * 0.01
-                                                    : 0,
-                                            spreadRadius:
-                                                controller.isRecording.value
-                                                    ? width * 0.012
-                                                    : 0,
-                                          ),
-                                        ],
-                                      ),
-                                      child: Padding(
-                                        padding: EdgeInsets.all(width * 0.04),
-                                        child: SvgPicture.asset(
-                                          'assets/svg/icons/chatDetailScreen/sendicon_white.svg',
-                                          color: controller.isRecording.value
-                                              ? Colors.green
-                                              : Colors.white,
-                                          width: width * 0.08,
-                                          height: width * 0.08,
-                                        ),
-                                      ),
+                                    child: Padding(
+                                    padding: EdgeInsets.all(width * 0.001),
+                                    child:
+                                        Icon(Icons.send, color: Colors.white),
+                                    // SvgPicture.asset(
+                                    // 'assets/svg/icons/chatDetailScreen/sendicon_white.svg',
+                                    // ),
                                     ),
-                                  );
-                                }),
-                              );
-                      })
+                                    ));
+                                  }),
+                                )
+                              : Padding(
+                                  padding: EdgeInsets.symmetric(
+                                      vertical: height * 0.01,
+                                      horizontal: width * 0.03),
+                                  child: Obx(() {
+                                    return GestureDetector(
+                                      onTapDown: (_) async {
+                                        // controller.isRecording.value = true;
+                                        // await controller.startRecording();
+                                        print('tttttttt');
+                                      },
+                                      onTapUp: (_) async {
+                                        // Stop recording and send the audio when button is released
+                                        print('ttttyyyyyyyyyyy');
 
-                      // Padding(
-                      //   padding: EdgeInsets.symmetric(
-                      //       vertical: height * 0.01, horizontal: width * 0.03),
-                      //   child: Container(
-                      //     decoration: const BoxDecoration(
-                      //       color: AppColor.appColorPurple,
-                      //       shape: BoxShape.circle,
-                      //     ),
-                      //     child: GestureDetector(
-                      //       onTapDown: (_) async {
-                      //         // Start recording when button is pressed
-                      //         // await controller.startRecording();
-                      //         print('tttttttt');
-                      //       },
-                      //       onTapUp: (_) async {
-                      //         // Stop recording and send the audio when button is released
-                      //         // await controller.stopAndSendAudio(controller.chatRoomData.value.chatRoomId!);
-                      //         print('ttttyyyyyyyyyyy');
-                      //       },
-                      //       child: Padding(
-                      //         padding:  EdgeInsets.all(15.0),
-                      //         child: SvgPicture.asset('assets/svg/icons/chatDetailScreen/Voice.svg'),
-                      //       ),
-                      //     ),
-                      //   ),
-                      // ),
+                                        print(controller.durationToSeconds(
+                                            controller.audioDuration.value));
 
-                      // Padding(
-                      //   padding: EdgeInsets.symmetric(
-                      //       vertical: height * 0.01, horizontal: width * 0.03),
-                      //   child: Container(
-                      //     decoration: const BoxDecoration(
-                      //       color: AppColor.appColorPurple,
-                      //       shape: BoxShape.circle,
-                      //     ),
-                      //     child: IconButton(
-                      //       icon: SvgPicture.asset(
-                      //           'assets/svg/icons/chatDetailScreen/Voice.svg'),
-                      //       onPressed: () {
-                      //         // Handle voice input
-                      //       },
-                      //     ),
-                      //   ),
-                      // ),
-                    ],
+                                        // if (!controller.isCancelled.value) {
+                                        //   print(
+                                        //       '{{{{{{{{{{{{{{{{{{{{{{{{{{{{{object}}}}}}}}}}}}}}}}}}}}}}}}}}}}}');
+                                        //   await controller.stopAndSendAudio(
+                                        //       controller.chatRoomData.value
+                                        //           .chatRoomId!);
+                                        // }
+
+                                        // controller.isRecording.value = false;
+                                      },
+                                      onPanUpdate: (details) {
+                                        // Detect swipe up gesture to cancel the recording
+
+                                        if (details.delta.dy < -10) {
+                                          // controller.cancelRecording();
+                                          print(
+                                              'Swipe up detected, cancelling recording');
+                                          print(
+                                              '+++++++++++++++++++++++++++++++++++++++++++++++++');
+                                        }
+                                      },
+                                      onPanEnd: (_) {
+                                        if (controller.isCancelled.value) {
+                                          // Handle cancel action if swipe up is confirmed
+                                          print(
+                                              'Recording cancelled due to swipe up');
+                                        }
+                                      },
+                                      // onLongPressUp: () {
+                                      //   controller.cancelRecording();
+                                      // },
+                                      child: AnimatedContainer(
+                                        duration:
+                                            const Duration(milliseconds: 500),
+                                        width: controller.isRecording.value
+                                            ? width * 0.16
+                                            : width * 0.13,
+                                        height: controller.isRecording.value
+                                            ? height * 0.1
+                                            : height * 0.1,
+                                        decoration: BoxDecoration(
+                                          color: theme.primaryColor,
+                                          shape: BoxShape.circle,
+                                          boxShadow: [
+                                            BoxShadow(
+                                              color: controller.isRecording.value
+                                                  ? Colors.green
+                                                  : Colors.grey,
+                                              blurRadius:
+                                                  controller.isRecording.value
+                                                      ? width * 0.01
+                                                      : 0,
+                                              spreadRadius:
+                                                  controller.isRecording.value
+                                                      ? width * 0.012
+                                                      : 0,
+                                            ),
+                                          ],
+                                        ),
+                                        child: Icon(Icons.send, color: controller.isRecording.value
+                                            ? Colors.green
+                                            : Colors.white,),
+                                      ),
+                                    );
+                                  }),
+                                );
+                        })
+
+                        // Padding(
+                        //   padding: EdgeInsets.symmetric(
+                        //       vertical: height * 0.01, horizontal: width * 0.03),
+                        //   child: Container(
+                        //     decoration: const BoxDecoration(
+                        //       color: AppColor.appColorPurple,
+                        //       shape: BoxShape.circle,
+                        //     ),
+                        //     child: GestureDetector(
+                        //       onTapDown: (_) async {
+                        //         // Start recording when button is pressed
+                        //         // await controller.startRecording();
+                        //         print('tttttttt');
+                        //       },
+                        //       onTapUp: (_) async {
+                        //         // Stop recording and send the audio when button is released
+                        //         // await controller.stopAndSendAudio(controller.chatRoomData.value.chatRoomId!);
+                        //         print('ttttyyyyyyyyyyy');
+                        //       },
+                        //       child: Padding(
+                        //         padding:  EdgeInsets.all(15.0),
+                        //         child: SvgPicture.asset('assets/svg/icons/chatDetailScreen/Voice.svg'),
+                        //       ),
+                        //     ),
+                        //   ),
+                        // ),
+
+                        // Padding(
+                        //   padding: EdgeInsets.symmetric(
+                        //       vertical: height * 0.01, horizontal: width * 0.03),
+                        //   child: Container(
+                        //     decoration: const BoxDecoration(
+                        //       color: AppColor.appColorPurple,
+                        //       shape: BoxShape.circle,
+                        //     ),
+                        //     child: IconButton(
+                        //       icon: SvgPicture.asset(
+                        //           'assets/svg/icons/chatDetailScreen/Voice.svg'),
+                        //       onPressed: () {
+                        //         // Handle voice input
+                        //       },
+                        //     ),
+                        //   ),
+                        // ),
+                      ],
+                    ),
                   ),
                 ),
               ),
