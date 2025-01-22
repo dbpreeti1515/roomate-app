@@ -5,8 +5,9 @@ import '../../../theme/theme_helper.dart';
 
 class AppButton extends StatelessWidget {
   final String title ;
+  Color? color ;
   final VoidCallback onTap ;
-  const AppButton({super.key, required this.title, required this.onTap});
+   AppButton( {super.key,this.color , required this.title , required this.onTap});
 
   @override
   Widget build(BuildContext context) {
@@ -14,6 +15,8 @@ class AppButton extends StatelessWidget {
     final height = MediaQuery.of(context ).size.height;
     return ElevatedButton(
       onPressed: onTap,
+      style: ButtonStyle(  backgroundColor: MaterialStateProperty.all(color ?? theme.primaryColor),
+      ),
       child:Container(
         padding: EdgeInsets.symmetric(
             vertical: height*0.01

@@ -126,6 +126,8 @@ class SigninScreen extends StatelessWidget {
                           offset: controller.contactController.text.length),
                     );
                   }
+                  controller.mobileNo.value =  controller.contactController.text;
+
                   controller.validateContactNumber();
                 },
               ),
@@ -176,8 +178,10 @@ class SigninScreen extends StatelessWidget {
                     ? CircularProgressIndicator()
                     : AppButton(
                         title: "Sign in",
+                        color: controller.mobileNo.value.length  == 13 && controller.contactError.value.isEmpty ? theme.primaryColor :  Colors.grey,
                         onTap: () async {
                           print('sign in button clicked');
+                          if(controller.mobileNo.value.length != 13) return;
 
                           controller.isLoadingContact.value = true;
                           bool userExists = await controller.checkIfUserExists(
@@ -290,10 +294,9 @@ class SigninScreen extends StatelessWidget {
     try {
       controller.isLoadingGmail.value = true;
 
-      var sign = await AuthRepository.instance
+      var sign = await Get.put(AuthRepository())
           .signInWIthGoogleUserExistOrNot(router, context);
       print('${sign?.user} and ${sign?.credential}');
-
       controller.isLoadingGmail.value = false;
     } catch (e) {
       controller.isLoadingGmail.value = false;

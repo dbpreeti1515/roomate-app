@@ -152,7 +152,7 @@ class SignupScreen extends GetView {
       //   return;
       // }
 
-      var sign = await AuthRepository.instance
+      var sign = await Get.put(AuthRepository())
           .signInWIthGoogleUserExistOrNot(router, context);
       print('${sign?.user} and ${sign?.credential}');
 
@@ -164,10 +164,10 @@ class SignupScreen extends GetView {
             duration: Duration(seconds: 4),
             context: context);
       }
-    } catch (e) {
+    } catch (e,s) {
       signupController.isLoading.value = false;
       // CM.showSnackBar(context:context,message: e.toString());
-      print(e.toString());
+      print("------------------------ ${e.toString()} $s ");
     }
   }
 }

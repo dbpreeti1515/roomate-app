@@ -255,9 +255,10 @@ class ChateDetailScreenController extends GetxController {
 
   RxBool isImageUploading = false.obs;
 
-  Future<void> uploadImageFile(String chatRoomId, File file) async {
+  Future<void> uploadImageFile(String chatRoomId, File file,BuildContext context) async {
     try {
-      Get.back();
+      Navigator.pop(context);
+      // Get.back();
       await ChatRepository()
           .sendMessage(
         chatRoomId: chatRoomId,

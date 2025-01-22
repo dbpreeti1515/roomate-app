@@ -18,6 +18,7 @@ class SignupContactController extends GetxController {
   var isLoading = false.obs;
   var verificationId = ''.obs;
   var contactError = ''.obs;
+  var mobileNo = ''.obs;
 
   // Method to validate contact number
   void validateContactNumber() {

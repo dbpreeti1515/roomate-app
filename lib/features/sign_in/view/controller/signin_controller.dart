@@ -19,6 +19,7 @@ class SigninController extends GetxController {
   var verificationId = ''.obs;
   // var verificationId = ''.obs;
   var contactError = ''.obs;
+  RxString mobileNo = ''.obs;
 
   // Method to validate contact number
   // void validateContactNumber() {
