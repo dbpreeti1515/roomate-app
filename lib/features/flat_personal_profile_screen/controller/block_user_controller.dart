@@ -3,14 +3,15 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 
+import '../../../core/common/controller/current_user_controller.dart';
 import '../../../core/snackBar/mySncakBar.dart';
 
 class BlockUserController extends GetxController {
   var isLoading = false.obs;
   final TextEditingController reasonController = TextEditingController();
-
+  CurrentUserController currentUserController = Get.put(CurrentUserController());
   // Function to store block user data to Firestore
-  Future<void> blockUser(String blockedUserUid, String message, String timeStamp, BuildContext context) async {
+  Future<void> blockUser( bool isChatRoomIdListCheckRequest, String blockedUserUid, String message, String timeStamp, BuildContext context) async {
     isLoading.value = true; // Show loading indicator
 
     try {
@@ -34,12 +35,36 @@ class BlockUserController extends GetxController {
      }
 
      );
-
+        // if(isChatRoomIdListCheckRequest){
+        //   await deleteChatRoomId(currentUserId: currentUserController.currentUserData.value!.userData.userId, chatRoomIdToDelete: blockedUserUid);
+        //   await deleteChatRoomId(chatRoomIdToDelete: currentUserController.currentUserData.value!.userData.userId, currentUserId: blockedUserUid);
+        //   MySnackBar.showSuccess(message: "User Blocked Successfully", context: context);// Hide loading indicator
+        //   return;
+        // }
+      MySnackBar.showSuccess(message: "User Blocked Successfully", context: context);// Hide loading indicator
     } catch (e) {
       // Handle error
     } finally {
-      isLoading.value = false; // Hide loading indicator
+      isLoading.value = false;
       Navigator.pop(context); // Dismiss the bottom sheet
     }
   }
+  Future<void> deleteChatRoomId({
+    required String currentUserId,
+    required String chatRoomIdToDelete,
+  }) async {
+    try {
+      final userDoc = FirebaseFirestore.instance.collection("Users").doc(currentUserId);
+
+      // Use arrayRemove to delete the specific chatRoomId
+      await userDoc.update({
+        "chatRoomsIdList": FieldValue.arrayRemove([chatRoomIdToDelete]),
+      });
+
+      print("ChatRoom ID '$chatRoomIdToDelete' removed successfully.");
+    } catch (e) {
+      print("Error deleting chatRoomId: $e");
+    }
+  }
+
 }

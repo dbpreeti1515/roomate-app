@@ -376,12 +376,14 @@ class CW {
     double? initialBorderWidth,
     TextInputType? keyboardType,
   }) {
+
     final width = MediaQuery.of(context).size.width;
     final height = MediaQuery.of(context).size.height;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+
         Text(
           title,
           style: Theme.of(context).textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.w600),
@@ -480,7 +482,7 @@ class CW {
 
             // TextFormField for maximum age
             Container(
-              width: width * 0.18,
+              width: width * 0.13,
               height: height * 0.0451,
               padding: EdgeInsets.symmetric(horizontal: width * 0.01),
               decoration: BoxDecoration(
@@ -493,16 +495,17 @@ class CW {
                 keyboardType: TextInputType.number,
                 controller : maxAgeController,
                 maxLength: 2,
+                textAlign: TextAlign.center,
                 decoration:  InputDecoration(
-                    hintText: '45',
-                    border: InputBorder.none,
-                    counterStyle: const TextStyle(height: double.minPositive),
-                    counterText: "",
-                    hintStyle: theme.textTheme.bodyLarge?.copyWith(
-                      color: Colors.grey,
-                      fontWeight: FontWeight.w500,
+                 hintText: '45',
+                 border: InputBorder.none,
+                 counterStyle: const TextStyle(height: double.minPositive),
+                 counterText: "",
+                 hintStyle: theme.textTheme.bodyLarge?.copyWith(
+                 color: Colors.grey,
+                 fontWeight: FontWeight.w500,
                     ),
-                    contentPadding: const EdgeInsets.symmetric(vertical: 10, horizontal: 10),
+                    // contentPadding: const EdgeInsets.symmetric(vertical: 10, horizontal: 10),
                 ),
                   onChanged: onChanged ??
                           (value) {
@@ -522,6 +525,7 @@ class CW {
             )),
           ],
         ),
+
       ],
     );
 

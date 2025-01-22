@@ -5,6 +5,9 @@ import 'block_report_bottom_sheet.dart';
 class ProfileAppBar extends StatelessWidget implements PreferredSizeWidget {
   @override
   Size get preferredSize => Size.fromHeight(50);
+  final String userId;
+  // Constructor to initialize userId
+  ProfileAppBar({required this.userId});
 
   @override
   Widget build(BuildContext context) {
@@ -33,7 +36,7 @@ class ProfileAppBar extends StatelessWidget implements PreferredSizeWidget {
                         topRight: Radius.circular(20),
                       ),
                     ),
-                    builder: (context) => BlockReportBottomSheet(),
+                    builder: (context) => BlockReportBottomSheet(false, userId:userId),
                   );
                 }
               },

@@ -1,14 +1,22 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
+import 'package:roomate/core/common/controller/current_user_controller.dart';
+import 'package:roomate/core/snackBar/mySncakBar.dart';
 import 'package:roomate/features/flat_personal_profile_screen/view/widget/blocked_successfully_bottom_sheet.dart';
 
 import '../../../../theme/theme_helper.dart';
 import '../../controller/block_user_controller.dart';
 
 class ConfirmBlockReportBottomSheet extends StatelessWidget {
+  String userId;
+  bool isChatRoomIdListCheckRequest = false;
+  ConfirmBlockReportBottomSheet(this.isChatRoomIdListCheckRequest,{required this.userId , });
+
   @override
   Widget build(BuildContext context) {
+
     final screenWidth = MediaQuery.of(context).size.width;
     final screenHeight = MediaQuery.of(context).size.height;
     final BlockUserController controller = Get.put(BlockUserController()); // Instantiate the controller
@@ -63,20 +71,22 @@ class ConfirmBlockReportBottomSheet extends StatelessWidget {
               ElevatedButton(
                 onPressed: () async {
                   final timeStamp = DateTime.now().toIso8601String();
-                 await controller.blockUser('user123', controller.reasonController.text, timeStamp,context ); // Example uid
-                  // Execute block/report action here
+                  await controller.blockUser(isChatRoomIdListCheckRequest , userId, controller.reasonController.text, timeStamp,context ); // Example uid
 
-                  showModalBottomSheet(
-                    context: context,
-                    isScrollControlled: true, // This allows the bottom sheet to adjust to the keyboard
-                    shape: const RoundedRectangleBorder(
-                      borderRadius: BorderRadius.only(
-                        topLeft: Radius.circular(20),
-                        topRight: Radius.circular(20),
-                      ),
-                    ),
-                    builder: (context) => BlockedSuccessfullyBottomSheet(),
-                  );
+                  print("$isChatRoomIdListCheckRequest --------------------------");
+
+                  // Execute block/report action here
+                  // showModalBottomSheet(
+                  //   context: context,
+                  //   isScrollControlled: true, // This allows the bottom sheet to adjust to the keyboard
+                  //   shape: const RoundedRectangleBorder(
+                  //     borderRadius: BorderRadius.only(
+                  //       topLeft: Radius.circular(20),
+                  //       topRight: Radius.circular(20),
+                  //     ),
+                  //   ),
+                  //   builder: (context) => BlockedSuccessfullyBottomSheet(),
+                  // );
 
                 },
                 style: ElevatedButton.styleFrom(
@@ -88,7 +98,7 @@ class ConfirmBlockReportBottomSheet extends StatelessWidget {
                   ),
                 ),
                 child: Text(
-                  "Block/Report",
+                  "Block",
                   style: theme.textTheme.bodyLarge?.copyWith(
                     fontSize: screenWidth * 0.041,
                     color: theme.primaryColor,
@@ -102,4 +112,8 @@ class ConfirmBlockReportBottomSheet extends StatelessWidget {
       ),
     );
   }
+
+
+
+
 }

@@ -56,11 +56,15 @@ class TellMeAboutUrController extends GetxController {
 
   // Validation logic
   bool validateFullName() {
+    final regex = RegExp(r'^[a-zA-Z\s]+$');
     if (fullName.value.trim().isEmpty) {
       fullNameError.value = 'Full name is required';
       return false;
     } else if (fullName.value.trim().length < 3) {
       fullNameError.value = 'Full name must be at least 3 characters long';
+      return false;
+    }else if (!regex.hasMatch(fullName.value.trim())) {
+      fullNameError.value = 'Full name must only contain alphabets and spaces';
       return false;
     }
     fullNameError.value = '';

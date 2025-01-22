@@ -53,7 +53,7 @@ class _FlatPersonalProfileScreenState extends State<FlatPersonalProfileScreen> {
     UserData userData = widget.likeProfileData.userData;
 
     return Scaffold(
-      appBar: ProfileAppBar(),
+      appBar: ProfileAppBar(userId : widget.likeProfileData.userData.userId),
       body: Padding(
         padding: const EdgeInsets.all(16.0),
         child: SingleChildScrollView(

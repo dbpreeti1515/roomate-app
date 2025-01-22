@@ -197,15 +197,16 @@ class ProfileScreen extends StatelessWidget {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    SvgPicture.asset(
-                      AppSvg.location_circle,
-                      height: screenHeight * 0.025,
-                    ),
+                    // SvgPicture.asset(
+                    //   AppSvg.location_circle,
+                    //   height: screenHeight * 0.025,
+                    // ),
                     Flexible(
                       child: Center(
                         child: Text(
                           currentUserController.currentUserData.value
                                   ?.tellUsAboutYourself.location ??
+                              // 'Unknown Location ',
                               'Unknown Location',
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,

@@ -45,6 +45,7 @@ class ProfileUpdatedDialog extends StatelessWidget {
                 GestureDetector(
                   onTap: () {
                     Navigator.of(context).pop();
+                    Navigator.of(context).pop();
                   },
                   child: CircleAvatar(
                     radius: screenWidth * 0.04, // Adjusted size for the circular close icon

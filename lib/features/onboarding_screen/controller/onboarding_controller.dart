@@ -25,7 +25,7 @@ class OnboardingController extends GetxController {
     ImageInfoModel(
       AppSvg.imgOnboardng2,
         // AppImage.indian_girl,
-       "Personalize your profile",
+       "Personalize Your Profile",
         "Tell others about your routine, hobbies, and lifestyle to find roommates who vibe with your way of living."
     ),
     ImageInfoModel(

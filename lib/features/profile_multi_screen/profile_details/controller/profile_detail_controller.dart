@@ -174,6 +174,7 @@ class ProfileDetailController extends GetxController {
 
   // Validation logic
   bool validateFullName() {
+    final regex = RegExp(r'^[a-zA-Z\s]+$');
     if (fullNameController.text
         .trim()
         .isEmpty) {
@@ -183,6 +184,10 @@ class ProfileDetailController extends GetxController {
         .trim()
         .length < 3) {
       fullNameError.value = 'Full name must be at least 3 characters long';
+      return false;
+    }else if (!regex.hasMatch(fullNameController.text
+        .trim())) {
+      fullNameError.value = 'Full name must only contain alphabets and spaces';
       return false;
     }
     fullNameError.value = '';
@@ -335,7 +340,7 @@ class ProfileDetailController extends GetxController {
         validateDOB() &&
         gender.isNotEmpty &&
         // location.isNotEmpty &&
-        personalImages.length == 2 || personalImagesUrls.length==2 &&
+        (personalImages.length == 2 || personalImagesUrls.length==2) &&
         selectedServiceTypes.isNotEmpty;
   }
 
@@ -387,12 +392,8 @@ class ProfileDetailController extends GetxController {
             selectedServiceTypes: selectedServiceTypes,
             isSaved: isSaved.value
         );
-
-        CM.showSnackBar(
-
-            message: 'User data saved successfully!', context: context);
+        isSaved.value = false;
         showProfileUpdatedDialog(context,"Profile Updated !","Your profile details have been successfully updated.");
-
         return;
 
       }
@@ -451,11 +452,16 @@ class ProfileDetailController extends GetxController {
     } finally{
 
      await currentUserController.fetchUserDataUid(context);
-//
-     Future.delayed(Duration(seconds: 2),(){
-       isSaved.value = false;
-     Navigator.pop(context);});
-      Navigator.pop(context);
+     isSaved.value = false;
+   //   Future.delayed(Duration(seconds: 3),(){
+   //
+   // if(context.mounted){
+   //   Navigator.pop(context);
+   // }if(context.mounted){
+   //     Navigator.pop(context);
+   //   }
+   //   });
+
     }
   }
 

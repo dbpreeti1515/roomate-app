@@ -388,10 +388,10 @@ class _ProfileDetailScreenState extends State<ProfileDetailScreen> {
               ),
             ) : Center(child: CircularProgressIndicator(),),
           ),
-        
+        //
           bottomNavigationBar: Obx(
                 ()=>controller.isInitialised.value ? Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 16.0), // Adjusts horizontal margin
+                  padding:  EdgeInsets.symmetric(horizontal: 16.0,vertical: height*0.02), // Adjusts horizontal margin
                   child: ElevatedButton(
                     style: ElevatedButton.styleFrom(
                       backgroundColor: theme.primaryColor, // Replace with your preferred button color
@@ -401,10 +401,12 @@ class _ProfileDetailScreenState extends State<ProfileDetailScreen> {
                       ),
                     ),
                     onPressed: () {
+
                       controller.isProfileComplete()  ?
                          controller.saveUserDataToFirebase(context)
                           : MySnackBar.showError(message: "Please Fill all the details", context: context);
-        
+
+
                       },
                     child: controller.isSaved.value ?
         

@@ -1,4 +1,6 @@
 
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:roomate/core/components/appbar/inner_app_bar.dart';
@@ -11,6 +13,9 @@ import 'confirm_block_report_bottomsheet.dart';
 
 class BlockReportBottomSheet extends StatelessWidget {
   final RxBool isButtonEnabled = false.obs;
+  String userId = '';
+  bool isChatRoomIdListCheckRequest = false;
+  BlockReportBottomSheet(this.isChatRoomIdListCheckRequest,{super.key, required this.userId});
   final BlockUserController controller = Get.put(BlockUserController()); // Instantiate the controller
 
   @override
@@ -22,7 +27,6 @@ class BlockReportBottomSheet extends StatelessWidget {
     controller.reasonController.addListener(() {
       isButtonEnabled.value = controller.reasonController.text.isNotEmpty; // Enable button if text is not empty
     });
-
 
     return Padding(
       padding: EdgeInsets.only(
@@ -84,7 +88,7 @@ class BlockReportBottomSheet extends StatelessWidget {
                       topRight: Radius.circular(20),
                     ),
                   ),
-                  builder: (context) => ConfirmBlockReportBottomSheet(),
+                  builder: (context) => ConfirmBlockReportBottomSheet(isChatRoomIdListCheckRequest ,userId: userId,),
                 );
               }  : null,
               style: ElevatedButton.styleFrom(
