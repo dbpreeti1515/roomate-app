@@ -293,38 +293,38 @@ class _ChateDetailScreenViewState extends State<ChateDetailScreenView> {
                       ],
                     ),
                     Spacer(), // Pushes menu to the right side
-                    PopupMenuButton<String>(
-                      icon: Icon(
-                        Icons.more_vert,
-                        color: Colors.white,
-                      ),
-                      onSelected: (value) async {
-                        if (value == 'Block') {
-                         await controller.blockUser(widget.overallModel.userData.userId, true, context);
-                          // showModalBottomSheet(
-                          //   context: context,
-                          //   shape: const RoundedRectangleBorder(
-                          //     borderRadius: BorderRadius.only(
-                          //       topLeft: Radius.circular(20),
-                          //       topRight: Radius.circular(20),
-                          //     ),
-                          //   ),
-                          //   // builder: (context) => BlockReportBottomSheet(true, userId: widget.overallModel.userData.userId,),
-                          //   builder: (context) => BlockReportBottomSheet(true, userId: widget.overallModel.userData.userId,),
-                          // );
-                        }
-                      },
-                      itemBuilder: (BuildContext context) => [
-                        PopupMenuItem(
-                          value: 'Unmatch',
-                          child: Text('Unmatch'),
-                        ),
-                        PopupMenuItem(
-                          value: 'Block',
-                          child: Text('Block / Report User'),
-                        ),
-                      ],
-                    ),
+                    // PopupMenuButton<String>(
+                    //   icon: Icon(
+                    //     Icons.more_vert,
+                    //     color: Colors.white,
+                    //   ),
+                    //   onSelected: (value) async {
+                    //     if (value == 'Block') {
+                    //      await controller.blockUser(widget.overallModel.userData.userId, true, context);
+                    //       // showModalBottomSheet(
+                    //       //   context: context,
+                    //       //   shape: const RoundedRectangleBorder(
+                    //       //     borderRadius: BorderRadius.only(
+                    //       //       topLeft: Radius.circular(20),
+                    //       //       topRight: Radius.circular(20),
+                    //       //     ),
+                    //       //   ),
+                    //       //   // builder: (context) => BlockReportBottomSheet(true, userId: widget.overallModel.userData.userId,),
+                    //       //   builder: (context) => BlockReportBottomSheet(true, userId: widget.overallModel.userData.userId,),
+                    //       // );
+                    //     }
+                    //   },
+                    //   itemBuilder: (BuildContext context) => [
+                    //     PopupMenuItem(
+                    //       value: 'Unmatch',
+                    //       child: Text('Unmatch'),
+                    //     ),
+                    //     PopupMenuItem(
+                    //       value: 'Block',
+                    //       child: Text('Block / Report User'),
+                    //     ),
+                    //   ],
+                    // ),
                   ],
                 )
                     : Center(

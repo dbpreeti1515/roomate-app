@@ -28,6 +28,7 @@ class _ChatScreenState extends State<ChatScreen> {
      controller = Get.put(ChatController(context));
     // controller.onInit();
     super.initState();
+     log('----------Chat screen initialization ');
   }
 
   RefreshController _refreshController =
