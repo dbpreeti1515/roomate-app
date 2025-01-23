@@ -22,6 +22,7 @@ import '../../../core/components/text/my_textfont.dart';
 import '../../../core/constant/app_colors.dart';
 import '../../../data/models/overrall_model.dart';
 import '../../../repository/chatRepo.dart';
+import '../../chat/views/widgets/customeImageView.dart';
 import '../../flat_personal_profile_screen/view/widget/block_report_bottom_sheet.dart';
 import '../controllers/chate_detail_screen_controller.dart';
 
@@ -270,12 +271,14 @@ class _ChateDetailScreenViewState extends State<ChateDetailScreenView> {
                       },
                       child: Container(
                         width: 42,
-                        child : CircleAvatar(
-                          radius: 22.0, // Profile picture size
-                          backgroundImage: NetworkImage(
-                            widget.overallModel.profilePic ?? widget.overallModel.tellUsAboutYourself.personalImages.first,
-                          ),
-                        ),
+                        // child : CircleAvatar(
+                        //   radius: 22.0, // Profile picture size
+                        //   backgroundImage: NetworkImage(
+                        //     widget.overallModel.profilePic ?? widget.overallModel.tellUsAboutYourself.personalImages.first,
+                        //   ),
+                        // ), //
+                        child : CustomeImageview(
+                            imageUrl:  widget.overallModel.profilePic ?? widget.overallModel.tellUsAboutYourself.personalImages.first)
                       ),),
                     SizedBox(width: 12), // Space between avatar and text
                     Column(
