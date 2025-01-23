@@ -99,7 +99,7 @@ class _ChateDetailScreenViewState extends State<ChateDetailScreenView> {
     var width = MediaQuery.of(context).size.width;
     var height = MediaQuery.of(context).size.height;
     // controller.getOppUser(oppositeParticipant.userId);
-
+//
     return Scaffold(
       // appBar: AppBar(
       //   toolbarHeight: width*0.275,
@@ -240,7 +240,7 @@ class _ChateDetailScreenViewState extends State<ChateDetailScreenView> {
       // ),
 
       appBar : PreferredSize(
-        preferredSize: Size.fromHeight(height * 0.1), // Custom height for AppBar
+        preferredSize: Size.fromHeight(height * 0.09), // Custom height for AppBar
         child: ClipRRect(
           borderRadius: BorderRadius.only(
             bottomLeft: Radius.circular(20.0), // Left curve
