@@ -1,4 +1,6 @@
 
+import 'dart:developer';
+
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
@@ -339,6 +341,7 @@ class ChatController extends GetxController {
     Future.delayed(Duration(seconds: 1),(){
       isInitilized.value = true;
     });
+    log("--------------------------controller intitiliazation");
   }
 
 

@@ -158,12 +158,12 @@ class SignupScreen extends GetView {
 
       signupController.isLoading.value = false;
 
-      if (context.mounted) {
-        CM.showSnackBar(
-            message: 'Account Created Successfully...',
-            duration: Duration(seconds: 4),
-            context: context);
-      }
+      // if (context.mounted) {
+      //   CM.showSnackBar(
+      //       message: 'Account Created Successfully...',
+      //       duration: Duration(seconds: 4),
+      //       context: context);
+      // }
     } catch (e,s) {
       signupController.isLoading.value = false;
       // CM.showSnackBar(context:context,message: e.toString());

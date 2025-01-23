@@ -240,7 +240,7 @@ class _ChateDetailScreenViewState extends State<ChateDetailScreenView> {
       // ),
 
       appBar : PreferredSize(
-        preferredSize: Size.fromHeight(height * 0.12), // Custom height for AppBar
+        preferredSize: Size.fromHeight(height * 0.1), // Custom height for AppBar
         child: ClipRRect(
           borderRadius: BorderRadius.only(
             bottomLeft: Radius.circular(20.0), // Left curve
