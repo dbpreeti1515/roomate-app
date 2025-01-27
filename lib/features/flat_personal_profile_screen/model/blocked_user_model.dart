@@ -9,6 +9,9 @@ class BlockUserModel {
     required this.timeStamp,
   });
 
+  //empty constructor
+  BlockUserModel.empty() : this(blockedUserUid: '', message: '', timeStamp: '');
+
   // Factory constructor to create a BlockUserModel from a map (e.g., from Firestore data)
   factory BlockUserModel.fromJson(Map<String, dynamic> json) {
     return BlockUserModel(
@@ -26,4 +29,7 @@ class BlockUserModel {
       'timeStamp': timeStamp,
     };
   }
+
+
+
 }

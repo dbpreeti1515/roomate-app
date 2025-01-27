@@ -2,6 +2,7 @@ import 'dart:developer';
 import 'dart:io';
 import 'package:go_router/go_router.dart';
 import 'package:roomate/core/routes/route_constant.dart';
+import 'package:roomate/features/chateDetailScreen/views/widget/block_report_chat.dart';
 
 import '../../../../theme/theme_helper.dart';
 import 'package:cached_network_image/cached_network_image.dart';
@@ -28,11 +29,13 @@ import '../controllers/chate_detail_screen_controller.dart';
 
 class ChateDetailScreenView extends StatefulWidget {
 
-  ChateDetailScreenView({super.key, required this.chatRoom,required this.overallModel, required this.userName});
+  ChateDetailScreenView({super.key, required this.chatRoom,required this.overallModel, required this.userName, required this.isUserBlockedYou,required this.areYouBlockedUser});
 
   ChatRoomModel chatRoom;
   String userName;
-  OverallModel overallModel ;
+  OverallModel overallModel;
+  bool isUserBlockedYou ;
+  bool areYouBlockedUser;
 
   @override
   State<ChateDetailScreenView> createState() => _ChateDetailScreenViewState();
@@ -99,7 +102,8 @@ class _ChateDetailScreenViewState extends State<ChateDetailScreenView> {
     var width = MediaQuery.of(context).size.width;
     var height = MediaQuery.of(context).size.height;
     // controller.getOppUser(oppositeParticipant.userId);
-//
+
+    log("-----------widget.areYouBlockedUser = -${widget.areYouBlockedUser}");
     return Scaffold(
       // appBar: AppBar(
       //   toolbarHeight: width*0.275,
@@ -266,7 +270,7 @@ class _ChateDetailScreenViewState extends State<ChateDetailScreenView> {
                     ),
                     InkWell(
                       onTap: () {
-                        log("---------------------------overallModel is ${widget.overallModel.userData.name}");
+                        // log("---------------------------overallModel is ${widget.overallModel.userData.name}");
                         context.pushNamed(RouteConstants.flat_personal_profile_screen, extra : {'user' : widget.overallModel, 'fromScreen' : 'explore'});
                       },
                       child: Container(
@@ -295,39 +299,33 @@ class _ChateDetailScreenViewState extends State<ChateDetailScreenView> {
                         ),
                       ],
                     ),
-                    Spacer(), // Pushes menu to the right side
-                    // PopupMenuButton<String>(
-                    //   icon: Icon(
-                    //     Icons.more_vert,
-                    //     color: Colors.white,
-                    //   ),
-                    //   onSelected: (value) async {
-                    //     if (value == 'Block') {
-                    //      await controller.blockUser(widget.overallModel.userData.userId, true, context);
-                    //       // showModalBottomSheet(
-                    //       //   context: context,
-                    //       //   shape: const RoundedRectangleBorder(
-                    //       //     borderRadius: BorderRadius.only(
-                    //       //       topLeft: Radius.circular(20),
-                    //       //       topRight: Radius.circular(20),
-                    //       //     ),
-                    //       //   ),
-                    //       //   // builder: (context) => BlockReportBottomSheet(true, userId: widget.overallModel.userData.userId,),
-                    //       //   builder: (context) => BlockReportBottomSheet(true, userId: widget.overallModel.userData.userId,),
-                    //       // );
-                    //     }
-                    //   },
-                    //   itemBuilder: (BuildContext context) => [
-                    //     PopupMenuItem(
-                    //       value: 'Unmatch',
-                    //       child: Text('Unmatch'),
-                    //     ),
-                    //     PopupMenuItem(
-                    //       value: 'Block',
-                    //       child: Text('Block / Report User'),
-                    //     ),
-                    //   ],
-                    // ),
+                    Spacer(),
+                   widget.areYouBlockedUser ? SizedBox(): PopupMenuButton<String>(
+                      icon: Icon(
+                        Icons.more_vert,
+                        color: Colors.white,
+                      ),
+                      onSelected: (value) async {
+                        if (value == 'Block') {
+                          showModalBottomSheet(
+                            context: context,
+                            shape: const RoundedRectangleBorder(
+                              borderRadius: BorderRadius.only(
+                                topLeft: Radius.circular(20),
+                                topRight: Radius.circular(20),
+                              ),
+                            ),
+                            builder: (context) => BlockReportChat(false, userId: widget.overallModel.userData.userId),
+                          );
+                        }
+                      },
+                      itemBuilder: (BuildContext context) => [
+                        PopupMenuItem(
+                          value: 'Block',
+                          child: Text('Block / Report User'),
+                        ),
+                      ],
+                    ) ,
                   ],
                 )
                     : Center(
@@ -747,13 +745,19 @@ class _ChateDetailScreenViewState extends State<ChateDetailScreenView> {
                     Row(
                       children: [
                         SizedBox(
-                          width: width*0.6,
+                          width: widget.isUserBlockedYou || widget.areYouBlockedUser ? width*0.8 : width*0.6,
                           child: Container(
                             decoration: BoxDecoration(
                               color: Colors.white,
                               borderRadius: BorderRadius.circular(width * 0.1),
                             ),
-                            child: TextField(
+                            child: widget.isUserBlockedYou ? Padding(
+                              padding: const EdgeInsets.all(18.0),
+                              child: Text("${widget.overallModel.tellUsAboutYourself.fullName ?? "User" } Blocked You!",style: theme.textTheme.bodyLarge!.copyWith()),
+                            ) :  widget.areYouBlockedUser ? Padding(
+                              padding: const EdgeInsets.all(18.0),
+                              child: Text("You have Blocked ${widget.overallModel.tellUsAboutYourself.fullName ?? "User" }!  " ,style: theme.textTheme.bodyLarge!.copyWith()),
+                            )  : TextField(
                               controller: controller.textController.value,
                               onChanged: (value) {
                                 controller.messageText.value = value;
@@ -857,7 +861,7 @@ class _ChateDetailScreenViewState extends State<ChateDetailScreenView> {
                         //     )),
 
 
-                        IconButton(onPressed: (){
+                        widget.isUserBlockedYou || widget.areYouBlockedUser ?  SizedBox(): IconButton(onPressed: (){
                           _showAttachmentOptions(
                               context,
                               width,
@@ -865,11 +869,9 @@ class _ChateDetailScreenViewState extends State<ChateDetailScreenView> {
                                   .chatRoomData
                                   .value
                                   .chatRoomId!);
-                        }, icon: SvgPicture.asset(
-                            'assets/svg/icons/chatDetailScreen/clipIcon.svg', width: width*0.06,),
-                        ),
+                        }, icon: SvgPicture.asset( 'assets/svg/icons/chatDetailScreen/clipIcon.svg', width: width*0.06,),),
 
-                        Padding(
+                        widget.isUserBlockedYou || widget.areYouBlockedUser ? SizedBox() :Padding(
                           padding: EdgeInsets.symmetric(
                               vertical: height * 0.01,
                               horizontal: width * 0.035),
@@ -944,7 +946,7 @@ class _ChateDetailScreenViewState extends State<ChateDetailScreenView> {
                           //         ),
                           //       ));
                           // }),
-                        )
+                        ) ,
 
                         // Padding(
                         //   padding: EdgeInsets.symmetric(
@@ -1200,6 +1202,7 @@ class FullScreenImageViewLocalImage
             ],
           ),
         ));
+
   }
 }
 // if (message.audioUrl != null && message.audioUrl!.isNotEmpty)

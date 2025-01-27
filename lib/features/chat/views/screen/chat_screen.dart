@@ -6,7 +6,7 @@ import 'package:get/get.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 import 'package:roomate/core/common/controller/current_user_controller.dart';
 import 'package:roomate/core/constant/app_colors.dart';
-import 'package:roomate/theme/theme_helper.dart';
+import 'package:roomate/features/chat/views/widgets/chat.dart';
 import '../../../../core/components/appbar/inner_app_bar.dart';
 import '../../../../core/components/text/my_textfont.dart';
 import '../../controllers/chat_controller.dart';
@@ -21,11 +21,16 @@ class ChatScreen extends StatefulWidget {
 }
 
 class _ChatScreenState extends State<ChatScreen> {
-  late ChatController controller ;
+  late ChatController controller;
 
   @override
   void initState() {
+    if( Get.isRegistered<ChatController>()){
+      Get.delete<ChatController>();
+    }
+
      controller = Get.put(ChatController(context));
+    controller.initialisation();
     // controller.onInit();
     super.initState();
      log('----------Chat screen initialization ');
@@ -82,49 +87,48 @@ class _ChatScreenState extends State<ChatScreen> {
           ],
         ),
       ),
-      body : SmartRefresher(
-        enablePullDown: true,
-        enablePullUp: true,
-        // header: WaterDropHeader(),
-        controller: _refreshController,
-        onRefresh: _onRefresh,
-        onLoading: _onLoading,
-        child: Obx(
-          () => controller.isInitilized.value && currentUserController.currentUserData.value!=null ?
-          Column(
-            children: [
-              controller.newConnectionList.value.isNotEmpty
-                  ? NewConnectionsSection()
-                  : Container(),
+      body : Obx(
+        () => controller.isInitilized.value && currentUserController.currentUserData.value!=null ?
+        Column(
+          children: [
+            controller.newConnectionList.value.isNotEmpty
+                ? NewConnectionsSection()
+                : Container(),
 
-              SizedBox(height: height * 0.02),
-              controller.newConnectionList.value.isNotEmpty
-                  ? Divider()
-                  : Container(),
+            SizedBox(height: height * 0.02),
+            controller.newConnectionList.value.isNotEmpty
+                ? Divider()
+                : Container(),
 
-              controller.chatRoomDisplayList.value.isNotEmpty
-                  ? Expanded(child: ChatList())
-                  : Expanded(
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      children: [
-                        SvgPicture.asset(
-                          'assets/svg/icons/empty-box.svg',
-                          width: width * 0.3,
-                        ),
-                        MySubHeadingText(
-                          text: 'No Chat Found',
-                          fontSize: width * 0.036,
-                          fontWeight: FontWeight.w600,
-                          color: Colors.black,
-                        ),
-                      ],
-                    ),
+            controller.chatRoomDisplayList.value.isNotEmpty
+                ? Expanded(child: SmartRefresher(
+                enablePullDown: true,
+                enablePullUp: false,
+                // header: WaterDropHeader(),
+                controller: _refreshController,
+                onRefresh: _onRefresh,
+                onLoading: _onLoading,
+                child: ChatList()))
+                : Expanded(
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      SvgPicture.asset(
+                        'assets/svg/icons/empty-box.svg',
+                        width: width * 0.3,
+                      ),
+                      MySubHeadingText(
+                        text: 'No Chat Found',
+                        fontSize: width * 0.036,
+                        fontWeight: FontWeight.w600,
+                        color: Colors.black,
+                      ),
+                    ],
                   ),
-            ],
-          ) : Center(child: CircularProgressIndicator()),
-        ),
+                ),
+          ],
+        ) : Center(child: CircularProgressIndicator()),
       ),
     );
   }

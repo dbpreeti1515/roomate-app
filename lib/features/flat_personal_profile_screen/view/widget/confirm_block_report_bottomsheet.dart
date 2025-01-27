@@ -2,7 +2,9 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
+import 'package:go_router/go_router.dart';
 import 'package:roomate/core/common/controller/current_user_controller.dart';
+import 'package:roomate/core/routes/route_constant.dart';
 import 'package:roomate/core/snackBar/mySncakBar.dart';
 import 'package:roomate/features/flat_personal_profile_screen/view/widget/blocked_successfully_bottom_sheet.dart';
 
@@ -88,6 +90,9 @@ class ConfirmBlockReportBottomSheet extends StatelessWidget {
                   //   builder: (context) => BlockedSuccessfullyBottomSheet(),
                   // );
 
+                  Get.delete<BlockUserController>();
+
+                 context.pushReplacement(AppRoutes.custom_bottom_bar);
                 },
                 style: ElevatedButton.styleFrom(
                   minimumSize: Size(screenWidth * 0.41, screenHeight * 0.07),

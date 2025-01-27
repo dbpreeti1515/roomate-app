@@ -326,24 +326,26 @@ class ChatController extends GetxController {
     return DateFormat.yMMMd().format(messageDate); // Show date, e.g., Oct 3, 2024
   }
 
-  @override
-  Future<void> onInit() async {
-
-    super.onInit();
-    initialisation();
-
-  }
+  // @override
+  // Future<void> onInit() async {
+  //
+  //   super.onInit();
+  //  // initialisation();
+  //
+  // }
 
   Future<void> initialisation()async {
     isInitilized.value = false;
     await getNewConnections(context);
     await loadChatRoomsInRealTime(context);
+    await Get.delete<CurrentUserController>();
+    await currentUserController.fetchUserDataUid(context);
     Future.delayed(Duration(seconds: 1),(){
       isInitilized.value = true;
     });
     log("--------------------------controller intitiliazation");
   }
-
+//
 
   var connections = List.generate(
     7,
