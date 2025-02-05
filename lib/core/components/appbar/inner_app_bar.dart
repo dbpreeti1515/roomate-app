@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:roomate/core/components/text/my_text_poppins.dart';
 
 import '../../../theme/theme_helper.dart';
 import '../../constant/app_colors.dart';
@@ -69,14 +70,17 @@ class InnerAppBar extends StatelessWidget {
                       GoRouter.of(context).pop();
                     }),
         centerTitle: centerTitle ?? false,
-        title:  Text(
-          title,
-          style: theme.textTheme.headlineMedium!.copyWith(
-            color: textColor ?? Colors.black ,
-            fontWeight: FontWeight.w500,
-          ),
+        title:  MyTextPoppins(
+          text : title,
+          color: textColor ?? Colors.black ,
+          fontWeight: FontWeight.w600,
+          // style: theme.textTheme.headlineMedium!.copyWith(
+          //   color: textColor ?? Colors.black ,
+          //   fontWeight: FontWeight.w500,
+          // ),
           maxLines: 2,
-          overflow: TextOverflow.visible,
+          fontSize: AppSizer.fontSize22,
+          // overflow: TextOverflow.visible,
         )
       ),
     );

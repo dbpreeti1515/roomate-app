@@ -1,21 +1,29 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:get/get_core/src/get_main.dart';
+import 'package:roomate/core/constant/app_sizer.dart';
+
+import '../controller/profile_screen_controller.dart';
 
 class ImagePreviewDialog extends StatelessWidget {
   final String imagePath;
   final VoidCallback onSave;
   final VoidCallback onReplace;
+  final BuildContext context;
 
-  const ImagePreviewDialog({
+   ImagePreviewDialog({
     super.key,
     required this.imagePath,
     required this.onSave,
     required this.onReplace,
+    required this.context,
   });
 
   @override
   Widget build(BuildContext context) {
+    final ProfileScreenController profileScreenController = Get.put(ProfileScreenController(context));
     return Dialog(
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
       child: Padding(
@@ -45,19 +53,25 @@ class ImagePreviewDialog extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               children: [
                 ElevatedButton(
-                  onPressed: onReplace,
+                  onPressed: (){
+                    Navigator.pop(context);
+                  },
                   style: ElevatedButton.styleFrom(
                     backgroundColor: Colors.grey[300],
-                    minimumSize: const Size(120, 50),
+                    minimumSize: const Size(140, 60), // Set width and height//
                   ),
-                  child: Text("Replace"),
+                  child: Text("Cancel"),
                 ),
-                ElevatedButton(
-                  onPressed: onSave,
-                  style: ElevatedButton.styleFrom(
-                    minimumSize: const Size(120, 50), // Set width and height
-                  ),
-                  child: Text("Save", style: TextStyle(color: Colors.white)),
+                Obx(
+                   () {
+                    return ElevatedButton(
+                      onPressed: onSave,
+                      style: ElevatedButton.styleFrom(//
+                        minimumSize: const Size(140, 60), // Set width and height//
+                      ),
+                      child: profileScreenController.isLoading.value ? CircularProgressIndicator( color: Colors.white,strokeWidth: 4,) :  Text("Save", style: TextStyle(color: Colors.white)),
+                    );
+                  }
                 ),
               ],
             ),

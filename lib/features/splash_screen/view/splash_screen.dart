@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:roomate/core/constant/app_sizer.dart';
 import 'package:roomate/core/constant/app_svg.dart';
 import 'package:roomate/core/network/network_manager.dart';
 import '../../../theme/theme_helper.dart';
@@ -14,6 +15,7 @@ class SplashScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     Get.put(NetworkManager());
+    AppRes.init(context);
     final GoRouter router = GoRouter.of(context);
     controller.manageSession(router);
     return Scaffold(

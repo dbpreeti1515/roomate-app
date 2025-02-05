@@ -10,6 +10,8 @@ import 'package:roomate/core/common/common_widget.dart';
 import 'package:roomate/core/components/buttons/app_button.dart';
 import 'package:roomate/core/components/buttons/sideOutlineButton.dart';
 import 'package:roomate/features/sign_in/view/controller/signin_controller.dart';
+import '../../../../core/components/text/my_text_poppins.dart';
+import '../../../../core/constant/app_sizer.dart';
 import '../../../../core/constant/app_svg.dart';
 import '../../../../core/routes/route_constant.dart';
 import '../../../../data/repositories/auth_repository.dart';
@@ -59,23 +61,23 @@ class SigninScreen extends StatelessWidget {
                 width: width * 0.1,
               ),
               SizedBox(height: height * 0.035),
-              RichText(
-                  text: TextSpan(
-                text: 'Welcome to ',
-                style: theme.textTheme.headlineMedium?.copyWith(
-                  color: Colors.black,
-                  fontWeight: FontWeight.w400,
-                ),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  TextSpan(
+                  MyTextPoppins(
+                    text: 'Welcome to ',
+                    color: Colors.black,
+                    fontWeight: FontWeight.w600,
+                    fontSize: AppSizer.fontSize22,
+                  ),
+                  MyTextPoppins(
                     text: 'RoomEase',
-                    style: theme.textTheme.headlineMedium?.copyWith(
-                      color: theme.primaryColor,
-                      fontWeight: FontWeight.w600,
-                    ),
+                    color: theme.primaryColor,
+                    fontWeight: FontWeight.w600,
+                    fontSize: AppSizer.fontSize22,
                   ),
                 ],
-              )),
+              ),
               SizedBox(
                 height: height * 0.039,
               ),

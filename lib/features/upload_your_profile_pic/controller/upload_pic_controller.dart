@@ -7,18 +7,21 @@ import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:roomate/core/common/common_method.dart';
+import 'package:roomate/core/common/controller/current_user_controller.dart';
 import 'package:roomate/core/constant/app_images.dart';
+import 'package:roomate/core/snackBar/mySncakBar.dart';
 import 'package:roomate/features/tell_us_about_yourself/repository/tell_me_about_ur_repository.dart';
 import 'package:roomate/features/upload_your_profile_pic/repo/upload_pic_repo.dart';
 
 import '../../../core/routes/route_constant.dart';
 import '../../../data/firebase/firebase_storage/firebase_storage_setup.dart';
+import '../../profile_multi_screen/profile_details/controller/profile_detail_controller.dart';
 
 class UploadPicController extends GetxController {
   var personalImage = ''.obs; // Store image paths
 
   var selectedServiceTypes = <String>[].obs;
-
+  ProfileDetailController profileDetailController = Get.put(ProfileDetailController());
   RxBool isSaved = false.obs;
 
   // Firebase Auth instance to get current user's UID
@@ -58,10 +61,12 @@ class UploadPicController extends GetxController {
           imageUrls = imageUrl;
           personalImage.value = imageUrl;
         } else {
-          throw Exception('Failed to upload image.');
+          MySnackBar.showError(message: 'Failed to upload image.', context:context);
+          return;
         }
       } else {
-        throw Exception('Image file does not exist: $personalImage');
+        MySnackBar.showError(message: 'Image file does not exist: $personalImage', context:context);
+        return;
       }
 
       await _repository.saveUserData(
@@ -80,10 +85,12 @@ class UploadPicController extends GetxController {
       // if (onComplete != null) {
       //   onComplete();
       // }
-    } catch (e) {
-      print('Error saving user data: $e');
-      CM.showSnackBar(message: 'Error ${e.toString()}', context: context);
+    } catch (e,s) {//
+      log('Error saving user data: $e $s');
+      CM.showSnackBar(message: 'Error ${e.toString() } $s', context: context);
     } finally {
+      await Get.put(CurrentUserController()).fetchUserDataUid(context);
+//
       isSaved.value = false;
     }
   }

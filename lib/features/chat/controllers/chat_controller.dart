@@ -29,8 +29,6 @@ class ChatController extends GetxController {
   RxBool isLoading = false.obs;
   RxBool isInitilized = false.obs;
 
-
-
   Future getNewConnections(BuildContext context) async{
     isLoading.value = true;
     ChatRepository().getMatchedUserListStream().listen((matchesList) async {

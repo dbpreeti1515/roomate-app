@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:go_router/go_router.dart';
 import 'package:roomate/core/routes/route_constant.dart';
 import 'package:roomate/features/chateDetailScreen/views/widget/block_report_chat.dart';
+import 'package:roomate/features/chateDetailScreen/views/widget/report_user_dropdown.dart';
 
 import '../../../../theme/theme_helper.dart';
 import 'package:cached_network_image/cached_network_image.dart';
@@ -315,17 +316,32 @@ class _ChateDetailScreenViewState extends State<ChateDetailScreenView> {
                                 topRight: Radius.circular(20),
                               ),
                             ),
-                            builder: (context) => BlockReportChat(false, userId: widget.overallModel.userData.userId),
+                            builder: (context) => BlockReportChat(false.obs,false, userId: widget.overallModel.userData.userId),
+                          );
+                        } else{
+                          showModalBottomSheet(
+                            context: context,
+                            shape: const RoundedRectangleBorder(
+                              borderRadius: BorderRadius.only(
+                                topLeft: Radius.circular(20),
+                                topRight: Radius.circular(20),
+                              ),
+                            ),
+                            builder: (context) => ReportUserDropdown(true.obs, false, userId: widget.overallModel.userData.userId),
                           );
                         }
                       },
                       itemBuilder: (BuildContext context) => [
                         PopupMenuItem(
                           value: 'Block',
-                          child: Text('Block / Report User'),
+                          child: Text('Block'),
+                        ),
+                        PopupMenuItem(
+                          value: 'Report User',
+                          child: Text('Report User'),
                         ),
                       ],
-                    ) ,
+                    ),
                   ],
                 )
                     : Center(
@@ -1002,7 +1018,6 @@ class _ChateDetailScreenViewState extends State<ChateDetailScreenView> {
         ],
       ),
     );
-
   }
 
 

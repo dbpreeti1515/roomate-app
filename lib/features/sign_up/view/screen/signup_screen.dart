@@ -4,6 +4,8 @@ import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:roomate/core/components/buttons/sideOutlineButton.dart';
+import 'package:roomate/core/components/text/my_text_poppins.dart';
+import 'package:roomate/core/constant/app_sizer.dart';
 import 'package:roomate/core/routes/route_constant.dart';
 import '../../../../core/common/common_method.dart';
 import '../../../../core/constant/app_svg.dart';
@@ -44,23 +46,23 @@ class SignupScreen extends GetView {
               width: width * 0.1,
             ),
             SizedBox(height: height * 0.025),
-            RichText(
-                text: TextSpan(
-              text: 'Welcome to ',
-              style: theme.textTheme.headlineMedium?.copyWith(
-                color: Colors.black,
-                fontWeight: FontWeight.w400,
-              ),
-              children: [
-                TextSpan(
-                  text: 'RoomEase',
-                  style: theme.textTheme.headlineMedium?.copyWith(
-                    color: theme.primaryColor,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-              ],
-            )),
+             Row(
+               mainAxisAlignment: MainAxisAlignment.center,
+               children: [
+                 MyTextPoppins(
+                             text: 'Welcome to ',
+                             color: Colors.black,
+                             fontWeight: FontWeight.w600,
+                             fontSize: AppSizer.fontSize22,
+                           ),
+                 MyTextPoppins(
+                   text: 'RoomEase',
+                   color: theme.primaryColor,
+                   fontWeight: FontWeight.w600,
+                   fontSize: AppSizer.fontSize22,
+                 ),
+               ],
+             ),
             SizedBox(height: height * 0.025),
             SideOutlineButton(
               title: "Continue With Contact Number",

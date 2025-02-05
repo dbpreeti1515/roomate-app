@@ -10,6 +10,11 @@ class BlockUserController extends GetxController {
   var isLoading = false.obs;
   final TextEditingController reasonController = TextEditingController();
   CurrentUserController currentUserController = Get.put(CurrentUserController());
+
+  RxString selectedReason = "Spam".obs;
+  RxBool isOtherSelected = false.obs;
+  // TextEditingController reasonController = TextEditingController();
+  RxString reasonText = ''.obs;
   // Function to store block user data to Firestore
   Future<void> blockUser( bool isChatRoomIdListCheckRequest, String blockedUserUid, String message, String timeStamp, BuildContext context) async {
     isLoading.value = true; // Show loading indicator
