@@ -11,6 +11,7 @@ import '../../../../core/constant/app_sizer.dart';
 import '../../../../core/routes/route_constant.dart';
 import '../../../../data/services/image_picker/file_picker.dart';
 import '../../../../theme/theme_helper.dart';
+import '../../../list_your_flat_screen/controller/list_your_flat_controller.dart';
 import '../../../upload_your_profile_pic/controller/upload_pic_controller.dart';
 import 'package:roomate/features/chat/views/widgets/customeImageView.dart';
 
@@ -304,6 +305,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         title: 'List Your Flat',
                         context: context,
                         onTap: () {
+                          Get.delete<ListYourFlatController>();
                           context.pushNamed(RouteConstants.list_your_flat_update);
                         },
                       ),

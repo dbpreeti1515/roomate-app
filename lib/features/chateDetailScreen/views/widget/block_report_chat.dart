@@ -93,7 +93,7 @@ class BlockReportChat extends StatelessWidget {
                 );
               }  : null,
               style: ElevatedButton.styleFrom(
-                minimumSize: Size(double.infinity, screenHeight * 0.06), // Responsive button height
+                minimumSize: Size(double.infinity, screenHeight * 0.07), // Responsive button height
                 backgroundColor:  Theme.of(context).primaryColor, // Primary color when button is enabled
 
                 shape: RoundedRectangleBorder(
@@ -108,7 +108,10 @@ class BlockReportChat extends StatelessWidget {
                   fontSize: screenWidth * 0.04, // Responsive font size for button text
                 ),
               ),
+
             )),
+
+            SizedBox(height: screenHeight * 0.03),
           ],
         ),
       ),

@@ -147,7 +147,7 @@ class ReportUserDropdown extends StatelessWidget {
                      print("___________________________ $bool");
                   },
                 style: ElevatedButton.styleFrom(
-                  minimumSize: Size(double.infinity, screenHeight * 0.06),
+                  minimumSize: Size(double.infinity, screenHeight * 0.07),
                   backgroundColor: (reportController.selectedReason.value.isNotEmpty &&
                       (reportController.selectedReason.value != "Other" ||
                           reportController.reasonController.text.isNotEmpty))
@@ -167,6 +167,8 @@ class ReportUserDropdown extends StatelessWidget {
                 ),
               ),
             ),
+
+            SizedBox(height: screenHeight * 0.03),
           ],
         ),
       ),

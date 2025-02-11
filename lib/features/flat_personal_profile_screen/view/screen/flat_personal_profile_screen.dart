@@ -58,7 +58,9 @@ class _FlatPersonalProfileScreenState extends State<FlatPersonalProfileScreen> {
       () => Stack(
         children: [
           Scaffold(
-            appBar: ProfileAppBar(userId: widget.likeProfileData.userData.userId,),
+            appBar: ProfileAppBar(
+              userId: widget.likeProfileData.userData.userId,
+            ),
             body: Padding(
               padding: const EdgeInsets.all(16.0),
               child: SingleChildScrollView(

@@ -132,7 +132,7 @@ import '../view/widget/profile_updated_dialog.dart';
 
 
 class ProfileDetailController extends GetxController {
-
+  static ProfileDetailController get instance => Get.find();
   // Form fields
   // var fullName = ''.obs;
   var dayOfBirth = ''.obs;
@@ -270,8 +270,21 @@ class ProfileDetailController extends GetxController {
     validateBio();
   }
 
-  void updateLocation(String loc) {
-    location.value = loc;
+  // void updateLocation(String loc) {
+  //   location.value = loc;
+  // }
+
+  void updateLocation({
+    required String locality,
+    required String city,
+    required String lat,
+    required String lng,
+  }) {
+    location.value = "$locality";
+    latitude.value = lat;
+    longitude.value = lng;
+
+    // log('----------ff----------- ${location.value}');
   }
 
   void updateDayOfBirth(String day) {

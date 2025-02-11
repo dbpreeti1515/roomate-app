@@ -291,6 +291,7 @@ import '../../../../tell_us_about_yourself/view/widget/gender_section_tell_us_wi
 import '../../../../tell_us_about_yourself/view/widget/interests_selection_tell_us_widget.dart';
 import '../../../../tell_us_about_yourself/view/widget/upload_personal_images_tell_us_widget.dart';
 import '../../controller/profile_detail_controller.dart';
+import '../widget/location_field_profile_detail.dart';
 
 class ProfileDetailScreen extends StatefulWidget {
   const ProfileDetailScreen({super.key});
@@ -380,7 +381,7 @@ class _ProfileDetailScreenState extends State<ProfileDetailScreen> {
                     DobProfileWidget(width: width),
                     GenderSelectionProfileWidget(controller: controller),
                     BioFieldProfileWidget(width: width),
-                    // LocationsFieldProfileWidget(),
+                    LocationFieldProfileDetail(),
                     UploadPersonalImagesProfileWidget(controller: controller),
                     InterestsSelectionProfileWidget(controller: controller),
                   ],

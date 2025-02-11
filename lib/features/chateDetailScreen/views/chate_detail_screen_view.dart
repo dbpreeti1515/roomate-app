@@ -20,6 +20,7 @@ import 'package:path_provider/path_provider.dart';
 import 'package:shimmer/shimmer.dart';
 import '../../../commonModals/chatRoomModel.dart';
 import '../../../core/common/common_widget.dart';
+import '../../../core/components/text/my_text_poppins.dart';
 import '../../../core/components/text/my_textfont.dart';
 import '../../../core/constant/app_colors.dart';
 import '../../../data/models/overrall_model.dart';
@@ -252,7 +253,7 @@ class _ChateDetailScreenViewState extends State<ChateDetailScreenView> {
             bottomRight: Radius.circular(20.0), // Right curve
           ),
           child: AppBar(
-            backgroundColor: theme.primaryColor, // AppBar background color
+            backgroundColor: AppColor.appBarprimaryColor, // AppBar background color
             automaticallyImplyLeading: false, // Disable default back button
             flexibleSpace: Padding(
               padding: EdgeInsets.only(top: height * 0.04), // Adjust top padding
@@ -428,8 +429,9 @@ class _ChateDetailScreenViewState extends State<ChateDetailScreenView> {
                             color: message.messageType == MessageType.image
                                 ? Colors.transparent
                                 : isSent
-                                    ? AppChatColor.chatReceiver.withOpacity(0.5)
-                                    : AppChatColor.chatSender.withOpacity(0.1),
+                                    // ? AppChatColor.chatReceiver
+                                    ? Color(0xFF188CA3).withOpacity(0.25)
+                                    : AppChatColor.chatSender,
                             borderRadius: BorderRadius.only(
                               topLeft: Radius.circular(width * 0.025),
                               topRight: Radius.circular(width * 0.025),
@@ -455,10 +457,10 @@ class _ChateDetailScreenViewState extends State<ChateDetailScreenView> {
                               // Display the message text if available
                               if (message.message.isNotEmpty &&
                                   message.messageType == MessageType.text)
-                                MySubHeadingText(
+                                MyTextPoppins(
                                   text: message.message,
-                                  color: isSent ? Colors.white : Colors.black,
-                                  fontSize: width * 0.045,
+                                  color: isSent ? Colors.black : Colors.black,
+                                  fontSize: width * 0.041,
                                   fontWeight: FontWeight.w500,
                                   textAlign: TextAlign.start,
                                 ),
@@ -513,7 +515,7 @@ class _ChateDetailScreenViewState extends State<ChateDetailScreenView> {
                                                 : Colors.black,
                                             size: width * 0.05),
                                         SizedBox(width: width * 0.02),
-                                        MySubHeadingText(
+                                        MyTextPoppins(
                                           text: 'Audio Message',
                                           color: isSent
                                               ? Colors.white
@@ -526,7 +528,7 @@ class _ChateDetailScreenViewState extends State<ChateDetailScreenView> {
                                             mainAxisAlignment:
                                                 MainAxisAlignment.end,
                                             children: [
-                                              MySubHeadingText(
+                                              MyTextPoppins(
                                                   text: message.audioDuration ??
                                                       '00:00',
                                                   color: isSent
@@ -568,7 +570,7 @@ class _ChateDetailScreenViewState extends State<ChateDetailScreenView> {
                                     //         SizedBox(
                                     //           width: width * 0.02,
                                     //         ),
-                                    //         MySubHeadingText(
+                                    //         MyTextPoppins(
                                     //             text: message.audioUrl ==
                                     //                     controller
                                     //                         .playingUrl.value
@@ -621,7 +623,7 @@ class _ChateDetailScreenViewState extends State<ChateDetailScreenView> {
                                             color: Colors.white,
                                             size: width * 0.05),
                                         SizedBox(width: width * 0.02),
-                                        MySubHeadingText(
+                                        MyTextPoppins(
                                           text: 'Audio Message',
                                           color: Colors.white,
                                           fontSize: width * 0.03,
@@ -632,7 +634,7 @@ class _ChateDetailScreenViewState extends State<ChateDetailScreenView> {
                                             mainAxisAlignment:
                                                 MainAxisAlignment.end,
                                             children: [
-                                              MySubHeadingText(
+                                              MyTextPoppins(
                                                   text: '00:00',
                                                   color: Colors.white,
                                                   fontSize: width * 0.03,
@@ -661,7 +663,7 @@ class _ChateDetailScreenViewState extends State<ChateDetailScreenView> {
                                         SizedBox(
                                           width: width * 0.02,
                                         ),
-                                        MySubHeadingText(
+                                        MyTextPoppins(
                                             text: "00:00",
                                             color: Colors.white,
                                             fontSize: width * 0.03,
@@ -684,7 +686,7 @@ class _ChateDetailScreenViewState extends State<ChateDetailScreenView> {
                                               MessageType.image
                                           ? Colors.black
                                           : isSent
-                                              ? Colors.white70
+                                              ? Colors.black54
                                               : Colors.black54,
                                       fontSize: width * 0.03,
                                     ),
@@ -717,7 +719,7 @@ class _ChateDetailScreenViewState extends State<ChateDetailScreenView> {
                     ? Row(
                         mainAxisAlignment: MainAxisAlignment.end,
                         children: [
-                          MySubHeadingText(
+                          MyTextPoppins(
                             text: 'Swipe Up ↑ Or Click Here To Cancel',
                             color: Colors.black,
                             fontSize: width * 0.03,
@@ -748,8 +750,8 @@ class _ChateDetailScreenViewState extends State<ChateDetailScreenView> {
               ),
               Container(
                 padding: EdgeInsets.all(width*0.03),
-                color: AppChatColor.chatScreenBlue.withOpacity(0.3),
-                height: height * 0.1,
+                color: AppChatColor.chatScreenBlue.withOpacity(0.15),
+                height: height * 0.095,
                 child: Container(
                   decoration: BoxDecoration(
                     color: Colors.white,
@@ -867,7 +869,7 @@ class _ChateDetailScreenViewState extends State<ChateDetailScreenView> {
                         //           controller.isRecording.value ? height * 0.1 : 0,
                         //
                         //       child: Center(
-                        //         child: MySubHeadingText(
+                        //         child: MyTextPoppins(
                         //           text: controller.recordingDuration.value,
                         //           color: Colors.black,
                         //           fontSize: width * 0.04,
@@ -1164,7 +1166,7 @@ class FullScreenImageViewLocalImage
     var height = MediaQuery.of(context).size.height;
     return Scaffold(
         appBar: AppBar(
-          title: MySubHeadingText(
+          title: MyTextPoppins(
             text: 'Image Preview',
             fontSize: width * 0.05,
             color: Colors.black,
@@ -1709,7 +1711,7 @@ class FullScreenImageViewLocalImage
 //                           child: Column(
 //                             crossAxisAlignment: CrossAxisAlignment.end,
 //                             children: [
-//                               MySubHeadingText(
+//                               MyTextPoppins(
 //                                 text: message.message,
 //                                 color: isSent ? Colors.white : Colors.black,
 //                                 fontSize: width * 0.045,
@@ -2006,13 +2008,13 @@ class FullScreenImageViewLocalImage
 //               () => Column(
 //             crossAxisAlignment: CrossAxisAlignment.start,
 //             children: [
-//               MySubHeadingText(
+//               MyTextPoppins(
 //                 text: controller.userName.value,
 //                 color: Colors.black,
 //                 fontWeight: FontWeight.bold,
 //                 fontSize: width * 0.045,
 //               ),
-//               MySubHeadingText(
+//               MyTextPoppins(
 //                 text: 'Today',
 //                 color: Colors.black,
 //                 fontWeight: FontWeight.bold,
@@ -2050,7 +2052,7 @@ class FullScreenImageViewLocalImage
 //                       size: width * 0.05,
 //                     ),
 //                     SizedBox(width: width * 0.01),
-//                     MySubHeadingText(
+//                     MyTextPoppins(
 //                       text: 'Theme',
 //                       color: Colors.black,
 //                       fontWeight: FontWeight.w600,
@@ -2068,7 +2070,7 @@ class FullScreenImageViewLocalImage
 //                       size: width * 0.05,
 //                     ),
 //                     SizedBox(width: width * 0.01),
-//                     MySubHeadingText(
+//                     MyTextPoppins(
 //                       text: 'Block',
 //                       color: Colors.black,
 //                       fontWeight: FontWeight.w600,
@@ -2086,7 +2088,7 @@ class FullScreenImageViewLocalImage
 //                       size: width * 0.05,
 //                     ),
 //                     SizedBox(width: width * 0.01),
-//                     MySubHeadingText(
+//                     MyTextPoppins(
 //                       text: 'Report',
 //                       color: Colors.black,
 //                       fontWeight: FontWeight.w600,
