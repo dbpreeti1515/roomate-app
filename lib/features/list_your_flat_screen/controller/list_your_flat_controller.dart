@@ -31,7 +31,7 @@ class ListYourFlatController extends GetxController {
   void updateFlatType(String value) {
     selectedFlatType.value = value;
   }
-
+//
   void updateIsReadyToSubmit() {
     isReadyToSubmit.value = selectedFlatType.value.isNotEmpty &&
         rentPerPersonController.text.isNotEmpty &&
@@ -122,6 +122,76 @@ class ListYourFlatController extends GetxController {
 
       CM.showSnackBar(message: 'Flat data saved successfully!', context: context);
       context.pushNamed(RouteConstants.room_preference_screen);
+    } catch (e) {
+      MySnackBar.showError(message: e.toString(), context: context);
+      print('Failed to save flat data---------------------: $e');
+    } finally {
+      isSaved.value = false;
+    }
+  }
+
+
+  Future<void> saveFlatDataForReList(BuildContext context) async {
+    isSaved.value = true;
+    VideoUploaderController upController = Get.put(VideoUploaderController(context: context));
+    try {
+      final FirebaseAuth _auth = FirebaseAuth.instance;
+      User? currentUser = _auth.currentUser;
+      if (currentUser == null) {
+        throw Exception('User not authenticated');
+      }
+
+      if (personalImages.length != 2) {
+        CM.showSnackBar(
+            message: 'Please upload exactly 2 images.', context: context);
+        return;
+      }
+
+      List<String> imageUrls = [];
+      for (var i = 0; i < personalImages.length; i++) {
+        String imagePath = personalImages[i];
+        File imageFile = File(imagePath);
+
+        if (await imageFile.exists()) {
+          String fileName = "flatImages/${currentUser.uid}/flatImage_$i";
+          Reference ref = FirebaseStorage.instance.ref().child(fileName);
+
+          // Upload the file and retrieve the download URL
+          UploadTask uploadTask = ref.putFile(imageFile);
+          String imageUrl = await uploadTask.then((taskSnapshot) async {
+            return await taskSnapshot.ref.getDownloadURL();
+          });
+
+          imageUrls.add(imageUrl);
+
+        } else {
+          throw Exception('Image file does not exist: $imagePath');
+        }
+      }
+
+      if (imageUrls.length != 2) {
+        throw Exception('Failed to upload one or more images.');
+      }
+
+      if (!isReadyToSubmit.value) {
+        return MySnackBar.showError(message: 'Please complete all fields before submitting.', context: context);
+      }
+
+      personalVideo.value = await upController.uploadVideoToStorage(currentUser.uid) ?? 'null';
+
+      String flatDocId = await _repository.saveFlatData(
+        flatType: selectedFlatType.value,
+        flatDescription: flatDescription.value,
+        rentPerPerson: rentPerPersonController.text,
+        selectedAmenities: selectedAmenities,
+        personalImages: imageUrls,
+        personalVideo: personalVideo.value,
+      );
+
+      await _repository.updateUserData(flatDocId: flatDocId);
+
+      CM.showSnackBar(message: 'Flat data updated successfully!', context: context);
+      context.pushNamed(RouteConstants.custom_bottom_bar);
     } catch (e) {
       MySnackBar.showError(message: e.toString(), context: context);
       print('Failed to save flat data---------------------: $e');

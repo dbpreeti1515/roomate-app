@@ -19,6 +19,7 @@ import 'package:roomate/features/profile_multi_screen/get_in_touch/view/get_in_t
 import 'package:roomate/features/profile_multi_screen/instagram_verification/view/screen/instagram_verification_screen.dart';
 import 'package:roomate/features/profile_multi_screen/lifestyle_fit_update/controller/lifestyle_fit_update_controller.dart';
 import 'package:roomate/features/profile_multi_screen/list_your_flat/view/screen/new_list_your_flat_screen.dart';
+import 'package:roomate/features/profile_multi_screen/list_your_flat/view/screen/relist_your_flat_screen.dart';
 import 'package:roomate/features/profile_multi_screen/notifications/view/screen/notification_screen.dart';
 import 'package:roomate/features/profile_multi_screen/profile_details/view/screen/profile_detail_screen.dart';
 import 'package:roomate/features/profile_multi_screen/reset_password_screen/view/screen/reset_password_screen.dart';
@@ -38,7 +39,6 @@ import '../../features/onboarding_screen/view/onboarding_screen.dart';
 import '../../features/privacy_policy/privacy_policy.dart';
 import '../../features/profile_multi_screen/gallery/view/screen/gallery_screen.dart';
 import '../../features/profile_multi_screen/lifestyle_fit_update/screen/lifestyle_fit_update.dart';
-import '../../features/profile_multi_screen/list_your_flat/view/screen/list_your_flat_profile_screen.dart';
 import '../../features/profile_multi_screen/list_your_flat/view/screen/list_your_flat_update.dart';
 import '../../features/sign_in/view/screen/signin_screen.dart';
 import '../../features/sign_up/view/screen/signup_screen.dart';
@@ -196,6 +196,12 @@ class AppRouter {
       builder: (context, state) => InstagramVerificationScreen(),
     ),
 
+    GoRoute(
+      name: RouteConstants.relist_your_flat_screen,
+      path: AppRoutes.relist_your_flat_screen,
+      builder: (context, state) => RelistYourFlatScreen(),
+    ),
+
     // GoRoute(
     //     name: RouteConstants.flat_personal_profile_screen,
     //     path: AppRoutes.flat_personal_profile_screen,
@@ -321,10 +327,13 @@ class AppRouter {
 
         final chatRoom = arguments['Value'];
         final userName = arguments['UserName'];
-
+        final overallModel = arguments['overallModel'];
+        final isUserBlockedYou = arguments['isUserBlockedYou'];
+        final areYouBlockedUser = arguments['areYouBlockedUser'];
         return ChateDetailScreenView(
           chatRoom: chatRoom,
           userName: userName,
+          overallModel: overallModel, isUserBlockedYou: isUserBlockedYou, areYouBlockedUser: areYouBlockedUser,
         );
       },
     ),

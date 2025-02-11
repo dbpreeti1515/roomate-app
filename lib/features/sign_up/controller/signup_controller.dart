@@ -20,6 +20,7 @@ class SignupController extends GetxController {
   RxBool isPasswordIconVisible = false.obs;
   var isChecked = false.obs;
   RxBool isLoading = false.obs;
+  RxString mobNumber = ''.obs;
   Rx<UserModal> user = UserModal.empty().obs;
   final form_Key = GlobalKey<FormState>();
   final userRepository = Get.put(UserRepository2());

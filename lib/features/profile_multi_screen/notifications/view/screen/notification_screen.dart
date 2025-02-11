@@ -37,25 +37,25 @@ class NotificationScreen extends StatelessWidget {
           children: [
             SizedBox(height: screenHeight * 0.02),
             _buildNotificationOption(
-              title: "Push Notifications",
+              title: "Match Notifications",
               description:
-              "Stay updated on all the latest service activities and job opportunities.",
+              "Get notified when you match with a potential roommate",
               switchValue: controller.pushNotifications,
               onToggle: controller.togglePushNotifications,
               titleSize: screenWidth*0.0451,
               subtitleSize: screenWidth*0.036
             ),
             _buildNotificationOption(
-              title: "Available Bids",
-              description: "Get real-time alerts of bids available.",
+              title: "Message Notifications",
+              description: "Receive alerts for new messages from matches.",
               switchValue: controller.availableBids,
               onToggle: controller.toggleAvailableBids,
                 titleSize: screenWidth*0.0451,
                 subtitleSize: screenWidth*0.036
             ),
             _buildNotificationOption(
-              title: "Bid Confirmations",
-              description: "Instantly know when your bid is confirmed and ready to go.",
+              title: "App Updates & Announcements",
+              description: "Stay informed about new features and updates.",
               switchValue: controller.bidConfirmations,
               onToggle: controller.toggleBidConfirmations,
                 titleSize: screenWidth*0.0451,

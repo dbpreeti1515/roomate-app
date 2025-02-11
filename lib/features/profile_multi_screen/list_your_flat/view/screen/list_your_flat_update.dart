@@ -4,7 +4,11 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
+import 'package:roomate/core/common/common_widget.dart';
+import 'package:roomate/core/components/text/my_text_poppins.dart';
+import 'package:roomate/core/routes/route_constant.dart';
 import 'package:roomate/features/profile_multi_screen/gallery/view/widget/video_player_update.dart';
 import 'package:roomate/features/tell_us_about_yourself/view/widget/text_form_field.dart';
 import '../../../../../core/common/controller/current_user_controller.dart';
@@ -92,6 +96,7 @@ class _ListYourFlatUpdateScreenState extends State<ListYourFlatUpdateScreen> {
 
   Future<void> _initializeData() async {
 
+
     log("----------has flat = ${currentUserController.currentUserData.value!.hasFlat}");
 
     if (currentUserController.currentUserData.value!.hasFlat != null &&
@@ -157,11 +162,27 @@ class _ListYourFlatUpdateScreenState extends State<ListYourFlatUpdateScreen> {
                   ),
                 ),
                 MySubHeadingText(
-                  text: 'You Have No Flat Available!',
-                  fontSize: width * 0.036,
+                  text: 'No Flat Available!',
+                  fontSize: width * 0.040,
                   fontWeight: FontWeight.w600,
                   color: Colors.black,
                 ),
+                SizedBox(height: height*0.02,),
+
+                ElevatedButton(
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: AppColor.primaryColor,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                    ),
+                    onPressed: (){
+                      context.pushNamed(RouteConstants.relist_your_flat_screen);
+                    }, child: Padding(
+                      padding: const EdgeInsets.all(15.0),
+                      child: MyTextPoppins(text: "  List Your Flat  ", color: Colors.white, fontSize: width * 0.04,fontWeight: FontWeight.w600,),
+                    ),
+                )
               ],
             ) : SingleChildScrollView(
               child: Padding(

@@ -132,7 +132,7 @@ import '../view/widget/profile_updated_dialog.dart';
 
 
 class ProfileDetailController extends GetxController {
-
+  static ProfileDetailController get instance => Get.find();
   // Form fields
   // var fullName = ''.obs;
   var dayOfBirth = ''.obs;
@@ -174,6 +174,7 @@ class ProfileDetailController extends GetxController {
 
   // Validation logic
   bool validateFullName() {
+    final regex = RegExp(r'^[a-zA-Z\s]+$');
     if (fullNameController.text
         .trim()
         .isEmpty) {
@@ -183,6 +184,10 @@ class ProfileDetailController extends GetxController {
         .trim()
         .length < 3) {
       fullNameError.value = 'Full name must be at least 3 characters long';
+      return false;
+    }else if (!regex.hasMatch(fullNameController.text
+        .trim())) {
+      fullNameError.value = 'Full name must only contain alphabets and spaces';
       return false;
     }
     fullNameError.value = '';
@@ -265,8 +270,21 @@ class ProfileDetailController extends GetxController {
     validateBio();
   }
 
-  void updateLocation(String loc) {
-    location.value = loc;
+  // void updateLocation(String loc) {
+  //   location.value = loc;
+  // }
+
+  void updateLocation({
+    required String locality,
+    required String city,
+    required String lat,
+    required String lng,
+  }) {
+    location.value = "$locality";
+    latitude.value = lat;
+    longitude.value = lng;
+
+    // log('----------ff----------- ${location.value}');
   }
 
   void updateDayOfBirth(String day) {
@@ -296,28 +314,28 @@ class ProfileDetailController extends GetxController {
   }
 
   var services = [
-    {'title': 'Skin Care', 'icon': AppImage.skin_care},
-    {'title': 'Drawing', 'icon': AppImage.drawing},
-    {'title': 'Gardening', 'icon': AppImage.gardening},
-    {'title': 'Movie/Web Series', 'icon': AppImage.movie_and_web},
-    {'title': 'Photography', 'icon': AppImage.photography},
-    {'title': 'Traveling', 'icon': AppImage.traveling},
-    {'title': 'Camping', 'icon': AppImage.camping},
-    {'title': 'Gym', 'icon': AppImage.gym},
-    {'title': 'Writing', 'icon': AppImage.reading_video_game},
-    {'title': 'Reading', 'icon': AppImage.reading_video_game},
-    {'title': 'Cooking', 'icon': AppImage.cooking},
-    {'title': 'Video Game', 'icon': AppImage.reading_video_game},
-    {'title': 'Trading', 'icon': AppImage.trading},
-    {'title': 'Card Game', 'icon': AppImage.card_game},
-    {'title': 'Music', 'icon': AppImage.music},
-    {'title': 'Socializing', 'icon': AppImage.socializing},
-    {'title': 'Shopping', 'icon': AppImage.shoping},
-    {'title': 'Dancing', 'icon': AppImage.dancing},
-    {'title': 'Board Game', 'icon': AppImage.board_game},
-    {'title': 'Long Drive', 'icon': AppImage.long_drive},
-    {'title': 'Riding', 'icon': AppImage.riding},
-    {'title': 'Fashion', 'icon': AppImage.fashion},
+    {'title': 'Skin Care', 'icon': AppImage.skin_care, 'selected': false},
+    {'title': 'Drawing', 'icon': AppImage.drawing, 'selected': false},
+    {'title': 'Gardening', 'icon': AppImage.gardening, 'selected': false},
+    {'title': 'Movie/Web Series', 'icon': AppImage.movie_and_web, 'selected': false},
+    {'title': 'Photography', 'icon': AppImage.photography, 'selected': false},
+    {'title': 'Traveling', 'icon': AppImage.traveling, 'selected': false},
+    {'title': 'Camping', 'icon': AppImage.camping, 'selected': false},
+    {'title': 'Gym', 'icon': AppImage.gym, 'selected': false},
+    {'title': 'Writing', 'icon': AppImage.writing, 'selected': false},
+    {'title': 'Reading', 'icon': AppImage.reading_video_game, 'selected': false},
+    {'title': 'Cooking', 'icon': AppImage.cooking, 'selected': false},
+    {'title': 'Video Game', 'icon': AppImage.video_game, 'selected': false},
+    {'title': 'Trading', 'icon': AppImage.trading, 'selected': false},
+    {'title': 'Card Game', 'icon': AppImage.card_game, 'selected': false},
+    {'title': 'Music', 'icon': AppImage.music, 'selected': false},
+    {'title': 'Socializing', 'icon': AppImage.socializing, 'selected': false},
+    {'title': 'Shopping', 'icon': AppImage.shoping, 'selected': false},
+    {'title': 'Dancing', 'icon': AppImage.dancing, 'selected': false},
+    {'title': 'Board Game', 'icon': AppImage.board_game, 'selected': false},
+    {'title': 'Long Drive', 'icon': AppImage.long_drive, 'selected': false},
+    {'title': 'Riding', 'icon': AppImage.riding, 'selected': false},
+    {'title': 'Fashion', 'icon': AppImage.fashion, 'selected': false},
   ].obs;
 
   // Method to check if the profile is complete
@@ -335,7 +353,7 @@ class ProfileDetailController extends GetxController {
         validateDOB() &&
         gender.isNotEmpty &&
         // location.isNotEmpty &&
-        personalImages.length == 2 || personalImagesUrls.length==2 &&
+        (personalImages.length == 2 || personalImagesUrls.length==2) &&
         selectedServiceTypes.isNotEmpty;
   }
 
@@ -387,12 +405,8 @@ class ProfileDetailController extends GetxController {
             selectedServiceTypes: selectedServiceTypes,
             isSaved: isSaved.value
         );
-
-        CM.showSnackBar(
-
-            message: 'User data saved successfully!', context: context);
+        isSaved.value = false;
         showProfileUpdatedDialog(context,"Profile Updated !","Your profile details have been successfully updated.");
-
         return;
 
       }
@@ -451,11 +465,16 @@ class ProfileDetailController extends GetxController {
     } finally{
 
      await currentUserController.fetchUserDataUid(context);
-//
-     Future.delayed(Duration(seconds: 2),(){
-       isSaved.value = false;
-     Navigator.pop(context);});
-      Navigator.pop(context);
+     isSaved.value = false;
+   //   Future.delayed(Duration(seconds: 3),(){
+   //
+   // if(context.mounted){
+   //   Navigator.pop(context);
+   // }if(context.mounted){
+   //     Navigator.pop(context);
+   //   }
+   //   });
+
     }
   }
 

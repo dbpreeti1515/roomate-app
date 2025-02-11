@@ -1,4 +1,6 @@
 
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:roomate/core/components/appbar/inner_app_bar.dart';
@@ -10,7 +12,10 @@ import 'confirm_block_report_bottomsheet.dart';
 
 
 class BlockReportBottomSheet extends StatelessWidget {
-  final RxBool isButtonEnabled = false.obs;
+  // final RxBool isButtonEnabled = false.obs;
+  String userId = '';
+  bool isChatRoomIdListCheckRequest = false;
+  BlockReportBottomSheet(this.isChatRoomIdListCheckRequest,{super.key, required this.userId});
   final BlockUserController controller = Get.put(BlockUserController()); // Instantiate the controller
 
   @override
@@ -20,9 +25,8 @@ class BlockReportBottomSheet extends StatelessWidget {
 
     // Add listener to the reason controller to update button state
     controller.reasonController.addListener(() {
-      isButtonEnabled.value = controller.reasonController.text.isNotEmpty; // Enable button if text is not empty
+      // isButtonEnabled.value = controller.reasonController.text.isNotEmpty; // Enable button if text is not empty
     });
-
 
     return Padding(
       padding: EdgeInsets.only(
@@ -70,7 +74,7 @@ class BlockReportBottomSheet extends StatelessWidget {
             Obx(() => controller.isLoading.value
                 ? Center(child: CircularProgressIndicator()) // Show loading spinner
                 : ElevatedButton(
-              onPressed: isButtonEnabled.value
+              onPressed: true
                   ? () {
                 // Handle the block/report action here
 
@@ -84,14 +88,13 @@ class BlockReportBottomSheet extends StatelessWidget {
                       topRight: Radius.circular(20),
                     ),
                   ),
-                  builder: (context) => ConfirmBlockReportBottomSheet(),
+                  builder: (context) => ConfirmBlockReportBottomSheet(isChatRoomIdListCheckRequest ,userId: userId,),
                 );
               }  : null,
               style: ElevatedButton.styleFrom(
                 minimumSize: Size(double.infinity, screenHeight * 0.06), // Responsive button height
-                backgroundColor: isButtonEnabled.value
-                    ? Theme.of(context).primaryColor // Primary color when button is enabled
-                    : Colors.grey, // Grey color when button is disabled
+                backgroundColor:  Theme.of(context).primaryColor, // Primary color when button is enabled
+
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(8),
                 ),

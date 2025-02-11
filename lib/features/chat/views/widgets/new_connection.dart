@@ -111,25 +111,25 @@ class NewConnectionsSection extends GetView<ChatController> {
                                 //     ),
                                 //   ),
                                 // ),
-                                Positioned(
-                                  bottom: 5,
-                                  right: 5,
-                                  child: Container(
-                                    height: height * 0.015,
-                                    width: width * 0.03,
-                                    decoration: const BoxDecoration(
-                                      color: AppChatColor.appColorPink,
-                                      shape: BoxShape.circle,
-                                      boxShadow: [
-                                        BoxShadow(
-                                          color: Colors.white,
-                                          blurRadius: 0.5,
-                                          spreadRadius: 1.5,
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                ),
+                                // Positioned(
+                                //   bottom: 5,
+                                //   right: 5,
+                                //   child: Container(
+                                //     height: height * 0.015,
+                                //     width: width * 0.03,
+                                //     decoration:  BoxDecoration(
+                                //       color: theme.primaryColor,
+                                //       shape: BoxShape.circle,
+                                //       boxShadow: [
+                                //         BoxShadow(
+                                //           color: Colors.white,
+                                //           blurRadius: 0.5,
+                                //           spreadRadius: 1.5,
+                                //         ),
+                                //       ],
+                                //     ),
+                                //   ),
+                                // ),
                               ],
                             ),
                             SizedBox(height: height * 0.005),

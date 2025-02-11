@@ -5,8 +5,6 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:go_router/go_router.dart';
 import '../../../core/routes/route_constant.dart';
 
-import 'package:flutter/cupertino.dart';
-
 // Controller with additional validation logic
 class SignupContactController extends GetxController {
   final FirebaseAuth _auth = FirebaseAuth.instance;
@@ -18,6 +16,7 @@ class SignupContactController extends GetxController {
   var isLoading = false.obs;
   var verificationId = ''.obs;
   var contactError = ''.obs;
+  var mobileNo = ''.obs;
 
   // Method to validate contact number
   void validateContactNumber() {

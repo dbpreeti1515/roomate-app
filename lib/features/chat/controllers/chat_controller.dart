@@ -1,4 +1,6 @@
 
+import 'dart:developer';
+
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
@@ -26,8 +28,6 @@ class ChatController extends GetxController {
   CurrentUserController currentUserController = Get.put(CurrentUserController());
   RxBool isLoading = false.obs;
   RxBool isInitilized = false.obs;
-
-
 
   Future getNewConnections(BuildContext context) async{
     isLoading.value = true;
@@ -141,6 +141,7 @@ class ChatController extends GetxController {
               userProfileUrl: oppositeUser.profilePic ?? oppositeUser.userData.userImage ??
                    'https://via.placeholder.com/150',
               unreadCount: unreadCount,
+              overallModel: oppositeUser,
             );
 
             if (existingIndex != -1) {
@@ -323,23 +324,26 @@ class ChatController extends GetxController {
     return DateFormat.yMMMd().format(messageDate); // Show date, e.g., Oct 3, 2024
   }
 
-  @override
-  Future<void> onInit() async {
-
-    super.onInit();
-    initialisation();
-
-  }
+  // @override
+  // Future<void> onInit() async {
+  //
+  //   super.onInit();
+  //  // initialisation();
+  //
+  // }
 
   Future<void> initialisation()async {
     isInitilized.value = false;
     await getNewConnections(context);
     await loadChatRoomsInRealTime(context);
+    await Get.delete<CurrentUserController>();
+    await currentUserController.fetchUserDataUid(context);
     Future.delayed(Duration(seconds: 1),(){
       isInitilized.value = true;
     });
+    log("--------------------------controller intitiliazation");
   }
-
+//
 
   var connections = List.generate(
     7,

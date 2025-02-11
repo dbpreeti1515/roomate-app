@@ -4,6 +4,8 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:roomate/core/common/controller/current_user_controller.dart';
+import 'package:roomate/core/components/text/my_text_poppins.dart';
+import 'package:roomate/core/constant/app_sizer.dart';
 import 'package:roomate/core/constant/app_svg.dart';
 import 'package:roomate/data/models/flat_overall_model.dart';
 import 'package:roomate/features/explore/controller/profile_card_controller.dart';
@@ -55,7 +57,6 @@ class _ExploreScreenState extends State<ExploreScreen> {
   //   });
   // }
 
-
   @override
   Widget build(BuildContext context) {
     ExploreRepository exploreRepository = ExploreRepository();
@@ -72,17 +73,16 @@ class _ExploreScreenState extends State<ExploreScreen> {
             height: height * 0.02,
           ),
           Padding(
-            padding: EdgeInsets.only(left: 18.0, top: 30),
+            padding: EdgeInsets.only(left: 18.0, top: 40),
             child: Container(
               width: double.infinity,
               child: Obx(
                 () => controller.isUserFetched.value
-                    ? Text(
+                    ? MyTextPoppins(
                   textAlign: TextAlign.start,
-                  "Hi, ${currentUserController.currentUserData.value?.tellUsAboutYourself.fullName.split(' ').first}",
-                  style: theme.textTheme.headlineMedium?.copyWith(
-                    fontWeight: FontWeight.w400,
-                  ),
+                 text : "Hi, ${currentUserController.currentUserData.value?.tellUsAboutYourself.fullName.split(' ').first}",
+                    fontWeight: FontWeight.w600,
+                  fontSize: AppSizer.fontSize22,
                 )
                     : SizedBox(
                         width: width * 0.01,
@@ -93,7 +93,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
           ),
           Padding(
             padding: EdgeInsets.symmetric(
-                horizontal: width * 0.05, vertical: height * 0.02),
+                horizontal: width * 0.05, vertical: height * 0.01),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
@@ -106,13 +106,16 @@ class _ExploreScreenState extends State<ExploreScreen> {
                          style: theme.textTheme.bodyLarge?.copyWith(
                            color: Colors.black,
                            fontWeight: FontWeight.w400,
+                           fontSize: width*0.041,
                          ),
+
                          children: [
                            TextSpan(
                              text: "Roomie!",
                              style: theme.textTheme.bodyLarge?.copyWith(
                                color: theme.primaryColor,
                                fontWeight: FontWeight.w400,
+                               fontSize: width*0.041,
                                // Underline added
                              ),
                            ),
@@ -146,6 +149,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                           'Filter',
                           style: theme.textTheme.bodyMedium?.copyWith(
                             fontWeight: FontWeight.w500,
+                            fontSize: width*0.041,
                           ),
                         ),
                         SizedBox(width: 4),

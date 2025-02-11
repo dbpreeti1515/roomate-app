@@ -9,6 +9,7 @@ import 'package:roomate/features/tell_us_about_yourself/controller/tell_us_about
 import 'package:uuid/uuid.dart';
 
 import '../../../core/utils/utils.dart';
+import '../../../features/profile_multi_screen/profile_details/controller/profile_detail_controller.dart';
 import 'address_auto_complete.dart';
 class AddressPickupController extends GetxController {
   static AddressPickupController get instance => Get.find();
@@ -49,7 +50,8 @@ class AddressPickupController extends GetxController {
     _selectedAddress.value = address;
     addressController.text = address;
     setLocationInTellMeAbout(address);
-    
+    setLocationProfileDetails(address);
+
   }
   void clearSelectedAddress() {
     _selectedAddress.value = "";
@@ -91,4 +93,13 @@ void setLocationInTellMeAbout(String location)async{
     log('-----------latitude---------- ${cordinates.first.latitude.toString()}');
 
 }
+
+// -- Set Location to TellMeAbout Controller
+void setLocationProfileDetails(String location)async{
+    final cordinates = await Utils.getCordinates(location);
+  ProfileDetailController.instance.updateLocation(locality: location, city: '' , lat: cordinates.first.latitude.toString(), lng: cordinates.first.longitude.toString(),);
+    log('-----------latitude---------- ${cordinates.first.latitude.toString()}');
+
+}
+
 }

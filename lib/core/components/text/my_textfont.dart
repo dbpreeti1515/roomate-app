@@ -134,6 +134,7 @@ class MySubHeadingText extends StatelessWidget {
     );
   }
 }
+
 class MySubHeadingPoppinsText extends StatelessWidget {
   final String text;
   final double? fontSize;
@@ -222,3 +223,4 @@ class MyTextHelvetica extends StatelessWidget {
     );
   }
 }
+

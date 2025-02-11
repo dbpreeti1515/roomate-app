@@ -31,14 +31,15 @@ class AppColor {
   // Selecting textbox color
   static const Color select_text_box_color = Color(0xFF188CA3);
   static const Color primaryColor = Color(0xFF188CA3);
+  static const Color appBarprimaryColor = Color(0xFF15BBC1);
 }
 
 class AppChatColor{
   static const Color appColorPink = Color(0xFFFF4081);
   static const Color appColorDartPink = Color(0xFFFA0D69);
-  static const Color chatSender = Color(0xFF188CA3);
-  static const Color chatReceiver = Color(0xFF188CA3);
-  static const Color white = Color(0xFFFFFFFF);
+  static  Color chatSender = Color(0xFF188CA3).withOpacity(0.20);
+  static  Color chatReceiver = Color(0xFF06C7ED).withOpacity(0.1);
+  static  Color white = Color(0xFFFFFFFF);
   static const Color black = Color(0xFF000000);
   static const Color appColorPurple = Color(0xFF362154);
   static const Color purple = Color(0xFF54426E);

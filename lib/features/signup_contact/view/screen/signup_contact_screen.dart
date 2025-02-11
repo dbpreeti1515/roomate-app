@@ -79,6 +79,7 @@ class SignupContactScreen extends StatelessWidget {
                         13), // Ensure length does not exceed +91 + 10 digits
                   ],
                   onChanged: (value) {
+
                     // Automatically validate and ensure +91 prefix
                     if (!value.startsWith('+91')) {
                       controller.contactController.text = '+91';
@@ -88,6 +89,7 @@ class SignupContactScreen extends StatelessWidget {
                             offset: controller.contactController.text.length),
                       );
                     }
+                    controller.mobileNo.value = controller.contactController.text;
                     controller.validateContactNumber();
                   },
                 ),
@@ -110,6 +112,7 @@ class SignupContactScreen extends StatelessWidget {
                       : AppButton(
                           title: "Send OTP",
                           onTap: () async {
+                            if(controller.mobileNo.value.length != 13) return;
                             await controller.sendOtp(context: context);
                             // Wait until verificationId is set
 
@@ -122,7 +125,9 @@ class SignupContactScreen extends StatelessWidget {
                             print(
                                 " ==========================  ${controller.verificationId}  ========================== ");
                           },
-                        ),
+                             color: controller.mobileNo.value.length  == 13 && controller.contactError.value.isEmpty ? theme.primaryColor :  Colors.grey,
+
+                  ),
                 ),
                 SizedBox(height: height * 0.015),
                 RichText(

@@ -31,6 +31,7 @@ class ListYourFlatDocUpdateController extends GetxController {
   var isSaved = false.obs;
   RxBool isFlatDataNull = true.obs;
   CurrentUserController currentUserController = Get.put(CurrentUserController());
+  final TextEditingController bioController  = TextEditingController()  ;
   // var isInitialized = false.obs;
 
   void updateFlatType(String value) {

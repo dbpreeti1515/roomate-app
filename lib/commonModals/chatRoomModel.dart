@@ -1,3 +1,5 @@
+import '../data/models/overrall_model.dart';
+
 class ChatRoomModel {
   String? chatRoomId;
   LastMessage? lastMessage;
@@ -224,11 +226,13 @@ enum MessageType {
 class ChatRoomDisplayModel {
   ChatRoomModel chatRoom;  // This holds the entire ChatRoomModel
   String userName;
+  OverallModel overallModel;
   String userProfileUrl;
   int unreadCount;
 
   ChatRoomDisplayModel({
     required this.chatRoom,
+    required this.overallModel,
     required this.userName,
     required this.userProfileUrl,
     required this.unreadCount,
@@ -239,6 +243,7 @@ class ChatRoomDisplayModel {
     return ChatRoomDisplayModel(
       chatRoom: ChatRoomModel.fromMap(map['chatRoom'] ?? {}),
       userName: map['userName'] ?? '',
+      overallModel: map['overallModel'] ?? '',
       userProfileUrl: map['userProfileUrl'] ?? '',
       unreadCount: map['unreadCount'] ?? 0,
     );
@@ -251,6 +256,7 @@ class ChatRoomDisplayModel {
       'userName': userName,
       'userProfileUrl': userProfileUrl,
       'unreadCount': unreadCount,
+      'overallModel': overallModel,
     };
   }
 

@@ -14,7 +14,7 @@ class MySnackBar {
   static void showSuccess({
     String title = 'Action Completed',
     required String message,
-    int durationInSeconds = 5,
+    int durationInSeconds = 3                                                                                ,
     required BuildContext context,
   }) {
     final height = MediaQuery.of(context).size.height;

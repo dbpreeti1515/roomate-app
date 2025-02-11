@@ -21,7 +21,7 @@ class ExploreRepository {
     );
     await _updateOtherUserData(key: 'likedByOther', userId: likedUserId, context: context);
     await _updateUserProfiles(key: 'ignoredList', userId: likedUserId, context: context);
-
+    await _updateOtherUserProfiles(key: 'ignoredList', userId: likedUserId, context: context);
 
   }
 
@@ -87,6 +87,39 @@ class ExploreRepository {
 
       // Update the Firestore document for the current user
       await _firestore.collection('Users').doc(currentUser.uid).update({
+        key: FieldValue.arrayUnion([profileData]), // Add the map to the array
+      });
+
+    } catch (e) {
+      MySnackBar.showError(message: "Error: $e", context: context, durationInSeconds: 2);
+    }finally{
+
+    }
+  }
+
+  /// Internal method to update the Firestore document for the user's profile lists
+  Future<void> _updateOtherUserProfiles({
+    required String key,
+    required String userId,
+    required BuildContext context,
+  }) async {
+    try {
+      final FirebaseAuth _auth = FirebaseAuth.instance;
+      User? currentUser = _auth.currentUser;
+
+      if (currentUser == null) {
+        MySnackBar.showError(message: "User Not Authorised", context: context);
+        return;
+      }
+
+      // Create a map to store both userId and timestamp
+      Map<String, dynamic> profileData = {
+        'uid': currentUser.uid,
+        'timestamp': DateTime.now().toIso8601String(),// Timestamp of when the user was added
+      };
+
+      // Update the Firestore document for the current user
+      await _firestore.collection('Users').doc(userId).update({
         key: FieldValue.arrayUnion([profileData]), // Add the map to the array
       });
 

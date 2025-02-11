@@ -317,12 +317,9 @@ class AuthRepository extends GetxController {
                 'device_token': FieldValue.arrayUnion([deviceToken]),
               });
             }
-            print(9);
+
             // Navigate to the home screen only on successful login
             //CM.showSnackBar(message: 'Successfully Logged In');
-            SnackBar(
-              content: Text("Successfully Logged In"),
-            );
             ScaffoldMessenger.of(context).showSnackBar(
               const SnackBar(
                 content: Text('Account Logged in Successfully...'),
@@ -483,11 +480,11 @@ class AuthRepository extends GetxController {
           await _db.collection("Users").doc(newUser.userData.userId).set(newUser.toJson());
 
           // Navigate to tell us about yourself screen
-          SignupController.showSnackBar(
-            context,
-            'Account Created Successfully...',
-            isError: false,
-          );
+          // SignupController.showSnackBar(
+          //   context,
+          //   'Account Created Successfully...',
+          //   isError: false,
+          // );
           context.goNamed(RouteConstants.tell_us_about_ur_screen);
         }
       }

@@ -17,6 +17,7 @@ import '../../../commonModals/user_model/userModel.dart';
 import '../../../global_user_controller/globalUserController.dart';
 import '../../../repository/chatRepo.dart';
 import '../../../repository/userRepository.dart';
+import '../../flat_personal_profile_screen/controller/block_user_controller.dart';
 import '../../flat_personal_profile_screen/model/blocked_user_model.dart';
 
 class ChateDetailScreenController extends GetxController {
@@ -255,9 +256,10 @@ class ChateDetailScreenController extends GetxController {
 
   RxBool isImageUploading = false.obs;
 
-  Future<void> uploadImageFile(String chatRoomId, File file) async {
+  Future<void> uploadImageFile(String chatRoomId, File file,BuildContext context) async {
     try {
-      Get.back();
+      Navigator.pop(context);
+      // Get.back();
       await ChatRepository()
           .sendMessage(
         chatRoomId: chatRoomId,
@@ -409,8 +411,8 @@ class ChateDetailScreenController extends GetxController {
 
       // Reference the current user's document in Firestore
       DocumentReference currentUserRef = FirebaseFirestore.instance
-          .collection('users')
-          .doc(userData.value!.userData.userId);
+          .collection('Users')
+          .doc(currentUser?.userData.userId);
 
       // Update the block status in the chat room participants list
       List<Participant> updatedParticipants = chatRoomData.value.participants!.map((participant) {
@@ -428,46 +430,50 @@ class ChateDetailScreenController extends GetxController {
         'participants': updatedParticipants.map((p) => p.toMap()).toList(),
       });
 
-      // Update the current user's blockedUsers list in userData
-      List<BlockUserModel> updatedBlockedUsers = userData.value!.blockedUsers ?? [];
-
-// Create a BlockUserModel instance
-      BlockUserModel newBlock = BlockUserModel(
-        blockedUserUid: userId, // The user to be blocked or unblocked
-        message: blockStatus ? 'User has been blocked' : 'User has been unblocked',
-        timeStamp: DateTime.now().toIso8601String(), // Current timestamp
-      );
-
-      if (blockStatus) {
-        // Block the user by adding to the list if not already added
-        if (!updatedBlockedUsers.any((user) => user.blockedUserUid == userId)) {
-          updatedBlockedUsers.add(newBlock);
-        }
-      } else {
-        // Unblock the user by removing from the list if exists
-        updatedBlockedUsers.removeWhere((user) => user.blockedUserUid == userId);
-      }
+//       // Update the current user's blockedUsers list in userData
+//       List<BlockUserModel> updatedBlockedUsers = currentUser?.blockedUsers ?? [];
+//
+// // Create a BlockUserModel instance
+//       BlockUserModel newBlock = BlockUserModel(
+//         blockedUserUid: userId, // The user to be blocked or unblocked
+//         message: blockStatus ? 'User has been blocked' : 'User has been unblocked',
+//         timeStamp: DateTime.now().toIso8601String(), // Current timestamp
+//       );
+//
+//       if (blockStatus) {
+//         // Block the user by adding to the list if not already added
+//         if (!updatedBlockedUsers.any((user) => user.blockedUserUid == userId)) {
+//           updatedBlockedUsers.add(newBlock);
+//         }
+//       } else {
+//         // Unblock the user by removing from the list if exists
+//         updatedBlockedUsers.removeWhere((user) => user.blockedUserUid == userId);
+//       }
 
 // Update Firestore with the modified blockedUsers list for the currentUser
       try {
-        await currentUserRef.update({
-          'blockedUsers': updatedBlockedUsers.map((blockUser) => blockUser.toJson()).toList(),
-        });
+
+      // await currentUserRef.update({
+      //     'blockedUsers': updatedBlockedUsers.map((blockUser) => blockUser.toJson()).toList(),
+      //   });
+      await Get.put(BlockUserController()).blockUser(true, userId, "blocked", DateTime.now().toIso8601String(),context);
       } catch (e) {
+
         print('Error updating blocked users: $e');
+
       }
 
       // Update local model to reflect the changes
-      userData.value = userData.value!.copyWith(blockedUsers: updatedBlockedUsers);
+      // userData.value = userData.value!.copyWith(blockedUsers: updatedBlockedUsers);
       userData.refresh(); // Ensures the UI updates based on the new blockedUsers list
       chatRoomData.value.participants = updatedParticipants;
       userController.loadCurrentUser(context);
       isBlocked.value = blockStatus;
 
       print('User $userId block status updated to $blockStatus');
-      print('Current user blocked users list: $updatedBlockedUsers');
-    } catch (e) {
-      print('Error updating block status: $e');
+      // print('Current user blocked users list: $updatedBlockedUsers');
+    } catch (e,s) {
+      print('Error updating block status: $e $s');
     }
   }
 

@@ -6,6 +6,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:roomate/core/common/controller/current_user_controller.dart';
+import 'package:roomate/features/chat/views/widgets/chat.dart';
 import 'package:roomate/features/explore/controller/explore_controller.dart';
 import 'package:roomate/features/explore/repo/explore_repository.dart';
 import 'package:roomate/features/flat_personal_profile_screen/controller/flat_personal_profile_controller.dart';
@@ -13,6 +14,7 @@ import 'package:roomate/features/flat_personal_profile_screen/controller/flat_pe
 import '../../../../core/constant/app_svg.dart';
 import '../../../../core/snackBar/mySncakBar.dart';
 import '../../../../data/models/overrall_model.dart';
+import '../../../chat/controllers/chat_controller.dart';
 
 class BottomActionBarProfile extends StatelessWidget {
   final double screenWidth;
@@ -112,10 +114,11 @@ class BottomActionBarProfile extends StatelessWidget {
               }catch(e){
 
               }finally{
+                Get.delete<ChatController>();
+                // log("-------------------------- conroller deleted ... }");
+                // await Get.put(ChatController(context)).initialisation();
                 controller.isLikedSaved.value = false;
               }
-
-
             },
             child: Obx(
                   ()=> Material(
