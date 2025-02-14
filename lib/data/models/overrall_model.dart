@@ -3,6 +3,7 @@ import 'dart:developer';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:roomate/features/flat_personal_profile_screen/model/blocked_user_model.dart';
+import 'package:roomate/features/profile_multi_screen/instagram_verification/model/instagram_model.dart';
 
 class OverallModel {
   OverallModel({
@@ -25,6 +26,7 @@ class OverallModel {
     this.likedByOther,
     this.blockedUsers,
     this.listOFMyFlats,
+    this.instagramUser,
 
     // this.likedFlat,
     // this.disLikedFlat,
@@ -49,7 +51,7 @@ class OverallModel {
   List<Profile>? ignoredList;
   List<Profile>? dislikedProfiles;
   List<BlockUserModel>? blockedUsers;
-
+  InstagramUser? instagramUser;
   List<FlatModel>? listOFMyFlats;
   String? profilePic;
   bool? hasFlat;
@@ -64,6 +66,11 @@ class OverallModel {
     roomiePreference = RoomiePreference.fromJson(json['roomie_preference']);
     whatAreYouLookingFor = json['whatAreYouLookingFor'];
     lifestyleFit = LifestyleFit.fromJson(json['lifestyle_fit']);
+
+    instagramUser = json['instagram'] != null
+        ? InstagramUser.fromJson(json['instagram'] as Map<String, dynamic>)
+        : null;
+
     userData = UserData.fromJson(json['user_data']);
     status = json['status'];
     hasFlat = json['hasFlat'];
@@ -102,6 +109,7 @@ class OverallModel {
     _data['roomie_preference'] = roomiePreference.toJson();
     _data['whatAreYouLookingFor'] = whatAreYouLookingFor;
     _data['lifestyle_fit'] = lifestyleFit?.toJson();
+    _data['instagram'] = instagramUser?.toJson();
     _data['user_data'] = userData.toJson();
     _data['status'] = status;
     _data['hasFlat'] = hasFlat;
@@ -126,6 +134,7 @@ class OverallModel {
     RoomiePreference? roomiePreference,
     String? whatAreYouLookingFor,
     LifestyleFit? lifestyleFit,
+    InstagramUser? instagramUser,
     UserData? userData,
     bool? status,
     bool? hasFlat,
@@ -151,6 +160,7 @@ class OverallModel {
       roomiePreference: roomiePreference ?? this.roomiePreference,
       whatAreYouLookingFor: whatAreYouLookingFor ?? this.whatAreYouLookingFor,
       lifestyleFit: lifestyleFit ?? this.lifestyleFit,
+      instagramUser: instagramUser ?? this.instagramUser,
       userData: userData ?? this.userData,
       status: status ?? this.status,
       hasFlat: hasFlat ?? this.hasFlat,

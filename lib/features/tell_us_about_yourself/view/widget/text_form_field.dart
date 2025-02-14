@@ -21,6 +21,7 @@ class TextFormFieldWithContainer{
     Color? colorHint,
     String? warningText,
     bool? isKeyboardNum,
+    bool? textFormEnabled,
     String? Function(String?)? validator,
     int? maxLine,
     required ValueChanged<String>? onChanged,
@@ -68,7 +69,7 @@ class TextFormFieldWithContainer{
             keyboardType: isKeyboardNum ?? false
                 ? TextInputType.number
                 : TextInputType.text,
-            enabled: true,
+            enabled: textFormEnabled ?? true,
             decoration: TextFieldDecoration.textFieldWhiteFillWithoutBorder(
                 hintText, context,
                 colorHint: colorHint ?? Colors.black45),

@@ -83,7 +83,6 @@ class TellMeAboutUrController extends GetxController {
     return true;
   }
 
-
   bool validateDOB() {
     // print("----------------------------------");
     // bool val = dayOfBirth.value.isEmpty ||

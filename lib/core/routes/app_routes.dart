@@ -193,6 +193,7 @@ class AppRouter {
     GoRoute(
       name: RouteConstants.instagram_verification_screen,
       path: AppRoutes.instagram_verification_screen,
+      // builder: (context, state) => InstagramVerificationScreen(),
       builder: (context, state) => InstagramVerificationScreen(),
     ),
 

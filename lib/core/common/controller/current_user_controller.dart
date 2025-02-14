@@ -6,6 +6,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:roomate/core/constant/app_text.dart';
 import 'package:roomate/core/snackBar/mySncakBar.dart';
 import '../../../data/models/overrall_model.dart';
 import '../../routes/route_constant.dart';
@@ -19,6 +20,7 @@ class CurrentUserController extends GetxController {
   RxList<Map<String, dynamic>> dislikedProfiles = <Map<String, dynamic>>[].obs;
   RxList<Map<String, dynamic>> recentlyViewedProfiles = <Map<String, dynamic>>[].obs;
   RxBool isLoading = true.obs;
+  var isInstagramVerified = false.obs;
 
   @override
   void onInit(){
@@ -97,6 +99,11 @@ class CurrentUserController extends GetxController {
       // likedProfilesUid.sort((a, b) => b['timestamp'].compareTo(a['timestamp']));
 
       // log("Liked Profiles: $likedProfilesUid");
+
+      if(currentUserData.value != null && currentUserData.value!.instagramUser != null){
+        isInstagramVerified.value = currentUserData.value?.instagramUser?.status ==AppText.verified;
+      }
+
     } catch (e,s) {
       log("Error fetching user data: $e $s");
     } finally {
