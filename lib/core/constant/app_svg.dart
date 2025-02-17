@@ -53,7 +53,7 @@ class AppSvg {
   static String swimming_pool = '$basePath/swimming_pool.svg';
 
   static String upload_videos = '$basePath/video.svg';
-
+  static String instagram_verification = '$basePath/instagram_verification.svg';
 
   //explore screen
   static String filter = '$basePath/filter.svg';

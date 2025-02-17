@@ -16,7 +16,9 @@ import 'package:shimmer/shimmer.dart';
 import 'package:swipe_cards/swipe_cards.dart';
 
 import '../../../core/constant/app_images.dart';
+import '../../../core/constant/app_sizer.dart';
 import '../../../core/constant/app_svg.dart';
+import '../../../core/constant/app_text.dart';
 import '../../../core/utils/calculate_age.dart';
 import '../../../theme/theme_helper.dart';
 import '../controller/explore_controller.dart';
@@ -240,20 +242,28 @@ class _ProfileCardState extends State<ProfileCard>
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               // Name and Age
-                              Text(
-                                '${widget.user.tellUsAboutYourself.fullName}, ${calculateAge(int.parse(widget.user.tellUsAboutYourself.dayOfBirth), int.parse(widget.user.tellUsAboutYourself.monthOfBirth), int.parse(widget.user.tellUsAboutYourself.yearOfBirth))}', // Modify as needed
-                                style: theme.textTheme.headlineMedium?.copyWith(
-                                  fontWeight: FontWeight.w500,
-                                  color: Colors.white,
-                                ),
+                              Row(
+                                children: [
+                                  Text(
+                                    // '${widget.user.tellUsAboutYourself.fullName}, ${calculateAge(int.parse(widget.user.tellUsAboutYourself.dayOfBirth), int.parse(widget.user.tellUsAboutYourself.monthOfBirth), int.parse(widget.user.tellUsAboutYourself.yearOfBirth))}', // Modify as needed
+                                    _truncateText('${widget.user.tellUsAboutYourself.fullName}') + ', ${calculateAge(int.parse(widget.user.tellUsAboutYourself.dayOfBirth), int.parse(widget.user.tellUsAboutYourself.monthOfBirth), int.parse(widget.user.tellUsAboutYourself.yearOfBirth))}',
+                                    style: theme.textTheme.headlineMedium?.copyWith(
+                                      fontWeight: FontWeight.w500,
+                                      fontSize: AppSizer.fontSize18,
+                                      color: Colors.white,
+                                    ),
+                                  ),
+                                  SizedBox(width: width*0.021,),
+                                  // widget.user.instagramUser != null && widget.user.instagramUser?.status == AppText.verified ? Icon(Icons.verified, size: 16, color: Colors.pink) : SizedBox(),
+                                  widget.user.instagramUser != null && widget.user.instagramUser?.status == AppText.verified ? SvgPicture.asset(AppSvg.instagram_verification, height: height*0.023): SizedBox(),
+                                ],
                               ),
                               SizedBox(height: 4),
                               // Address
                               SizedBox(
                                 width: width * 0.7,
                                 child: Text(
-                                  'Lived in ' +
-                                      widget.user.tellUsAboutYourself.location,
+                                  'Lived in ${widget.user.tellUsAboutYourself.location}',
                                   maxLines: 2,
                                   overflow: TextOverflow.ellipsis,
                                   style: theme.textTheme.bodyMedium?.copyWith(
@@ -271,7 +281,7 @@ class _ProfileCardState extends State<ProfileCard>
                                         ? "${widget.user.listYourFlat?.flatType} , ${widget.user.listYourFlat?.rentPerPerson} / month"
                                         : 'No Flat Available',
                                 style: theme.textTheme.bodyMedium?.copyWith(
-                                  fontWeight: FontWeight.w500,
+                                  fontWeight: FontWeight.w600,
                                   color: Colors.white,
                                 ),
                               ),
@@ -524,3 +534,7 @@ class _ProfileCardState extends State<ProfileCard>
 //     });
 //   }
 // }
+
+String _truncateText(String text, {int maxLength = 15}) {
+  return text.length > maxLength ? '${text.substring(0, maxLength)}...' : text;
+}

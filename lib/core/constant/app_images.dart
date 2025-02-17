@@ -42,5 +42,6 @@ class AppImage {
   //upload your profile picture
   static String user = '$interestPath/user.png';
   static String indian_girl = '$interestPath/indian_girl.png';
+  static String instagram_verification = '$interestPath/instagram_verification.jpg';
 
 }

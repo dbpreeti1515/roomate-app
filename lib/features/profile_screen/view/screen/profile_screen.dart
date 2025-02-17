@@ -250,7 +250,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     ),
 
                     SizedBox(height: 4),
-                    Row(
+                   currentUserController.isInstagramVerified.value == true ? Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Icon(Icons.verified, size: 16, color: Colors.pink),
@@ -260,7 +260,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                               fontSize: screenWidth * 0.035, color: Colors.black),
                         ),
                       ],
-                    ),
+                    ) : SizedBox(),
                   ],
                 ),
                 SizedBox(height: screenHeight * 0.03),

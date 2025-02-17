@@ -187,9 +187,7 @@ class _InstagramVerificationScreenState
                         ? () {
                             controller.submitUsername(context);
                           }
-                        : () {
-                            print("----------------------invalid");
-                          },
+                        : () { print("----------------------invalid");   },
                     child: Container(
                       width: double.infinity,
                       height: 50,
@@ -224,6 +222,7 @@ class _InstagramVerificationScreenState
                     ),
                   );
                 }),
+
               ],
             ),
           );

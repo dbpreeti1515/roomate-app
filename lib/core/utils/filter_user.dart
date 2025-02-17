@@ -30,8 +30,8 @@ bool filteredUser({required OverallModel user}) {
   // log('~~~~~~~~~~~~~~~~~~~~~~~~ $isIgnore');
   if(isUidAllow == false )return false;
 
-  log("isFilterRequired =================== ${filterController.isFilterRequired.value}");
-  print("isFilterRequired =================== ${filterController.isFilterRequired.value}");
+  // log("isFilterRequired =================== ${filterController.isFilterRequired.value}");
+  // print("isFilterRequired =================== ${filterController.isFilterRequired.value}");
   if (filterController.isFilterRequired.value==false ){
     return filteredByRoomiePreference(user: user);
   }
@@ -61,8 +61,8 @@ bool filteredUser({required OverallModel user}) {
   int rent = int.parse(user.listYourFlat?.rentPerPerson==null ? "0" : user.listYourFlat!.rentPerPerson!);
   String userGender = user.tellUsAboutYourself.gender;
   List<String> userInterests = user.tellUsAboutYourself.selectedServiceTypes;
-  double latB = double.parse(user.tellUsAboutYourself.latitude);
-  double lonB = double.parse(user.tellUsAboutYourself.longitude);
+  double latB = user.tellUsAboutYourself.latitude.isEmpty ? 0 : double.parse(user.tellUsAboutYourself.latitude);
+  double lonB = user.tellUsAboutYourself.latitude.isEmpty ? 0 : double.parse(user.tellUsAboutYourself.longitude);
 
 
      bool result = true ;

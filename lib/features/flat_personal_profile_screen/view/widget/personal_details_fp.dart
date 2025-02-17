@@ -1,7 +1,10 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
 
+import '../../../../core/constant/app_svg.dart';
+import '../../../../core/constant/app_text.dart';
 import '../../../../data/models/overrall_model.dart';
 import '../../controller/flat_personal_profile_controller.dart';
 
@@ -21,18 +24,28 @@ class PersonalDetailsFP extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    double height = MediaQuery.of(context).size.height;
+    double width = MediaQuery.of(context).size.width;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          name ?? 'Unknown',
-          style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                fontSize: screenWidth * 0.049,
-                fontWeight: FontWeight.w500,
-              ),
-        ),
+        Row(
+          children: [
+            Text(
+              name ?? 'Unknown',
 
-        // Text( description ??
+              style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                    fontSize: screenWidth * 0.049,
+                    fontWeight: FontWeight.w500,
+                  ),
+            ),
+            SizedBox(width: width*0.021,),
+            // widget.user.instagramUser != null && widget.user.instagramUser?.status == AppText.verified ? Icon(Icons.verified, size: 16, color: Colors.pink) : SizedBox(),
+            likedProfileData.instagramUser != null && likedProfileData.instagramUser?.status == AppText.verified ? SvgPicture.asset(AppSvg.instagram_verification, height: height*0.023): SizedBox(),
+
+          ],
+        ),
+               // Text( description ??
         //       'description not available'
         //               .substring(0, controller.isExpanded.value ? null : 70) +
         //           (controller.isExpanded.value ? "" : "..."),
