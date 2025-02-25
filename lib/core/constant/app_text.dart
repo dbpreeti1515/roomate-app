@@ -111,4 +111,10 @@ class AppText {
   static const String  verification = "Verification";
 // -- Ratings
   static const String  writeReviewhint = "Write feedback about company:";
+
+
+  static const verified = "Account Verified";
+  static const unverified = "Account Unverified";
+  static const pending = "Verification Pending";
+  static const verify_your_account = "Verify Your Account";
 }

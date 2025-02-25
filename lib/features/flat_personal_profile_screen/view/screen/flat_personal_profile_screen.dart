@@ -30,6 +30,7 @@ class FlatPersonalProfileScreen extends StatefulWidget {
   @override
   State<FlatPersonalProfileScreen> createState() =>
       _FlatPersonalProfileScreenState();
+
 }
 
 class _FlatPersonalProfileScreenState extends State<FlatPersonalProfileScreen> {
@@ -212,7 +213,7 @@ class PersonalDetailsSection extends StatelessWidget {
         LifeStyleFP(overallData: likeProfileData),
         const SizedBox(height: 20),
         const Text(
-          "Interests :",
+          "Interests : ",
           style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
         ),
         const SizedBox(height: 10),

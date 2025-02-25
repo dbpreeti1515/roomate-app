@@ -7,26 +7,34 @@
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:141501828910:android:8ae8677d1856180c0f74bf",
+        "mobilesdk_app_id": "1:141501828910:android:a63b6a0c26171abc0f74bf",
         "android_client_info": {
-          "package_name": "com.example.roomate"
+          "package_name": "com.roomease.roomate"
         }
       },
       "oauth_client": [
         {
-          "client_id": "141501828910-necifcu9es2rp8flu7sip07r9pglvpkc.apps.googleusercontent.com",
+          "client_id": "141501828910-1mmchsvem6u8ngsmc9c8347p086gd18n.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
-            "package_name": "com.example.roomate",
+            "package_name": "com.roomease.roomate",
             "certificate_hash": "7694c6569e26ff660f70b270e8fb8713261287b5"
           }
         },
         {
-          "client_id": "141501828910-vvdl1v44dd8m0j4c532avl97ubk8idue.apps.googleusercontent.com",
+          "client_id": "141501828910-9ee6qm2duk58tjifr2iii48ff9g01voj.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
-            "package_name": "com.example.roomate",
-            "certificate_hash": "f3711219b342db9921af048841f673b249d2b98f"
+            "package_name": "com.roomease.roomate",
+            "certificate_hash": "5ec534b7a94c5d86a50bd4c15f569ba137a97076"
+          }
+        },
+        {
+          "client_id": "141501828910-f3059g2gd4h5e1imdadhqdev4m80i1p6.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.roomease.roomate",
+            "certificate_hash": "d44863f96fc98010a7f3d32b42bce33f9827b5f2"
           }
         },
         {
@@ -47,10 +55,10 @@
               "client_type": 3
             },
             {
-              "client_id": "141501828910-tu9fsraesfhrrt79gpaf4lf1hu497ki6.apps.googleusercontent.com",
+              "client_id": "141501828910-17mj1i1vu1tse32n0lpii5cqfjh7lrb7.apps.googleusercontent.com",
               "client_type": 2,
               "ios_info": {
-                "bundle_id": "com.example.roomate"
+                "bundle_id": "com.roomease.roomate"
               }
             }
           ]

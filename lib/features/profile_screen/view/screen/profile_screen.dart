@@ -250,17 +250,17 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     ),
 
                     SizedBox(height: 4),
-                    // Row(
-                    //   mainAxisAlignment: MainAxisAlignment.center,
-                    //   children: [
-                    //     Icon(Icons.verified, size: 16, color: Colors.pink),
-                    //     Text(
-                    //       ' Instagram Verified',
-                    //       style: TextStyle(
-                    //           fontSize: screenWidth * 0.035, color: Colors.black),
-                    //     ),
-                    //   ],
-                    // ),
+                   currentUserController.isInstagramVerified.value == true ? Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Icon(Icons.verified, size: 16, color: Colors.pink),
+                        Text(
+                          ' Instagram Verified',
+                          style: TextStyle(
+                              fontSize: screenWidth * 0.035, color: Colors.black),
+                        ),
+                      ],
+                    ) : SizedBox(),
                   ],
                 ),
                 SizedBox(height: screenHeight * 0.03),
@@ -322,20 +322,19 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         },
                       ),
 
-                      // SizedBox(
-                      //   height: screenHeight * 0.0151,
-                      // ),
+                      SizedBox(
+                        height: screenHeight * 0.0151,
+                      ),
 
-                      // _buildProfileOption(
-                      //   svgIcon: AppSvg.asking,
-                      //   title: 'What are you looking for?',
-                      //   context: context,
-                      //   onTap: () {
-                      //     context.pushNamed(
-                      //         RouteConstants.what_are_you_looking_update);
-                      //   },
-                      // ),
-
+                      _buildProfileOption(
+                        svgIcon: AppSvg.asking,
+                        title: 'What are you looking for?',
+                        context: context,
+                        onTap: () {
+                          context.pushNamed(
+                              RouteConstants.what_are_you_looking_update);
+                        },
+                      ),
                       SizedBox(
                         height: screenHeight * 0.0151,
                       ),
@@ -362,18 +361,18 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       SizedBox(
                         height: screenHeight * 0.0151,
                       ),
-                      // _buildProfileOption(
-                      //   svgIcon: AppSvg.instagramVerification,
-                      //   title: 'Instagram Verification',
-                      //   context: context,
-                      //   onTap: () {
-                      //     context.pushNamed(
-                      //         RouteConstants.instagram_verification_screen);
-                      //   },
-                      // ),
-                      // SizedBox(
-                      //   height: screenHeight * 0.0151,
-                      // ),
+                      _buildProfileOption(
+                        svgIcon: AppSvg.instagramVerification,
+                        title: 'Instagram Verification',
+                        context: context,
+                        onTap: () {
+                          context.pushNamed(
+                              RouteConstants.instagram_verification_screen);
+                        },
+                      ),
+                      SizedBox(
+                        height: screenHeight * 0.0151,
+                      ),
                       _buildProfileOption(
                         svgIcon: AppSvg.privacyPolicy,
                         title: 'Privacy Policy',
