@@ -131,7 +131,6 @@ class _InstagramVerificationScreenState
                         }
                         return null;
                       },
-
                     ),
                     Obx(() {
                       return controller.userNameError.value.isNotEmpty

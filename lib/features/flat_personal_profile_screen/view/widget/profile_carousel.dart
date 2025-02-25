@@ -40,6 +40,7 @@ class _ProfileCarouselState extends State<ProfileCarousel> {
             .map((imageUrl) => Image.network(
                   imageUrl,
                   fit: BoxFit.cover,
+
                 ))
     ];
 

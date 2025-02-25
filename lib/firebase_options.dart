@@ -15,7 +15,6 @@ import 'package:flutter/foundation.dart'
 /// );
 /// ```
 
-
 class DefaultFirebaseOptions {
   static FirebaseOptions get currentPlatform {
     if (kIsWeb) {
@@ -53,7 +52,7 @@ class DefaultFirebaseOptions {
 
   static const FirebaseOptions android = FirebaseOptions(
     apiKey: 'AIzaSyBmmGxxcD3DL0oCN9XiPfHvJtDqU1l9Vuo',
-    appId: '1:141501828910:android:8ae8677d1856180c0f74bf',
+    appId: '1:141501828910:android:a63b6a0c26171abc0f74bf',
     messagingSenderId: '141501828910',
     projectId: 'roomease-c67ab',
     storageBucket: 'roomease-c67ab.firebasestorage.app',
@@ -61,12 +60,13 @@ class DefaultFirebaseOptions {
 
   static const FirebaseOptions ios = FirebaseOptions(
     apiKey: 'AIzaSyBzEsdReAdxyvYLYwpDnJDzydLXSGCk_NI',
-    appId: '1:141501828910:ios:08238cbc974813a40f74bf',
+    appId: '1:141501828910:ios:ddb1bac7b994a0010f74bf',
     messagingSenderId: '141501828910',
     projectId: 'roomease-c67ab',
     storageBucket: 'roomease-c67ab.firebasestorage.app',
-    androidClientId: '141501828910-necifcu9es2rp8flu7sip07r9pglvpkc.apps.googleusercontent.com',
-    iosClientId: '141501828910-tu9fsraesfhrrt79gpaf4lf1hu497ki6.apps.googleusercontent.com',
-    iosBundleId: 'com.example.roomate',
+    androidClientId: '141501828910-9ee6qm2duk58tjifr2iii48ff9g01voj.apps.googleusercontent.com',
+    iosClientId: '141501828910-17mj1i1vu1tse32n0lpii5cqfjh7lrb7.apps.googleusercontent.com',
+    iosBundleId: 'com.roomease.roomate',
   );
+
 }

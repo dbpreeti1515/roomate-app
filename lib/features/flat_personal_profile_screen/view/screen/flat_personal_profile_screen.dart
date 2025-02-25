@@ -30,6 +30,7 @@ class FlatPersonalProfileScreen extends StatefulWidget {
   @override
   State<FlatPersonalProfileScreen> createState() =>
       _FlatPersonalProfileScreenState();
+
 }
 
 class _FlatPersonalProfileScreenState extends State<FlatPersonalProfileScreen> {
