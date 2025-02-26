@@ -343,13 +343,13 @@ class AppRouter {
       name: RouteConstants.privacyPolicy,
       path: AppRoutes.privacyPolicy,
       builder: (context, state) {
-        final title = state.extra is Map ? (state.extra as Map)['title'] : '';
-        final filePath =
-        state.extra is Map ? (state.extra as Map)['filePath'] : '';
+        final page_name = state.extra is Map ? (state.extra as Map)['page_name'] : '';
+        final description =
+        state.extra is Map ? (state.extra as Map)['description'] : '';
 
         return PrivacyPolicy(
-          title: title ?? 'Details',
-          filePath: filePath ?? '',
+          page_name: page_name ?? 'Details',
+          description: description ?? '',
         );
       },
     ),
