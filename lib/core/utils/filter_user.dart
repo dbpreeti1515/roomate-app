@@ -76,22 +76,22 @@ bool filteredUser({required OverallModel user}) {
     result = rent>= minRent && rent <= maxRent  ;
     // log("----------01--minRent $minRent rent $rent maxRent $maxRent------ minAge---------$result--->-----------------------");
   }
-  log("----------01 Rent : -- $minRent $rent $maxRent------ $result ----------->----------");
-  print("----------01 Rent : -- $minRent $rent $maxRent------ $result ----------->----------");
+  // log("----------01 Rent : -- $minRent $rent $maxRent------ $result ----------->----------");
+  // print("----------01 Rent : -- $minRent $rent $maxRent------ $result ----------->----------");
 
   if(result &&  minAge != 0 && maxAge != 0){
     result = userAge >= minAge && userAge <= maxAge  ;
-    log("----------02 AGE --$minAge userAge $userAge  maxAge $maxAge -------$result----->-----------------------");
-    print("----------02 AGE --$minAge userAge $userAge  maxAge $maxAge -------$result----->-----------------------");
+    // log("----------02 AGE --$minAge userAge $userAge  maxAge $maxAge -------$result----->-----------------------");
+    // print("----------02 AGE --$minAge userAge $userAge  maxAge $maxAge -------$result----->-----------------------");
   }
-
+//
   // log("-----------isInRange ----------------- $result");
   // log("----------02-- $minAge $maxAge------ $result ----------->----------");
 
   if(result && genders.isNotEmpty ){
     result = genders.contains(userGender)  ;
-    log("----------01--result = genders.contains(userGender) $result------------>-----------------------");
-    print("----------01--result = genders.contains(userGender) $result------------>-----------------------");
+    // log("----------01--result = genders.contains(userGender) $result------------>-----------------------");
+    // print("----------01--result = genders.contains(userGender) $result------------>-----------------------");
   }
 
 
@@ -102,8 +102,8 @@ bool filteredUser({required OverallModel user}) {
       bool checker =  userInterests.contains(e);
       if(checker == false){
         result =  false;
-        log("----------interests----${interests.toString()}---- $result-------------.>--------");
-        print("----------interests----${interests.toString()}---- $result-------------.>--------");
+        // log("----------interests----${interests.toString()}---- $result-------------.>--------");
+        // print("----------interests----${interests.toString()}---- $result-------------.>--------");
         break;
       }
 
@@ -214,8 +214,8 @@ bool filteredByRoomiePreference({required OverallModel user}) {
 
   if(result &&  minAge != 0 && maxAge != 0){
     result = ageOther >= minAge && ageOther <= maxAge  ;
-    log("----------02 AGE  OTHER --$minAge userAge $ageOther  maxAge $maxAge -------$result----->-----------------------");
-    print("----------02 AGE  OTHER --$minAge userAge $ageOther  maxAge $maxAge -------$result----->-----------------------");
+    // log("----------02 AGE  OTHER --$minAge userAge $ageOther  maxAge $maxAge -------$result----->-----------------------");
+    // print("----------02 AGE  OTHER --$minAge userAge $ageOther  maxAge $maxAge -------$result----->-----------------------");
   }
 
   // log("-----------isInRange ----------------- $result");
@@ -223,11 +223,11 @@ bool filteredByRoomiePreference({required OverallModel user}) {
 
   if(result && lookingForGenderList.isNotEmpty ){
     result = lookingForGenderList.contains(genderOther)  ;
-    log("----------01--result OTHER = genders.contains(userGender) $result------------>-----------------------");
-    print("----------01--result OTHER = genders.contains(userGender) $result------------>-----------------------");
+    // log("----------01--result OTHER = genders.contains(userGender) $result------------>-----------------------");
+    // print("----------01--result OTHER = genders.contains(userGender) $result------------>-----------------------");
   }
 
-  log("------userid - ${user.userData.userId}----01--result OTHER = genders.contains(userGender) $result------------>-----------------------");
+  // log("------userid - ${user.userData.userId}----01--result OTHER = genders.contains(userGender) $result------------>-----------------------");
   return result;
 
 }

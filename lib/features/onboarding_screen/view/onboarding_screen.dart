@@ -7,7 +7,7 @@ import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 import '../../../core/routes/route_constant.dart';
 import '../../../theme/theme_helper.dart';
 import '../controller/onboarding_controller.dart';
-
+import 'package:shared_preferences/shared_preferences.dart';
 class OnboardingScreen extends StatelessWidget {
   const OnboardingScreen({super.key});
 
@@ -129,7 +129,9 @@ class OnboardingScreen extends StatelessWidget {
 
                   if (controller.currentPage.value == 2) {
                     // Get.offNamed(AppRoutes.signup);
+                    completeOnboarding(context);
                     context.goNamed(RouteConstants.signup);
+
                     // context.pushNamed(RouteConstants.custom_bottom_bar);
                   }
                 },
@@ -184,4 +186,15 @@ class OnboardingScreen extends StatelessWidget {
       ),
     );
   }
+
+
+
+  void completeOnboarding(BuildContext context) async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    await prefs.setBool('onboarding_complete', true); // Save flag
+
+    // Navigate to the signup screen
+    context.goNamed(RouteConstants.signup);
+  }
+
 }

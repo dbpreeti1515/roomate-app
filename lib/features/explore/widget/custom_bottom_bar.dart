@@ -37,7 +37,7 @@ class _CustomBottomNavBarState extends State<CustomBottomNavBar> {
 
   @override
   Widget build(BuildContext context) {
-    log("--- bottom ------------------$controller.selectedIndex.value");
+    // log("--- bottom ------------------$controller.selectedIndex.value");
     return Obx(
        () {
         return Scaffold(

@@ -17,14 +17,17 @@ import '../../../flat_personal_profile_screen/controller/block_user_controller.d
 class ConfirmBlockReportChat extends StatelessWidget {
   String userId;
   bool isChatRoomIdListCheckRequest = false;
-  ConfirmBlockReportChat(this.isChatRoomIdListCheckRequest,{required this.userId , });
+  ConfirmBlockReportChat(
+    this.isChatRoomIdListCheckRequest, {
+    required this.userId,
+  });
 
   @override
   Widget build(BuildContext context) {
-
     final screenWidth = MediaQuery.of(context).size.width;
     final screenHeight = MediaQuery.of(context).size.height;
-    final BlockUserController controller = Get.put(BlockUserController()); // Instantiate the controller
+    final BlockUserController controller =
+        Get.put(BlockUserController()); // Instantiate the controller
     return Padding(
       padding: EdgeInsets.all(screenWidth * 0.08),
       child: Column(
@@ -54,7 +57,6 @@ class ConfirmBlockReportChat extends StatelessWidget {
             children: [
               ElevatedButton(
                 onPressed: () {
-
                   Navigator.pop(context); // Dismiss the bottom sheet
                 },
                 style: ElevatedButton.styleFrom(
@@ -76,18 +78,27 @@ class ConfirmBlockReportChat extends StatelessWidget {
               ElevatedButton(
                 onPressed: () async {
                   final timeStamp = DateTime.now().toIso8601String();
-                  await controller.blockUserChat(isChatRoomIdListCheckRequest , userId, controller.reasonController.text, timeStamp,context ); // Example uid
+                   print("------------------------controller.isOtherSelected.value---------${controller.isOtherSelected.value}");
+                  await controller.blockUser(
+                      isChatRoomIdListCheckRequest,
+                      userId,
+                     controller.isOtherSelected.value ? controller.reasonController.text : controller.selectedReason.value,
+                      timeStamp,
+                      context);
+
+                  // await controller.blockUserChat(isChatRoomIdListCheckRequest , userId, controller.reasonController.text, timeStamp,context ); // Example uid
                   Get.delete<ChatController>();
                   Get.delete<BlockUserController>();
-                  // Navigate to the next screen
-                  // context.go(AppRoutes.custom_bottom_bar);//
-                  Get.put(CustomBottomBarController()).selectedIndex.value = 0;
-                  Navigator.pushReplacement(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) =>  CustomBottomNavBar(),
-                    ),
-                  );
+
+                  // Get.put(CustomBottomBarController()).selectedIndex.value = 0;
+                  context.pushReplacementNamed(RouteConstants.custom_bottom_bar);
+                 //
+                  // Navigator.pushReplacement(
+                  //   context,
+                  //   MaterialPageRoute(
+                  //     builder: (context) => CustomBottomNavBar(),
+                  //   ),
+                  // );
                   // print("$isChatRoomIdListCheckRequest --------------------------");
 
                   // Execute block/report action here
@@ -102,6 +113,7 @@ class ConfirmBlockReportChat extends StatelessWidget {
                   //   ),
                   //   builder: (context) => BlockedSuccessfullyBottomSheet(),
                   // );
+//
                 },
                 style: ElevatedButton.styleFrom(
                   minimumSize: Size(screenWidth * 0.41, screenHeight * 0.07),
@@ -126,8 +138,4 @@ class ConfirmBlockReportChat extends StatelessWidget {
       ),
     );
   }
-
-
-
-
 }

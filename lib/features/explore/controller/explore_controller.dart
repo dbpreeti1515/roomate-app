@@ -203,14 +203,14 @@ class ExploreController extends GetxController {
                 // }
               ),
             );
-            log("========We ARE IN ${user.userData.userId} ${swipeItems.length}");
-            print("========We ARE IN ${user.userData.userId} ${swipeItems.length}");
+            // log("========We ARE IN ${user.userData.userId} ${swipeItems.length}");
+            // print("========We ARE IN ${user.userData.userId} ${swipeItems.length}");
           }
 
           // print("------------ swipe items ${swipeItems.length} ----------------");
 
         } else {
-          print("User data is null for document ID");
+          // print("User data is null for document ID");
         }
       }
       matchEngine = MatchEngine(swipeItems: swipeItems.value);
@@ -218,7 +218,7 @@ class ExploreController extends GetxController {
       swipeItems.refresh();
       update(); // Notify UI to rebuild
     } catch (e, stackTrace) {
-      log("Error fetching user data: $e $stackTrace");
+      // log("Error fetching user data: $e $stackTrace");
     } finally {
       matchEngine = MatchEngine(swipeItems:swipeItems.value );
       isLoading.value = false;

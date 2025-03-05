@@ -34,7 +34,7 @@ class ChatController extends GetxController {
     ChatRepository().getMatchedUserListStream().listen((matchesList) async {
       try {
         newConnectionList.clear();
-        print('------------length---${matchesList.length}');
+        // print('------------length---${matchesList.length}');
 
         for (String matchedUserId in matchesList) {
           print('88888888');
@@ -45,10 +45,10 @@ class ChatController extends GetxController {
         }
         // newConnectionList.add(currentUserController.currentUserData.value!);
 
-        print('New connections list  : ${newConnectionList.length} users found ');
+        // print('New connections list  : ${newConnectionList.length} users found ');
         newConnectionList.refresh();
         if (newConnectionList.isNotEmpty) {
-          print('First new connection: ${newConnectionList[0].tellUsAboutYourself.fullName}');
+          // print('First new connection: ${newConnectionList[0].tellUsAboutYourself.fullName}');
         }
       } catch (e,stackTrace) {
         print('Error fetching new connections: $e $stackTrace');
