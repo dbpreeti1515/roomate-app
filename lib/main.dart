@@ -17,22 +17,20 @@ import 'theme/theme_helper.dart';
 import 'package:firebase_app_check/firebase_app_check.dart';
 var uuid = const Uuid();
 
-@pragma('vm:entry-point')
-Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
-
-  // Get.toNamed(RouteConstants.AUDIO_CALL_SCREEN);
-  // Get.to(
-  //     CallAcceptDeclinePage(
-  //       user: user.value!,
-  //       callType: callType == 'video' ? CallType.video : CallType.audio,
-  //       callStatus: DuringCallStatus.ringing,
-  //       roomId: roomId!,
-  //     ),
-
-  await Firebase.initializeApp();
-}
 
 FirebaseAnalytics analytics = FirebaseAnalytics.instance;
+
+final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
+
+@pragma('vm:entry-point')
+Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
+  await Firebase.initializeApp();
+  final context = navigatorKey.currentContext;
+  if (context != null) {
+    // context.pushNamed(AppRoute.notification.name);
+    //context.push(AppRoutes.NOTIFICATION_SCREEN);
+  }
+}
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();

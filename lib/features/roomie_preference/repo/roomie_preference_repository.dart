@@ -7,6 +7,7 @@ import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:roomate/core/routes/route_constant.dart';
 import 'package:roomate/core/snackBar/mySncakBar.dart';
+import 'package:roomate/data/services/notifications/notification_service.dart';
 
 class RoomiePreferenceRepository {
   final FirebaseFirestore _firestore = FirebaseFirestore.instance;
@@ -23,11 +24,13 @@ class RoomiePreferenceRepository {
         throw Exception('User not authenticated');
       }
 
+      String? fcm_token = await NotificationService().getToken();
       // Directly update the `roomie_preference` field with the preferences map
       await _firestore.collection('Users').doc(currentUser.uid).update({
         "roomie_preference": preferences, // Save the object directly
         //"updatedAt": FieldValue.serverTimestamp(),
-        "isRegistered": true // Optional: track the latest update timestamp
+        "isRegistered": true, // Optional: track the latest update timestamp
+        "fcm_token": fcm_token
       });
 
       // Navigate to the next screen

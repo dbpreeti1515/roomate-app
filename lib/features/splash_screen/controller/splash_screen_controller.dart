@@ -3,6 +3,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:go_router/go_router.dart';
+import 'package:roomate/data/services/notifications/notification_service.dart';
 import 'package:roomate/features/sign_up/controller/signup_controller.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../../core/routes/route_constant.dart';
@@ -13,9 +14,10 @@ class SplashController extends GetxController {
   final SignupController userController = Get.put(SignupController());
 
   @override
-  void onInit() {
+  Future<void> onInit() async {
     super.onInit();
-    print("SplashController initialized");
+    String? token = await NotificationService().getToken();
+    print("_______________________________________$token");
   }
 
   // @override

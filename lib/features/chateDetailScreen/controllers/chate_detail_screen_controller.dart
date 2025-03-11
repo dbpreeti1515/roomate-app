@@ -11,6 +11,7 @@ import 'package:get/get.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:roomate/data/models/overrall_model.dart';
+import 'package:roomate/data/services/notifications/notification_service.dart';
 import '../../../commonModals/chatRoomModel.dart' as chatModel ;
 import '../../../commonModals/chatRoomModel.dart';
 import '../../../commonModals/user_model/userModel.dart';
@@ -297,17 +298,21 @@ class ChateDetailScreenController extends GetxController {
     }
   }
 
-  Future<void> sendMessage(String message) async {
+  Future<void> sendMessage(String token , String userName , String message) async {
     try {
       await chatRepository.sendMessage(
         chatRoomId: chatRoomData.value.chatRoomId!,
         textMessage: message,
         messageType: chatModel.MessageType.text,
       );
+
+      NotificationService().sendPushNotification(token, message.length > 30 ? "Soubabh :  ${message.substring(0, 30)}"  : "Soubabh : $message", "A new Message from $userName");
     } catch (e) {
       print('Error sending message: $e');
     }
   }
+
+
 
   Rxn<OverallModel?> oppositeUser = Rxn<OverallModel?>();
 

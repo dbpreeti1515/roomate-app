@@ -896,7 +896,8 @@ class _ChateDetailScreenViewState extends State<ChateDetailScreenView> {
                           child:GestureDetector(
                               onTap: () {
                                 if (controller.textController.value.text.trim().isNotEmpty) {
-                                  controller.sendMessage(controller
+                                  print("---------${widget.overallModel.fcm_token}");
+                                  controller.sendMessage(widget.overallModel.fcm_token??'', widget.userName ,controller
                                       .textController.value.text);
 
                                   controller.messageText.value = '';
