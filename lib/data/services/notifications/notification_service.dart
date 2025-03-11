@@ -2,38 +2,34 @@ import 'dart:convert';
 
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
-import 'package:http/http.dart' as http;
 import '../../../main.dart';
+import 'package:http/http.dart' as http;
 
 class NotificationService {
   final FirebaseMessaging _firebaseMessaging = FirebaseMessaging.instance;
   final FlutterLocalNotificationsPlugin _flutterLocalNotificationsPlugin =
-      FlutterLocalNotificationsPlugin();
-  static const platform = MethodChannel('com.example.app/notification');
-  final _localNotifications = FlutterLocalNotificationsPlugin();
-
-
+  FlutterLocalNotificationsPlugin();
+  // Flag to prevent duplicate notifications
+  bool isNotificationAlreadyShown = false;
   Future<void> initialize() async {
+    print("[DEBUG] Initializing Firebase...");
     await Firebase.initializeApp();
+    print("[DEBUG] Firebase initialized.");
+    print("[DEBUG] Requesting notification permissions...");
     await _requestPermission();
+    print("[DEBUG] Initializing local notifications...");
     await _initializeLocalNotifications();
+    print("[DEBUG] Setting up foreground notification handler...");
     setupForegroundNotificationHandler();
+    print("[DEBUG] Setting up background notification handler...");
     _setupBackgroundNotificationHandler();
+    print("[DEBUG] Setting up token refresh handler...");
     _setupTokenRefreshHandler();
-
-    // Handle notification when the app is terminated
+    print("[DEBUG] Handling notifications in terminated state...");
     _handleTerminatedNotification();
-
-    platform.setMethodCallHandler(_handleNotificationMethodCall);
-  }
-
-  Future<void> _handleNotificationMethodCall(MethodCall call) async {
-    BuildContext context = navigatorKey.currentContext!;
-    // context.pushNamed(AppRoute.notification.name);
-    // context.push(AppRoutes.NOTIFICATION_SCREEN);
+    print("[DEBUG] Notification service initialization complete.");
   }
 
   Future<void> _requestPermission() async {
@@ -42,24 +38,18 @@ class NotificationService {
       badge: true,
       sound: true,
     );
-
-    if (settings.authorizationStatus == AuthorizationStatus.authorized) {
-    } else {
-      print('User declined or has not accepted permission');
+    print(
+        "[DEBUG] Notification permission status: ${settings.authorizationStatus}");
+    if (settings.authorizationStatus != AuthorizationStatus.authorized) {
+      print("[DEBUG] User declined or has not accepted permissions.");
     }
   }
 
-  final _androidChannel = const AndroidNotificationChannel(
-      "high_importance_channel", "High Importance Notifications",
-      description: 'This channel is used for important notifications',
-      importance: Importance.defaultImportance);
-
   Future<void> _initializeLocalNotifications() async {
     const AndroidInitializationSettings androidInitializationSettings =
-        AndroidInitializationSettings('@mipmap/ic_launcher');
-
+    AndroidInitializationSettings('@drawable/ic_launcher');
     const DarwinInitializationSettings iosInitializationSettings =
-        DarwinInitializationSettings(
+    DarwinInitializationSettings(
       requestAlertPermission: true,
       requestBadgePermission: true,
       requestSoundPermission: true,
@@ -67,18 +57,16 @@ class NotificationService {
       defaultPresentBadge: true,
       defaultPresentSound: true,
     );
-
     const InitializationSettings initializationSettings =
-        InitializationSettings(
+    InitializationSettings(
       android: androidInitializationSettings,
       iOS: iosInitializationSettings,
     );
-
+    print("[DEBUG] Initializing FlutterLocalNotificationsPlugin...");
     await _flutterLocalNotificationsPlugin.initialize(
       initializationSettings,
       onDidReceiveNotificationResponse: (NotificationResponse response) async {
-        print("User tappedffdffff on notification: ${response.payload}");
-        print("#########################################");
+        print("[DEBUG] Notification tapped: ${response.payload}");
         _handleNotificationTap(response);
       },
     );
@@ -86,7 +74,19 @@ class NotificationService {
 
   void setupForegroundNotificationHandler() {
     FirebaseMessaging.onMessage.listen((RemoteMessage message) {
-      _showNotification(message);
+      print("[DEBUG] Foreground notification received: ${message.data}");
+      // Only show manual notification if the message does NOT already have a "notification" payload
+
+      RemoteNotification? notification = message.notification;
+      AndroidNotification? android = message.notification?.android;
+
+      if (notification != null && android != null) {
+        showNotification(
+            {"title": notification.title, "body": notification.body});
+      } else {
+        print(
+            "[DEBUG] iOS will handle notification display, skipping manual notification.");
+      }
     });
   }
 
@@ -94,92 +94,70 @@ class NotificationService {
     FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
   }
 
-  static Future<void> _firebaseMessagingBackgroundHandler(
+  Future<void> _firebaseMessagingBackgroundHandler(
       RemoteMessage message) async {
     await Firebase.initializeApp();
-    print("Handling a background message: ${message.messageId}");
+    print("[DEBUG] Background notification received: ${message.messageId}");
+
   }
 
-  Future<void> _showNotification(RemoteMessage message) async {
-    print("R###########################");
-    print("Foreground Notification Payload: ${message.data}");
+  Future<void> showNotification(Map<String, dynamic> message) async {
+    print("[DEBUG] New Notification Received: $message");
+
+
+    String messageTitle = message['title'] ?? 'No Title';
+    String messageContent = message['body'] ?? 'No Content';
+
     const AndroidNotificationDetails androidDetails =
-        AndroidNotificationDetails(
+    AndroidNotificationDetails(
       'default_channel',
       'Default',
+      channelDescription: 'Default notification channel',
       importance: Importance.max,
       priority: Priority.high,
+      playSound: true,
     );
-
-
     const DarwinNotificationDetails iosDetails = DarwinNotificationDetails(
-      sound: "default", // Explicitly set sound
+      sound: "default",
     );
-
-    const NotificationDetails details = NotificationDetails(
+    const NotificationDetails notificationDetails = NotificationDetails(
       android: androidDetails,
       iOS: iosDetails,
     );
-
     await _flutterLocalNotificationsPlugin.show(
-      message.hashCode,
-      message.notification?.title ?? 'Notification',
-      message.notification?.body ?? '',
-      details,
+      DateTime.now().millisecondsSinceEpoch ~/ 1000,
+      messageTitle,
+      messageContent,
+      notificationDetails,
     );
   }
 
-  // Future<void> _showNotification(RemoteMessage message) async {
-  //
-  //   final notification = message.notification;
-  //   if(notification == null)return;
-  //   _localNotifications.show(
-  //     notification.hashCode,
-  //     notification.title,
-  //     notification.body,
-  //     NotificationDetails(
-  //       android: AndroidNotificationDetails(_androidChannel.id,
-  //           _androidChannel.name,
-  //         channelDescription: _androidChannel.description,
-  //         icon: '@drawable/ic_launcher',
-  //
-  //
-  //       )
-  //     ),
-  //     payload: jsonEncode(message.toMap()),
-  //
-  //   );
-  //
-  // }
-
   void _handleNotificationTap(NotificationResponse response) {
-    // Delay navigation until context is ready
-
+    print("[DEBUG] Handling notification tap...");
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _navigateToNotificationScreen();
     });
   }
 
   void _navigateToNotificationScreen() {
-    final context = navigatorKey.currentContext; // Access the context
+    final context = navigatorKey.currentContext;
     if (context != null) {
-      print("Navigating to the notification screen");
-      // context.pushNamed(AppRoute.notification.name);
-      // context.push(AppRoutes.NOTIFICATION_SCREEN);
+      print("[DEBUG] Navigating to the notification screen.");
+      // Get.to(NotificationDetails());
     } else {
-      print("Navigator context is null, can't navigate");
+      print("[DEBUG] Navigator context is null, cannot navigate.");
     }
   }
 
-  Future<String?> getToken() async {
-    String? token = await _firebaseMessaging.getToken();
-    print("FCM Token: $token");
+  Future<String> getToken() async {
+    String token = await _firebaseMessaging.getToken() ?? '';
+    print("[DEBUG] FCM Token retrieved: $token");
     return token;
   }
 
   void _setupTokenRefreshHandler() {
     _firebaseMessaging.onTokenRefresh.listen((newToken) {
-      print("Refreshed FCM Token: $newToken");
+      print("[DEBUG] Token refreshed: $newToken");
     });
   }
 
@@ -189,48 +167,37 @@ class NotificationService {
         .then((RemoteMessage? message) {
       if (message != null) {
         print(
-            "App launched from terminated state by notification: ${message.data}");
-        _navigateToNotificationScreen(); // Modify based on your app's requirements
+            "[DEBUG] Notification opened from terminated state: ${message.data}");
+        _navigateToNotificationScreen();
       }
     });
   }
 
   Future<void> sendPushNotification(
       String token, String title, String body) async {
-    Uri url = Uri.parse(
-        "https://us-central1-roomease-c67ab.cloudfunctions.net/sendNotification"); // ✅ Updated URL
 
-    Map<String, dynamic> notification = {
-      "token":
-          "eKanSSHXS2eJeeGv5z_i2Y:APA91bGP17eWHlygI7qcJA4izMy2pWNbGP3T3jy2JZtViGj_K92UypYSu2413A5VRtWMtj6j8RFhvpKRJS4sykVAYa7_GrySbg9GWFtfP6PHKzgMBkfgrYg",
+   String toke = await getToken();
+    print("$token = $toke-----------------------------------");
+    Uri url = Uri.parse(
+        "https://us-central1-roomease-c67ab.cloudfunctions.net/sendNotification"); // :white_check_mark: Updated URL
+    Map<String, dynamic> notificationData = {
+      "token": token,
       "title": title,
       "body": body,
     };
-
     try {
       var response = await http.post(
         url,
         headers: {"Content-Type": "application/json"},
-        body: jsonEncode(notification),
+        body: jsonEncode(notificationData),
       );
       if (response.statusCode == 200) {
-        print("✅ Push notification sent successfully!");
-        print(response.body); //
-      } else {
-        print("samane wale ka token : $token");
-        print("❌ Failed to send push notification.");
-        print("⚠️ Response Status: ${response.statusCode}");
-        print("⚠️ Response Body: ${response.body}");
-        print("⚠️ Response Headers: ${response.headers}");
+        print(":white_check_mark: Push notification sent successfully!");
+      } else {//
+        print(":x: Failed to send push notification: ${response.body} ${response.statusCode} ${response.reasonPhrase}");
       }
     } catch (e) {
-      print("🚨 Exception occurred while sending push notification!");
-      print("🛑 Error: $e");
+      print(":x: Error sending push notification: $e");
     }
   }
-
-
-
-
-
 }

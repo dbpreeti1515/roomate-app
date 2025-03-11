@@ -22,14 +22,12 @@ class ChatList extends StatefulWidget {
 }
 
 class _ChatListState extends State<ChatList> {
-
-
+//
   RefreshController _refreshController =
-  RefreshController(initialRefresh: false);
+      RefreshController(initialRefresh: false);
 
-  late ChatController controller;
+  late ChatController controller = Get.put(ChatController(context));
   void _onRefresh() async {
-
     await controller.initialisation();
 
     await Future.delayed(Duration(milliseconds: 1000));
@@ -37,150 +35,155 @@ class _ChatListState extends State<ChatList> {
     _refreshController.refreshCompleted();
   }
 
-  void _onLoading() async{
+  void _onLoading() async {
     // monitor network fetch
     await Future.delayed(Duration(milliseconds: 1000));
     // if failed,use loadFailed(),if no data return,use LoadNodata()
 
-    if(mounted)
-      setState(() {
-
-      });
+    if (mounted) setState(() {});
     _refreshController.loadComplete();
   }
 
   @override
   Widget build(BuildContext context) {
-     controller = Get.put(ChatController(context));
     final height = MediaQuery.of(context).size.height;
     final width = MediaQuery.of(context).size.width;
     // print("----------------------------------------${controller.currentUserController.currentUserData.value?.blockedUsers?.length}");
     return Obx(() => SmartRefresher(
-      enablePullDown: true,
-      enablePullUp: false,
-      // header: WaterDropHeader(),
-      controller: _refreshController,
-      onRefresh: _onRefresh,
-      onLoading: _onLoading,
-      child: ListView.builder(
-        itemCount: controller.chatRoomDisplayList.length,
-        itemBuilder: (context, index) {
-          // final chat = controller.chatsRoom[index];
-          // final lastMessage = chat.lastMessage!.message;
-          final bool hasUnreadMessages = controller.chatRoomDisplayList.value[index].unreadCount > 0;
+          enablePullDown: true,
+          enablePullUp: false,
+          // header: WaterDropHeader(),
+          controller: _refreshController,
+          onRefresh: _onRefresh,
+          onLoading: _onLoading,
+          child: ListView.builder(
+            itemCount: controller.chatRoomDisplayList.length,
+            itemBuilder: (context, index) {
+              // final chat = controller.chatsRoom[index];
+              // final lastMessage = chat.lastMessage!.message;
+              final bool hasUnreadMessages =
+                  controller.chatRoomDisplayList.value[index].unreadCount > 0;
 
-          return InkWell(
-            onTap: () {
+              return InkWell(
+                onTap: () {
+                  // Get.toNamed(
+                  //   RouteConstants.CHATE_DETAIL_SCREEN,
+                  //   arguments: {
+                  //     'Value':
+                  //     controller.chatRoomDisplayList.value[index].chatRoom,
+                  //     'UserName':
+                  //     controller.chatRoomDisplayList.value[index].userName,
+                  //   },
+                  // );
+                  var currentUserBlockList = controller.currentUserController
+                          .currentUserData.value?.blockedUsers ??
+                      [];
+                  var userBlockList = controller.chatRoomDisplayList
+                          .value[index].overallModel.blockedUsers ??
+                      [];
+                  var currentUserId = controller.currentUserController
+                          .currentUserData.value?.userData.userId ??
+                      '';
+                  var userId = controller.chatRoomDisplayList.value[index]
+                      .overallModel.userData.userId;
 
-              // Get.toNamed(
-              //   RouteConstants.CHATE_DETAIL_SCREEN,
-              //   arguments: {
-              //     'Value':
-              //     controller.chatRoomDisplayList.value[index].chatRoom,
-              //     'UserName':
-              //     controller.chatRoomDisplayList.value[index].userName,
-              //   },
-              // );
-              var currentUserBlockList = controller.currentUserController.currentUserData.value?.blockedUsers ?? [];
-              var userBlockList =  controller.chatRoomDisplayList.value[index].overallModel.blockedUsers ?? [] ;
-              var currentUserId = controller.currentUserController.currentUserData.value?.userData.userId ?? '';
-              var userId = controller.chatRoomDisplayList.value[index].overallModel.userData.userId;
+                  log("------------------block list length = -----------${controller.currentUserController.currentUserData.value?.blockedUsers?.length} "); //
+                  context.pushNamed(
+                    RouteConstants.chate_detail_screen_view,
+                    extra: {
+                      'Value':
+                          controller.chatRoomDisplayList.value[index].chatRoom,
+                      'UserName':
+                          controller.chatRoomDisplayList.value[index].userName,
+                      'overallModel': controller
+                          .chatRoomDisplayList.value[index].overallModel,
+                      'isUserBlockedYou':
+                          Utils.isUserBlocked(userBlockList, currentUserId),
+                      'areYouBlockedUser':
+                          Utils.isUserBlocked(currentUserBlockList, userId),
+                    },
+                  );
 
-              log("------------------block list length = -----------${controller.currentUserController.currentUserData.value?.blockedUsers?.length} "); //
-              context.pushNamed(
-
-                  RouteConstants.chate_detail_screen_view,
-
-                  extra: {
-                    'Value':
-                    controller.chatRoomDisplayList.value[index].chatRoom,
-                    'UserName':
-                    controller.chatRoomDisplayList.value[index].userName,
-                    'overallModel':
-                    controller.chatRoomDisplayList.value[index].overallModel,
-                    'isUserBlockedYou': Utils.isUserBlocked(userBlockList,currentUserId ),
-                    'areYouBlockedUser':Utils.isUserBlocked(currentUserBlockList,userId ),
-                  },
-              );
-
-              ChatRepository().markMessagesAsSeen(controller
-                  .chatRoomDisplayList.value[index].chatRoom.chatRoomId!);
-            },
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                ListTile(
-                  leading: CustomeImageview(
-                      imageUrl: controller
-                          .chatRoomDisplayList.value[index].userProfileUrl),
-                  title: Padding(
-                    padding: EdgeInsets.symmetric(vertical: height * 0.01),
-                    child: Text(
-                        controller.chatRoomDisplayList.value[index].userName,
-                        style: TextStyle(fontWeight: FontWeight.bold)),
-                  ),
-                  subtitle: MySubHeadingText(
-                    text: controller
-                        .chatRoomDisplayList.value[index].lastMessage,
-                    fontWeight:
-                    hasUnreadMessages ? FontWeight.w600 : FontWeight.w500,
-                    color: Colors.black,
-                    fontSize: width * 0.035,
-                    textAlign: TextAlign.start,
-                  ),
-                  // Text(controller
-                  //     .chatRoomDisplayList.value[index].lastMessage),
-                  trailing: Column(
-                    crossAxisAlignment: CrossAxisAlignment.end,
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      MySubHeadingText(
-                        text: controller.chatRoomDisplayList.value[index]
-                            .lastMessageTime.isNotEmpty
-                            ? controller.formatMessageDateTime(controller
-                            .chatRoomDisplayList
-                            .value[index]
-                            .lastMessageTime)
-                            : '',
-                        color: Colors.black54,
-                        fontWeight: FontWeight.w600,
-                        fontSize: width * 0.028,
-                      ),
-                      if (controller
-                          .chatRoomDisplayList.value[index].unreadCount >
-                          0)
-                        Container(
-                          margin: EdgeInsets.only(top: height * 0.005),
-                          padding: EdgeInsets.symmetric(
-                              horizontal: width * 0.04,
-                              vertical: height * 0.0035),
-                          decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            color: Colors.pink,
-                          ),
-                          child: Text(
+                  ChatRepository().markMessagesAsSeen(controller
+                      .chatRoomDisplayList.value[index].chatRoom.chatRoomId!);
+                },
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    ListTile(
+                      leading: CustomeImageview(
+                          imageUrl: controller
+                              .chatRoomDisplayList.value[index].userProfileUrl),
+                      title: Padding(
+                        padding: EdgeInsets.symmetric(vertical: height * 0.01),
+                        child: Text(
                             controller
-                                .chatRoomDisplayList.value[index].unreadCount
-                                .toString(),
-                            style: TextStyle(
-                                color: Colors.white,
-                                fontWeight: FontWeight.w500),
+                                .chatRoomDisplayList.value[index].userName,
+                            style: TextStyle(fontWeight: FontWeight.bold)),
+                      ),
+                      subtitle: MySubHeadingText(
+                        text: controller
+                            .chatRoomDisplayList.value[index].lastMessage,
+                        fontWeight: hasUnreadMessages
+                            ? FontWeight.w600
+                            : FontWeight.w500,
+                        color: Colors.black,
+                        fontSize: width * 0.035,
+                        textAlign: TextAlign.start,
+                      ),
+                      // Text(controller
+                      //     .chatRoomDisplayList.value[index].lastMessage),
+                      trailing: Column(
+                        crossAxisAlignment: CrossAxisAlignment.end,
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          MySubHeadingText(
+                            text: controller.chatRoomDisplayList.value[index]
+                                    .lastMessageTime.isNotEmpty
+                                ? controller.formatMessageDateTime(controller
+                                    .chatRoomDisplayList
+                                    .value[index]
+                                    .lastMessageTime)
+                                : '',
+                            color: Colors.black54,
+                            fontWeight: FontWeight.w600,
+                            fontSize: width * 0.028,
                           ),
-                        ),
-                    ],
-                  ),
+                          if (controller.chatRoomDisplayList.value[index]
+                                  .unreadCount >
+                              0)
+                            Container(
+                              margin: EdgeInsets.only(top: height * 0.005),
+                              padding: EdgeInsets.symmetric(
+                                  horizontal: width * 0.04,
+                                  vertical: height * 0.0035),
+                              decoration: BoxDecoration(
+                                shape: BoxShape.circle,
+                                color: Colors.pink,
+                              ),
+                              child: Text(
+                                controller.chatRoomDisplayList.value[index]
+                                    .unreadCount
+                                    .toString(),
+                                style: TextStyle(
+                                    color: Colors.white,
+                                    fontWeight: FontWeight.w500),
+                              ),
+                            ),
+                        ],
+                      ),
+                    ),
+                    Padding(
+                      padding: EdgeInsets.symmetric(
+                          horizontal: width * 0.05, vertical: height * 0.01),
+                      child: Divider(),
+                    ),
+                  ],
                 ),
-                Padding(
-                  padding: EdgeInsets.symmetric(
-                      horizontal: width * 0.05, vertical: height * 0.01),
-                  child: Divider(),
-                ),
-              ],
-            ),
-          );
-        },
-      ),
-    ));
+              );
+            },
+          ),
+        ));
   }
 }
 

@@ -897,7 +897,7 @@ class _ChateDetailScreenViewState extends State<ChateDetailScreenView> {
                               onTap: () {
                                 if (controller.textController.value.text.trim().isNotEmpty) {
                                   print("---------${widget.overallModel.fcm_token}");
-                                  controller.sendMessage(widget.overallModel.fcm_token??'', widget.userName ,controller
+                                  controller.sendMessage(widget.overallModel.fcm_token??[], widget.userName ,controller
                                       .textController.value.text);
 
                                   controller.messageText.value = '';

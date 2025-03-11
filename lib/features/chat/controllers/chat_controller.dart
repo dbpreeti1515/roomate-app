@@ -333,6 +333,7 @@ class ChatController extends GetxController {
   // }
 
   Future<void> initialisation()async {
+
     isInitilized.value = false;
     await getNewConnections(context);
     await loadChatRoomsInRealTime(context);
@@ -343,7 +344,7 @@ class ChatController extends GetxController {
     });
     log("--------------------------controller intitiliazation");
   }
-//
+
 
   var connections = List.generate(
     7,

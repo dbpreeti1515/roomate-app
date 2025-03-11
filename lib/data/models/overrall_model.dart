@@ -55,7 +55,7 @@ class OverallModel {
   InstagramUser? instagramUser;
   List<FlatModel>? listOFMyFlats;
   String? profilePic;
-  String? fcm_token;
+  List<dynamic>? fcm_token;
   bool? hasFlat;
   bool? deactivate;
 
@@ -78,7 +78,10 @@ class OverallModel {
     hasFlat = json['hasFlat'];
     deactivate = json['deactivate'];
     profilePic = json['profilePic'];
-    fcm_token = json['fcm_token'];
+    // Ensuring fcm_token is properly parsed as a List<String>
+    fcm_token = json['fcm_token'] != null
+        ? List<dynamic>.from(json['fcm_token'] as List<dynamic>)
+        : [];
     // updatedAt = json['updatedAt'];
     viewedProfiles = (json['viewedProfiles'] as List?)
         ?.map((e) => Profile.fromJson(e as Map<String, dynamic>))
@@ -118,7 +121,7 @@ class OverallModel {
     _data['hasFlat'] = hasFlat;
     _data['deactivate'] = deactivate;
     _data['profilePic'] = profilePic;
-    _data['fcm_token'] = fcm_token;
+    _data['fcm_token'] = fcm_token ?? []; // Ensuring it remains a List<String>
     // _data['updatedAt'] = updatedAt;
     _data['viewedProfiles'] = viewedProfiles?.map((e) => e.toJson()).toList();
     _data['likedProfiles'] = likedProfiles?.map((e) => e.toJson()).toList();
@@ -144,7 +147,7 @@ class OverallModel {
     bool? hasFlat,
     bool? deactivate,
     String? profilePic,
-    String? fcm_token,
+    List<String>? fcm_token,////
     // String? updatedAt,
     List<Profile>? viewedProfiles,
     List<Profile>? likedProfiles,

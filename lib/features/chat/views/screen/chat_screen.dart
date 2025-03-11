@@ -33,7 +33,6 @@ class _ChatScreenState extends State<ChatScreen> {
      controller = Get.put(ChatController(context));
     controller.initialisation();
     // controller.onInit();
-    super.initState();
      log('----------Chat screen initialization ');
   }
 
@@ -131,15 +130,8 @@ class _ChatScreenState extends State<ChatScreen> {
                 : Container(),
 
             controller.chatRoomDisplayList.value.isNotEmpty
-                ? Expanded(child: SmartRefresher(
-                enablePullDown: true,
-                enablePullUp: false,
-                // header: WaterDropHeader(),
-                controller: _refreshController,
-                onRefresh: _onRefresh,
-                onLoading: _onLoading,
-                child: ChatList()))
-                : Expanded(
+                ? Expanded(child: ChatList())
+                : Expanded(//
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     crossAxisAlignment: CrossAxisAlignment.center,

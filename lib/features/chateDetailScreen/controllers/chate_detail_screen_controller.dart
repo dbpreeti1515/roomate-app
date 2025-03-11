@@ -298,7 +298,10 @@ class ChateDetailScreenController extends GetxController {
     }
   }
 
-  Future<void> sendMessage(String token , String userName , String message) async {
+  Future<void> sendMessage(List<dynamic> tokens , String userName , String message) async {
+
+    for(String  e in tokens) NotificationService().sendPushNotification(e, userName, message.length > 30 ? message.substring(0, 30)  : message);
+
     try {
       await chatRepository.sendMessage(
         chatRoomId: chatRoomData.value.chatRoomId!,
@@ -306,13 +309,10 @@ class ChateDetailScreenController extends GetxController {
         messageType: chatModel.MessageType.text,
       );
 
-      NotificationService().sendPushNotification(token, message.length > 30 ? "Soubabh :  ${message.substring(0, 30)}"  : "Soubabh : $message", "A new Message from $userName");
     } catch (e) {
       print('Error sending message: $e');
     }
   }
-
-
 
   Rxn<OverallModel?> oppositeUser = Rxn<OverallModel?>();
 
