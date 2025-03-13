@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:developer';
 import 'dart:io';
 
 
@@ -24,6 +25,7 @@ import '../../flat_personal_profile_screen/model/blocked_user_model.dart';
 class ChateDetailScreenController extends GetxController {
   Rx<ChatRoomModel> chatRoomData = ChatRoomModel().obs;
   var userName = ''.obs; // To store the passed UserName
+  var myName = ''.obs; // To store the passed UserName
   RxList<MessageModel> messages =
       <MessageModel>[].obs; // For storing and updating messages
   var selectedImage = Rxn<File>(); // Use Rxn for nullable reactive
@@ -32,7 +34,7 @@ class ChateDetailScreenController extends GetxController {
   OverallModel? currentUser;
   final textController = TextEditingController().obs;
   RxString messageText = ''.obs;
-  RxBool isInitilized = false.obs;
+  RxBool isInitilized = false.obs;//
 
   // UserModel? oppositeUser;
   RxString audioDuration = '00:00'.obs;
@@ -63,15 +65,7 @@ class ChateDetailScreenController extends GetxController {
       userData.value = user;
       userData.refresh();  // This refresh ensures any listeners or UI tied to currentUserData will update
     });
-
   }
-  Future<void> fetchUserData() async {
-    userData.value = userController.currentUser.value;
-
-    bindCurrentUser();
-
-  }
-
 
   int durationToSeconds(String duration) {
     // Split the duration string into minutes and seconds
@@ -136,19 +130,6 @@ class ChateDetailScreenController extends GetxController {
   //   }
   // }
 
-  void _startRecordingTimer() {
-    _seconds = 0;
-    _timer = Timer.periodic(Duration(seconds: 1), (timer) {
-      _seconds++;
-      recordingDuration.value = formatDuration(_seconds);
-    });
-  }
-
-  void _stopRecordingTimer() {
-    _timer?.cancel();
-    audioDuration.value = recordingDuration.value;
-    recordingDuration.value = '00:00';
-  }
 
   String formatDuration(int seconds) {
     final minutes = (seconds ~/ 60).toString().padLeft(2, '0');
@@ -298,9 +279,14 @@ class ChateDetailScreenController extends GetxController {
     }
   }
 
-  Future<void> sendMessage(List<dynamic> tokens , String userName , String message) async {
-
-    for(String  e in tokens) NotificationService().sendPushNotification(e, userName, message.length > 30 ? message.substring(0, 30)  : message);
+  Future<void> sendMessage(List<dynamic> tokens , String message) async {
+   log("____________________token___________${tokens.length}");
+   print("_______________________________$myName");
+    for(String  e in tokens) {
+      if(myName.value != ''){
+        NotificationService().sendPushNotification(e, myName.value, message.length > 30 ? message.substring(0, 30)  : message);
+      }
+    }
 
     try {
       await chatRepository.sendMessage(

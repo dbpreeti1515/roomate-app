@@ -60,7 +60,6 @@ class _ChatScreenState extends State<ChatScreen> {
     _refreshController.loadComplete();
   }
 
-
   @override
   Widget build(BuildContext context) {
 

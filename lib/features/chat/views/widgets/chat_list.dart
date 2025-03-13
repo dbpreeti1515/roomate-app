@@ -15,7 +15,8 @@ import '../../controllers/chat_controller.dart';
 import 'customeImageView.dart';
 
 class ChatList extends StatefulWidget {
-  ChatList({super.key});
+  ChatList( {super.key});
+
 
   @override
   State<ChatList> createState() => _ChatListState();
@@ -95,6 +96,8 @@ class _ChatListState extends State<ChatList> {
                           controller.chatRoomDisplayList.value[index].chatRoom,
                       'UserName':
                           controller.chatRoomDisplayList.value[index].userName,
+                      'myName':
+                      controller.currentUserController.currentUserData.value?.tellUsAboutYourself.fullName ?? "New Message",
                       'overallModel': controller
                           .chatRoomDisplayList.value[index].overallModel,
                       'isUserBlockedYou':

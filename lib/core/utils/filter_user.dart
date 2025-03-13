@@ -10,8 +10,9 @@ import '../../features/explore/widget/filter_explore_widget.dart';
 import 'calculate_age.dart';
 import 'is_in_range.dart';
 
-bool filteredUser({required OverallModel user}) {
+bool filteredUser({required OverallModel user}) {//
 
+  // print("))))))))))))))))))))))))))))))))))))))))))))))${user.userData.userId}");
   late FilterExploreController filterController = Get.put(FilterExploreController());
   late CurrentUserController currentUserController = Get.put(CurrentUserController());
 
@@ -67,7 +68,15 @@ bool filteredUser({required OverallModel user}) {
 
      bool result = true ;
 
-  // log("-----------*************************************------------------");
+
+  log("----------uid === -${user.userData.userId}------------------");
+  print("----------uid === -${user.userData.userId}------------------");//
+
+  // if(user.userData.userId == 'wZ3nVtfuIGZkm7cKZ2cxwHqyUeH2'){
+  //   print("-----------*************************************------------------");
+  //   print("-----------*************************************------------------");
+  //   print("-----------*************************************------------------");
+  // }
   // log(" ");
   // log(" ");
   // log("$latA $lonA $latB $lonB $minArea $maxArea");
@@ -76,33 +85,33 @@ bool filteredUser({required OverallModel user}) {
     result = rent>= minRent && rent <= maxRent  ;
     // log("----------01--minRent $minRent rent $rent maxRent $maxRent------ minAge---------$result--->-----------------------");
   }
-  // log("----------01 Rent : -- $minRent $rent $maxRent------ $result ----------->----------");
+  log("----------01 Rent : -- $minRent $rent $maxRent------ $result ----------->----------");
   // print("----------01 Rent : -- $minRent $rent $maxRent------ $result ----------->----------");
 
   if(result &&  minAge != 0 && maxAge != 0){
     result = userAge >= minAge && userAge <= maxAge  ;
-    // log("----------02 AGE --$minAge userAge $userAge  maxAge $maxAge -------$result----->-----------------------");
+    log("----------02 AGE --$minAge userAge $userAge  maxAge $maxAge -------$result----->-----------------------");
     // print("----------02 AGE --$minAge userAge $userAge  maxAge $maxAge -------$result----->-----------------------");
   }
 //
-  // log("-----------isInRange ----------------- $result");
+  log("-----------isInRange ----------------- $result");
   // log("----------02-- $minAge $maxAge------ $result ----------->----------");
 
   if(result && genders.isNotEmpty ){
     result = genders.contains(userGender)  ;
-    // log("----------01--result = genders.contains(userGender) $result------------>-----------------------");
+    log("----------01--result = genders.contains(userGender) $result------------>-----------------------");
     // print("----------01--result = genders.contains(userGender) $result------------>-----------------------");
   }
 
 
-  // // log("----------03----${genders.toString()}---- $result -----------.>----------");
+  // log("----------03----${genders.toString()}---- $result -----------.>----------");
 
   if(result && interests.isNotEmpty){
     for(String e in interests){
       bool checker =  userInterests.contains(e);
       if(checker == false){
         result =  false;
-        // log("----------interests----${interests.toString()}---- $result-------------.>--------");
+        log("----------interests----${interests.toString()}---- $result-------------.>--------");
         // print("----------interests----${interests.toString()}---- $result-------------.>--------");
         break;
       }

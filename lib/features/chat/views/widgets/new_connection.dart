@@ -12,6 +12,7 @@ import 'customeImageView.dart';
 class NewConnectionsSection extends GetView<ChatController> {
   const NewConnectionsSection({super.key});
 
+///without stream builder
   @override
   Widget build(BuildContext context) {
     // CurrentUserController currentUserController = Get.put(CurrentUserController());
@@ -35,20 +36,6 @@ class NewConnectionsSection extends GetView<ChatController> {
                 'New Connections',
                 style: theme.textTheme.headlineSmall,
               ),
-              // InkWell(
-              //   onTap: () {
-              //     // Get.toNamed(Routes.NEWCONNECTION_SCREEN,arguments: controller.newConnectionList);
-              //   },
-              //   child: Padding(
-              //     padding: EdgeInsets.only(right: height * 0.011),
-              //     child: Text(
-              //       'See All',
-              //       style: theme.textTheme.titleMedium!.copyWith(
-              //           color: AppChatColor.appColorDartPink,
-              //           fontWeight: FontWeight.bold),
-              //     ),
-              //   ),
-              // ),
             ],
           ),
           SizedBox(height: height * 0.02),
@@ -86,50 +73,7 @@ class NewConnectionsSection extends GetView<ChatController> {
                                 CustomeImageview(
                                   imageUrl: user.profilePic ?? user.tellUsAboutYourself.personalImages.first,
                                 ),
-                                // CircleAvatar(
-                                //   radius: width * 0.07,
-                                //   backgroundColor: Colors.grey[200],
-                                //   child: CachedNetworkImage(
-                                //     imageUrl: user.profilePhotoUrls.isNotEmpty
-                                //         ? user.profilePhotoUrls.first
-                                //         : 'https://via.placeholder.com/150',
-                                //     placeholder: (context, url) =>
-                                //         Shimmer.fromColors(
-                                //       baseColor: Colors.grey[300]!,
-                                //       highlightColor: Colors.grey[100]!,
-                                //       child: CircleAvatar(
-                                //         radius: width * 0.07,
-                                //         backgroundColor: Colors.grey[200],
-                                //       ),
-                                //     ),
-                                //     errorWidget: (context, url, error) =>
-                                //         const Icon(Icons.error),
-                                //     imageBuilder: (context, imageProvider) =>
-                                //         CircleAvatar(
-                                //       radius: width * 0.07,
-                                //       backgroundImage: imageProvider,
-                                //     ),
-                                //   ),
-                                // ),
-                                // Positioned(
-                                //   bottom: 5,
-                                //   right: 5,
-                                //   child: Container(
-                                //     height: height * 0.015,
-                                //     width: width * 0.03,
-                                //     decoration:  BoxDecoration(
-                                //       color: theme.primaryColor,
-                                //       shape: BoxShape.circle,
-                                //       boxShadow: [
-                                //         BoxShadow(
-                                //           color: Colors.white,
-                                //           blurRadius: 0.5,
-                                //           spreadRadius: 1.5,
-                                //         ),
-                                //       ],
-                                //     ),
-                                //   ),
-                                // ),
+
                               ],
                             ),
                             SizedBox(height: height * 0.005),
@@ -157,7 +101,87 @@ class NewConnectionsSection extends GetView<ChatController> {
       ),
     );
   }
+
+///with stream builder
+//   @override
+//   Widget build(BuildContext context) {
+//     final ChatController controller = Get.find<ChatController>();
+//
+//     final height = MediaQuery.sizeOf(context).height;
+//     final width = MediaQuery.sizeOf(context).width;
+//
+//     return Container(
+//       padding: EdgeInsets.only(
+//         left: width * 0.04,
+//         right: width * 0.025,
+//         top: height * 0.025,
+//       ),
+//       height: height * 0.175,
+//       child: Column(
+//         crossAxisAlignment: CrossAxisAlignment.start,
+//         children: [
+//           Text('New Connections', style: theme.textTheme.headlineSmall),
+//           SizedBox(height: height * 0.02),
+//
+//           Expanded(
+//             child: StreamBuilder<List<OverallModel>>(
+//               stream: controller.getNewConnections(), // Listen to stream
+//               builder: (context, snapshot) {
+//                 if (snapshot.connectionState == ConnectionState.waiting) {
+//                   return const Center(child: CircularProgressIndicator()); // Show loader
+//                 }
+//
+//                 if (snapshot.hasError) {
+//                   return Center(child: Text('Error loading connections'));
+//                 }
+//
+//                 if (!snapshot.hasData || snapshot.data!.isEmpty) {
+//                   return Center(child: Text('No new connections', style: theme.textTheme.bodyLarge));
+//                 }
+//
+//                 final newConnectionList = snapshot.data!;
+//
+//                 return ListView.builder(
+//                   scrollDirection: Axis.horizontal,
+//                   itemCount: newConnectionList.length,
+//                   itemBuilder: (context, index) {
+//                     OverallModel user = newConnectionList[index];
+//
+//                     return InkWell(
+//                       onTap: () {
+//                         controller.createChatRoom(user.userData.userId, user.tellUsAboutYourself.fullName);
+//                       },
+//                       child: Padding(
+//                         padding: EdgeInsets.symmetric(horizontal: width * 0.02),
+//                         child: Column(
+//                           children: [
+//                             CustomeImageview(
+//                               imageUrl: user.profilePic ?? user.tellUsAboutYourself.personalImages.first,
+//                             ),
+//                             SizedBox(height: height * 0.005),
+//                             MySubHeadingText(
+//                               text: user.tellUsAboutYourself.fullName,
+//                               color: Colors.black,
+//                               fontSize: width * 0.035,
+//                               fontWeight: FontWeight.w500,
+//                             ),
+//                           ],
+//                         ),
+//                       ),
+//                     );
+//                   },
+//                 );
+//               },
+//             ),
+//           ),
+//         ],
+//       ),
+//     );
+//   }
+
 }
+
+
 
 // import 'package:flutter/material.dart';
 // import 'package:get/get.dart';

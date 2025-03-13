@@ -31,16 +31,17 @@ import '../controllers/chate_detail_screen_controller.dart';
 
 class ChateDetailScreenView extends StatefulWidget {
 
-  ChateDetailScreenView({super.key, required this.chatRoom,required this.overallModel, required this.userName, required this.isUserBlockedYou,required this.areYouBlockedUser});
-
+  ChateDetailScreenView({super.key, required this.chatRoom, required this.myName, required this.overallModel, required this.userName, required this.isUserBlockedYou,required this.areYouBlockedUser});
   ChatRoomModel chatRoom;
   String userName;
+  var myName;
   OverallModel overallModel;
   bool isUserBlockedYou ;
   bool areYouBlockedUser;
 
   @override
   State<ChateDetailScreenView> createState() => _ChateDetailScreenViewState();
+
 }
 
 class _ChateDetailScreenViewState extends State<ChateDetailScreenView> {
@@ -87,6 +88,7 @@ class _ChateDetailScreenViewState extends State<ChateDetailScreenView> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       controller.chatRoomData.value = widget.chatRoom;
       controller.userName.value = widget.userName;
+      controller.myName.value = widget.myName;
 
       var oppositeParticipant = controller.chatRoomData.value.participants!
           .firstWhere((participant) =>
@@ -896,8 +898,8 @@ class _ChateDetailScreenViewState extends State<ChateDetailScreenView> {
                           child:GestureDetector(
                               onTap: () {
                                 if (controller.textController.value.text.trim().isNotEmpty) {
-                                  print("---------${widget.overallModel.fcm_token}");
-                                  controller.sendMessage(widget.overallModel.fcm_token??[], widget.userName ,controller
+                                  // print("---------${widget.overallModel.fcm_token}");
+                                  controller.sendMessage(widget.overallModel.fcm_token??[] ,controller
                                       .textController.value.text);
 
                                   controller.messageText.value = '';
