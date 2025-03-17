@@ -81,7 +81,13 @@ class BottomActionBarProfile extends StatelessWidget {
                 List<String>? tokens = likedProfileData.fcm_token?.cast<String>() ?? [];
 //
                 String myName = currentUserController.currentUserData.value?.tellUsAboutYourself.fullName ?? 'Someone';
-                for(String  e in tokens) await NotificationService().sendPushNotification(e, '$myName Liked Back Your Profile 🤝', '$myName Liked Back Your Profile');
+               bool isMatchNotifAllowed =  likedProfileData.notificationModel?.matchNotification ?? true;
+               if(isMatchNotifAllowed){
+                 for(String  e in tokens) {
+                   await NotificationService().sendPushNotification(e, '$myName Liked Back Your Profile 🤝', '$myName Liked Back Your Profile');
+                 }
+               }
+
 
                 currentUserController.currentUserData;
                 var user = currentUserController.currentUserData.value ;

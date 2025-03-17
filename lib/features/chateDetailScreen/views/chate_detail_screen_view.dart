@@ -897,10 +897,11 @@ class _ChateDetailScreenViewState extends State<ChateDetailScreenView> {
                               horizontal: width * 0.035),
                           child:GestureDetector(
                               onTap: () {
+                                bool isNotifAllowed = widget.overallModel.notificationModel?.messageNotification ?? true;
                                 if (controller.textController.value.text.trim().isNotEmpty) {
                                   // print("---------${widget.overallModel.fcm_token}");
                                   controller.sendMessage(widget.overallModel.fcm_token??[] ,controller
-                                      .textController.value.text);
+                                      .textController.value.text,isNotifAllowed);
 
                                   controller.messageText.value = '';
                                   print(controller.messageText.value);
@@ -912,7 +913,7 @@ class _ChateDetailScreenViewState extends State<ChateDetailScreenView> {
                                     const Duration(milliseconds: 300),
                                     curve: Curves.easeOut,
                                   );
-                                }
+                                }//
                               },
                               child:  Container(
                                 width: width * 0.1,

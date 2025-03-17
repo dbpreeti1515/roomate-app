@@ -17,7 +17,6 @@ import 'customeImageView.dart';
 class ChatList extends StatefulWidget {
   ChatList( {super.key});
 
-
   @override
   State<ChatList> createState() => _ChatListState();
 }

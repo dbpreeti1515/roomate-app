@@ -28,7 +28,7 @@ class OverallModel {
     this.blockedUsers,
     this.listOFMyFlats,
     this.instagramUser,
-
+    this.notificationModel, // Added NotificationModel
     // this.likedFlat,
     // this.disLikedFlat,
     // this.likedByFlat,
@@ -58,6 +58,7 @@ class OverallModel {
   List<dynamic>? fcm_token;
   bool? hasFlat;
   bool? deactivate;
+  NotificationModel? notificationModel; // Added NotificationModel
 
   OverallModel.fromJson(Map<String, dynamic> json) {
     listYourFlat = json['list_your_flat'] != null
@@ -104,7 +105,9 @@ class OverallModel {
     listOFMyFlats = (json['listOFMyFlats'] as List?)
         ?.map((e) => FlatModel.fromJson(e as Map<String, dynamic>))
         .toList();
-
+    notificationModel = json['notifications'] != null
+        ? NotificationModel.fromJson(json['notifications'] as Map<String, dynamic>)
+        : null;
   }
 
   Map<String, dynamic> toJson() {
@@ -130,6 +133,7 @@ class OverallModel {
     _data['dislikedProfiles'] = dislikedProfiles?.map((e) => e.toJson()).toList();
     _data['blockedUsers'] = blockedUsers?.map((e) => e.toJson()).toList();
     _data['listOFMyFlats'] = listOFMyFlats?.map((e) => e.toJson()).toList();
+    _data['notifications'] = notificationModel?.toJson();
     return _data;
   }
 
@@ -584,6 +588,31 @@ class FlatModel {
     };
   }
 }
+class NotificationModel {
+  NotificationModel({
+    required this.matchNotification,
+    required this.messageNotification,
+    required this.appUpdateNotification,
+  });
+
+  bool matchNotification;
+  bool messageNotification;
+  bool appUpdateNotification;
+
+  NotificationModel.fromJson(Map<String, dynamic> json)
+      : matchNotification = json['match_notification'],
+        messageNotification = json['message_notification'],
+        appUpdateNotification = json['app_update_notification'];
+
+  Map<String, dynamic> toJson() => {
+    'match_notification': matchNotification,
+    'message_notification': messageNotification,
+    'app_update_notification': appUpdateNotification,
+  };
+}
+
+
+
 
 ///*********************************************
 

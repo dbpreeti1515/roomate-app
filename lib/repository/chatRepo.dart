@@ -911,6 +911,7 @@ class ChatRepository {
   //     return [];
   //   });
   // }
+
   /// Helper function to recursively convert Timestamp objects to DateTime strings
   Map<String, dynamic> _convertToJsonEncodable(Map<String, dynamic> data) {
     return data.map((key, value) {

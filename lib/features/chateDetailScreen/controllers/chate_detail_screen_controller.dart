@@ -21,6 +21,7 @@ import '../../../repository/chatRepo.dart';
 import '../../../repository/userRepository.dart';
 import '../../flat_personal_profile_screen/controller/block_user_controller.dart';
 import '../../flat_personal_profile_screen/model/blocked_user_model.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class ChateDetailScreenController extends GetxController {
   Rx<ChatRoomModel> chatRoomData = ChatRoomModel().obs;
@@ -222,6 +223,7 @@ class ChateDetailScreenController extends GetxController {
   // }
 
   // Upload the recorded audio file to Firebase Storage and send the message
+
   Future<void> uploadAudioFile(String chatRoomId, String audioFilePath) async {
     try {
       await chatRepository.sendMessage(
@@ -276,14 +278,20 @@ class ChateDetailScreenController extends GetxController {
       await chatRepository.markMessagesAsSeen(
         chatRoomId,
       );
-    }
+    }//
   }
 
-  Future<void> sendMessage(List<dynamic> tokens , String message) async {
-   log("____________________token___________${tokens.length}");
-   print("_______________________________$myName");
+  Future<void> sendMessage(List<dynamic> tokens , String message, bool isMessageNotifAllowed) async {
+   // log("____________________token___________${tokens.length}");
+   // print("_______________________________$myName");
+
+    // SharedPreferences prefs = await SharedPreferences.getInstance();
+
+    // print("-----------------------isMessageNotificationEnabled = $isMessageNotifAllowed ");
+
     for(String  e in tokens) {
-      if(myName.value != ''){
+      if(myName.value != '' && isMessageNotifAllowed ){
+        print("-----------------------tt = $e, myName = $myName");//
         NotificationService().sendPushNotification(e, myName.value, message.length > 30 ? message.substring(0, 30)  : message);
       }
     }
@@ -551,6 +559,7 @@ class ChateDetailScreenController extends GetxController {
   //
   //   super.onClose();
   // }
+
 }
 
 // audui and vedio call
@@ -985,3 +994,4 @@ class ChateDetailScreenController extends GetxController {
 //
 //   }
 // }
+
