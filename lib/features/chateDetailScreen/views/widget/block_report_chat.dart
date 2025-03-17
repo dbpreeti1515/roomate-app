@@ -78,7 +78,7 @@ class BlockReportChat extends StatelessWidget {
               onPressed: true
                   ? () {
                 // Handle the block/report action here
-
+                controller.isOtherSelected.value =true;
                 Navigator.pop(context);
                 showModalBottomSheet(
                   context: context,

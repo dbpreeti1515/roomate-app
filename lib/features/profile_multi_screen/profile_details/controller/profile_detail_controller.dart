@@ -460,21 +460,11 @@ class ProfileDetailController extends GetxController {
          showProfileUpdatedDialog(context,"Profile Updated !","Your profile details have been successfully updated.");
 
     } catch (e) {
-      print('Error saving user data: $e');
+      // print('Error saving user data: $e');
       CM.showSnackBar(message: 'Error ${e.toString()}', context: context);
     } finally{
-
      await currentUserController.fetchUserDataUid(context);
      isSaved.value = false;
-   //   Future.delayed(Duration(seconds: 3),(){
-   //
-   // if(context.mounted){
-   //   Navigator.pop(context);
-   // }if(context.mounted){
-   //     Navigator.pop(context);
-   //   }
-   //   });
-
     }
   }
 

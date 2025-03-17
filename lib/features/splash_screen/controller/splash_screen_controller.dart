@@ -3,7 +3,9 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:go_router/go_router.dart';
+import 'package:roomate/data/services/notifications/notification_service.dart';
 import 'package:roomate/features/sign_up/controller/signup_controller.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import '../../../core/routes/route_constant.dart';
 import '../../../data/repositories/auth_repository.dart';
 
@@ -12,9 +14,10 @@ class SplashController extends GetxController {
   final SignupController userController = Get.put(SignupController());
 
   @override
-  void onInit() {
+  Future<void> onInit() async {
     super.onInit();
-    print("SplashController initialized");
+    String? token = await NotificationService().getToken();
+    print("_______________________________________$token");
   }
 
   // @override
@@ -34,7 +37,15 @@ class SplashController extends GetxController {
     final user = FirebaseAuth.instance.currentUser;
 
     if (user == null) {
-      router.pushReplacementNamed(RouteConstants.onBoarding);
+
+      SharedPreferences prefs = await SharedPreferences.getInstance();
+      bool onboardingComplete = prefs.getBool('onboarding_complete') ?? false;
+
+      if(onboardingComplete) {
+        router.pushReplacementNamed(RouteConstants.signup);
+      } else {
+        router.pushReplacementNamed(RouteConstants.onBoarding);
+      }
       return;
     }
 
@@ -59,6 +70,7 @@ class SplashController extends GetxController {
     //       router.pushReplacementNamed(RouteConstants.login);
     //     }
     //   }
+
     FirebaseAuth.instance.authStateChanges().listen((User? user) async {
 
       // Fetch user data
@@ -120,6 +132,7 @@ class SplashController extends GetxController {
     //
     //   deviceStorage.writeIfNull("isFirstTime", true);
     // }
+
   }
 
   Future<bool> checkIsRegistered(String uid) async {

@@ -1,7 +1,10 @@
 
 import 'dart:io';
 
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:get/get_state_manager/src/simple/get_controllers.dart';
 
@@ -39,6 +42,34 @@ class ProfileScreenController extends GetxController {
     }
 
   }
+
+ Future<Map<String, String>?> fetchCMSData(BuildContext context, String pageName) async {
+   Map<String, String>? cmsData;
+   try {
+     CollectionReference cmsCollection = FirebaseFirestore.instance.collection('cms');
+
+     QuerySnapshot querySnapshot = await cmsCollection.where('page_name', isEqualTo: pageName).get();
+
+     if (querySnapshot.docs.isNotEmpty) {
+       var doc = querySnapshot.docs.first;
+       cmsData = {
+         "page_name": doc["page_name"] ?? "",
+         "description": doc["description"] ?? "",
+         "status": doc["status"] ?? "",
+       };
+     } else {
+       Fluttertoast.showToast(msg: "No data found for $pageName");
+     }
+   } catch (e) {
+     ScaffoldMessenger.of(context).showSnackBar(
+       SnackBar(content: Text("Error fetching CMS data: $e")),
+     );
+   } finally {
+     // Any cleanup or logging can be done here
+   }
+
+   return cmsData;
+ }
 
 
 }

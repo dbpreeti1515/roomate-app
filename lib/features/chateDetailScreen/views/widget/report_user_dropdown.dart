@@ -64,7 +64,8 @@ class ReportUserDropdown extends StatelessWidget {
                 }).toList(),
                 onChanged: (value) {
                   reportController.selectedReason.value = value ?? "";
-                  reportController.isOtherSelected.value = value == "Other";
+                  reportController.isOtherSelected.value = (value == "Other");
+                  print("------------------------${reportController.isOtherSelected.value}");
                 },
                 decoration: InputDecoration(
                   border: OutlineInputBorder(
@@ -121,10 +122,11 @@ class ReportUserDropdown extends StatelessWidget {
             SizedBox(height: screenHeight * 0.03),
             Obx(
                   () => ElevatedButton(
-                onPressed: (reportController.selectedReason.value.isNotEmpty &&
+                onPressed:
+                (reportController.selectedReason.value.isNotEmpty &&
                     (reportController.selectedReason.value != "Other" ||
-                        reportController.reasonText.value.isNotEmpty))
-                    ? () {
+                        reportController.reasonText.value.isNotEmpty)
+                )? () {
                   Navigator.pop(context);
                   showModalBottomSheet(
                     context: context,
@@ -140,11 +142,12 @@ class ReportUserDropdown extends StatelessWidget {
                       userId: userId,
                     ),
                   );
-                }
-                    : (){var bool = (reportController.selectedReason.value.isNotEmpty &&
-                    (reportController.selectedReason.value != "Other" ||
-                        reportController.reasonText.value.isNotEmpty));
-                     print("___________________________ $bool");
+                }//
+                : (){  reportController.reasonText.value.isNotEmpty;
+                  // var bool = (reportController.selectedReason.value.isNotEmpty &&
+                  //   (reportController.selectedReason.value != "Other" ||
+                  //       reportController.reasonText.value.isNotEmpty));
+                  //    print("___________________________ $bool");
                   },
                 style: ElevatedButton.styleFrom(
                   minimumSize: Size(double.infinity, screenHeight * 0.07),

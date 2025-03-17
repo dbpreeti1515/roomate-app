@@ -29,72 +29,54 @@ class ChatController extends GetxController {
   RxBool isLoading = false.obs;
   RxBool isInitilized = false.obs;
 
-  Future getNewConnections(BuildContext context) async{
-    isLoading.value = true;
-    ChatRepository().getMatchedUserListStream().listen((matchesList) async {
-      try {
-        newConnectionList.clear();
-        print('------------length---${matchesList.length}');
 
-        for (String matchedUserId in matchesList) {
-          print('88888888');
-           OverallModel? matchedUser = await UserRepository().fetchUserById(matchedUserId, context);
-          if (matchedUser != null) {
-            newConnectionList.value.add(matchedUser);
-          }
-        }
-        // newConnectionList.add(currentUserController.currentUserData.value!);
-
-        print('New connections list  : ${newConnectionList.length} users found ');
-        newConnectionList.refresh();
-        if (newConnectionList.isNotEmpty) {
-          print('First new connection: ${newConnectionList[0].tellUsAboutYourself.fullName}');
-        }
-      } catch (e,stackTrace) {
-        print('Error fetching new connections: $e $stackTrace');
-      }
-      isLoading.value = false;
-    }).onError((error,stackTrace) {
-      print('Failed to get new connection list: $error $stackTrace');
-      isLoading.value = false;
-    });
-  }
-
-  // Future<void> getNewConnections() async {
+  ///without stream builder
+  // Future getNewConnections() async{
   //   isLoading.value = true;
-  //   try {
-  //     newConnectionList.clear();
-  //     UserRepository().getCurrentUser().then((currentUser) async {
-  //       if (currentUser != null) {
-  //         List<String> matchesList = currentUser.matchedUserList;
+  //   ChatRepository().getMatchedUserListStream().listen((matchesList) async {
+  //     try {
+  //       newConnectionList.clear();
+  //       // print('------------length---${matchesList.length}');
   //
-  //         for (String matchedUserId in matchesList) {
-  //           UserModel? matchedUser =
-  //               await UserRepository().getUserById(matchedUserId);
-  //           if (matchedUser != null) {
-  //             newConnectionList.value.add(matchedUser);
-  //           }
+  //       for (String matchedUserId in matchesList) {
+  //         // print('88888888');
+  //          OverallModel? matchedUser = await UserRepository().fetchUserById(matchedUserId, context);
+  //         if (matchedUser != null) {
+  //           newConnectionList.value.add(matchedUser);
   //         }
-  //         print(
-  //             'New connections list: ${newConnectionList.length} users found');
-  //         if (newConnectionList.isNotEmpty) {
-  //           print('First new connection: ${newConnectionList[0].name}');
-  //         }
-  //         isLoading.value = false;
-  //       } else {
-  //         print('Current user is null');
-  //         isLoading.value = false;
   //       }
-  //     }).catchError((error) {
-  //       print('Failed to get new connection list: $error');
-  //       isLoading.value = false;
-  //     });
-  //   } catch (e) {
-  //     print('Error fetching new connections: $e');
+  //       // newConnectionList.add(currentUserController.currentUserData.value!);
+  //
+  //       // print('New connections list  : ${newConnectionList.length} users found ');
+  //       newConnectionList.refresh();
+  //       if (newConnectionList.isNotEmpty) {
+  //         // print('First new connection: ${newConnectionList[0].tellUsAboutYourself.fullName}');
+  //       }
+  //     } catch (e,stackTrace) {
+  //       print('Error fetching new connections: $e $stackTrace');
+  //     }
   //     isLoading.value = false;
-  //   }
+  //   }).onError((error,stackTrace) {
+  //     print('Failed to get new connection list: $error $stackTrace');
+  //     isLoading.value = false;
+  //   });
   // }
-  // var oppositeUsers = <UserModel>[].obs;
+
+  ///with stream builder
+  Stream<List<OverallModel>> getNewConnections() async* {
+    await for (List<String> matchesList in ChatRepository().getMatchedUserListStream()) {
+      List<OverallModel> newConnections = [];
+
+      for (String matchedUserId in matchesList) {
+        OverallModel? matchedUser = await UserRepository().fetchUserById(matchedUserId, Get.context!);
+        if (matchedUser != null) {
+          newConnections.add(matchedUser);
+        }
+      }
+
+      yield newConnections; // ✅ Emit new connections list
+    }
+  }
 
   var chatsRoom = <ChatRoomModel>[].obs;
   final ChatRepository chatRepository = ChatRepository();
@@ -333,17 +315,17 @@ class ChatController extends GetxController {
   // }
 
   Future<void> initialisation()async {
+
     isInitilized.value = false;
-    await getNewConnections(context);
+    await getNewConnections();
     await loadChatRoomsInRealTime(context);
     await Get.delete<CurrentUserController>();
     await currentUserController.fetchUserDataUid(context);
-    Future.delayed(Duration(seconds: 1),(){
+    Future.delayed(Duration(milliseconds: 400),(){
       isInitilized.value = true;
     });
     log("--------------------------controller intitiliazation");
   }
-//
 
   var connections = List.generate(
     7,

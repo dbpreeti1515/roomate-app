@@ -434,6 +434,8 @@ class AuthRepository extends GetxController {
           List<dynamic> deviceTokens = userDoc['device_token'] ?? [];
           bool status = userDoc['status'] ?? true;
 
+          controller.saveFCMToken(context: context);
+
           if (status == true) {
             if (deviceToken != null && !deviceTokens.contains(deviceToken)) {
               // Store the new device token if it doesn't exist

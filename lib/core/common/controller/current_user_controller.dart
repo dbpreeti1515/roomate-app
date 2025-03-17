@@ -59,7 +59,7 @@ class CurrentUserController extends GetxController {
         MySnackBar.showError(message:"User data is null", context: context);
         return; // Early return if data is null
       }
-
+//
       Map<String, dynamic> jsonEncodableData = _convertToJsonEncodable(data);
       // print("--------------------------------------------");
       // log("${jsonEncodableData}");

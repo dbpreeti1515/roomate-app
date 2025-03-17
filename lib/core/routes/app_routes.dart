@@ -328,12 +328,14 @@ class AppRouter {
 
         final chatRoom = arguments['Value'];
         final userName = arguments['UserName'];
+        final myName = arguments['myName'];
         final overallModel = arguments['overallModel'];
         final isUserBlockedYou = arguments['isUserBlockedYou'];
         final areYouBlockedUser = arguments['areYouBlockedUser'];
         return ChateDetailScreenView(
-          chatRoom: chatRoom,
+          chatRoom: chatRoom,//
           userName: userName,
+          myName: myName,
           overallModel: overallModel, isUserBlockedYou: isUserBlockedYou, areYouBlockedUser: areYouBlockedUser,
         );
       },
@@ -343,13 +345,13 @@ class AppRouter {
       name: RouteConstants.privacyPolicy,
       path: AppRoutes.privacyPolicy,
       builder: (context, state) {
-        final title = state.extra is Map ? (state.extra as Map)['title'] : '';
-        final filePath =
-        state.extra is Map ? (state.extra as Map)['filePath'] : '';
+        final page_name = state.extra is Map ? (state.extra as Map)['page_name'] : '';
+        final description =
+        state.extra is Map ? (state.extra as Map)['description'] : '';
 
         return PrivacyPolicy(
-          title: title ?? 'Details',
-          filePath: filePath ?? '',
+          page_name: page_name ?? 'Details',
+          description: description ?? '',
         );
       },
     ),

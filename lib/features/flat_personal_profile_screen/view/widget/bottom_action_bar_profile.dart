@@ -14,6 +14,7 @@ import 'package:roomate/features/flat_personal_profile_screen/controller/flat_pe
 import '../../../../core/constant/app_svg.dart';
 import '../../../../core/snackBar/mySncakBar.dart';
 import '../../../../data/models/overrall_model.dart';
+import '../../../../data/services/notifications/notification_service.dart';
 import '../../../chat/controllers/chat_controller.dart';
 
 class BottomActionBarProfile extends StatelessWidget {
@@ -40,7 +41,7 @@ class BottomActionBarProfile extends StatelessWidget {
               var user = currentUserController.currentUserData.value;
               List<Profile>?  likedByOtherList = user!.likedByOther ?? [];
 
-              // log("___________________currentUserId = ${user.userData.userId}  listOfLikedBy = ${likedByOtherList.length} ${user?.likedByOther!.length}--------------");
+              print("___________________currentUserId = ${user.userData.userId}  listOfLikedBy = ${likedByOtherList.length} ${user?.likedByOther!.length}--------------");
 
               if( likedByOtherList.isNotEmpty ){
                 likedByOtherList.removeWhere((profile) => profile.uid == dislikedUid);
@@ -76,6 +77,11 @@ class BottomActionBarProfile extends StatelessWidget {
                 controller.isLikedSaved.value = true;
                 // await exploreRepo.addToLikedProfiles(likedUserId: likedProfileData.userData.userId, context: context) ;
                 await exploreRepo.addToMatchListProfiles(likedUserId: likedProfileData.userData.userId, context: context) ;
+                // List<String>? tokens =  likedProfileData.fcm_token as List<String>? ?? [];
+                List<String>? tokens = likedProfileData.fcm_token?.cast<String>() ?? [];
+//
+                String myName = currentUserController.currentUserData.value?.tellUsAboutYourself.fullName ?? 'Someone';
+                for(String  e in tokens) await NotificationService().sendPushNotification(e, '$myName Liked Back Your Profile 🤝', '$myName Liked Back Your Profile');
 
                 currentUserController.currentUserData;
                 var user = currentUserController.currentUserData.value ;
@@ -111,8 +117,8 @@ class BottomActionBarProfile extends StatelessWidget {
 
                 controller.updateLikedByCurrentAndOther(context : context, currentUserData: likedProfileList,otherUserData: otherUserData, otherUserUid: dislikedUid,fullName: likedProfileData!.tellUsAboutYourself.fullName);
 
-              }catch(e){
-
+              }catch(e,s){
+                log("------------------$e $s");
               }finally{
                 Get.delete<ChatController>();
                 // log("-------------------------- conroller deleted ... }");

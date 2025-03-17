@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -5,6 +7,8 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:go_router/go_router.dart'; 
 
 import '../../../../core/routes/route_constant.dart';
+import '../../../../core/snackBar/mySncakBar.dart';
+import '../../../../data/services/notifications/notification_service.dart';
 
 // Controller with additional validation logic
 class SigninController extends GetxController {
@@ -141,7 +145,6 @@ class SigninController extends GetxController {
       if (userCredential.user != null) {
         // User successfully logged in
         String userId = userCredential.user!.uid;
-
         // Check if the user is registered in Firestore
         DocumentSnapshot userDoc =
             await _firestore.collection('Users').doc(userId).get();
@@ -149,6 +152,7 @@ class SigninController extends GetxController {
         if (userDoc.exists) {
           Map<String, dynamic> userData = userDoc.data() as Map<String, dynamic>;
           if (userData['isRegistered'] == true) {
+            await saveFCMToken(context: context);
             // If the user is registered, navigate to the home screen
             context.goNamed(RouteConstants.custom_bottom_bar);
           } else {
@@ -189,5 +193,48 @@ class SigninController extends GetxController {
     contactController.dispose();
     otpController.dispose();
     super.dispose();
+  }
+
+
+  Future<void> saveFCMToken({
+    required BuildContext context,
+  }) async {
+    try {
+      final FirebaseAuth _auth = FirebaseAuth.instance;
+      User? currentUser = _auth.currentUser;
+
+      if (currentUser == null) {
+        throw Exception('User not authenticated');
+      }
+
+      String? newToken = await NotificationService().getToken();
+      final userDoc = _firestore.collection('Users').doc(currentUser.uid);
+
+      // Get the existing document data
+      DocumentSnapshot docSnapshot = await userDoc.get();
+
+      List<dynamic> existingTokens = [];
+
+      if (docSnapshot.exists) {
+        // Check if 'fcm_token' field exists before accessing it
+        if (docSnapshot.data() != null &&
+            (docSnapshot.data() as Map<String, dynamic>).containsKey('fcm_token')) {
+          existingTokens = List<String>.from(docSnapshot.get('fcm_token'));
+        }
+      }
+
+      // Add new token if it doesn't already exist
+      if (newToken != null && !existingTokens.contains(newToken)) {
+        existingTokens.add(newToken);
+      }
+
+      // Update Firestore document (merge to avoid overwriting)
+      await userDoc.set({
+        "fcm_token": existingTokens,
+      }, SetOptions(merge: true));
+      // Navigate to the next screen
+    } catch (e, stackT) {
+      MySnackBar.showError(message: "Error : $e ", context: context);
+    }
   }
 }

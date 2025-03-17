@@ -17,6 +17,7 @@ class OverallModel {
     required this.status,
     // required this.updatedAt,
     this.hasFlat,
+    this.fcm_token,
     this.deactivate,
     this.viewedProfiles,
     this.profilePic,
@@ -54,6 +55,7 @@ class OverallModel {
   InstagramUser? instagramUser;
   List<FlatModel>? listOFMyFlats;
   String? profilePic;
+  List<dynamic>? fcm_token;
   bool? hasFlat;
   bool? deactivate;
 
@@ -76,6 +78,10 @@ class OverallModel {
     hasFlat = json['hasFlat'];
     deactivate = json['deactivate'];
     profilePic = json['profilePic'];
+    // Ensuring fcm_token is properly parsed as a List<String>
+    fcm_token = json['fcm_token'] != null
+        ? List<dynamic>.from(json['fcm_token'] as List<dynamic>)
+        : [];
     // updatedAt = json['updatedAt'];
     viewedProfiles = (json['viewedProfiles'] as List?)
         ?.map((e) => Profile.fromJson(e as Map<String, dynamic>))
@@ -115,6 +121,7 @@ class OverallModel {
     _data['hasFlat'] = hasFlat;
     _data['deactivate'] = deactivate;
     _data['profilePic'] = profilePic;
+    _data['fcm_token'] = fcm_token ?? []; // Ensuring it remains a List<String>
     // _data['updatedAt'] = updatedAt;
     _data['viewedProfiles'] = viewedProfiles?.map((e) => e.toJson()).toList();
     _data['likedProfiles'] = likedProfiles?.map((e) => e.toJson()).toList();
@@ -140,6 +147,7 @@ class OverallModel {
     bool? hasFlat,
     bool? deactivate,
     String? profilePic,
+    List<String>? fcm_token,////
     // String? updatedAt,
     List<Profile>? viewedProfiles,
     List<Profile>? likedProfiles,
@@ -166,6 +174,7 @@ class OverallModel {
       hasFlat: hasFlat ?? this.hasFlat,
       deactivate: deactivate ?? this.deactivate,
       profilePic: profilePic ?? this.profilePic,
+      fcm_token: fcm_token ?? this.fcm_token,
       // updatedAt: updatedAt ?? this.updatedAt,
       viewedProfiles: viewedProfiles ?? this.viewedProfiles,
       likedProfiles: likedProfiles ?? this.likedProfiles,

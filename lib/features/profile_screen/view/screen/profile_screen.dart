@@ -377,13 +377,16 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         svgIcon: AppSvg.privacyPolicy,
                         title: 'Privacy Policy',
                         context: context,
-                        onTap: () {
+                        onTap: () async {
+                         final data = await profileScreenController.fetchCMSData(context, 'Privacy Policy');
+                         final page_name = data?['page_name'] ?? "";
+                         final description = data?['description'] ?? "";
                           context.pushNamed(RouteConstants.privacyPolicy, extra: {
-                            'title': 'Privacy Policy',
-                            'filePath': 'assets/html/privacy_policy.html',
+                            'page_name': page_name,
+                            'description': description,
                           });
                         },
-                      ),
+                      ),//
                       SizedBox(
                         height: screenHeight * 0.0151,
                       ),
@@ -391,10 +394,13 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         svgIcon: AppSvg.termsOfService,
                         title: 'Terms of Service',
                         context: context,
-                        onTap: () {
+                        onTap: () async {
+                          final data = await profileScreenController.fetchCMSData(context, 'Terms and Conditions');
+                          final page_name = data?['page_name'] ?? "";
+                          final description = data?['description'].toString() ?? "";
                           context.pushNamed(RouteConstants.privacyPolicy, extra: {
-                            'title': 'Terms & Conditions',
-                            'filePath': 'assets/html/terms_and_condition.html',
+                            'page_name': page_name,
+                            'description': description,
                           });
                         },
                       ),
@@ -529,4 +535,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
       },
     );
   }
+
+
 }

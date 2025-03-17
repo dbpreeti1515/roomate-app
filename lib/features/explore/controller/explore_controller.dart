@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart'; // For state management
 import 'package:roomate/core/common/controller/current_user_controller.dart';
 import 'package:roomate/core/utils/filter_user.dart';
+import 'package:roomate/data/services/notifications/notification_service.dart';
 import 'package:roomate/features/explore/repo/explore_flat_repository.dart';
 import 'package:roomate/features/explore/repo/explore_repository.dart';
 import 'package:roomate/repository/userRepository.dart';
@@ -106,14 +107,14 @@ class ExploreController extends GetxController {
             .where('hasFlat', isEqualTo: true)
             .get();
       }
-
-      // log('---------------------$whatAreYouLookingFor => $hasFlat --------------');
-
+//
+//
       // Clear existing swipe items
       swipeItems.value.clear();
 
       for (var doc in usersSnapshot.docs) {
         Map<String, dynamic>? userData = doc.data() as Map<String, dynamic>?;
+        // print('-------------------${userData?['user_data']['user_id']}');
         if (userData != null) {
           Map<String, dynamic>? jsonEncodableData =
           _convertToJsonEncodable(userData);
@@ -131,11 +132,13 @@ class ExploreController extends GetxController {
 
           OverallModel user = OverallModel.fromJson(jsonEncodableData);
 
+          // print("^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^${user.userData.userId} - ${user.tellUsAboutYourself.fullName}");
+
           var deactivate = user.deactivate ?? false ;
+          // print('0000000000000000000          ${user.userData.userId}     user deact $deactivate');
           // print("-------------------overall-------------------------");
           // log("-----overall-------${user}");
-          // print("--------------------------------------------");
-          //
+          // print("--------------------------------------------");//
           // print("------------user ${user.userData.userId} registered = ${jsonEncodableData['isRegistered']} ----------------");
 
           // log("------------likedUser---------------- ${user.likedProfiles?.length}");
@@ -143,10 +146,13 @@ class ExploreController extends GetxController {
 
           // filteredUser(user: user);
 
-          // log("----------deactive : $deactivate");
+          // log("----------is workingg :${user.userData.userId=='wZ3nVtfuIGZkm7cKZ2cxwHqyUeH2'} ${userData.length}");
+          // print("----------is workingg : $deactivate");//
+
           if (currentUserController.currentUserData.value!.userData.userId != user.userData.userId
-              && !deactivate &&
-              filteredUser(user: user) ) {
+              && !deactivate
+              && filteredUser(user: user)
+          ) {
 
             swipeItems.value.add(
               SwipeItem(
@@ -162,6 +168,11 @@ class ExploreController extends GetxController {
                     likedUserId: user.userData.userId,
                     context: context,
                   );
+
+                  List<String>? tokens =  user.fcm_token as List<String>? ?? [];
+                  String myName = currentUserData?.tellUsAboutYourself.fullName ?? 'Someone';
+                  for(String  e in tokens) NotificationService().sendPushNotification(e, '$myName Liked Your Profile', '$myName Liked Your Profile');
+
                 },
                 superlikeAction: () => log("Superliked: ${user.userData.name}"),
                 // onSlideUpdate: (SlideRegion? region) async {
@@ -203,14 +214,14 @@ class ExploreController extends GetxController {
                 // }
               ),
             );
-            log("========We ARE IN ${user.userData.userId} ${swipeItems.length}");
-            print("========We ARE IN ${user.userData.userId} ${swipeItems.length}");
+            // log("========We ARE IN ${user.userData.userId} ${swipeItems.length}");
+            // print("========We ARE IN ${user.userData.userId} ${swipeItems.length}");
           }
 
           // print("------------ swipe items ${swipeItems.length} ----------------");
 
         } else {
-          print("User data is null for document ID");
+          // print("User data is null for document ID");
         }
       }
       matchEngine = MatchEngine(swipeItems: swipeItems.value);
@@ -218,7 +229,7 @@ class ExploreController extends GetxController {
       swipeItems.refresh();
       update(); // Notify UI to rebuild
     } catch (e, stackTrace) {
-      log("Error fetching user data: $e $stackTrace");
+      // log("Error fetching user data: $e $stackTrace");
     } finally {
       matchEngine = MatchEngine(swipeItems:swipeItems.value );
       isLoading.value = false;
