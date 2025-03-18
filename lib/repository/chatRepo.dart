@@ -4,7 +4,11 @@ import 'dart:io';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_storage/firebase_storage.dart';
+import 'package:flutter/services.dart';
 import '../commonModals/chatRoomModel.dart';
+import '../data/exceptions/firebase_exception.dart';
+import '../data/exceptions/format_exception.dart';
+import '../data/exceptions/platform_exception_handler.dart';
 
 class ChatRepository {
   final FirebaseFirestore _firestore = FirebaseFirestore.instance;
@@ -1106,6 +1110,25 @@ class ChatRepository {
       return Stream.empty();
     }
   }
+
+  // Update any field in specific Store Collections
+  Future<void> updateSingleField(String id, Map<String, dynamic> json) async {
+    try {
+      await _firestore.collection('chatRooms').doc(id).update(json).then((value) {
+        print("------------------------------");
+        print("Updated Successfully");
+      });
+    } on FirebaseException catch (e) {
+      throw AppFirebaseException(e.code).message;
+    } on FormatException catch (_) {
+      throw const FormatExceptionHandler();
+    } on PlatformException catch (e) {
+      throw PlatformExceptionHandler(e.code).message;
+    } catch (e) {
+      throw 'Something wen wrong. Please try again';
+    }
+  }
+
 // Future<List<ChatRoomModel>> getChatRoomsForCurrentUser() async {
 //   try {
 //     User? currentUser = _auth.currentUser;

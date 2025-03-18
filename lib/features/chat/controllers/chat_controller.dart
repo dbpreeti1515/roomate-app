@@ -319,8 +319,11 @@ class ChatController extends GetxController {
     isInitilized.value = false;
     await getNewConnections();
     await loadChatRoomsInRealTime(context);
-    await Get.delete<CurrentUserController>();
-    await currentUserController.fetchUserDataUid(context);
+    // await Get.delete<CurrentUserController>();
+    if(currentUserController.currentUserData.value == null){
+      await currentUserController.fetchUserDataUid(context);
+    }
+
     Future.delayed(Duration(milliseconds: 400),(){
       isInitilized.value = true;
     });

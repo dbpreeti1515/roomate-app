@@ -2,9 +2,14 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
+import 'package:roomate/features/chat/views/screen/chat_screen.dart';
+import 'package:roomate/features/chateDetailScreen/controllers/chate_detail_screen_controller.dart';
 
 import '../../../core/common/controller/current_user_controller.dart';
+import '../../../core/routes/route_constant.dart';
 import '../../../core/snackBar/mySncakBar.dart';
+import '../../chat/controllers/chat_controller.dart';
 
 class BlockUserController extends GetxController {
   var isLoading = false.obs;
@@ -40,18 +45,24 @@ class BlockUserController extends GetxController {
      }
 
      );
-        // if(isChatRoomIdListCheckRequest){
-        //   await deleteChatRoomId(currentUserId: currentUserController.currentUserData.value!.userData.userId, chatRoomIdToDelete: blockedUserUid);
-        //   await deleteChatRoomId(chatRoomIdToDelete: currentUserController.currentUserData.value!.userData.userId, currentUserId: blockedUserUid);
-        //   MySnackBar.showSuccess(message: "User Blocked Successfully", context: context);// Hide loading indicator
-        //   return;
-        // }
+      Get.delete<BlockUserController>();
+      // Get.delete<CurrentUserController>();
+      await Get.put(CurrentUserController()).fetchUserDataUid(context);
+      var chatDetailScreenController = Get.put(ChateDetailScreenController());
+      chatDetailScreenController.updateBlockStatus(context, true, blockedUserUid);
+
+      Future.delayed(Duration(seconds: 1), () {
+        // context.pushReplacement(AppRoutes.custom_bottom_bar);
+        Navigator.pop(context);
+        Navigator.pop(context);
+      });
+
       MySnackBar.showSuccess(message: "User Blocked Successfully", context: context);// Hide loading indicator
     } catch (e) {
       // Handle error
     } finally {
       isLoading.value = false;
-      Navigator.pop(context); // Dismiss the bottom sheet
+      // Navigator.pop(context); // Dismiss the bottom sheet
     }
   }
 

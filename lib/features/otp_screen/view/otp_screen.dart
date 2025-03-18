@@ -128,24 +128,27 @@ class OtpScreen extends StatelessWidget {
                   color: Colors.black.withOpacity(0.8),
                   fontSize: screenWidth * 0.034),
             ),
-            Obx(
-              () => InkWell(
-                onTap: () async {
-                  print('onTap--------resendCode');
-
-                  await controller.resendCode(context: context);
-                },
-                child: controller.isResendCode.value
-                    ? CircularProgressIndicator()
-                    : Text(
-                        'Resend a New Code',
-                        style: theme.textTheme.bodyMedium?.copyWith(
-                          color: theme.primaryColor,
-                          fontWeight: FontWeight.w500,
-                          fontSize: screenWidth * 0.038,
-                        ),
-                      ),
+            Obx(() => controller.showResendButton.value ? controller.remainingTime.value > 0
+                ? Text(
+              'Resend in ${controller.remainingTime.value}s',
+              style: theme.textTheme.bodyMedium?.copyWith(
+                color: Colors.grey,
+                fontSize: screenWidth * 0.038,
               ),
+            )
+                : InkWell(
+              onTap: () => controller.resendCode(context: context),
+              child: controller.isResendCode.value
+                  ? CircularProgressIndicator()
+                  : Text(
+                'Resend a New Code',
+                style: theme.textTheme.bodyMedium?.copyWith(
+                  color: theme.primaryColor,
+                  fontWeight: FontWeight.w500,
+                  fontSize: screenWidth * 0.038,
+                ),
+              ),
+            ) : const SizedBox(),
             ),
           ],
         ),

@@ -185,8 +185,6 @@ class FilterExploreScreen extends StatelessWidget {
                   controller.isFilterRequired.value = false;
                   ExploreController exploreController = Get.put( ExploreController() );
                   exploreController.swipeItems.value = [];
-                  // controller.appliedFilter.value = true ;
-                  controller.isFilterRequired.value = true ;
                   // log("apply filter triggered _____________________________");
                   exploreController.isLoading.value = true ;
 

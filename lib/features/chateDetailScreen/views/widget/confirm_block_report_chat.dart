@@ -87,11 +87,11 @@ class ConfirmBlockReportChat extends StatelessWidget {
                       context);
 
                   // await controller.blockUserChat(isChatRoomIdListCheckRequest , userId, controller.reasonController.text, timeStamp,context ); // Example uid
-                  Get.delete<ChatController>();
-                  Get.delete<BlockUserController>();
-
-                  // Get.put(CustomBottomBarController()).selectedIndex.value = 0;
-                  context.pushReplacementNamed(RouteConstants.custom_bottom_bar);
+                  // Get.delete<ChatController>();
+                  // Get.delete<BlockUserController>();
+                  //
+                  // // Get.put(CustomBottomBarController()).selectedIndex.value = 0;
+                  // context.pushReplacementNamed(RouteConstants.custom_bottom_bar);
                  //
                   // Navigator.pushReplacement(
                   //   context,

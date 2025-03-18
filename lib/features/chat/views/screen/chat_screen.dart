@@ -184,9 +184,9 @@ class _ChatScreenState extends State<ChatScreen> {
 
   @override
   void initState() {
-    if( Get.isRegistered<ChatController>()){
-      Get.delete<ChatController>();
-    }
+    // if( Get.isRegistered<ChatController>()){
+    //   Get.delete<ChatController>();
+    // }
 
     controller = Get.put(ChatController(context));
     controller.initialisation();
@@ -289,14 +289,7 @@ class _ChatScreenState extends State<ChatScreen> {
                 : Container(),
 
             controller.chatRoomDisplayList.value.isNotEmpty
-                ? Expanded(child: SmartRefresher(
-                enablePullDown: true,
-                enablePullUp: false,
-                // header: WaterDropHeader(),
-                controller: _refreshController,
-                onRefresh: _onRefresh,
-                onLoading: _onLoading,
-                child: ChatList()))
+                ? Expanded(child: ChatList())
                 : Expanded(
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
