@@ -517,28 +517,32 @@ class AuthRepository extends GetxController {
       final User? user = FirebaseAuth.instance.currentUser;
 
       // Fetch the current FCM device token
-      print(1);
+      // print(1);
       String? deviceToken = await FirebaseMessaging.instance.getToken();
-      print(2);
+      // print(2);
       if (user != null && deviceToken != null) {
         // Remove the device token from Firestore
         final userDocRef =
         FirebaseFirestore.instance.collection('Users').doc(user.uid);
-        print(3);
+        // print(3);
         await userDocRef.update({
           'device_token': FieldValue.arrayRemove([deviceToken])
         });
+        await userDocRef.update({
+          'fcm_token': FieldValue.arrayRemove([deviceToken])
+        });
+        await FirebaseMessaging.instance.deleteToken();
       }
-      print(4);
+      // print(4);
       // Sign out from Google Sign-In if applicable
       await GoogleSignIn().signOut();
-      print(5);
+      // print(5);
       // Clear local storage (if needed)
       // await AppLocalStorage.instance().clearAll();
 
       // Sign out from Firebase Auth
       await FirebaseAuth.instance.signOut();
-      print(6);
+      // print(6);
 
       // Navigate to the login screen
       if (context.mounted) {
@@ -550,6 +554,7 @@ class AuthRepository extends GetxController {
         );
       } else {
         debugPrint("Navigation context is not valid.");
+
       }
 
       print(7);

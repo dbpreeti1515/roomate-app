@@ -464,6 +464,7 @@ class _ProfileCarouselState extends State<ProfileCarousel> {
       }
     });
   }
+
 }
 
 // Full-Screen Video Player Widget

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
@@ -14,12 +16,16 @@ class OtpController extends GetxController {
 
   var isLoading = false.obs;
   RxBool isResendCode = false.obs;
+  RxBool showResendButton = false.obs;
   var isVerifing = false.obs;
+  var remainingTime = 120.obs; // Set countdown time (e.g., 30 seconds)
+  Timer? _timer;
 
   @override
   void onInit() {
     super.onInit();
     focusNodes[0].requestFocus(); // Initial focus on the first text field
+    startTimer(); // Start countdown when the screen loads
   }
 
   void onInputChange(int index, String value) {
@@ -54,21 +60,29 @@ class OtpController extends GetxController {
   //   }
   // }
   //
+  void startTimer() {
+    remainingTime.value = 120; // Reset the timer
+    _timer?.cancel(); // Cancel any existing timer
+    _timer = Timer.periodic(Duration(seconds: 1), (timer) {
+      if (remainingTime.value > 0) {
+        remainingTime.value--;
+      } else {
+        timer.cancel();
+      }
+    });
+  }
 
   Future<void> resendCode({required BuildContext context}) async {
+    if (remainingTime.value > 0) return; // Prevent resending before countdown ends
+
     isResendCode.value = true;
     final signupController = Get.put(SignupContactController());
     try {
-      // Logic to resend the code
       await signupController.sendOtp(context: context, skipUserCheck: true);
-      print('A new verification code has been sent.');
-      CM.showSnackBar(
-          message: 'A new verification code has been sent.', context: context);
+      CM.showSnackBar(message: 'A new verification code has been sent.', context: context);
+      startTimer(); // Restart the timer after resending
     } catch (e) {
-      CM.showSnackBar(
-          message: 'Failed to resend code. Please try again.',
-          context: context);
-      print('Failed to resend code. Please try again.');
+      CM.showSnackBar(message: 'Failed to resend code. Please try again.', context: context);
     } finally {
       isResendCode.value = false;
     }
@@ -76,6 +90,7 @@ class OtpController extends GetxController {
 
   @override
   void dispose() {
+    _timer?.cancel();
     codeControllers.forEach((controller) => controller.dispose());
     focusNodes.forEach((node) => node.dispose());
     super.dispose();

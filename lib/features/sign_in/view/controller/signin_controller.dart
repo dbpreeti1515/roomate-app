@@ -4,7 +4,8 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:go_router/go_router.dart'; 
+import 'package:go_router/go_router.dart';
+import 'package:roomate/features/sign_in/view/controller/otp_user_exist_controller.dart';
 
 import '../../../../core/routes/route_constant.dart';
 import '../../../../core/snackBar/mySncakBar.dart';
@@ -105,9 +106,8 @@ class SigninController extends GetxController {
       },
       verificationFailed: (FirebaseAuthException e) {
         isLoadingContact.value = false;
-        contactError.value =
-            e.message ?? "Verification failed due to an unknown error.";
-        _showSnackbar(message: contactError.value, context: context);
+        contactError.value = e.message ?? "Verification failed due to an unknown error.";
+        _showSnackbar(message: contactError.value , context: context);
       },
       codeSent: (String verId, int? resendToken) {
         verificationId.value = verId;
@@ -123,16 +123,18 @@ class SigninController extends GetxController {
   Future<void> verifyOtpAndLogin({
     required BuildContext context,
     required String otp,
-  }) async {
+  }) async
+  {
     if (otp.isEmpty) {
       contactError.value = "Enter the OTP.";
       return;
     }
 
     isLoadingContact.value = true;
-
+    var otpController2 =  Get.put(OtpUserExistController());
     try {
       // Verify the OTP and get the credentials
+      otpController2.showResendButton.value  = false;
       PhoneAuthCredential credential = PhoneAuthProvider.credential(
         verificationId: verificationId.value,
         smsCode: otp,
@@ -175,12 +177,14 @@ class SigninController extends GetxController {
       isLoadingContact.value = false;
       contactError.value = "Invalid OTP or login failed. $e";
       _showSnackbar(context: context, message: contactError.value);
+      otpController2.showResendButton.value  = true;
+      otpController2.startTimer();
     }
   }
 
   // Method to show Snackbar
   void _showSnackbar({required String message, required BuildContext context}) {
-    ScaffoldMessenger.of(Get.context!).showSnackBar(
+    ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(message),
         backgroundColor: Colors.red,
@@ -198,7 +202,8 @@ class SigninController extends GetxController {
 
   Future<void> saveFCMToken({
     required BuildContext context,
-  }) async {
+  }) async
+  {
     try {
       final FirebaseAuth _auth = FirebaseAuth.instance;
       User? currentUser = _auth.currentUser;

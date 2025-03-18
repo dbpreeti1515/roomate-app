@@ -1,6 +1,7 @@
 // Updated OTP Screen
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:roomate/core/snackBar/mySncakBar.dart';
 import '../../../../../core/components/appbar/inner_app_bar.dart';
 import '../../../../core/common/common_method.dart';
 import '../controller/otp_user_exist_controller.dart';
@@ -84,13 +85,20 @@ class OtpUserExistScreen extends StatelessWidget {
                 : ElevatedButton(
                     onPressed: () async {
                       controller.isVerifing.value = true;
-                      await signinController.verifyOtpAndLogin(
-                          context: context,
-                          // alreadyExist: true,
-                          otp: controller.codeControllers
-                              .map((controller) => controller.text)
-                              .join());
-                      controller.isVerifing.value = false;
+
+                      try{
+                        await signinController.verifyOtpAndLogin(
+                            context: context,
+                            // alreadyExist: true,
+                            otp: controller.codeControllers
+                                .map((controller) => controller.text)
+                                .join());
+                      }catch(e){
+                        MySnackBar.showError(message: "Something went wrong", context: context);
+                      }finally{
+                        controller.isVerifing.value = false;
+                      }
+
                     },
                     style: ElevatedButton.styleFrom(
                       backgroundColor: theme.primaryColor,
@@ -117,24 +125,29 @@ class OtpUserExistScreen extends StatelessWidget {
                 color: Colors.black.withOpacity(0.8),
                 fontSize: screenWidth * 0.034),
           ),
-          Obx(
-            () => InkWell(
-              onTap: () async {
-                print('onTap--------resendCode');
-
-                await controller.resendCode(context: context);
-              },
-              child: controller.isResendCode.value
-                  ? CircularProgressIndicator()
-                  : Text(
-                      'Resend a New Code',
-                      style: theme.textTheme.bodyMedium?.copyWith(
-                          color: theme.primaryColor,
-                          fontWeight: FontWeight.w500,
-                          fontSize: screenWidth * 0.038),
-                    ),
+          Obx(() => controller.showResendButton.value ? controller.remainingTime.value > 0
+              ? Text(
+            'Resend in ${controller.remainingTime.value}s',
+            style: theme.textTheme.bodyMedium?.copyWith(
+              color: Colors.grey,
+              fontSize: screenWidth * 0.038,
             ),
+          )
+              : InkWell(
+            onTap: () => controller.resendCode(context: context),
+            child: controller.isResendCode.value
+                ? CircularProgressIndicator()
+                : Text(
+              'Resend a New Code',
+              style: theme.textTheme.bodyMedium?.copyWith(
+                color: theme.primaryColor,
+                fontWeight: FontWeight.w500,
+                fontSize: screenWidth * 0.038,
+              ),
+            ),
+          ) : const SizedBox(),
           ),
+
         ],
       ),
     );

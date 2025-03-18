@@ -59,6 +59,8 @@ class _ExploreScreenState extends State<ExploreScreen> {
 
   @override
   Widget build(BuildContext context) {
+    print("------------------------------buuild method runnn ");////
+
     ExploreRepository exploreRepository = ExploreRepository();
     final width = MediaQuery.of(context).size.width;
     final height = MediaQuery.of(context).size.height;
@@ -194,6 +196,31 @@ class _ExploreScreenState extends State<ExploreScreen> {
                               fontWeight: FontWeight.w600,
                               color: Colors.black,
                             ),
+                            SizedBox(
+                              height: height * 0.01,
+                            ),
+                            InkWell(
+                              onTap: () async {
+
+                                controller.isUserFetched.value = false;
+                                filterController.isFilterRequired.value = false;
+                                controller.isFullDataFetchRqd.value = true;
+                                controller.swipeItems.value = [];
+                                await controller.fetchUserData(context);//
+                                setState((){});//
+                                //
+                              },
+                              child: MySubHeadingText(
+                                text: "view more",
+                                fontSize: width * 0.036,
+                                fontWeight: FontWeight.w600,
+                                color: Colors.blueAccent,
+                                textDecoration: TextDecoration.underline, // Add underline here
+
+                              ),
+                            ),
+                            
+
                           ],
                         )
                             : Expanded(

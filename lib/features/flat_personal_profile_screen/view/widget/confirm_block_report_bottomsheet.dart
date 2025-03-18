@@ -9,6 +9,7 @@ import 'package:roomate/core/snackBar/mySncakBar.dart';
 import 'package:roomate/features/flat_personal_profile_screen/view/widget/blocked_successfully_bottom_sheet.dart';
 
 import '../../../../theme/theme_helper.dart';
+import '../../../chat/controllers/chat_controller.dart';
 import '../../controller/block_user_controller.dart';
 
 class ConfirmBlockReportBottomSheet extends StatelessWidget {
@@ -88,8 +89,8 @@ class ConfirmBlockReportBottomSheet extends StatelessWidget {
                   // await controller.blockUser(isChatRoomIdListCheckRequest , userId, controller.selectedReason.value, timeStamp,context );
                   // print("--------------------------------115");
 
-                  print(
-                      "$isChatRoomIdListCheckRequest --------------------------");
+                  // print(
+                  //     "$isChatRoomIdListCheckRequest --------------------------");
 
                   // Execute block/report action here
                   // showModalBottomSheet(
@@ -105,8 +106,16 @@ class ConfirmBlockReportBottomSheet extends StatelessWidget {
                   // );
 
                   Get.delete<BlockUserController>();
+                  Get.delete<CurrentUserController>();
+                 await Get.put(CurrentUserController()).fetchUserDataUid(context);
+                 Get.put(ChatController(context));
+                  //
+                  // print("888888888888888888888888BLaCKKK");
 
-                  context.pushReplacement(AppRoutes.custom_bottom_bar);
+                  Future.delayed(Duration(seconds: 1), () {
+                    context.pushReplacement(AppRoutes.custom_bottom_bar);
+                  });
+
                 },
                 style: ElevatedButton.styleFrom(
                   minimumSize: Size(screenWidth * 0.41, screenHeight * 0.07),

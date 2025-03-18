@@ -49,6 +49,7 @@ class ExploreController extends GetxController {
   RxBool isLoading = true.obs;
   // RxBool isLoadingFlat = true.obs;
   RxBool isUserFetched = false.obs;
+  RxBool isFullDataFetchRqd = false.obs;
   RxBool stackFinished = false.obs;
   // RxBool stackFlatFinished = false.obs;
   RxBool isRoomie = true.obs;
@@ -83,33 +84,33 @@ class ExploreController extends GetxController {
       var currentUserData = currentUserController.currentUserData.value;
 
       if(currentUserData == null){ await currentUserController.fetchUserDataUid(context); }
+
       String? whatAreYouLookingFor = currentUserController.currentUserData.value?.whatAreYouLookingFor;
 
       if(filterController.isFilterRequired.value){
         whatAreYouLookingFor = filterController.selectedOption.value;
       }
 
-      bool hasFlat = false;
+      QuerySnapshot usersSnapshot = await FirebaseFirestore.instance
+          .collection('Users')
+          .where('isRegistered', isEqualTo: true)
+          .get();
 
-      if(whatAreYouLookingFor == 'Flat'){
-        hasFlat = true;
+      if(!isFullDataFetchRqd.value){
+        bool hasFlat = false;
+        if(whatAreYouLookingFor == 'Flat'){
+          hasFlat = true;
+        }
+        if(hasFlat){
+          usersSnapshot = await FirebaseFirestore.instance
+              .collection('Users')
+              .where('isRegistered', isEqualTo: true)
+              .where('hasFlat', isEqualTo: true)
+              .get();
+        }
       }
 
-        QuerySnapshot usersSnapshot = await FirebaseFirestore.instance
-            .collection('Users')
-            .where('isRegistered', isEqualTo: true)
-            .get();
-
-      if(hasFlat){
-        usersSnapshot = await FirebaseFirestore.instance
-            .collection('Users')
-            .where('isRegistered', isEqualTo: true)
-            .where('hasFlat', isEqualTo: true)
-            .get();
-      }
-//
-//
-      // Clear existing swipe items
+      print("-------------------------------isFullyData ------${isFullDataFetchRqd.value} ");
       swipeItems.value.clear();
 
       for (var doc in usersSnapshot.docs) {
@@ -135,6 +136,7 @@ class ExploreController extends GetxController {
           // print("^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^${user.userData.userId} - ${user.tellUsAboutYourself.fullName}");
 
           var deactivate = user.deactivate ?? false ;
+
           // print('0000000000000000000          ${user.userData.userId}     user deact $deactivate');
           // print("-------------------overall-------------------------");
           // log("-----overall-------${user}");
@@ -151,7 +153,7 @@ class ExploreController extends GetxController {
 
           if (currentUserController.currentUserData.value!.userData.userId != user.userData.userId
               && !deactivate
-              && filteredUser(user: user)
+              && filteredUser(user : user)
           ) {
 
             swipeItems.value.add(
@@ -233,10 +235,13 @@ class ExploreController extends GetxController {
     } finally {
       matchEngine = MatchEngine(swipeItems:swipeItems.value );
       isLoading.value = false;
+      isFullDataFetchRqd.value = false;
       isUserFetched.value = true;
       isProfileLoadRequired.value = false;
       // print("------------------------finally-----------------------${swipeItems.length}-----------------------------------------------");
     }
+
+
   }
 
   // Future<void> fetchUserDataForFlat(BuildContext context) async {
