@@ -194,8 +194,13 @@ class SigninScreen extends StatelessWidget {
 
                             await controller.sendOtp(context: context);
 
-                            context.pushNamed(
-                                RouteConstants.otp_user_exist_screen);
+                            while (controller.verificationId.isEmpty) {
+                              await Future.delayed(Duration(milliseconds: 100));
+                            }
+                            if (controller.verificationId.isNotEmpty) {
+                              context.pushNamed(
+                                  RouteConstants.otp_user_exist_screen);
+                            }
 
                             // context.pushNamed(RouteConstants.otp_user_exist_screen);
                             // Wait until verificationId is set

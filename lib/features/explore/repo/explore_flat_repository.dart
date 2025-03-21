@@ -52,7 +52,7 @@ class ExploreFlatRepository {
       context: context,
     );
     await _updateUserProfiles(key: 'ignoredFlat',docId: docId, userId: dislikedUserId, context: context);
-    log("---------------------------- ignoredFlat ${dislikedUserId}");
+    // log("---------------------------- ignoredFlat ${dislikedUserId}");
   }
 
   /// Add a profile to the user's disliked profiles list

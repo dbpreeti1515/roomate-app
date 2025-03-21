@@ -48,7 +48,7 @@ class ExploreRepository {
       context: context,
     );
     await _updateUserProfiles(key: 'ignoredList', userId: dislikedUserId, context: context);
-    log("---------------------------- ignoredList ${dislikedUserId}");
+    // log("---------------------------- ignoredList ${dislikedUserId}");
   }
 
   /// Add a profile to the user's disliked profiles list

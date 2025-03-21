@@ -560,7 +560,7 @@ class Profile {
     log('Profile Details:');
     log('UID: ${uid ?? "Not available"}');
     log('Timestamp: ${timestamp ?? "Not available"}');
-    log('---------------------------------------');
+    // log('---------------------------------------');
   }
 
 }

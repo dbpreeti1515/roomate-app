@@ -99,25 +99,29 @@ class SigninController extends GetxController {
 
     isLoadingContact.value = true;
 
-    await _auth.verifyPhoneNumber(
-      phoneNumber: contactNumber,
-      verificationCompleted: (PhoneAuthCredential credential) async {
-        await _auth.signInWithCredential(credential);
-      },
-      verificationFailed: (FirebaseAuthException e) {
-        isLoadingContact.value = false;
-        contactError.value = e.message ?? "Verification failed due to an unknown error.";
-        _showSnackbar(message: contactError.value , context: context);
-      },
-      codeSent: (String verId, int? resendToken) {
-        verificationId.value = verId;
-        isLoadingContact.value = false;
-      },
-      codeAutoRetrievalTimeout: (String verId) {
-        verificationId.value = verId;
-        isLoadingContact.value = false;
-      },
-    );
+   try{ await _auth.verifyPhoneNumber(
+     phoneNumber: contactNumber,
+     verificationCompleted: (PhoneAuthCredential credential) async {
+       await _auth.signInWithCredential(credential);
+     },
+     verificationFailed: (FirebaseAuthException e) {
+       isLoadingContact.value = false;
+       contactError.value = e.message ?? "Verification failed due to an unknown error.";
+       _showSnackbar(message: contactError.value , context: context);
+     },
+     codeSent: (String verId, int? resendToken) {
+       verificationId.value = verId;
+       isLoadingContact.value = false;
+     },
+     codeAutoRetrievalTimeout: (String verId) {
+       verificationId.value = verId;
+       isLoadingContact.value = false;
+     },
+   );}catch (e) {
+     isLoadingContact.value = false;
+     contactError.value = "Error while sending OTP. $e";
+     _showSnackbar(message: contactError.value, context: context);
+   }
   }
 
   Future<void> verifyOtpAndLogin({

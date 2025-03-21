@@ -3,6 +3,7 @@ import 'dart:developer';
 import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:roomate/core/common/controller/current_user_controller.dart';
+import 'package:roomate/features/explore/controller/explore_controller.dart';
 import 'package:roomate/features/flat_personal_profile_screen/model/blocked_user_model.dart';
 
 import '../../data/models/overrall_model.dart';
@@ -15,6 +16,7 @@ bool filteredUser({required OverallModel user}) {//
   // print("))))))))))))))))))))))))))))))))))))))))))))))${user.userData.userId}");
   late FilterExploreController filterController = Get.put(FilterExploreController());
   late CurrentUserController currentUserController = Get.put(CurrentUserController());
+  late ExploreController exploreController = Get.put(ExploreController());
 
   var curUser = currentUserController.currentUserData.value;
   if(curUser == null) return false;
@@ -28,7 +30,8 @@ bool filteredUser({required OverallModel user}) {//
   // log('~~~~~~~~~~~~ I ~~~~~~~~~~~~ ${ignoredProfiles?.first.uid}');
   // log('~~~~~~~~~~~~~~~~~~~~~~~~ $isIgnore');
   // log('~~~~~~~~~~~~~~~~~~~~~~~~ $isIgnore');
-  // log('~~~~~~~~~~~~~~~~~~~~~~~~ $isIgnore');
+  // if(user.userData.userId == "2bCQ1QBddmZxPsrCbM5fQIsCRCO2")
+  // log('~~~~~~~~~~~~~~~~~~~~~~~~${user.userData.userId} $isUidAllow');
   if(isUidAllow == false )return false;
 
   // log("isFilterRequired =================== ${filterController.isFilterRequired.value}");
@@ -69,8 +72,8 @@ bool filteredUser({required OverallModel user}) {//
      bool result = true ;
 
 
-  log("----------uid === -${user.userData.userId}------------------");
-  print("----------uid === -${user.userData.userId}------------------");//
+  // log("----------uid === -${user.userData.userId}------------------");
+  // print("----------uid === -${user.userData.userId}------------------");//
 
   // if(user.userData.userId == 'wZ3nVtfuIGZkm7cKZ2cxwHqyUeH2'){
   //   print("-----------*************************************------------------");
@@ -85,21 +88,21 @@ bool filteredUser({required OverallModel user}) {//
     result = rent>= minRent && rent <= maxRent  ;
     // log("----------01--minRent $minRent rent $rent maxRent $maxRent------ minAge---------$result--->-----------------------");
   }
-  log("----------01 Rent : -- $minRent $rent $maxRent------ $result ----------->----------");
+  // log("----------01 Rent : -- $minRent $rent $maxRent------ $result ----------->----------");
   // print("----------01 Rent : -- $minRent $rent $maxRent------ $result ----------->----------");
 
   if(result &&  minAge != 0 && maxAge != 0){
     result = userAge >= minAge && userAge <= maxAge  ;
-    log("----------02 AGE --$minAge userAge $userAge  maxAge $maxAge -------$result----->-----------------------");
+    // log("----------02 AGE --$minAge userAge $userAge  maxAge $maxAge -------$result----->-----------------------");
     // print("----------02 AGE --$minAge userAge $userAge  maxAge $maxAge -------$result----->-----------------------");
   }
 //
-  log("-----------isInRange ----------------- $result");
+//   log("-----------isInRange ----------------- $result");
   // log("----------02-- $minAge $maxAge------ $result ----------->----------");
 
   if(result && genders.isNotEmpty ){
     result = genders.contains(userGender)  ;
-    log("----------01--result = genders.contains(userGender) $result------------>-----------------------");
+    // log("----------01--result = genders.contains(userGender) $result------------>-----------------------");
     // print("----------01--result = genders.contains(userGender) $result------------>-----------------------");
   }
 
@@ -111,7 +114,7 @@ bool filteredUser({required OverallModel user}) {//
       bool checker =  userInterests.contains(e);
       if(checker == false){
         result =  false;
-        log("----------interests----${interests.toString()}---- $result-------------.>--------");
+        // log("----------interests----${interests.toString()}---- $result-------------.>--------");
         // print("----------interests----${interests.toString()}---- $result-------------.>--------");
         break;
       }
@@ -123,13 +126,13 @@ bool filteredUser({required OverallModel user}) {//
 
   if(result){
     result = isInRange(latA: latA, lonA: lonA, latB: latB, lonB: lonB, minDistance: minArea, maxDistance: maxArea);
-    log("-----------InisInRange -----$result  ---- ${user.tellUsAboutYourself.location}------------ ");
+    // log("-----------InisInRange -----$result  ---- ${user.tellUsAboutYourself.location}------------ ");
   }
   // print("-------CHECKING FALSE CONDITION---interests----InisInRange -----$result  ---- ${user.tellUsAboutYourself.location}-------------.>--------");
   log("");
 
-  log("---------FILTERED USER : ${ user.userData.userId } :  $result");
-  print("---------FILTERED USER : ${ user.userData.userId } :  $result");
+  // log("---------FILTERED USER : ${ user.userData.userId } :  $result");
+  // print("---------FILTERED USER : ${ user.userData.userId } :  $result");
   return result;
 
 }

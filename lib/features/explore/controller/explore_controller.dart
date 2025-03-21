@@ -83,7 +83,9 @@ class ExploreController extends GetxController {
       currentUser = FirebaseAuth.instance.currentUser;
       var currentUserData = currentUserController.currentUserData.value;
 
-      if(currentUserData == null){ await currentUserController.fetchUserDataUid(context); }
+      if(currentUserData == null){
+        await currentUserController.fetchUserDataUid(context);
+      }
 
       String? whatAreYouLookingFor = currentUserController.currentUserData.value?.whatAreYouLookingFor;
 
@@ -110,7 +112,6 @@ class ExploreController extends GetxController {
         }
       }
 
-      print("-------------------------------isFullyData ------${isFullDataFetchRqd.value} ");
       swipeItems.value.clear();
 
       for (var doc in usersSnapshot.docs) {
@@ -155,7 +156,7 @@ class ExploreController extends GetxController {
               && !deactivate
               && filteredUser(user : user)
           ) {
-
+           // print("_____________111 _____ ${user.userData.userId}");
             swipeItems.value.add(
               SwipeItem(
                 content: user,
@@ -216,6 +217,7 @@ class ExploreController extends GetxController {
                 // }
               ),
             );
+
             // log("========We ARE IN ${user.userData.userId} ${swipeItems.length}");
             // print("========We ARE IN ${user.userData.userId} ${swipeItems.length}");
           }
@@ -228,6 +230,7 @@ class ExploreController extends GetxController {
       }
       matchEngine = MatchEngine(swipeItems: swipeItems.value);
 
+      // print("-------------------------------list ------${swipeItems.length} ");
       swipeItems.refresh();
       update(); // Notify UI to rebuild
     } catch (e, stackTrace) {

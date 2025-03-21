@@ -298,6 +298,7 @@
 
 
 ///CLICKABLE IMAGE VIDEO BOTH
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:roomate/core/components/text/my_textfont.dart';
@@ -305,8 +306,11 @@ import 'package:roomate/data/models/flat_overall_model.dart';
 import 'package:roomate/features/flat_personal_profile_screen/controller/flat_personal_profile_controller.dart';
 import 'package:roomate/features/flat_personal_profile_screen/view/widget/video_player_widget.dart';
 import 'package:carousel_slider/carousel_slider.dart';
+import 'package:shimmer/shimmer.dart';
 import 'package:video_player/video_player.dart';
 
+import '../../../../core/constant/app_images.dart';
+import '../../../../core/constant/app_sizer.dart';
 import '../../../../data/models/overrall_model.dart';
 
 class ProfileCarousel extends StatefulWidget {
@@ -324,6 +328,7 @@ class _ProfileCarouselState extends State<ProfileCarousel> {
 
   late final List<Widget> itemsFlat;
   late final List<Widget> itemsPersonal;
+
 
   @override
   void initState() {
@@ -344,15 +349,31 @@ class _ProfileCarouselState extends State<ProfileCarousel> {
         ...widget.likeProfileData.tellUsAboutYourself.personalImages
             .map((imageUrl) => _buildImageItem(imageUrl))
     ];
+
   }
 
   // Function to build an image with tap to view in fullscreen
   Widget _buildImageItem(String imageUrl) {
     return GestureDetector(
       onTap: () => _showFullScreenImage(imageUrl),
-      child: Image.network(
-        imageUrl,
+      // child: Image.network(
+      //   imageUrl,
+      //   fit: BoxFit.cover,
+      // ),
+      child: CachedNetworkImage(
+        imageUrl:
+        imageUrl.isNotEmpty ? imageUrl : AppImage.user,
+        placeholder: (context, url) => Shimmer.fromColors(
+          baseColor: Colors.grey[300]!,
+          highlightColor: Colors.grey[100]!,
+          child: Container(
+            color: Colors.grey[200],
+          ),
+        ),
+        errorWidget: (context, url, error) => const Icon(Icons.error),
         fit: BoxFit.cover,
+        // height: height * 0.65,
+        width: double.infinity,
       ),
     );
   }

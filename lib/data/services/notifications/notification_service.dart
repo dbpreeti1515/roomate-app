@@ -178,7 +178,7 @@ class NotificationService {
       String token, String title, String body) async {
 
    String toke = await getToken();
-    print("$token = $toke-----------------------------------");
+    // print("$token = $toke-----------------------------------");
     Uri url = Uri.parse(
         "https://us-central1-roomease-c67ab.cloudfunctions.net/sendNotification"); // :white_check_mark: Updated URL
     Map<String, dynamic> notificationData = {
