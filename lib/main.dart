@@ -16,10 +16,8 @@ import 'data/services/notifications/notification_service.dart';
 import 'firebase_options.dart';
 import 'theme/theme_helper.dart';
 import 'package:firebase_app_check/firebase_app_check.dart';
+
 var uuid = const Uuid();
-
-
-FirebaseAnalytics analytics = FirebaseAnalytics.instance;
 
 final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
 
@@ -37,19 +35,22 @@ Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
   }
 }
 
+FirebaseAnalytics analytics = FirebaseAnalytics.instance;
+
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await Firebase.initializeApp(
-    ///options: DefaultFirebaseOptions.currentPlatform
-  ).then((FirebaseApp value) {
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform)
+      .then((FirebaseApp value) {
     Get.put(AuthRepository());
   });
+
   FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
+
   final notificationService = NotificationService();
   notificationService.initialize();
   notificationService.getToken();
 
-  if(!kDebugMode) {
+  if (!kDebugMode) {
     await FirebaseAppCheck.instance.activate(
       androidProvider: AndroidProvider.playIntegrity,
       appleProvider: AppleProvider.appAttest,
@@ -82,12 +83,8 @@ class MyApp extends StatelessWidget {
       routeInformationParser: AppRouter.router.routeInformationParser,
       routerDelegate: AppRouter.router.routerDelegate,
       routeInformationProvider: AppRouter.router.routeInformationProvider,
-      title: 'RoomMate App',
-    ///  initialBinding: InitialBindings(),
+      title: 'RoomMateApp',
       theme: theme,
-     //  getPages: AppRoutes.pages,
-     //  initialRoute: AppRoutes.onBoarding,
-     // home: SplashScreen(),
     );
   }
 }
