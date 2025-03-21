@@ -108,7 +108,7 @@ class _ChateDetailScreenViewState extends State<ChateDetailScreenView> {
     var height = MediaQuery.of(context).size.height;
     // controller.getOppUser(oppositeParticipant.userId);
 
-    log("-----------widget.areYouBlockedUser = -${widget.areYouBlockedUser}");
+    // log("-----------widget.areYouBlockedUser = -${widget.areYouBlockedUser}");
     return Scaffold(
       // appBar: AppBar(
       //   toolbarHeight: width*0.275,

@@ -1,5 +1,6 @@
 import 'dart:developer';
 
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
@@ -21,6 +22,7 @@ import '../../../core/constant/app_svg.dart';
 import '../../../core/constant/app_text.dart';
 import '../../../core/utils/calculate_age.dart';
 import '../../../theme/theme_helper.dart';
+import '../../chat/views/widgets/customeImageView.dart';
 import '../controller/explore_controller.dart';
 
 import 'package:flutter/material.dart';
@@ -75,6 +77,8 @@ class _ProfileCardState extends State<ProfileCard>
 
   @override
   Widget build(BuildContext context) {
+    var imageUrl = widget.user.profilePic ??
+        widget.user.userData .userImage;// Dynamically loaded user image
     final width = MediaQuery.of(context).size.width;
     final height = MediaQuery.of(context).size.height;
     String roomiePref = widget.user.roomiePreference.lookingFor.join(", ");
@@ -179,8 +183,8 @@ class _ProfileCardState extends State<ProfileCard>
                               BoxShadow(
                                 color: Colors.black.withOpacity(0.15),
                                 offset: Offset(2, 2),
-                                blurRadius: 20,
-                                spreadRadius: 6,
+                                blurRadius: 15,
+                                spreadRadius: 4,
                               ),
                             ],
                           ),
@@ -192,14 +196,30 @@ class _ProfileCardState extends State<ProfileCard>
                             ),
                             child: ClipRRect(
                               borderRadius: BorderRadius.circular(20),
-                              child: Image.network(
-                                widget.user.profilePic ??
-                                    widget.user.userData
-                                        .userImage, // Dynamically loaded user image
+                              child: CachedNetworkImage(
+                                imageUrl:
+                                imageUrl.isNotEmpty ? imageUrl : AppImage.user,
+                                placeholder: (context, url) => Shimmer.fromColors(
+                                  baseColor: Colors.grey[300]!,
+                                  highlightColor: Colors.grey[100]!,
+                                  child: Container(
+                                    color: Colors.grey[200],
+                                  ),
+                                ),
+                                errorWidget: (context, url, error) => const Icon(Icons.error),
                                 fit: BoxFit.cover,
-                                height: height * 0.65,
-                                width: double.infinity,
+                                  height: height * 0.65,
+                                  width: double.infinity,
                               ),
+                              // child: Image.network(
+                              //   widget.user.profilePic ??
+                              //       widget.user.userData
+                              //           .userImage, // Dynamically loaded user image
+                              //   fit: BoxFit.cover,
+                              //   height: height * 0.65,
+                              //   width: double.infinity,
+                              // ),
+
                             ),
                           ),
                         ),

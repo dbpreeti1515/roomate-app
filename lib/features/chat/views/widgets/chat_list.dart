@@ -87,7 +87,7 @@ class _ChatListState extends State<ChatList> {
                   var userId = controller.chatRoomDisplayList.value[index]
                       .overallModel.userData.userId;
 
-                  log("------------------block list length = -----------${controller.currentUserController.currentUserData.value?.blockedUsers?.length} "); //
+                  // log("------------------block list length = -----------${controller.currentUserController.currentUserData.value?.blockedUsers?.length} "); //
                   context.pushNamed(
                     RouteConstants.chate_detail_screen_view,
                     extra: {

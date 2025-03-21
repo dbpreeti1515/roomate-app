@@ -327,7 +327,7 @@ class ChatController extends GetxController {
     Future.delayed(Duration(milliseconds: 400),(){
       isInitilized.value = true;
     });
-    log("--------------------------controller intitiliazation");
+    // log("--------------------------controller intitiliazation");
   }
 
   var connections = List.generate(

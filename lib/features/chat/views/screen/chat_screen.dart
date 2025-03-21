@@ -192,7 +192,7 @@ class _ChatScreenState extends State<ChatScreen> {
     controller.initialisation();
     // controller.onInit();
     super.initState();
-    log('----------Chat screen initialization ');
+    // log('----------Chat screen initialization ');
   }
 
   RefreshController _refreshController =
@@ -223,7 +223,7 @@ class _ChatScreenState extends State<ChatScreen> {
   @override
   Widget build(BuildContext context) {
 
-    log('----------Chat screen running again');
+    // log('----------Chat screen running again');
 
     final currentUserController = Get.put(CurrentUserController());
     final height = MediaQuery.sizeOf(context).height;
