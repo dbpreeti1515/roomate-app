@@ -300,6 +300,7 @@ class FirebaseAuthService {
         disability: '',
         // isGlobalSearch: true
       );
+
       UserModel userModel = UserModel(
         uid: user.uid,
         email: email,

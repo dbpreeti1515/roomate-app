@@ -129,8 +129,6 @@ import '../../../../core/routes/route_constant.dart';
 import '../../../../data/firebase/firebase_storage/firebase_storage_setup.dart';
 import '../view/widget/profile_updated_dialog.dart';
 
-
-
 class ProfileDetailController extends GetxController {
   static ProfileDetailController get instance => Get.find();
   // Form fields
@@ -165,28 +163,23 @@ class ProfileDetailController extends GetxController {
 
   RxBool isSaved = false.obs;
 
-
   TextEditingController fullNameController = TextEditingController();
 
   // Firebase Auth instance to get current user's UID
-  final TellUsAboutYourselfRepository _repository = TellUsAboutYourselfRepository();
+  final TellUsAboutYourselfRepository _repository =
+      TellUsAboutYourselfRepository();
   final currentUserController = Get.put(CurrentUserController());
 
   // Validation logic
   bool validateFullName() {
     final regex = RegExp(r'^[a-zA-Z\s]+$');
-    if (fullNameController.text
-        .trim()
-        .isEmpty) {
+    if (fullNameController.text.trim().isEmpty) {
       fullNameError.value = 'Full name is required';
       return false;
-    } else if (fullNameController.text
-        .trim()
-        .length < 3) {
+    } else if (fullNameController.text.trim().length < 3) {
       fullNameError.value = 'Full name must be at least 3 characters long';
       return false;
-    }else if (!regex.hasMatch(fullNameController.text
-        .trim())) {
+    } else if (!regex.hasMatch(fullNameController.text.trim())) {
       fullNameError.value = 'Full name must only contain alphabets and spaces';
       return false;
     }
@@ -195,14 +188,10 @@ class ProfileDetailController extends GetxController {
   }
 
   bool validateBio() {
-    if (bio.value
-        .trim()
-        .isEmpty) {
+    if (bio.value.trim().isEmpty) {
       bioError.value = 'Bio is required';
       return false;
-    } else if (bio.value
-        .trim()
-        .length < 10) {
+    } else if (bio.value.trim().length < 10) {
       bioError.value = 'Bio must be at least 10 characters long';
       return false;
     }
@@ -242,9 +231,7 @@ class ProfileDetailController extends GetxController {
       monthError.value = 'Month must be between 1 and 12';
       return false;
     }
-    if (year < 1900 || year > DateTime
-        .now()
-        .year) {
+    if (year < 1900 || year > DateTime.now().year) {
       yearError.value = 'Enter a valid year';
       return false;
     }
@@ -294,7 +281,9 @@ class ProfileDetailController extends GetxController {
   }
 
   void updateMonthOfBirth(String month) {
-    if (month.isNotEmpty && int.tryParse(month) != null && int.parse(month) <= 12) {
+    if (month.isNotEmpty &&
+        int.tryParse(month) != null &&
+        int.parse(month) <= 12) {
       monthOfBirth.value = month;
     }
   }
@@ -317,13 +306,21 @@ class ProfileDetailController extends GetxController {
     {'title': 'Skin Care', 'icon': AppImage.skin_care, 'selected': false},
     {'title': 'Drawing', 'icon': AppImage.drawing, 'selected': false},
     {'title': 'Gardening', 'icon': AppImage.gardening, 'selected': false},
-    {'title': 'Movie/Web Series', 'icon': AppImage.movie_and_web, 'selected': false},
+    {
+      'title': 'Movie/Web Series',
+      'icon': AppImage.movie_and_web,
+      'selected': false
+    },
     {'title': 'Photography', 'icon': AppImage.photography, 'selected': false},
     {'title': 'Traveling', 'icon': AppImage.traveling, 'selected': false},
     {'title': 'Camping', 'icon': AppImage.camping, 'selected': false},
     {'title': 'Gym', 'icon': AppImage.gym, 'selected': false},
     {'title': 'Writing', 'icon': AppImage.writing, 'selected': false},
-    {'title': 'Reading', 'icon': AppImage.reading_video_game, 'selected': false},
+    {
+      'title': 'Reading',
+      'icon': AppImage.reading_video_game,
+      'selected': false
+    },
     {'title': 'Cooking', 'icon': AppImage.cooking, 'selected': false},
     {'title': 'Video Game', 'icon': AppImage.video_game, 'selected': false},
     {'title': 'Trading', 'icon': AppImage.trading, 'selected': false},
@@ -353,7 +350,7 @@ class ProfileDetailController extends GetxController {
         validateDOB() &&
         gender.isNotEmpty &&
         // location.isNotEmpty &&
-        (personalImages.length == 2 || personalImagesUrls.length==2) &&
+        (personalImages.length == 2 || personalImagesUrls.length == 2) &&
         selectedServiceTypes.isNotEmpty;
   }
 
@@ -377,7 +374,8 @@ class ProfileDetailController extends GetxController {
       final FirebaseAuth _auth = FirebaseAuth.instance;
       User? currentUser = _auth.currentUser;
       if (currentUser == null) {
-        MySnackBar.showError(message: "User not authenticated", context: context);
+        MySnackBar.showError(
+            message: "User not authenticated", context: context);
         return;
       }
 
@@ -387,8 +385,7 @@ class ProfileDetailController extends GetxController {
         return;
       }
       List<String> imageUrls = [];
-      if(personalImagesUrls.length ==2 ){
-
+      if (personalImagesUrls.length == 2) {
         await _repository.saveUserDataProfileUpdate(
             uid: currentUser.uid,
             fullName: fullNameController.text,
@@ -403,25 +400,24 @@ class ProfileDetailController extends GetxController {
             personalImages: imageUrls,
             personalImagesUrls: personalImagesUrls,
             selectedServiceTypes: selectedServiceTypes,
-            isSaved: isSaved.value
-        );
+            isSaved: isSaved.value);
         isSaved.value = false;
-        showProfileUpdatedDialog(context,"Profile Updated !","Your profile details have been successfully updated.");
+        showProfileUpdatedDialog(context, "Profile Updated !",
+            "Your profile details have been successfully updated.");
         return;
-
       }
 
       // Upload images and get URLs
 
       for (var i = 0; i < personalImages.length; i++) {
-
         // print("----------------$imagePath -------------------");
         String imagePath = personalImages[i];
         File imageFile = File(imagePath);
         // print("----------------$imageFile -------------------");
 
         if (await imageFile.exists()) {
-          String fileName = "userProfilePhotos/${currentUser.uid}/profilePhoto_$i";
+          String fileName =
+              "userProfilePhotos/${currentUser.uid}/profilePhoto_$i";
           Reference ref = FirebaseStorage.instance.ref().child(fileName);
 
           // Upload the file and retrieve the download URL
@@ -454,17 +450,16 @@ class ProfileDetailController extends GetxController {
           personalImages: imageUrls,
           personalImagesUrls: personalImagesUrls,
           selectedServiceTypes: selectedServiceTypes,
-          isSaved: isSaved.value
-      );
+          isSaved: isSaved.value);
 
-         showProfileUpdatedDialog(context,"Profile Updated !","Your profile details have been successfully updated.");
-
-    } catch (e) {
-      // print('Error saving user data: $e');
+      showProfileUpdatedDialog(context, "Profile Updated !",
+          "Your profile details have been successfully updated.");
+    } catch (e, s) {
+      print('Error saving user data: $e $s');
       CM.showSnackBar(message: 'Error ${e.toString()}', context: context);
-    } finally{
-     await currentUserController.fetchUserDataUid(context);
-     isSaved.value = false;
+    } finally {
+      await currentUserController.fetchUserDataUid(context);
+      isSaved.value = false;
     }
   }
 
@@ -472,5 +467,4 @@ class ProfileDetailController extends GetxController {
 // Use Obx() to listen to changes in the controller fields and display validation messages.
 // For example, to show an error message under the Full Name text field, use:
 // Obx(() => Text(controller.fullNameError.value, style: TextStyle(color: Colors.red)))
-
 }
