@@ -6,13 +6,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
-import 'package:uuid/uuid.dart';      
+import 'package:uuid/uuid.dart';
 import 'core/routes/app_routes.dart';
 import 'data/repositories/auth_repository.dart';
 import 'data/services/notifications/notification_service.dart';
 import 'firebase_options.dart';
 import 'theme/theme_helper.dart';
-import 'package:firebase_app_check/firebase_app_check.dart';
 
 var uuid = const Uuid();
 
@@ -24,6 +23,8 @@ Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
   final notificationService = NotificationService();
   notificationService.initialize();
   notificationService.showNotification(message.data);
+  notificationService.getToken();
+  print("FCM Token: ${notificationService.getToken()}");
   print("Background Message: ${message.data}");
   final context = navigatorKey.currentContext;
   if (context != null) {
@@ -47,18 +48,18 @@ void main() async {
   notificationService.initialize();
   notificationService.getToken();
 
-  if (!kDebugMode) {
-    await FirebaseAppCheck.instance.activate(
-      androidProvider: AndroidProvider.playIntegrity,
-      appleProvider: AppleProvider.appAttest,
-      webProvider: ReCaptchaV3Provider('recaptcha-v3-site-key'),
-    );
-  } else {
-    await FirebaseAppCheck.instance.activate(
-      androidProvider: AndroidProvider.debug,
-      appleProvider: AppleProvider.debug,
-    );
-  }
+  // if (!kDebugMode) {
+  //   await FirebaseAppCheck.instance.activate(
+  //     androidProvider: AndroidProvider.playIntegrity,
+  //     appleProvider: AppleProvider.appAttest,
+  //     webProvider: ReCaptchaV3Provider('recaptcha-v3-site-key'),
+  //   );
+  // } else {
+  //   await FirebaseAppCheck.instance.activate(
+  //     androidProvider: AndroidProvider.debug,
+  //     appleProvider: AppleProvider.debug,
+  //   );
+  // }
 
   await GetStorage.init();
 

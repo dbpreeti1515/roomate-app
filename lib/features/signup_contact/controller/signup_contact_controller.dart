@@ -37,9 +37,10 @@ class SignupContactController extends GetxController {
   }
 
   // Method to send OTP
-  Future<void> sendOtp(
-      {required BuildContext context, bool skipUserCheck = false}) async
-  {
+  Future<void> sendOtp({
+    required BuildContext context,
+    bool skipUserCheck = false,
+  }) async {
     String contactNumber = contactController.text.trim();
 
     if (contactNumber.isEmpty || contactError.value.isNotEmpty) {
@@ -95,8 +96,7 @@ class SignupContactController extends GetxController {
 
   // Method to send OTP
   Future<void> sendOtpFromLogin(
-      {required BuildContext context, bool skipUserCheck = false}) async
-  {
+      {required BuildContext context, bool skipUserCheck = false}) async {
     String contactNumber = contactController.text.trim();
 
     if (contactNumber.isEmpty || contactError.value.isNotEmpty) {
@@ -154,17 +154,16 @@ class SignupContactController extends GetxController {
   Future<void> verifyOtpAndSignUp(
       {required BuildContext context,
       required String otp,
-      required bool alreadyExist}) async
-  {
+      required bool alreadyExist}) async {
     if (otp.isEmpty) {
       contactError.value = "Enter the OTP.";
       return;
     }
 
     isLoading.value = true;
-    var otpController2 =  Get.put(OtpController());
+    var otpController2 = Get.put(OtpController());
     try {
-      otpController2.showResendButton.value  = false;
+      otpController2.showResendButton.value = false;
       PhoneAuthCredential credential = PhoneAuthProvider.credential(
         verificationId: verificationId.value,
         smsCode: otp,
@@ -207,9 +206,10 @@ class SignupContactController extends GetxController {
     } catch (e) {
       isLoading.value = false;
       contactError.value = "Invalid OTP or sign-up failed. $e";
-      _showSnackbar(context: context, message: "Invalid OTP or sign-up failed.");//
+      _showSnackbar(
+          context: context, message: "Invalid OTP or sign-up failed."); //
 
-      otpController2.showResendButton.value  = true;
+      otpController2.showResendButton.value = true;
       otpController2.startTimer();
     }
   }
@@ -217,17 +217,16 @@ class SignupContactController extends GetxController {
   Future<void> verifyOtpAndSignIn(
       {required BuildContext context,
       required String otp,
-      required bool alreadyExist}) async
-  {
+      required bool alreadyExist}) async {
     if (otp.isEmpty) {
       contactError.value = "Enter the OTP.";
       return;
     }
 
     isLoading.value = true;
-    var otpController2 =  Get.put(OtpUserExistController());
+    var otpController2 = Get.put(OtpUserExistController());
     try {
-      otpController2.showResendButton.value  = false;
+      otpController2.showResendButton.value = false;
       PhoneAuthCredential credential = PhoneAuthProvider.credential(
         verificationId: verificationId.value,
         smsCode: otp,
@@ -270,14 +269,12 @@ class SignupContactController extends GetxController {
     } catch (e) {
       isLoading.value = false;
       contactError.value = "Invalid OTP or sign-up failed. $e";
-      _showSnackbar(context: context, message: "Invalid OTP or sign-up failed.");//
+      _showSnackbar(
+          context: context, message: "Invalid OTP or sign-up failed."); //
 
-      otpController2.showResendButton.value  = true;
+      otpController2.showResendButton.value = true;
       otpController2.startTimer();
-    }
-    finally{
-
-    }
+    } finally {}
   }
 
   @override

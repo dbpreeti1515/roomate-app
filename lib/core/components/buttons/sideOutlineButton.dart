@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
@@ -32,35 +31,36 @@ class SideOutlineButton extends StatelessWidget {
     return Align(
       alignment: alignment ?? Alignment.centerRight,
       child: OutlinedButton(
-          style: OutlinedButton.styleFrom(
-            padding: EdgeInsets.symmetric(
-                horizontal: buttonWidth ?? width * 0.040,
-                vertical: buttonHeight ?? height * 0.030),
-            minimumSize: Size(0, 0),
-            tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-            side: BorderSide(color: Colors.grey.withOpacity(0.4), width: 1.3),
+        style: OutlinedButton.styleFrom(
+          padding: EdgeInsets.symmetric(
+            horizontal: buttonWidth ?? width * 0.040,
+            vertical: buttonHeight ?? height * 0.020,
           ),
-          onPressed: onPressed,
-          child: Row(
-            children: [
-              if (iconpath != null)
-                SvgPicture.asset(
-                  iconpath!,
-                  width: iconWidth ?? width * 0.035,
-                  height: iconHeight ?? height * 0.025,
-                ),
-              if (iconpath != null) SizedBox(width: width * 0.02),
-              Text(
-                title,
-                style: buttonTextStyle ??
-                    Theme.of(context).textTheme.bodyMedium?.copyWith(
-                      color: Colors.black,
-                      fontWeight: FontWeight.w600,
-                    ),
-              ),
-            ],
-          ),
+          minimumSize: Size(0, 0),
+          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+          side: BorderSide(color: Colors.grey.withOpacity(0.4), width: 1.3),
         ),
+        onPressed: onPressed,
+        child: Row(
+          children: [
+            if (iconpath != null)
+              SvgPicture.asset(
+                iconpath!,
+                width: iconWidth ?? width * 0.035,
+                height: iconHeight ?? height * 0.025,
+              ),
+            if (iconpath != null) SizedBox(width: width * 0.02),
+            Text(
+              title,
+              style: buttonTextStyle ??
+                  Theme.of(context).textTheme.bodyMedium?.copyWith(
+                        color: Colors.black,
+                        fontWeight: FontWeight.w600,
+                      ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }
@@ -88,17 +88,16 @@ class SideOutlineButtonWithProgressBar extends StatelessWidget {
     return Align(
       alignment: alignment ?? Alignment.centerRight,
       child: OutlinedButton(
-        style: OutlinedButton.styleFrom(
-          padding: EdgeInsets.symmetric(
-              horizontal: buttonWidth ?? width * 0.4,
-              vertical: buttonHeight ?? height * 0.025),
-          minimumSize: Size(0, 0),
-          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-          side: BorderSide(color: Colors.grey.withOpacity(0.4), width: 1.3),
-        ),
-        onPressed: onPressed,
-        child:    CircularProgressIndicator()
-      ),
+          style: OutlinedButton.styleFrom(
+            padding: EdgeInsets.symmetric(
+                horizontal: buttonWidth ?? width * 0.4,
+                vertical: buttonHeight ?? height * 0.025),
+            minimumSize: Size(0, 0),
+            tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+            side: BorderSide(color: Colors.grey.withOpacity(0.4), width: 1.3),
+          ),
+          onPressed: onPressed,
+          child: CircularProgressIndicator()),
     );
   }
 }

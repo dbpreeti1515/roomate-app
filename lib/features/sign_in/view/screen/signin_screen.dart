@@ -16,9 +16,9 @@ import '../../../../core/constant/app_svg.dart';
 import '../../../../core/routes/route_constant.dart';
 import '../../../../data/repositories/auth_repository.dart';
 import '../../../../theme/theme_helper.dart';
+
 //2STAR
 class SigninScreen extends StatelessWidget {
-
   const SigninScreen({super.key});
 
   @override
@@ -83,16 +83,14 @@ class SigninScreen extends StatelessWidget {
               ),
 
               CW.commonTextField(
-                // lableText: 'Contact Number',
+                //lableText: 'Contact Number',
                 hintText: 'Contact Number',
                 hintStyle: theme.textTheme.bodyLarge
                     ?.copyWith(color: Colors.grey, fontWeight: FontWeight.w500),
                 maxLength: 13,
                 inputFormatters: [
-                  FilteringTextInputFormatter.allow(
-                      RegExp(r'^[+\d]*$')), // Allow only numbers and "+91"
-                  LengthLimitingTextInputFormatter(
-                      13), // Ensure length does not exceed +91 + 10 digits
+                  FilteringTextInputFormatter.allow(RegExp(r'^[+\d]*$')),
+                  LengthLimitingTextInputFormatter(13),
                 ],
                 prefixIcon: Padding(
                   padding: EdgeInsets.all(width * 0.03),
@@ -128,12 +126,11 @@ class SigninScreen extends StatelessWidget {
                           offset: controller.contactController.text.length),
                     );
                   }
-                  controller.mobileNo.value =  controller.contactController.text;
+                  controller.mobileNo.value = controller.contactController.text;
 
                   controller.validateContactNumber();
                 },
               ),
-
               Align(
                 alignment: Alignment.topLeft,
                 child: Obx(
@@ -180,10 +177,13 @@ class SigninScreen extends StatelessWidget {
                     ? CircularProgressIndicator()
                     : AppButton(
                         title: "Sign in",
-                        color: controller.mobileNo.value.length  == 13 && controller.contactError.value.isEmpty ? theme.primaryColor :  Colors.grey,
+                        color: controller.mobileNo.value.length == 13 &&
+                                controller.contactError.value.isEmpty
+                            ? theme.primaryColor
+                            : Colors.grey,
                         onTap: () async {
                           print('sign in button clicked');
-                          if(controller.mobileNo.value.length != 13) return;
+                          if (controller.mobileNo.value.length != 13) return;
 
                           controller.isLoadingContact.value = true;
                           bool userExists = await controller.checkIfUserExists(
@@ -194,13 +194,15 @@ class SigninScreen extends StatelessWidget {
 
                             await controller.sendOtp(context: context);
 
-                            while (controller.verificationId.isEmpty) {
-                              await Future.delayed(Duration(milliseconds: 100));
-                            }
-                            if (controller.verificationId.isNotEmpty) {
-                              context.pushNamed(
-                                  RouteConstants.otp_user_exist_screen);
-                            }
+                            // if (controller.verificationId.isEmpty) {
+                            //   await Future.delayed(Duration(milliseconds: 100));
+                            // }
+                            // if (controller.verificationId.isNotEmpty) {
+                            //   print(
+                            //       'Verification ID onTap : ${controller.verificationId}');
+                            //   context
+                            //       .push(RouteConstants.otp_user_exist_screen);
+                            // }
 
                             // context.pushNamed(RouteConstants.otp_user_exist_screen);
                             // Wait until verificationId is set
@@ -283,17 +285,37 @@ class SigninScreen extends StatelessWidget {
                       ),
               ),
               SizedBox(height: height * 0.025),
-              SideOutlineButton(
-                title: "Continue With Apple",
-                iconpath: AppSvg.apple,
-                buttonWidth: width * 0.23,
-                buttonHeight: height * 0.035,
-              ),
+              Obx(
+                () => controller.isLoadingApple.value
+                    ? SideOutlineButtonWithProgressBar(
+                        buttonHeight: height * 0.035,
+                      )
+                    : SideOutlineButton(
+                        title: "Continue With Apple",
+                        iconpath: AppSvg.apple,
+                        buttonWidth: width * 0.23,
+                        buttonHeight: height * 0.035,
+                        onPressed: () {
+                          appleSignin(context);
+                        },
+                      ),
+              )
             ],
           ),
         ),
       ),
     ));
+  }
+
+  void appleSignin(BuildContext context) async {
+    final SigninController controller = Get.put(SigninController());
+    try {
+      controller.isLoadingApple.value = true;
+      await Get.put(AuthRepository()).signInWIthApple(context);
+    } catch (e, s) {
+      controller.isLoadingApple.value = false;
+      print("------------------------ ${e.toString()} $s ");
+    }
   }
 
   void clickOnGoogleSignIn(GoRouter router, BuildContext context) async {
@@ -302,7 +324,7 @@ class SigninScreen extends StatelessWidget {
       controller.isLoadingGmail.value = true;
 
       var sign = await Get.put(AuthRepository())
-          .signInWIthGoogleUserExistOrNot(router, context);
+          .signInWIthGoogleUserExistOrNot(context);
       print('${sign?.user} and ${sign?.credential}');
       controller.isLoadingGmail.value = false;
     } catch (e) {
@@ -310,5 +332,4 @@ class SigninScreen extends StatelessWidget {
       print(e.toString());
     }
   }
-
 }

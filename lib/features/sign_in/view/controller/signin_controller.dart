@@ -17,10 +17,11 @@ class SigninController extends GetxController {
   final TextEditingController contactController = TextEditingController();
   final TextEditingController otpController = TextEditingController();
   final FirebaseAuth _auth = FirebaseAuth.instance;
-  final FirebaseFirestore _firestore = FirebaseFirestore.instance; 
+  final FirebaseFirestore _firestore = FirebaseFirestore.instance;
 
   var isLoadingContact = false.obs;
   var isLoadingGmail = false.obs;
+  var isLoadingApple = false.obs;
   var verificationId = ''.obs;
   // var verificationId = ''.obs;
   var contactError = ''.obs;
@@ -46,25 +47,25 @@ class SigninController extends GetxController {
   // }
 
   void validateContactNumber() {
-  String contactNumber = contactController.text.trim();
+    String contactNumber = contactController.text.trim();
 
-  // Ensure the input always starts with +91
-  if (!contactNumber.startsWith('+91')) {
-    contactController.text = '+91';
-    contactController.selection = TextSelection.fromPosition(
-      TextPosition(offset: contactController.text.length),
-    );
-  }
+    // Ensure the input always starts with +91
+    if (!contactNumber.startsWith('+91')) {
+      contactController.text = '+91';
+      contactController.selection = TextSelection.fromPosition(
+        TextPosition(offset: contactController.text.length),
+      );
+    }
 
-  // Validate the number length and format
-  if (contactNumber.length < 13) {
-    contactError.value = 'Please enter a valid 10-digit number';
-  } else if (!RegExp(r'^\+91\d{10}$').hasMatch(contactNumber)) {
-    contactError.value = 'Please enter a valid 10-digit number';
-  } else {
-    contactError.value = '';
+    // Validate the number length and format
+    if (contactNumber.length < 13) {
+      contactError.value = 'Please enter a valid 10-digit number';
+    } else if (!RegExp(r'^\+91\d{10}$').hasMatch(contactNumber)) {
+      contactError.value = 'Please enter a valid 10-digit number';
+    } else {
+      contactError.value = '';
+    }
   }
-}
 
   // Method to check if the user already exists
   Future<bool> checkIfUserExists(String contactNumber) async {
@@ -99,46 +100,58 @@ class SigninController extends GetxController {
 
     isLoadingContact.value = true;
 
-   try{ await _auth.verifyPhoneNumber(
-     phoneNumber: contactNumber,
-     verificationCompleted: (PhoneAuthCredential credential) async {
-       await _auth.signInWithCredential(credential);
-     },
-     verificationFailed: (FirebaseAuthException e) {
-       isLoadingContact.value = false;
-       contactError.value = e.message ?? "Verification failed due to an unknown error.";
-       _showSnackbar(message: contactError.value , context: context);
-     },
-     codeSent: (String verId, int? resendToken) {
-       verificationId.value = verId;
-       isLoadingContact.value = false;
-     },
-     codeAutoRetrievalTimeout: (String verId) {
-       verificationId.value = verId;
-       isLoadingContact.value = false;
-     },
-   );}catch (e) {
-     isLoadingContact.value = false;
-     contactError.value = "Error while sending OTP. $e";
-     _showSnackbar(message: contactError.value, context: context);
-   }
+    try {
+      await _auth.verifyPhoneNumber(
+        phoneNumber: contactNumber,
+        verificationCompleted: (PhoneAuthCredential credential) async {
+          print('Verification completed');
+          await _auth.signInWithCredential(credential);
+        },
+        verificationFailed: (FirebaseAuthException e) {
+          print('Verification failed: ${e.message}');
+          isLoadingContact.value = false;
+          contactError.value =
+              e.message ?? "Verification failed due to an unknown error.";
+          _showSnackbar(message: contactError.value, context: context);
+        },
+        codeSent: (String verId, int? resendToken) {
+          print('OTP code sent successfully $verId');
+          verificationId.value = verId;
+          isLoadingContact.value = false;
+          if (context.mounted) {
+            context.push(AppRoutes.otp_user_exist_screen);
+          }
+        },
+        codeAutoRetrievalTimeout: (String verId) {
+          print('OTP code auto retrieval timeout $verId');
+          verificationId.value = verId;
+          isLoadingContact.value = false;
+          if (context.mounted) {
+            context.push(AppRoutes.otp_user_exist_screen);
+          }
+        },
+      );
+    } catch (e) {
+      isLoadingContact.value = false;
+      contactError.value = "Error while sending OTP. $e";
+      _showSnackbar(message: contactError.value, context: context);
+    }
   }
 
   Future<void> verifyOtpAndLogin({
     required BuildContext context,
     required String otp,
-  }) async
-  {
+  }) async {
     if (otp.isEmpty) {
       contactError.value = "Enter the OTP.";
       return;
     }
 
     isLoadingContact.value = true;
-    var otpController2 =  Get.put(OtpUserExistController());
+    var otpController2 = Get.put(OtpUserExistController());
     try {
       // Verify the OTP and get the credentials
-      otpController2.showResendButton.value  = false;
+      otpController2.showResendButton.value = false;
       PhoneAuthCredential credential = PhoneAuthProvider.credential(
         verificationId: verificationId.value,
         smsCode: otp,
@@ -156,7 +169,8 @@ class SigninController extends GetxController {
             await _firestore.collection('Users').doc(userId).get();
 
         if (userDoc.exists) {
-          Map<String, dynamic> userData = userDoc.data() as Map<String, dynamic>;
+          Map<String, dynamic> userData =
+              userDoc.data() as Map<String, dynamic>;
           if (userData['isRegistered'] == true) {
             await saveFCMToken(context: context);
             // If the user is registered, navigate to the home screen
@@ -181,7 +195,7 @@ class SigninController extends GetxController {
       isLoadingContact.value = false;
       contactError.value = "Invalid OTP or login failed. $e";
       _showSnackbar(context: context, message: contactError.value);
-      otpController2.showResendButton.value  = true;
+      otpController2.showResendButton.value = true;
       otpController2.startTimer();
     }
   }
@@ -203,11 +217,9 @@ class SigninController extends GetxController {
     super.dispose();
   }
 
-
   Future<void> saveFCMToken({
     required BuildContext context,
-  }) async
-  {
+  }) async {
     try {
       final FirebaseAuth _auth = FirebaseAuth.instance;
       User? currentUser = _auth.currentUser;
@@ -227,7 +239,8 @@ class SigninController extends GetxController {
       if (docSnapshot.exists) {
         // Check if 'fcm_token' field exists before accessing it
         if (docSnapshot.data() != null &&
-            (docSnapshot.data() as Map<String, dynamic>).containsKey('fcm_token')) {
+            (docSnapshot.data() as Map<String, dynamic>)
+                .containsKey('fcm_token')) {
           existingTokens = List<String>.from(docSnapshot.get('fcm_token'));
         }
       }

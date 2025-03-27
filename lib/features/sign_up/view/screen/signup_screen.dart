@@ -46,23 +46,23 @@ class SignupScreen extends GetView {
               width: width * 0.1,
             ),
             SizedBox(height: height * 0.025),
-             Row(
-               mainAxisAlignment: MainAxisAlignment.center,
-               children: [
-                 MyTextPoppins(
-                             text: 'Welcome to ',
-                             color: Colors.black,
-                             fontWeight: FontWeight.w600,
-                             fontSize: AppSizer.fontSize22,
-                           ),
-                 MyTextPoppins(
-                   text: 'RoomEase',
-                   color: theme.primaryColor,
-                   fontWeight: FontWeight.w600,
-                   fontSize: AppSizer.fontSize22,
-                 ),
-               ],
-             ),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                MyTextPoppins(
+                  text: 'Welcome to ',
+                  color: Colors.black,
+                  fontWeight: FontWeight.w600,
+                  fontSize: AppSizer.fontSize22,
+                ),
+                MyTextPoppins(
+                  text: 'RoomEase',
+                  color: theme.primaryColor,
+                  fontWeight: FontWeight.w600,
+                  fontSize: AppSizer.fontSize22,
+                ),
+              ],
+            ),
             SizedBox(height: height * 0.025),
             SideOutlineButton(
               title: "Continue With Contact Number",
@@ -77,7 +77,6 @@ class SignupScreen extends GetView {
             Obx(
               () => signupController.isLoading.value
                   ? SideOutlineButtonWithProgressBar(
-                      // buttonWidth: width * 0.229,
                       buttonHeight: height * 0.035,
                     )
                   : SideOutlineButton(
@@ -91,11 +90,20 @@ class SignupScreen extends GetView {
                     ),
             ),
             SizedBox(height: height * 0.025),
-            SideOutlineButton(
-              title: "Continue With Apple",
-              iconpath: AppSvg.apple,
-              buttonWidth: width * 0.235,
-              buttonHeight: height * 0.035,
+            Obx(
+              () => signupController.isAppleLoading.value
+                  ? SideOutlineButtonWithProgressBar(
+                      buttonHeight: height * 0.035,
+                    )
+                  : SideOutlineButton(
+                      title: "Continue With Apple",
+                      iconpath: AppSvg.apple,
+                      buttonWidth: width * 0.235,
+                      buttonHeight: height * 0.035,
+                      onPressed: () {
+                        appleSignin(context);
+                      },
+                    ),
             ),
             SizedBox(height: height * 0.035),
             RichText(
@@ -139,6 +147,16 @@ class SignupScreen extends GetView {
     ));
   }
 
+  void appleSignin(BuildContext context) async {
+    try {
+      signupController.isAppleLoading.value = true;
+      await Get.put(AuthRepository()).signInWIthApple(context);
+    } catch (e, s) {
+      signupController.isAppleLoading.value = false;
+      print("------------------------ ${e.toString()} $s ");
+    }
+  }
+
   void clickOnGoogleSignIn(GoRouter router, BuildContext context) async {
     try {
       signupController.isLoading.value = true;
@@ -155,7 +173,7 @@ class SignupScreen extends GetView {
       // }
 
       var sign = await Get.put(AuthRepository())
-          .signInWIthGoogleUserExistOrNot(router, context);
+          .signInWIthGoogleUserExistOrNot(context);
       print('${sign?.user} and ${sign?.credential}');
 
       signupController.isLoading.value = false;
@@ -166,7 +184,7 @@ class SignupScreen extends GetView {
       //       duration: Duration(seconds: 4),
       //       context: context);
       // }
-    } catch (e,s) {
+    } catch (e, s) {
       signupController.isLoading.value = false;
       // CM.showSnackBar(context:context,message: e.toString());
       print("------------------------ ${e.toString()} $s ");

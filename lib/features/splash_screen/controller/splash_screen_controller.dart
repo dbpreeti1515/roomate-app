@@ -37,11 +37,10 @@ class SplashController extends GetxController {
     final user = FirebaseAuth.instance.currentUser;
 
     if (user == null) {
-
       SharedPreferences prefs = await SharedPreferences.getInstance();
       bool onboardingComplete = prefs.getBool('onboarding_complete') ?? false;
 
-      if(onboardingComplete) {
+      if (onboardingComplete) {
         router.pushReplacementNamed(RouteConstants.signup);
       } else {
         router.pushReplacementNamed(RouteConstants.onBoarding);
@@ -72,19 +71,20 @@ class SplashController extends GetxController {
     //   }
 
     FirebaseAuth.instance.authStateChanges().listen((User? user) async {
-
       // Fetch user data
       await userController.fetchUserData();
       bool? status = userController.user.value.status;
 
+      final user1 = FirebaseAuth.instance.currentUser;
       if (status == true) {
         // Check if the user is registered
-        bool isRegistered = await checkIsRegistered(user!.uid);
+        bool isRegistered = await checkIsRegistered(user1!.uid);
         if (isRegistered) {
           // Navigate to the home screen
           router.goNamed(RouteConstants.custom_bottom_bar);
         } else {
           // Navigate to the registration screen
+          // router.pushReplacementNamed(RouteConstants.signup);
           router.goNamed(RouteConstants.tell_us_about_ur_screen);
         }
       } else {
@@ -92,7 +92,6 @@ class SplashController extends GetxController {
         router.pushReplacementNamed(RouteConstants.signup);
       }
     });
-
 
     // if (user != null) {
     //   FirebaseAuth.instance.authStateChanges().listen((User? user) {
@@ -132,15 +131,12 @@ class SplashController extends GetxController {
     //
     //   deviceStorage.writeIfNull("isFirstTime", true);
     // }
-
   }
 
   Future<bool> checkIsRegistered(String uid) async {
     try {
-      DocumentSnapshot userDoc = await FirebaseFirestore.instance
-          .collection('Users')
-          .doc(uid)
-          .get();
+      DocumentSnapshot userDoc =
+          await FirebaseFirestore.instance.collection('Users').doc(uid).get();
 
       if (userDoc.exists && userDoc.data() != null) {
         Map<String, dynamic> data = userDoc.data() as Map<String, dynamic>;
