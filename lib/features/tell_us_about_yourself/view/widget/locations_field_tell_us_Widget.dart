@@ -58,7 +58,7 @@ class LocationsFieldTellUsWidget extends StatelessWidget {
   }) {
     final controller = TellMeAboutUrController.instance;
 
-    log('------------qq ------ ${controller.location.value}');
+    // log('------------qq ------ ${controller.location.value}');
 
     final width = MediaQuery.of(context).size.width;
 

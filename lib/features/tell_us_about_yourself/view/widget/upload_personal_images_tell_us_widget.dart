@@ -25,9 +25,14 @@ class UploadPersonalImagesTellUsWidget extends StatelessWidget {
             fontSize: width * 0.041,
           ),
         ),
+        // SizedBox(height: 8),
+        // Text(
+        //   '*Upload 2 Personal Photos',
+        //   style: theme.textTheme.bodySmall,
+        // ),
         SizedBox(height: 8),
         Text(
-          '*Upload 2 Personal Photos',
+          '(Profile images help personalize your profile and improve the roommate-matching experience)',
           style: theme.textTheme.bodySmall,
         ),
         SizedBox(height: 8),

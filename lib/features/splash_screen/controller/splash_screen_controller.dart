@@ -20,6 +20,8 @@ class SplashController extends GetxController {
     print("_______________________________________$token");
   }
 
+  /// "rndcktfydr@privaterelay.appleid.com"
+
   // @override
   // void onReady() {
   //   // Delay to simulate splash screen delay
@@ -85,7 +87,7 @@ class SplashController extends GetxController {
         } else {
           // Navigate to the registration screen
           // router.pushReplacementNamed(RouteConstants.signup);
-          router.goNamed(RouteConstants.tell_us_about_ur_screen);
+          router.goNamed(RouteConstants.signin_screen);
         }
       } else {
         // If the user's status is false, redirect to login
@@ -137,6 +139,8 @@ class SplashController extends GetxController {
     try {
       DocumentSnapshot userDoc =
           await FirebaseFirestore.instance.collection('Users').doc(uid).get();
+
+      print('User ID ----------- $uid');
 
       if (userDoc.exists && userDoc.data() != null) {
         Map<String, dynamic> data = userDoc.data() as Map<String, dynamic>;

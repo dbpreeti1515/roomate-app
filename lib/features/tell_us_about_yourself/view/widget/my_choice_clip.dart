@@ -19,9 +19,12 @@ class MyChoiceClip {
         return Obx(() {
 
           RxBool isSelected = controller.selectedServiceTypes.contains(service['title']).obs;
-          print("----------------------------------${isSelected}");
+          // print("----------------------------------${isSelected}");
           return GestureDetector(
-            onTap: () => controller.toggleServiceType(service['title']),
+            onTap: () {
+              controller.isProfileComplete();
+              controller.toggleServiceType(service['title']);
+            },
             child: Container(
               padding:  EdgeInsets.symmetric(vertical: 10, horizontal: 10),
               decoration: BoxDecoration(
@@ -68,7 +71,7 @@ class MyChoiceClip {
       return Obx(() {
 
         RxBool isSelected = controller.selectedServiceTypes.contains(service['title']).obs;
-        print("----------------------------------${isSelected}");
+        // print("----------------------------------${isSelected}");
         return GestureDetector(
           onTap: () => controller.toggleServiceType(service['title']),
           child: Container(

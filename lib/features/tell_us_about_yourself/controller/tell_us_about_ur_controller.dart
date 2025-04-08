@@ -6,13 +6,21 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:roomate/core/common/common_method.dart';
+import 'package:roomate/core/common/controller/current_user_controller.dart';
 import 'package:roomate/core/constant/app_images.dart';
+import 'package:roomate/core/snackBar/mySncakBar.dart';
 import 'package:roomate/features/tell_us_about_yourself/repository/tell_me_about_ur_repository.dart';
 
 import '../../../core/routes/route_constant.dart';
 
 class TellMeAboutUrController extends GetxController {
   static TellMeAboutUrController get instance => Get.find();
+
+  @override
+  void onInit() {
+    super.onInit();
+    isInitialized.value = true;
+  }
 
   // Form fields
   var fullName = ''.obs;
@@ -22,7 +30,7 @@ class TellMeAboutUrController extends GetxController {
   var gender = ''.obs;
   var bio = ''.obs;
   var location = 'Location'.obs;
-
+var isSaving = false.obs;
   var latitude = ''.obs;
   var longitude = ''.obs;
 
@@ -45,8 +53,6 @@ class TellMeAboutUrController extends GetxController {
   RxBool isSaved = false.obs;
   RxBool isInitialized = false.obs;
   RxBool isLocationLoading = false.obs;
-
-  ///
 
   TextEditingController fullNameController = TextEditingController();
 
@@ -84,7 +90,6 @@ class TellMeAboutUrController extends GetxController {
   }
 
   bool validateDOB() {
-    // print("----------------------------------");
     // bool val = dayOfBirth.value.isEmpty ||
     //     monthOfBirth.value.isEmpty ||
     //     yearOfBirth.value.isEmpty;
@@ -141,7 +146,7 @@ class TellMeAboutUrController extends GetxController {
   void updateFullName(String name) {
     fullName.value = name;
 
-    print("-----fullname--- $fullName");
+    // print("-----fullname--- $fullName");
     validateFullName();
   }
 
@@ -233,10 +238,11 @@ class TellMeAboutUrController extends GetxController {
     var ans = validateFullName() &&
         validateBio() &&
         isValidDob &&
-        gender.isNotEmpty &&
-        // isValidLocation &&
-        personalImages.length == 2 &&
-        selectedServiceTypes.isNotEmpty;
+        gender.isNotEmpty
+        // personalImages.length != 1 &&
+        // selectedServiceTypes.isNotEmpty
+    ;
+
     isInitialized.value = true;
     return ans;
   }
@@ -255,61 +261,127 @@ class TellMeAboutUrController extends GetxController {
 
   // Save user data to Firebase
   Future<void> saveUserDataToFirebase(BuildContext context) async {
-    isSaved.value = true;
+    if(!validateLocation()){
+      MySnackBar.showError(message: "LOCATION REQUIRED", context: context);
+      return;
+    }
+    if(personalImages.length == 1){
+      MySnackBar.showError(message: "Upload 2 Profile Photos", context: context);
+      return;
+    }
+    isSaving.value = true;
     try {
-      // Get the current Firebase user
-      final FirebaseAuth _auth = FirebaseAuth.instance;
-      User? currentUser = _auth.currentUser;
+      print("🔹 Starting saveUserDataToFirebase...");
+      // 🔹 Ensure user is authenticated
+      User? currentUser = FirebaseAuth.instance.currentUser;
+      print("Current User Id : ${currentUser?.uid}");
+
+      //oIDWjKW6SQOdD2Mk2vzXd5ssujH3
+      // print(Get.put(CurrentUserController())
+      //     .currentUserData
+      //     .value
+      //     ?.userData
+      //     .userId);
+      print("################");
+
       if (currentUser == null) {
-        throw Exception('User not authenticated');
+        print("❌ ERROR: User not authenticated.");
+        throw Exception("User not authenticated. Please log in.");
       }
+      print("✅ User authenticated with UID: ${currentUser.uid}");
 
-      if (personalImages.length != 2) {
-        CM.showSnackBar(
-            message: 'Please upload exactly 2 images.', context: context);
-        return;
-      }
+      // 🔹 Refresh authentication token (force refresh)
+      await currentUser.getIdToken(true);
+      print("✅ Token refreshed successfully.");
 
-      // Upload images and get URLs
+      // 🔹 Validate image count
+      // if (personalImages.length != 2) {
+      //   print("❌ ERROR: Expected 2 images, but found ${personalImages.length}");
+      //   CM.showSnackBar(
+      //       message: "Please upload exactly 2 images.", context: context);
+      //   return;
+      // }
+      print("✅ Image count is correct.");
+
       List<String> imageUrls = [];
+
+      // 🔹 Upload images to Firebase Storage
       for (var i = 0; i < personalImages.length; i++) {
-        // print("----------------$imagePath -------------------");
+        print("📤 Uploading image ${i + 1}...");
         String imagePath = personalImages[i];
-        File imageFile = File(imagePath);
-        // print("----------------$imageFile -------------------");
 
-        if (imageFile.existsSync()) {
-          // Define a structured file name
+        if (!File(imagePath).existsSync()) {
+          print("❌ ERROR: Image file does not exist: $imagePath");
+          throw Exception("Image file does not exist: $imagePath");
+        }
+        print("✅ Image file exists.");
 
-          String fileName =
-              "userProfilePhotos/${currentUser.uid}/profilePhoto_$i";
+        // Refresh user authentication before upload
+        await FirebaseAuth.instance.currentUser?.reload();
+        currentUser = FirebaseAuth.instance.currentUser;
 
+        if (currentUser == null) {
+          print("❌ ERROR: User lost authentication before upload.");
+          throw Exception("User lost authentication. Please log in again.");
+        }
+
+        // 🔹 Construct file name
+        String fileName =
+            "userProfilePhotos/${currentUser.uid}/profilePhoto_$i";
+        print("📂 Uploading to Firebase Storage: $fileName");
+
+      if(personalImages.length ==2 ) {try {
+          String? token = await currentUser.getIdToken(true);
+          print("🔐 Refreshed token: $token");
+
+          // 🔹 Create storage reference
           Reference ref = FirebaseStorage.instance.ref().child(fileName);
 
-          // Upload the file and retrieve the download URL
-          UploadTask uploadTask = ref.putData(await imageFile.readAsBytes());
-          String imageUrl = await uploadTask.then((taskSnapshot) async {
-            return await taskSnapshot.ref
-                .getDownloadURL()
-                .onError((error, stackTrace) {
-              print("Error getting download URL: $error");
-              return "";
-            });
+          // 🔹 Upload file
+          UploadTask uploadTask = ref.putFile(File(imagePath));
+
+          // 🔹 Track upload progress
+          uploadTask.snapshotEvents.listen((TaskSnapshot snapshot) {
+            print(
+                "📊 Upload Progress: ${snapshot.bytesTransferred} / ${snapshot.totalBytes}");
           });
 
+          // 🔹 Wait for upload to complete
+          TaskSnapshot taskSnapshot = await uploadTask;
+
+          // 🔹 Get Download URL
+          String imageUrl = await taskSnapshot.ref.getDownloadURL();
+          print("✅ Image uploaded successfully: $imageUrl");
+
           imageUrls.add(imageUrl);
-        } else {
-          throw Exception('Image file does not exist: $imagePath');
+        } catch (e, stackTrace) {
+          isSaving.value = false;
+          print("❌ ERROR: Firebase Storage upload failed: $e");
+          print("🔹 StackTrace: $stackTrace");
+          throw Exception("Firebase Storage upload failed: $e");
+        }
         }
       }
-      print("Saving User Data");
-      if (imageUrls.length != 2) {
-        throw Exception('Failed to upload one or more images.');
-      }
-      print("Saving User Data");
 
+      // 🔹 Ensure both images are uploaded successfully
+      // if (imageUrls.length != 2) {
+      //   print("❌ ERROR: Expected 2 image URLs, but found ${imageUrls.length}");
+      //   isSaving.value = false;
+      //   throw Exception("Failed to upload one or more images.");
+      // }
+      print("✅ All images uploaded successfully!");
+
+      //dummy pics add in dummy list as per the gender
+      var dummyPicsList  = ['',''];
+      var male = ["https://firebasestorage.googleapis.com/v0/b/roomease-c67ab.firebasestorage.app/o/0Dummy%2F76683d35-d0e9-4bf4-a630-99a6cc7da8c2.jpg?alt=media&token=989e7f7d-e0da-4a59-b901-96359c49978c","https://firebasestorage.googleapis.com/v0/b/roomease-c67ab.firebasestorage.app/o/0Dummy%2Fef5c1523-2585-4e05-8a46-76391f68f5c9.jpg?alt=media&token=5915fccf-7123-40da-869a-a9b588dd5e88"];
+      var feMale = ["https://firebasestorage.googleapis.com/v0/b/roomease-c67ab.firebasestorage.app/o/0Dummy%2F76683d35-d0e9-4bf4-a630-99a6cc7da8c2.jpg?alt=media&token=989e7f7d-e0da-4a59-b901-96359c49978c","https://firebasestorage.googleapis.com/v0/b/roomease-c67ab.firebasestorage.app/o/0Dummy%2Fef5c1523-2585-4e05-8a46-76391f68f5c9.jpg?alt=media&token=5915fccf-7123-40da-869a-a9b588dd5e88"];
+     gender.value == 'Male' ?
+     dummyPicsList = male :
+     dummyPicsList = feMale;
+
+      // 🔹 Save user data to Firestore
       await _repository.saveUserData(
-        uid: currentUser.uid,
+        uid: currentUser!.uid,
         fullName: fullName.value,
         dayOfBirth: dayOfBirth.value,
         monthOfBirth: monthOfBirth.value,
@@ -319,22 +391,108 @@ class TellMeAboutUrController extends GetxController {
         location: location.value,
         latitude: latitude.value,
         longitude: longitude.value,
-        personalImages: imageUrls,
+        personalImages: imageUrls.isEmpty  ? dummyPicsList : imageUrls,
         selectedServiceTypes: selectedServiceTypes,
         isSaved: isSaved.value,
       );
-
+      print("✅ User data saved successfully to Firestore.");
       CM.showSnackBar(
-          message: 'User data saved successfully!', context: context);
+          message: "User data saved successfully!", context: context);
       context.pushNamed(RouteConstants.upload_your_profile_picture_screen);
     } catch (e, stackTrace) {
-      print('Error saving user data and stackTrace: $e $stackTrace');
-      print("StackTrace --> $stackTrace");
-      CM.showSnackBar(message: 'Error ${e.toString()}', context: context);
-    } finally {
-      isSaved.value = false;
+      isSaving.value = false;
+      print("❌ ERROR: Exception caught while saving user data: $e");
+      print("🔹 StackTrace: $stackTrace");
+      CM.showSnackBar(message: "Error: ${e.toString()}", context: context);
+    }finally{
+      isSaving.value = false;
     }
   }
+
+  // Future<void> saveUserDataToFirebase(BuildContext context) async {
+  //   await FirebaseAuth.instance.currentUser?.getIdToken(true);
+  //
+  //   isSaved.value = true;
+  //   try {
+  //     // Get the current Firebase user
+  //     final FirebaseAuth _auth = FirebaseAuth.instance;
+  //     User? currentUser = _auth.currentUser;
+  //     if (currentUser == null) {
+  //       throw Exception('User not authenticated');
+  //     }
+  //
+  //     if (personalImages.length != 2) {
+  //       CM.showSnackBar(
+  //           message: 'Please upload exactly 2 images.', context: context);
+  //       return;
+  //     }
+  //
+  //     // Upload images and get URLs
+  //     List<String> imageUrls = [];
+  //     for (var i = 0; i < personalImages.length; i++) {
+  //       // print("----------------$imagePath -------------------");
+  //       String imagePath = personalImages[i];
+  //       File imageFile = File(imagePath);
+  //       // print("----------------$imageFile -------------------");
+  //
+  //       if (imageFile.existsSync()) {
+  //         // Define a structured file name
+  //
+  //         String fileName =
+  //             "userProfilePhotos/${currentUser.uid}/profilePhoto_$i";
+  //
+  //         Reference ref = FirebaseStorage.instance.ref().child(fileName);
+  //
+  //         // Upload the file and retrieve the download URL
+  //         UploadTask uploadTask = ref.putData(await imageFile.readAsBytes());
+  //         String imageUrl = await uploadTask.then((taskSnapshot) async {
+  //           return await taskSnapshot.ref
+  //               .getDownloadURL()
+  //               .onError((error, stackTrace) {
+  //             print("Error getting download URL: $error");
+  //             return "";
+  //           });
+  //         });
+  //
+  //         imageUrls.add(imageUrl);
+  //       } else {
+  //         throw Exception('Image file does not exist: $imagePath');
+  //       }
+  //     }
+  //     print("Saving User Data");
+  //     if (imageUrls.length != 2) {
+  //       throw Exception('Failed to upload one or more images.');
+  //     }
+  //     print("Saving User Data");
+  //
+  //     await _repository.saveUserData(
+  //       uid: currentUser.uid,
+  //       fullName: fullName.value,
+  //       dayOfBirth: dayOfBirth.value,
+  //       monthOfBirth: monthOfBirth.value,
+  //       yearOfBirth: yearOfBirth.value,
+  //       gender: gender.value,
+  //       bio: bio.value,
+  //       location: location.value,
+  //       latitude: latitude.value,
+  //       longitude: longitude.value,
+  //       personalImages: imageUrls,
+  //       selectedServiceTypes: selectedServiceTypes,
+  //       isSaved: isSaved.value,
+  //     );
+  //
+  //     CM.showSnackBar(
+  //         message: 'User data saved successfully!', context: context);
+  //     context.pushNamed(RouteConstants.upload_your_profile_picture_screen);
+  //   } catch (e, stackTrace) {
+  //     print(stackTrace);
+  //     print('Error saving user data and stackTrace: $e $stackTrace');
+  //     print("StackTrace --> $stackTrace");
+  //     CM.showSnackBar(message: 'Error ${e.toString()}', context: context);
+  //   } finally {
+  //     isSaved.value = false;
+  //   }
+  // }
 
 // Usage Example in Widgets:
 // Use Obx() to listen to changes in the controller fields and display validation messages.

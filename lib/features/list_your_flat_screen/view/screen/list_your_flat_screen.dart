@@ -31,7 +31,6 @@ class ListYourFlatScreen extends StatelessWidget {
             preferredSize: Size.fromHeight(height * 0.090),
             child: Column(
               children: [
-
                 InnerAppBar(
                   arrowColor: Colors.black,
                   title: 'List Your Flat',
@@ -59,7 +58,7 @@ class ListYourFlatScreen extends StatelessWidget {
                     ),
                   ),
                   SizedBox(height: height * 0.03),
-      
+
                   Text('Flat Description',
                       style: theme.textTheme.headlineSmall
                           ?.copyWith(fontWeight: FontWeight.bold)),
@@ -105,9 +104,10 @@ class ListYourFlatScreen extends StatelessWidget {
                             ),
                           )),
                       SizedBox(height: height * 0.03),
-      
+
                       // Flat Description
-                      Text('Flat Description', style: theme.textTheme.bodyLarge),
+                      Text('Flat Description',
+                          style: theme.textTheme.bodyLarge),
                       SizedBox(height: width * 0.001),
                       Text(
                         'Briefly describe your flat in 300 characters.',
@@ -117,7 +117,8 @@ class ListYourFlatScreen extends StatelessWidget {
                       SizedBox(height: 8),
                       TextFormFieldWithContainer.buildTextFieldDescription(
                         maxLine: 5,
-                        hintText: 'Write a short description about your flat...',
+                        hintText:
+                            'Write a short description about your flat...',
                         context: context,
                         onChanged: (value) {
                           controller.updateFlatDescription(value);
@@ -126,7 +127,7 @@ class ListYourFlatScreen extends StatelessWidget {
                         controller: bioController,
                       ),
                       SizedBox(height: height * 0.03),
-      
+
                       // Monthly Rent Per Person
                       Text('Monthly Rent Per Person:',
                           style: theme.textTheme.bodyLarge),
@@ -138,7 +139,7 @@ class ListYourFlatScreen extends StatelessWidget {
                         },
                       ),
                       SizedBox(height: height * 0.03),
-      
+
                       // Amenities Section
                       Text('Amenities', style: theme.textTheme.bodyLarge),
                       SizedBox(height: height * 0.01),
@@ -150,12 +151,14 @@ class ListYourFlatScreen extends StatelessWidget {
                           buildAmenityIcon('Parking', AppSvg.parking, context),
                           buildAmenityIcon('Lift', AppSvg.lift, context),
                           buildAmenityIcon('Balcony', AppSvg.balcony, context),
-                          buildAmenityIcon('Bathroom', AppSvg.bathroom, context),
+                          buildAmenityIcon(
+                              'Bathroom', AppSvg.bathroom, context),
                           buildAmenityIcon('Laundry', AppSvg.laundary, context),
                           buildAmenityIcon(
                               'Furniture', AppSvg.furniture, context),
                           buildAmenityIcon('Gym', AppSvg.gym, context),
-                          buildAmenityIcon('Internet', AppSvg.internet, context),
+                          buildAmenityIcon(
+                              'Internet', AppSvg.internet, context),
                           buildAmenityIcon(
                               'Swimming', AppSvg.swimming_pool, context),
                           buildAmenityIcon(
@@ -166,7 +169,7 @@ class ListYourFlatScreen extends StatelessWidget {
                               AppSvg.safety_and_security, context),
                         ],
                       ),
-      
+
                       SizedBox(height: height * 0.02),
                       Text(
                         'Upload Flat Images : ',
@@ -175,13 +178,13 @@ class ListYourFlatScreen extends StatelessWidget {
                       ),
                       SizedBox(height: height * 0.005),
                       Text(
-                        '*Upload 2 Flat Photos',
+                        '(Photos of your space give others a better feel of your lifestyle and help find the right roommate match)',
                         style: theme.textTheme.bodySmall,
                       ),
                       SizedBox(
                         height: height * 0.01,
                       ),
-      
+
                       // Obx(() => Row(
                       //   children: List.generate(
                       //     2,
@@ -219,13 +222,13 @@ class ListYourFlatScreen extends StatelessWidget {
                       //       ),
                       //   ),
                       // )),
-      
+
                       Upload2PhotosFlatWidget(
                         personalImages: controller.personalImages,
                       ),
-      
+
                       SizedBox(height: height * 0.02),
-      
+
                       Text(
                         'Upload Flat Video : ',
                         style: theme.textTheme.bodyLarge
@@ -233,13 +236,13 @@ class ListYourFlatScreen extends StatelessWidget {
                       ),
                       SizedBox(height: height * 0.005),
                       Text(
-                        '*Upload 1 Video',
+                        '(A quick video tour adds personality to your profile and enhances the matching experience)',
                         style: theme.textTheme.bodySmall,
                       ),
                       SizedBox(
                         height: height * 0.01,
                       ),
-      
+
                       // Obx(() => Row(
                       //   children: List.generate(
                       //     2,
@@ -277,9 +280,9 @@ class ListYourFlatScreen extends StatelessWidget {
                       //       ),
                       //   ),
                       // )),
-      
+
                       Upload1VideoWidget(),
-      
+
                       SizedBox(height: height * 0.02),
                     ],
                   ),

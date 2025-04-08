@@ -175,6 +175,9 @@ class SigninController extends GetxController {
             await saveFCMToken(context: context);
             // If the user is registered, navigate to the home screen
             context.goNamed(RouteConstants.custom_bottom_bar);
+          } else if (userData['isRegistered'] == false) {
+            // If the user's profile is completed, navigate to the tell us screen
+            context.goNamed(RouteConstants.tell_us_about_ur_screen);
           } else {
             // If the user is not registered, show error
             contactError.value = "Account not exists. Please sign up instead.";

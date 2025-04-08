@@ -35,9 +35,10 @@ class UploadPicController extends GetxController {
     personalImage.value = '';
   }
 
-  // Save user data to Firebase
+  // Update the profile pic
   Future<void> saveUserDataToFirebase(BuildContext context,
-      {required VoidCallback onComplete}) async {
+      {required VoidCallback onComplete}) async
+  {
     isSaved.value = true;
     try {
       // Get the current Firebase user
@@ -91,6 +92,66 @@ class UploadPicController extends GetxController {
     } finally {
       await Get.put(CurrentUserController()).fetchUserDataUid(context);
 //
+      isSaved.value = false;
+    }
+  }
+
+  // Save user data to Firebase for the first time
+  Future<void> saveUserDataToFirebase2(BuildContext context,
+      {required VoidCallback onComplete}) async
+  {
+    isSaved.value = true;
+    try {
+      // Get the current Firebase user
+      final FirebaseAuth _auth = FirebaseAuth.instance;
+      User? currentUser = _auth.currentUser;
+      if (currentUser == null) {
+        throw Exception('User not authenticated');
+      }
+
+      // Upload images and get URLs
+      String imageUrls = '';
+
+      File imageFile = File(personalImage.value);
+
+      if (await imageFile.exists()) {
+        String? imageUrl = await FirebaseStorageSetup.uploadProfileImage(
+          currentUser.uid,
+          imageFile,
+        );
+        if (imageUrl != null) {
+          imageUrls = imageUrl;
+          personalImage.value = imageUrl;
+        } else {
+          MySnackBar.showError(message: 'Failed to upload image.', context:context);
+          return;
+        }
+        await _repository.saveUserData(
+            uid: currentUser.uid, profilePic: imageUrls, isSaved: isSaved.value);//
+      } else {
+        await _repository.saveUserData(
+            uid: currentUser.uid, profilePic: 'https://firebasestorage.googleapis.com/v0/b/roomease-c67ab.firebasestorage.app/o/0Dummy%2Fprofile_image_360.png?alt=media&token=ddeb399e-769a-48fd-826b-59fa68fc6b1e', isSaved: isSaved.value);
+        // MySnackBar.showError(message: 'Image file does not exist: $personalImage', context:context);
+      }
+      CM.showSnackBar(
+          message: 'User data saved successfully!', context: context);
+
+      print("@@@@@@@@@@@@@@@@@@@@@");
+      // comment by me
+      // context.pushNamed(RouteConstants.lifestyle_fit_screen);
+
+      //added by me
+      onComplete();
+
+      // can try this----
+      // if (onComplete != null) {
+      //   onComplete();
+      // }
+    } catch (e,s) {//
+      log('Error saving user data: $e $s');
+      CM.showSnackBar(message: 'Error ${e.toString() } $s', context: context);
+    } finally {
+
       isSaved.value = false;
     }
   }

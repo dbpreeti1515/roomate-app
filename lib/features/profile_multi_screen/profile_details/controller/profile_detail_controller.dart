@@ -110,7 +110,6 @@
 //
 // }
 
-import 'dart:developer';
 import 'dart:io';
 
 import 'package:firebase_auth/firebase_auth.dart';
@@ -376,8 +375,13 @@ class ProfileDetailController extends GetxController {
       if (currentUser == null) {
         MySnackBar.showError(
             message: "User not authenticated", context: context);
+        print("User is not authenticated");
         return;
       }
+
+      await currentUser.getIdToken(true);
+
+      print("~~~~~~~~~ User token refreshed, now uploading...");
 
       if (personalImages.length != 2 && personalImagesUrls.isEmpty) {
         CM.showSnackBar(

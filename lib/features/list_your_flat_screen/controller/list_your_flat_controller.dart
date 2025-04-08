@@ -64,6 +64,10 @@ class ListYourFlatController extends GetxController {
   Future<void> saveFlatData(BuildContext context) async {
     isSaved.value = true;
     VideoUploaderController upController = Get.put(VideoUploaderController(context: context));
+    if(personalImages.length == 1){
+      MySnackBar.showError(message: "Upload 2 Profile Photos", context: context);
+      return;
+    }
     try {
       final FirebaseAuth _auth = FirebaseAuth.instance;
       User? currentUser = _auth.currentUser;
@@ -71,11 +75,11 @@ class ListYourFlatController extends GetxController {
         throw Exception('User not authenticated');
       }
 
-      if (personalImages.length != 2) {
-        CM.showSnackBar(
-            message: 'Please upload exactly 2 images.', context: context);
-        return;
-      }
+      // if (personalImages.length != 2) {
+      //   CM.showSnackBar(
+      //       message: 'Please upload exactly 2 images.', context: context);
+      //   return;
+      // }
 
       List<String> imageUrls = [];
       for (var i = 0; i < personalImages.length; i++) {
@@ -99,22 +103,26 @@ class ListYourFlatController extends GetxController {
         }
       }
 
-      if (imageUrls.length != 2) {
-        throw Exception('Failed to upload one or more images.');
-      }
+      // if (imageUrls.length != 2) {
+      //   throw Exception('Failed to upload one or more images.');
+      // }
+
+      var dummyFlatList  = ["https://firebasestorage.googleapis.com/v0/b/roomease-c67ab.firebasestorage.app/o/0Dummy%2Fflat1.jpg?alt=media&token=d672f1fb-5556-4c08-8193-7275e3bbefb6",
+      "https://firebasestorage.googleapis.com/v0/b/roomease-c67ab.firebasestorage.app/o/0Dummy%2Fflat2.jpg?alt=media&token=2480d162-cb12-4c69-9297-6129d3affdbb"
+      ];
 
       if (!isReadyToSubmit.value) {
         return MySnackBar.showError(message: 'Please complete all fields before submitting.', context: context);
       }
-
-      personalVideo.value = await upController.uploadVideoToStorage(currentUser.uid) ?? 'null';
-
+//
+      personalVideo.value = await upController.uploadVideoToStorage2(currentUser.uid) ?? 'https://firebasestorage.googleapis.com/v0/b/roomease-c67ab.firebasestorage.app/o/0Dummy%2Fflatvideo.mp4?alt=media&token=bcd8efdb-85e3-42a5-ad63-2c81439cce94';
+//
       String flatDocId = await _repository.saveFlatData(
         flatType: selectedFlatType.value,
         flatDescription: flatDescription.value,
         rentPerPerson: rentPerPersonController.text,
         selectedAmenities: selectedAmenities,
-        personalImages: imageUrls,
+        personalImages: imageUrls.length !=2 ? dummyFlatList : imageUrls,
         personalVideo: personalVideo.value,
       );
 

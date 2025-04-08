@@ -44,6 +44,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
     final double screenHeight = MediaQuery.of(context).size.height;
     final double screenWidth = MediaQuery.of(context).size.width;
+    final userId =
+        currentUserController.currentUserData.value?.userData?.userId;
+    print('userId0----------------------------------- : $userId');
 
     return Scaffold(
       appBar: AppBar(

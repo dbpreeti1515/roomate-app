@@ -9,18 +9,19 @@ import '../../../../core/snackBar/mySncakBar.dart';
 import '../../../../theme/theme_helper.dart';
 
 class BottomNavTellUsWidget extends StatelessWidget {
-  final double width;
-  final double height;
-  TellMeAboutUrController controller = Get.put(TellMeAboutUrController());
-  BottomNavTellUsWidget({super.key, required this.width, required this.height});
+  const BottomNavTellUsWidget({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final width = MediaQuery.of(context).size.width;
+    final height = MediaQuery.of(context).size.height;
+    final controller = Get.put(TellMeAboutUrController());
+    final isComplete = controller.isProfileComplete(); // ✅ Run outside builde
     return InkWell(
       onTap: () {
         // log('${controller.isProfileComplete()}------- ');
         // log('${controller.saveUserDataToFirebase(context).toString()}');
-        controller.isProfileComplete()
+        isComplete && controller.selectedServiceTypes.value.isNotEmpty
             ? controller.saveUserDataToFirebase(context)
             : MySnackBar.showError(
                 message: "Please Fill all the details", context: context);
@@ -39,11 +40,10 @@ class BottomNavTellUsWidget extends StatelessWidget {
             alignment: Alignment.bottomRight,
             child: Obx(
               () => CircleAvatar(
-                backgroundColor: controller.isProfileComplete()
-                    ? theme.primaryColor
-                    : Colors.black87,
+                backgroundColor:
+                    isComplete && controller.selectedServiceTypes.value.isNotEmpty ? theme.primaryColor : Colors.black87,
                 radius: width * 0.06,
-                child: controller.isSaved.value
+                child: controller.isSaving.value
                     ? const Padding(
                         padding: EdgeInsets.all(12.0),
                         child: CircularProgressIndicator(
@@ -83,7 +83,6 @@ class BottomNavTellUsWidget extends StatelessWidget {
   }
 }
 
-
 // onTap: ()  {
 //         // log('${controller.isProfileComplete()}------- ');
 //         // log('${controller.saveUserDataToFirebase(context).toString()}');
@@ -96,6 +95,5 @@ class BottomNavTellUsWidget extends StatelessWidget {
 //         // context.pushNamed(RouteConstants.room_preference_screen );
 
 //         // context.pushNamed(RouteConstants.custom_bottom_bar);
-
 
 //       },

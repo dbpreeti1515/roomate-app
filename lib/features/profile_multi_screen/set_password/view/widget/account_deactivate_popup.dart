@@ -95,10 +95,17 @@
 // }
 
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:get/get_core/src/get_main.dart';
+import 'package:go_router/go_router.dart';
 import 'package:roomate/core/common/my_popups/title_description_emoji_popup.dart';
 import 'package:roomate/core/constant/app_svg.dart';
 import 'package:cloud_firestore/cloud_firestore.dart'; // Import Firebase Firestore
-import 'package:firebase_auth/firebase_auth.dart'; // Import Firebase Authentication
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:roomate/core/routes/route_constant.dart';
+
+import '../../../../../data/repositories/auth_repository.dart';
+import '../../../../explore/controller/custom_bottom_bar_controller.dart'; // Import Firebase Authentication
 
 void showDeactivateAccountDialog(
     BuildContext context, {
@@ -176,8 +183,7 @@ void showDeactivateAccountDialog(
                   // Fetch current user ID from Firebase Authentication
                   String? userId = FirebaseAuth.instance.currentUser?.uid;
 
-                  // if (userId != null)
-                  if (true){
+                  if (userId != null) {
                     try {
                       // Delete the user's document from Firestore under Users -> uniqueId
                       await FirebaseFirestore.instance
@@ -188,13 +194,17 @@ void showDeactivateAccountDialog(
                       // Show success message and confirmation popup
                       Navigator.of(context).pop();
 
-                      titleDescriptionEmojiPopup(
-                        context,
-                        title: 'Account Deactivated!',
-                        description:
-                        'Your profile has been successfully deactivated',
-                        emoji_path: AppSvg.sad_emoji,
-                      );
+                      // titleDescriptionEmojiPopup(
+                      //   context,
+                      //   title: 'Account Deactivated!',
+                      //   description:
+                      //   'Your profile has been successfully deactivated',
+                      //   emoji_path: AppSvg.sad_emoji,
+                      // );
+
+                      await AuthRepository().logout(context);
+                      Get.delete<CustomBottomBarController>();
+                      context.pushReplacement(RouteConstants.signin_screen);
                     } catch (e) {
                       // Handle errors here, if any
                       Navigator.of(context).pop();
@@ -205,15 +215,6 @@ void showDeactivateAccountDialog(
                         emoji_path: AppSvg.sad_emoji,
                       );
                     }
-                  } else {
-                    // Handle case if userId is null (user is not authenticated)
-                    Navigator.of(context).pop();
-                    titleDescriptionEmojiPopup(
-                      context,
-                      title: 'Error!',
-                      description: 'User not authenticated. Please log in again.',
-                      emoji_path: AppSvg.sad_emoji,
-                    );
                   }
                 },
                 style: ElevatedButton.styleFrom(

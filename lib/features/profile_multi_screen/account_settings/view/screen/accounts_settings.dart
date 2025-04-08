@@ -57,18 +57,18 @@ class AccountSettingsScreen extends StatelessWidget {
               },
             ),
 
-            // SizedBox(height: screenHeight * 0.032),
-            //
-            // _buildListTile(
-            //   context,
-            //   title: 'Delete Profile',
-            //   titleColor: Colors.red,
-            //   subtitle: 'Permanently remove your profile and data from the app.',
-            //   onTap: () {
-            //     showDeleteAccountDialog(context, title :"Account Delete !" , subtitle: 'Are you sure you want to delete your profile?', description: 'This action is irreversible and will permanently remove all your data from our platform' , onDelete: (){  titleDescriptionEmojiPopup(context,title: 'Account Deleted !', description: 'Your Profile has been successfully deleted. We are sorry to see you go!', emoji_path: AppSvg.sad_emoji, );
-            //     } );
-            //   },
-            // ),
+            SizedBox(height: screenHeight * 0.032),
+
+            _buildListTile(
+              context,
+              title: 'Delete Profile',
+              titleColor: Colors.red,
+              subtitle: 'Permanently remove your profile and data from the app.',
+              onTap: () {
+                showDeleteAccountDialog(context, title :"Account Delete !" , subtitle: 'Are you sure you want to delete your profile?', description: 'This action is irreversible and will permanently remove all your data from our platform' , onDelete: (){  titleDescriptionEmojiPopup(context,title: 'Account Deleted !', description: 'Your Profile has been successfully deleted. We are sorry to see you go!', emoji_path: AppSvg.sad_emoji, );
+                } );
+              },
+            ),
 
             SizedBox(height: screenHeight * 0.032),
             _buildListTile(

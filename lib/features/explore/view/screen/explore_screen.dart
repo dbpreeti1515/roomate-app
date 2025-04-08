@@ -78,9 +78,11 @@ class _ExploreScreenState extends State<ExploreScreen> {
             padding: EdgeInsets.only(left: 18.0, top: 40),
             child: Container(
               width: double.infinity,
-              child: Obx(
+              child:
+              Obx(
                 () => controller.isUserFetched.value
-                    ? MyTextPoppins(
+                    ?
+                MyTextPoppins(
                   textAlign: TextAlign.start,
                  text : "Hi, ${currentUserController.currentUserData.value?.tellUsAboutYourself.fullName.split(' ').first}",
                     fontWeight: FontWeight.w600,

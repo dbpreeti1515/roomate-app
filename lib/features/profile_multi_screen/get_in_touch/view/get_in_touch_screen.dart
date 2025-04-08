@@ -9,12 +9,12 @@ import '../../../../core/constant/app_svg.dart';
 class GetInTouchScreen extends StatelessWidget {
   // Function to launch the email app
   Future<void> sendEmail(BuildContext context) async {
-    const String email = 'info@roomies.com';
+    const String email = 'support@roomease.co.in';
     final String subject = Uri.encodeComponent('Help & Support Request');
     final String body = Uri.encodeComponent('Hello, I need assistance with...');
     final Uri emailUri = Uri.parse('mailto:$email?subject=$subject&body=$body');
     try {
-        await launchUrl(emailUri, mode: LaunchMode.externalApplication);
+      await launchUrl(emailUri, mode: LaunchMode.externalApplication);
     } catch (e) {
       // Catch any other errors
       MySnackBar.showError(message: "An error occurred: $e", context: context);
@@ -66,7 +66,8 @@ class GetInTouchScreen extends StatelessWidget {
               onTap: () => sendEmail(context), // Call the email function on tap
               child: Container(
                 padding: EdgeInsets.symmetric(
-                    vertical: screenHeight * 0.02, horizontal: screenWidth * 0.04),
+                    vertical: screenHeight * 0.02,
+                    horizontal: screenWidth * 0.04),
                 decoration: BoxDecoration(
                   color: theme.primaryColor,
                   borderRadius: BorderRadius.circular(8),
@@ -77,7 +78,8 @@ class GetInTouchScreen extends StatelessWidget {
                     Padding(
                       padding: EdgeInsets.only(right: screenWidth * 0.04),
                       child: SvgPicture.asset(
-                        AppSvg.email_black, // Replace with the actual email SVG icon
+                        AppSvg
+                            .email_black, // Replace with the actual email SVG icon
                         color: Colors.white,
                         height: screenHeight * 0.04,
                       ),
@@ -102,7 +104,7 @@ class GetInTouchScreen extends StatelessWidget {
                         ),
                         SizedBox(height: 4),
                         Text(
-                          "info@roomies.com",
+                          "support@roomease.co.in",
                           style: theme.textTheme.bodyLarge?.copyWith(
                             color: Colors.white,
                             fontSize: screenWidth * 0.038,

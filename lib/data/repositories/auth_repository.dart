@@ -545,7 +545,7 @@ class AuthRepository extends GetxController {
       final User? user = userCredential.user;
 
       print(
-          ' --------${user?.email} and ${user?.displayName} , ${user?.phoneNumber}');
+          'User Details --------${user?.email} and ${user?.displayName} , ${user?.phoneNumber} , ${user?.uid}');
 
       if (user != null) {
         // Fetch the FCM device token
@@ -574,6 +574,8 @@ class AuthRepository extends GetxController {
 
             context.goNamed(RouteConstants.custom_bottom_bar);
             return userCredential;
+          } else if (status == false) {
+            context.goNamed(RouteConstants.tell_us_about_ur_screen);
           } else {
             // Handle account blocked scenario
             SignupController.showSnackBar(

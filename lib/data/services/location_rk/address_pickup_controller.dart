@@ -57,6 +57,7 @@ class AddressPickupController extends GetxController {
     _selectedAddress.value = "";
     addressController.text = "";
   }
+
   // Set Selected Address for Signup
   // void selectGoogleAddress(BuildContext context, String address) {
   //   final PublishRideController publishRideController =
@@ -68,6 +69,7 @@ class AddressPickupController extends GetxController {
   //   print(selectedAddress);
   //   GoRouter.of(context).pop();
   // }
+
   void setSelectedIndex(int index) {
     _selectedIndex.value = index;
     _selectedIndex.refresh();
@@ -91,15 +93,13 @@ void setLocationInTellMeAbout(String location)async{
     final cordinates = await Utils.getCordinates(location);
   TellMeAboutUrController.instance.updateLocation(locality: location, city: '' , lat: cordinates.first.latitude.toString(), lng: cordinates.first.longitude.toString(),);
     log('-----------latitude---------- ${cordinates.first.latitude.toString()}');
-
 }
 
 // -- Set Location to TellMeAbout Controller
-void setLocationProfileDetails(String location)async{
+void setLocationProfileDetails(String location) async {
     final cordinates = await Utils.getCordinates(location);
   ProfileDetailController.instance.updateLocation(locality: location, city: '' , lat: cordinates.first.latitude.toString(), lng: cordinates.first.longitude.toString(),);
     log('-----------latitude---------- ${cordinates.first.latitude.toString()}');
-
 }
 
 }

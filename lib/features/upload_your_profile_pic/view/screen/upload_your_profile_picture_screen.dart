@@ -113,20 +113,15 @@ class UploadYourProfilePictureScreen extends StatelessWidget {
             // },
             // update by me
             onTap: () {
-              if (controller.personalImage.value.isNotEmpty) {
-                controller.saveUserDataToFirebase(
+
+                controller.saveUserDataToFirebase2(
                   context,
                   onComplete: () {
                     // Navigate to the next screen only after the save operation is complete
                     context.pushNamed(RouteConstants.lifestyle_fit_screen);
                   },
                 );
-              } else {
-                CM.showSnackBar(
-                  message: 'Please select an image before proceeding!',
-                  context: context,
-                );
-              }
+
             },
 
             child: Container(
@@ -139,9 +134,7 @@ class UploadYourProfilePictureScreen extends StatelessWidget {
                   alignment: Alignment.bottomRight,
                   child: Obx(
                     () => CircleAvatar(
-                      backgroundColor: controller.personalImage.value.isNotEmpty
-                          ? theme.primaryColor
-                          : Colors.black87,
+                      backgroundColor: theme.primaryColor,
                       radius: width * 0.06,
                       child: controller.isSaved.value
                           ? const Padding(

@@ -59,6 +59,32 @@ class VideoUploaderController extends GetxController {
     }
   }
 
+  /// for the first time video upload --- 4 april 2025
+  Future<String?> uploadVideoToStorage2(String userId) async {
+    if (videoPath.value.isEmpty) {
+
+      return 'https://firebasestorage.googleapis.com/v0/b/roomease-c67ab.firebasestorage.app/o/0Dummy%2F0_Animation_Dangling_1920x1080.mp4?alt=media&token=80cc291f-94e7-4415-851c-8048fa792bb9';
+    }
+
+    try {
+      isUploading.value = true;
+      final File videoFile = File(videoPath.value);
+
+      final String videoFileName = "$userId/flatVideo/${DateTime.now().millisecondsSinceEpoch}.mp4";
+      final UploadTask uploadTask = _firebaseStorage.ref(videoFileName).putFile(videoFile);
+
+      final TaskSnapshot snapshot = await uploadTask;
+      final String videoUrl = await snapshot.ref.getDownloadURL();
+
+      return videoUrl;
+    } catch (e) {
+      MySnackBar.showError(message: 'Failed to upload video: $e', context: context);
+      return null;
+    } finally {
+      isUploading.value = false;
+    }
+  }
+
   /// Method to save the video URL to Firestore
   Future<void> saveVideoUrlToFirestore(String userId, String videoUrl) async {
     try {
