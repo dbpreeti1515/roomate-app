@@ -314,17 +314,17 @@ class MySnackBar {
   }
 
 
-  static void showToast(
-      {String message = 'Some thing went wrong. Please try again later.'}) {
-    _debouncer.run(() {
-      Fluttertoast.showToast(
-          msg: message,
-          toastLength: Toast.LENGTH_SHORT,
-          gravity: ToastGravity.BOTTOM,
-          timeInSecForIosWeb: 1,
-          backgroundColor: Colors.grey.shade900,
-          textColor: Colors.white,
-          fontSize: Get.width * 0.03);
-    });
-  }
+  // static void showToast(
+  //     {String message = 'Some thing went wrong. Please try again later.'}) {
+  //   _debouncer.run(() {
+  //     Fluttertoast.showToast(
+  //         msg: message,
+  //         toastLength: Toast.LENGTH_SHORT,
+  //         gravity: ToastGravity.BOTTOM,
+  //         timeInSecForIosWeb: 1,
+  //         backgroundColor: Colors.grey.shade900,
+  //         textColor: Colors.white,
+  //         fontSize: Get.width * 0.03);
+  //   });
+  // }
 }

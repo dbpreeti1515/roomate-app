@@ -437,6 +437,7 @@ class AuthRepository extends GetxController {
           userController.user.value = fetchedUser;
 
           List<dynamic> deviceTokens = userDoc['device_token'] ?? [];
+          bool isRegistered = userDoc['isRegistered'] ?? false;
           bool status = userDoc['status'] ?? true;
 
           controller.saveFCMToken(context: context);
@@ -456,8 +457,8 @@ class AuthRepository extends GetxController {
             //     duration: Duration(seconds: 4),
             //   ),
             // );
-
-            context.goNamed(RouteConstants.custom_bottom_bar);
+            isRegistered ?
+            context.goNamed(RouteConstants.custom_bottom_bar) : context.goNamed(RouteConstants.tell_us_about_ur_screen);
             return userCredential;
           } else {
             // Handle account blocked scenario

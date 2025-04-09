@@ -45,7 +45,7 @@ class GlobalUserController extends GetxController {
     await _userRepository.fetchMatchPreferences(context).then((value) {
       return value;
     }).catchError((e) {
-      MySnackBar.showToast(message: e.toString());
+      print("Add Snackbar");
       return null;
     });
 

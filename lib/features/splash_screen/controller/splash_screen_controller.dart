@@ -3,6 +3,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:go_router/go_router.dart';
+import 'package:roomate/core/snackBar/mySncakBar.dart';
 import 'package:roomate/data/services/notifications/notification_service.dart';
 import 'package:roomate/features/sign_up/controller/signup_controller.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -80,7 +81,15 @@ class SplashController extends GetxController {
       final user1 = FirebaseAuth.instance.currentUser;
       if (status == true) {
         // Check if the user is registered
-        bool isRegistered = await checkIsRegistered(user1!.uid);
+        bool isRegistered = false;
+        if (user1 != null) {
+          isRegistered  = await checkIsRegistered(user1.uid);
+
+        } else {
+          print("Add Snackbar");
+          // MySnackBar.showToast(message: 'User is not logged in.',);
+        }
+
         if (isRegistered) {
           // Navigate to the home screen
           router.goNamed(RouteConstants.custom_bottom_bar);

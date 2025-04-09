@@ -33,7 +33,7 @@ class TellMeAboutUrController extends GetxController {
 var isSaving = false.obs;
   var latitude = ''.obs;
   var longitude = ''.obs;
-
+//
   var personalImages = <String>[].obs; // Store image paths
 
   var selectedServiceTypes = <String>[].obs;
@@ -235,8 +235,8 @@ var isSaving = false.obs;
     //
     var isValidDob = validateDOB();
     // var isValidLocation = validateLocation();
-    var ans = validateFullName() &&
-        validateBio() &&
+    var ans =
+        // validateBio() &&
         isValidDob &&
         gender.isNotEmpty
         // personalImages.length != 1 &&
@@ -267,6 +267,14 @@ var isSaving = false.obs;
     }
     if(personalImages.length == 1){
       MySnackBar.showError(message: "Upload 2 Profile Photos", context: context);
+      return;
+    }//
+    if(!validateFullName()){
+      MySnackBar.showError(message: "${fullNameError.value}", context: context);
+      return;
+    }
+    if(!validateBio()){
+      MySnackBar.showError(message: "${bioError.value}", context: context);
       return;
     }
     isSaving.value = true;

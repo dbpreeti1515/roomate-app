@@ -168,7 +168,6 @@ bool filteredByRoomiePreference({required OverallModel user}) {
   // late FilterExploreController filterController = Get.put(FilterExploreController());
   late CurrentUserController currentUserController = Get.put(CurrentUserController());
 
-
   var curUser = currentUserController.currentUserData.value;
   if(curUser == null) return false;
 

@@ -21,7 +21,8 @@ class RoomiePreferencesUpdate extends StatefulWidget {
 class _RoomiePreferencesUpdateState extends State<RoomiePreferencesUpdate> {
   final RoomiePreferenceUpdateController controller = Get.put(RoomiePreferenceUpdateController());
   final CurrentUserController currentUserController = Get.put(CurrentUserController());
-
+  final FocusNode minAgeFocusNode = FocusNode();
+  final FocusNode maxAgeFocusNode = FocusNode();
   @override
   void initState() {
     super.initState();
@@ -64,217 +65,222 @@ class _RoomiePreferencesUpdateState extends State<RoomiePreferencesUpdate> {
     final width = MediaQuery.of(context).size.width;
     final height = MediaQuery.of(context).size.height;
 
-    return Scaffold(
-      appBar: PreferredSize(
-        preferredSize: Size.fromHeight(height * 0.09),
-        child: Column(
-          children: [
-            InnerAppBar(
-              arrowColor: Colors.black,
-              title: 'Roomie Preferences',
-              isBack: true,
-              centerTitle: true,
-              onTap: () => Navigator.pop(context),
-            ),
-          ],
+    return GestureDetector(
+      onTap: () {
+        FocusScope.of(context).unfocus(); // Dismiss the keyboard
+      },
+      child: Scaffold(
+        appBar: PreferredSize(
+          preferredSize: Size.fromHeight(height * 0.09),
+          child: Column(
+            children: [
+              InnerAppBar(
+                arrowColor: Colors.black,
+                title: 'Roomie Preferences',
+                isBack: true,
+                centerTitle: true,
+                onTap: () => Navigator.pop(context),
+              ),
+            ],
+          ),
         ),
-      ),
-      body: LayoutBuilder(
-        builder: (context, constraints) {
-          return SingleChildScrollView(
-            child: Padding(
-              padding: EdgeInsets.all(width * 0.05),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Padding(
-                    padding:  EdgeInsets.symmetric(horizontal: width*0.05),
-                    child: Text(
-                      'Choose the qualities and habits you value in a roommate to help refine your search.',
-                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: Colors.black87),
-                      textAlign: TextAlign.center,
+        body: LayoutBuilder(
+          builder: (context, constraints) {
+            return SingleChildScrollView(
+              child: Padding(
+                padding: EdgeInsets.all(width * 0.05),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Padding(
+                      padding:  EdgeInsets.symmetric(horizontal: width*0.05),
+                      child: Text(
+                        'Choose the qualities and habits you value in a roommate to help refine your search.',
+                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: Colors.black87),
+                        textAlign: TextAlign.center,
+                      ),
+                    ),
+
+                    SizedBox(height: height * 0.02),
+
+                    // Looking For (Gender Preference)
+                    buildCheckboxSection(
+                      context: context,
+                      title: 'Looking for :',
+                      options: ['Male', 'Female', 'Non-Binary'],
+                      selectedValues: controller.lookingFor,
+                      onChanged: controller.updateLookingFor,
+                    ),
+
+                    Divider(color: Colors.grey.withOpacity(0.5)),
+                    SizedBox(height: height * 0.02),
+
+                    // Preferred Age Section
+                    buildAgeRangeSection(context, controller),
+
+                    SizedBox(height: height * 0.02),
+
+                    Divider(color: Colors.grey.withOpacity(0.5)),
+                    SizedBox(height: height * 0.02),
+
+                    // Drinking Section
+                    buildRadioSection(
+                      // context: context,
+                      title: 'Drinking :',
+                      options: ['Yes', 'Sometimes', 'No'],
+                      selectedValue: controller.drinking,
+                      onChanged: controller.updateDrinking,
+                    ),
+
+                    spacerDivider(height),
+
+                    // Smoking Section
+                    buildRadioSection(
+                      // context: context,
+                      title: 'Smoking :',
+                      options: ['Yes', 'Sometimes', 'No'],
+                      selectedValue: controller.smoking,
+                      onChanged: controller.updateSmoking,
+                    ),
+
+                    spacerDivider(height),
+                    // Diet Section
+                    buildRadioSection(
+                      // context: context,
+                      title: 'Diet :',
+                      options: ['Veg', 'Non-Veg', 'Both'],
+                      selectedValue: controller.diet,
+                      onChanged: controller.updateDiet,
+                    ),
+
+                    spacerDivider(height),
+
+                    // Cleanliness Section
+                    buildRadioSection(
+                      title: 'Cleanliness :',
+                      options: ['Super Tidy', 'Clean', 'Slob'],
+                      selectedValue: controller.cleanliness,
+                      onChanged: controller.updateCleanliness,
+                    ),
+
+                    spacerDivider(height),
+
+                    // Outgoingness Section
+                    buildRadioSection(
+                      title: 'Outgoingness :',
+                      options: ['Extrovert', 'Ambivert', 'Introvert'],
+                      selectedValue: controller.outgoingness,
+                      onChanged: controller.updateOutgoingness,
+                    ),
+
+                    spacerDivider(height),
+
+                    // Relationship Status Section
+                    buildRadioSection(
+                      // context: context,
+                      title: 'Relationship Status :',
+                      options: ['Single', 'Committed', 'Married'],
+                      selectedValue: controller.relationshipStatus,
+                      onChanged: controller.updateRelationshipStatus,
+                    ),
+
+                    spacerDivider(height),
+
+                    // Music Lover Section
+                    buildRadioSection(
+                      // context: context,
+                      title: 'Music Lover :',
+                      options: ['Music Enthusiast', 'Casual Listener', 'Not Interested'],
+                      selectedValue: controller.musicLover,
+                      onChanged: controller.updateMusicLover,
+                    ),
+
+                    spacerDivider(height),
+
+                    // Sleeping Schedule Section
+                    buildRadioSection(
+                      // context: context,
+                      title: 'Sleeping Schedule :',
+                      options: ['Night Owl', 'Morning Bird'],
+                      selectedValue: controller.sleepingSchedule,
+                      onChanged: controller.updatesleepingSchedule,
+                    ),
+
+                    spacerDivider(height),
+
+                    // Spending Habits Section
+                    buildRadioSection(
+                      // context: context,
+                      title: 'Spending Habits :',
+                      options: ['High', 'On a Budget'],
+                      selectedValue: controller.spendingHabits,
+                      onChanged: controller.updatespendingHabits,
+                    ),
+                    SizedBox(height: height * 0.02),
+                  ],
+                ),
+              ),
+            );
+          },
+        ),
+        // bottomNavigationBar: Container(
+        //   color: Colors.white,
+        //   height: height * 0.1,
+        //   child: Container(
+        //     margin: EdgeInsets.only(right: width * 0.05, bottom: width * 0.06),
+        //     child: Align(
+        //       alignment: Alignment.bottomRight,
+        //       child: InkWell(
+        //         onTap: (){
+        //           controller.savePreferences(context);
+        //         },
+        //         child: Obx(
+        //               ()=> CircleAvatar(
+        //             backgroundColor: controller.validateForm() && controller.validatePreferredAge() ? Theme.of(context).primaryColor : Colors.black45,
+        //             radius: width * 0.06,
+        //             child: controller.isSaved.value ?  const Padding(
+        //               padding: EdgeInsets.all(12.0),
+        //               child: CircularProgressIndicator(color : Colors.white,strokeWidth: 2,),
+        //             ): const Icon(Icons.arrow_forward_ios, color: Colors.white) ,
+        //           ),
+        //         ),
+        //       ),
+        //     ),
+        //   ),
+        // ),
+        bottomNavigationBar: Obx(
+              ()=>controller.isInitialised.value ? Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16.0), // Adjusts horizontal margin
+                child: ElevatedButton(
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: theme.primaryColor, // Replace with your preferred button color
+                    padding: EdgeInsets.symmetric(vertical: width*0.07), // Adjusts vertical padding
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(8), // Rounded corners
                     ),
                   ),
+                  onPressed: () {
+                    // print('--------- ------- ${controller.validateForm()}');
+                    controller.validateForm()  ?
+                    controller.savePreferences(context)
+                        : MySnackBar.showError(message: "Please Fill all the details", context: context);
 
-                  SizedBox(height: height * 0.02),
+                  },
+                  child: controller.isSaved.value ?
 
-                  // Looking For (Gender Preference)
-                  buildCheckboxSection(
-                    context: context,
-                    title: 'Looking for :',
-                    options: ['Male', 'Female', 'Non-Binary'],
-                    selectedValues: controller.lookingFor,
-                    onChanged: controller.updateLookingFor,
-                  ),
+                  CircularProgressIndicator(color: Colors.white,strokeWidth: 3,)
+                      :  const Text(
+                    'Save Changes',
+                    style: TextStyle(
+                      fontSize: 18,
+                      color: Colors.white,
+                      fontWeight: FontWeight.w400, // Optional, if you want bold text
+                    ),
 
-                  Divider(color: Colors.grey.withOpacity(0.5)),
-                  SizedBox(height: height * 0.02),
-
-                  // Preferred Age Section
-                  buildAgeRangeSection(context, controller),
-
-                  SizedBox(height: height * 0.02),
-
-                  Divider(color: Colors.grey.withOpacity(0.5)),
-                  SizedBox(height: height * 0.02),
-
-                  // Drinking Section
-                  buildRadioSection(
-                    // context: context,
-                    title: 'Drinking :',
-                    options: ['Yes', 'Sometimes', 'No'],
-                    selectedValue: controller.drinking,
-                    onChanged: controller.updateDrinking,
-                  ),
-
-                  spacerDivider(height),
-
-                  // Smoking Section
-                  buildRadioSection(
-                    // context: context,
-                    title: 'Smoking :',
-                    options: ['Yes', 'Sometimes', 'No'],
-                    selectedValue: controller.smoking,
-                    onChanged: controller.updateSmoking,
-                  ),
-
-                  spacerDivider(height),
-                  // Diet Section
-                  buildRadioSection(
-                    // context: context,
-                    title: 'Diet :',
-                    options: ['Veg', 'Non-Veg', 'Both'],
-                    selectedValue: controller.diet,
-                    onChanged: controller.updateDiet,
-                  ),
-
-                  spacerDivider(height),
-
-                  // Cleanliness Section
-                  buildRadioSection(
-                    title: 'Cleanliness :',
-                    options: ['Super Tidy', 'Clean', 'Slob'],
-                    selectedValue: controller.cleanliness,
-                    onChanged: controller.updateCleanliness,
-                  ),
-
-                  spacerDivider(height),
-
-                  // Outgoingness Section
-                  buildRadioSection(
-                    title: 'Outgoingness :',
-                    options: ['Extrovert', 'Ambivert', 'Introvert'],
-                    selectedValue: controller.outgoingness,
-                    onChanged: controller.updateOutgoingness,
-                  ),
-
-                  spacerDivider(height),
-
-                  // Relationship Status Section
-                  buildRadioSection(
-                    // context: context,
-                    title: 'Relationship Status :',
-                    options: ['Single', 'Committed', 'Married'],
-                    selectedValue: controller.relationshipStatus,
-                    onChanged: controller.updateRelationshipStatus,
-                  ),
-
-                  spacerDivider(height),
-
-                  // Music Lover Section
-                  buildRadioSection(
-                    // context: context,
-                    title: 'Music Lover :',
-                    options: ['Music Enthusiast', 'Casual Listener', 'Not Interested'],
-                    selectedValue: controller.musicLover,
-                    onChanged: controller.updateMusicLover,
-                  ),
-
-                  spacerDivider(height),
-
-                  // Sleeping Schedule Section
-                  buildRadioSection(
-                    // context: context,
-                    title: 'Sleeping Schedule :',
-                    options: ['Night Owl', 'Morning Bird'],
-                    selectedValue: controller.sleepingSchedule,
-                    onChanged: controller.updatesleepingSchedule,
-                  ),
-
-                  spacerDivider(height),
-
-                  // Spending Habits Section
-                  buildRadioSection(
-                    // context: context,
-                    title: 'Spending Habits :',
-                    options: ['High', 'On a Budget'],
-                    selectedValue: controller.spendingHabits,
-                    onChanged: controller.updatespendingHabits,
-                  ),
-                  SizedBox(height: height * 0.02),
-                ],
-              ),
-            ),
-          );
-        },
-      ),
-      // bottomNavigationBar: Container(
-      //   color: Colors.white,
-      //   height: height * 0.1,
-      //   child: Container(
-      //     margin: EdgeInsets.only(right: width * 0.05, bottom: width * 0.06),
-      //     child: Align(
-      //       alignment: Alignment.bottomRight,
-      //       child: InkWell(
-      //         onTap: (){
-      //           controller.savePreferences(context);
-      //         },
-      //         child: Obx(
-      //               ()=> CircleAvatar(
-      //             backgroundColor: controller.validateForm() && controller.validatePreferredAge() ? Theme.of(context).primaryColor : Colors.black45,
-      //             radius: width * 0.06,
-      //             child: controller.isSaved.value ?  const Padding(
-      //               padding: EdgeInsets.all(12.0),
-      //               child: CircularProgressIndicator(color : Colors.white,strokeWidth: 2,),
-      //             ): const Icon(Icons.arrow_forward_ios, color: Colors.white) ,
-      //           ),
-      //         ),
-      //       ),
-      //     ),
-      //   ),
-      // ),
-      bottomNavigationBar: Obx(
-            ()=>controller.isInitialised.value ? Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16.0), // Adjusts horizontal margin
-              child: ElevatedButton(
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: theme.primaryColor, // Replace with your preferred button color
-                  padding: EdgeInsets.symmetric(vertical: width*0.07), // Adjusts vertical padding
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(8), // Rounded corners
                   ),
                 ),
-                onPressed: () {
-                  // print('--------- ------- ${controller.validateForm()}');
-                  controller.validateForm()  ?
-                  controller.savePreferences(context)
-                      : MySnackBar.showError(message: "Please Fill all the details", context: context);
-
-                },
-                child: controller.isSaved.value ?
-
-                CircularProgressIndicator(color: Colors.white,strokeWidth: 3,)
-                    :  const Text(
-                  'Save Changes',
-                  style: TextStyle(
-                    fontSize: 18,
-                    color: Colors.white,
-                    fontWeight: FontWeight.w400, // Optional, if you want bold text
-                  ),
-
-                ),
-              ),
-            ) : const SizedBox(),
+              ) : const SizedBox(),
+        ),
       ),
     );
   }
@@ -383,8 +389,7 @@ class _RoomiePreferencesUpdateState extends State<RoomiePreferencesUpdate> {
   Widget buildAgeRangeSection(BuildContext context, RoomiePreferenceUpdateController controller) {
     final width = MediaQuery.of(context).size.width;
     final height = MediaQuery.of(context).size.height;
-    final FocusNode minAgeFocusNode = FocusNode();
-    final FocusNode maxAgeFocusNode = FocusNode();
+
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,

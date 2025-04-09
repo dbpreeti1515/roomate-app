@@ -369,6 +369,11 @@ class ProfileDetailController extends GetxController {
   Future<void> saveUserDataToFirebase(BuildContext context) async {
     isSaved.value = true;
     try {
+      if(fullNameController.text.isEmpty){
+        fullNameError.value = 'Full name is required';
+        isSaved.value = false;
+        return;
+      }
       // Get the current Firebase user
       final FirebaseAuth _auth = FirebaseAuth.instance;
       User? currentUser = _auth.currentUser;
@@ -432,7 +437,8 @@ class ProfileDetailController extends GetxController {
 
           imageUrls.add(imageUrl);
         } else {
-          throw Exception('Image file does not exist: $imagePath');
+          MySnackBar.showError(title: "Error", message: 'Image file does not exist: $imagePath' , context: context);
+          return;
         }
       }
 
@@ -442,7 +448,7 @@ class ProfileDetailController extends GetxController {
 
       await _repository.saveUserDataProfileUpdate(
           uid: currentUser.uid,
-          fullName: fullNameController.text,
+          fullName: fullNameController.text.isNotEmpty ?fullNameController.text : "User" ,
           dayOfBirth: dayOfBirth.value,
           monthOfBirth: monthOfBirth.value,
           yearOfBirth: yearOfBirth.value,
@@ -462,6 +468,7 @@ class ProfileDetailController extends GetxController {
       print('Error saving user data: $e $s');
       CM.showSnackBar(message: 'Error ${e.toString()}', context: context);
     } finally {
+      print("-------finally chal gaya ");//
       await currentUserController.fetchUserDataUid(context);
       isSaved.value = false;
     }

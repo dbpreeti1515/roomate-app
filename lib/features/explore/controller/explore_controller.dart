@@ -114,6 +114,8 @@ class ExploreController extends GetxController {
 
       swipeItems.value.clear();
 
+
+
       for (var doc in usersSnapshot.docs) {
         Map<String, dynamic>? userData = doc.data() as Map<String, dynamic>?;
         // print('-------------------${userData?['user_data']['user_id']}');
@@ -152,11 +154,14 @@ class ExploreController extends GetxController {
           // log("----------is workingg :${user.userData.userId=='wZ3nVtfuIGZkm7cKZ2cxwHqyUeH2'} ${userData.length}");
           // print("----------is workingg : $deactivate");//
 
+          // print(" _1____ ${currentUserController.currentUserData.value!.userData.userId != user.userData.userId} __________2 _____ ${!deactivate} _____________3 _____ ${filteredUser(user : user)}");
+
+
           if (currentUserController.currentUserData.value!.userData.userId != user.userData.userId
               && !deactivate
               && filteredUser(user : user)
           ) {
-           // print("_____________111 _____ ${user.userData.userId}");
+
             swipeItems.value.add(
               SwipeItem(
                 content: user,
@@ -234,7 +239,7 @@ class ExploreController extends GetxController {
       swipeItems.refresh();
       update(); // Notify UI to rebuild
     } catch (e, stackTrace) {
-      // log("Error fetching user data: $e $stackTrace");
+      log("Error fetching user data: $e $stackTrace");
     } finally {
       matchEngine = MatchEngine(swipeItems:swipeItems.value );
       isLoading.value = false;

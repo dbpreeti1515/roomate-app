@@ -23,8 +23,12 @@ class BottomNavTellUsWidget extends StatelessWidget {
         // log('${controller.saveUserDataToFirebase(context).toString()}');
         isComplete && controller.selectedServiceTypes.value.isNotEmpty
             ? controller.saveUserDataToFirebase(context)
-            : MySnackBar.showError(
-                message: "Please Fill all the details", context: context);
+            :(){
+          MySnackBar.showError(
+              message: "Please Fill all the details", context: context);
+          controller.validateFullName();//
+          controller.validateBio();
+        } ;
         // context.pushNamed(RouteConstants.upload_your_profile_picture_screen);
         // context.pushNamed(RouteConstants.list_your_flat_screen);
         // context.pushNamed(RouteConstants.room_preference_screen );
@@ -40,7 +44,7 @@ class BottomNavTellUsWidget extends StatelessWidget {
             alignment: Alignment.bottomRight,
             child: Obx(
               () => CircleAvatar(
-                backgroundColor:
+                backgroundColor :
                     isComplete && controller.selectedServiceTypes.value.isNotEmpty ? theme.primaryColor : Colors.black87,
                 radius: width * 0.06,
                 child: controller.isSaving.value
