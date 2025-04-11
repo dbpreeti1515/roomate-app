@@ -14,6 +14,7 @@ class TextFormFieldWithContainer{
 
   static Widget buildTextField({
     required String label,
+     String ? description,
      TextStyle? style,
     required String hintText,
     required BuildContext context,
@@ -38,12 +39,22 @@ class TextFormFieldWithContainer{
 
         MyHeadingTextRoboto(
           text: label,
-          fontWeight: FontWeight.w500,
+          fontWeight: FontWeight.w400,
           fontSize: text1size,
           textAlign: TextAlign.start,
           color: colorHeading ?? Colors.black,
           headingStyle: style,
         ),
+
+        SizedBox(height: MediaQuery.of(context).size.height * 0.01),
+
+        description != null ? MyHeadingTextRoboto(
+          text: description,
+          fontSize: 12,
+          textAlign: TextAlign.start,
+          color: Colors.black,
+          headingStyle: style,
+        )  : SizedBox(),
 
         SizedBox(height: MediaQuery.of(context).size.height * 0.01),
 

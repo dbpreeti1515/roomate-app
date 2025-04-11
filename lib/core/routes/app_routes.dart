@@ -40,6 +40,7 @@ import '../../features/privacy_policy/privacy_policy.dart';
 import '../../features/profile_multi_screen/gallery/view/screen/gallery_screen.dart';
 import '../../features/profile_multi_screen/lifestyle_fit_update/screen/lifestyle_fit_update.dart';
 import '../../features/profile_multi_screen/list_your_flat/view/screen/list_your_flat_update.dart';
+import '../../features/sign_in/view/screen/apple_name_email_screen.dart';
 import '../../features/sign_in/view/screen/signin_screen.dart';
 import '../../features/sign_up/view/screen/signup_screen.dart';
 
@@ -328,6 +329,11 @@ class AppRouter {
           path: AppRoutes.new_list_your_flat_screen,
           builder: (context, state) => NewListYourFlatScreen(),
         ),
+        // GoRoute(
+        //   name: RouteConstants.apple_name_email_screen,
+        //   path: AppRoutes.apple_name_email_screen,
+        //   builder: (context, state) => AppleNameEmailScreen(),
+        // ),
 
         GoRoute(
           name: RouteConstants.chate_detail_screen_view,

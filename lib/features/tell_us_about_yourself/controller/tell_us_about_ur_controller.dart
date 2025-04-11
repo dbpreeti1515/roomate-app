@@ -1,5 +1,7 @@
+import 'dart:developer';
 import 'dart:io';
 
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_storage/firebase_storage.dart';
 import 'package:flutter/material.dart';
@@ -18,8 +20,11 @@ class TellMeAboutUrController extends GetxController {
 
   @override
   void onInit() {
+
     super.onInit();
-    isInitialized.value = true;
+     // log("-----------------TellMeAboutUrController------------------");
+     // print("-----------------TellMeAboutUrController------------------");
+    fetchUserName();
   }
 
   // Form fields
@@ -53,6 +58,7 @@ var isSaving = false.obs;
   RxBool isSaved = false.obs;
   RxBool isInitialized = false.obs;
   RxBool isLocationLoading = false.obs;
+  RxBool isAppleRegistered = false.obs;
 
   TextEditingController fullNameController = TextEditingController();
 
@@ -62,6 +68,7 @@ var isSaving = false.obs;
 
   // Validation logic
   bool validateFullName() {
+    if(isAppleRegistered.value)return true;
     final regex = RegExp(r'^[a-zA-Z\s]+$');
     if (fullName.value.trim().isEmpty) {
       fullNameError.value = 'Full name is required';
@@ -75,6 +82,38 @@ var isSaving = false.obs;
     }
     fullNameError.value = '';
     return true;
+  }
+
+  Future<void> fetchUserName() async {
+    log("-----------------fetchUserName------------------");
+    print("-----------------fetchUserName------------------");
+    try {
+      final FirebaseFirestore _db = FirebaseFirestore.instance;
+      var uid = FirebaseAuth.instance.currentUser?.uid ?? '';
+      final userDoc = await _db.collection("Users").doc(uid).get();
+      if (userDoc.exists) {
+
+        // Check if 'isAppleRegistered' exists in the document. If not, default to false
+        var userData = userDoc.data() ;
+        isAppleRegistered.value = userData?.containsKey('isAppleRegistered') == true
+            ? userData!['isAppleRegistered'] : false;
+
+        if(userData?.containsKey('user_data') ==false){
+          String  name = userDoc['user_data.name']  ?? "";
+          // print("--------------NAME = $name---isAppleRegistered: ${userDoc['isAppleRegistered'] }");
+          // log("--------------NAME = $name---isAppleRegistered: ${userDoc['isAppleRegistered'] }");
+          fullName.value = name;
+          fullNameController.text = name;
+        }
+      }
+      // print("---------------User Name: ${fullName.value} $uid");
+    }   catch (e,s) {
+    // print("---------------Problem : $e $s");
+    }
+    finally{
+      print("-----------------finally------------------");
+      isInitialized.value = true;
+    }
   }
 
   bool validateBio() {
@@ -261,6 +300,7 @@ var isSaving = false.obs;
 
   // Save user data to Firebase
   Future<void> saveUserDataToFirebase(BuildContext context) async {
+
     if(!validateLocation()){
       MySnackBar.showError(message: "LOCATION REQUIRED", context: context);
       return;
@@ -269,8 +309,8 @@ var isSaving = false.obs;
       MySnackBar.showError(message: "Upload 2 Profile Photos", context: context);
       return;
     }//
-    if(!validateFullName()){
-      MySnackBar.showError(message: "${fullNameError.value}", context: context);
+    if(!validateFullName() && !isAppleRegistered.value){
+      MySnackBar.showError(message: "${fullNameError.value} cdfd", context: context);
       return;
     }
     if(!validateBio()){
@@ -390,7 +430,7 @@ var isSaving = false.obs;
       // 🔹 Save user data to Firestore
       await _repository.saveUserData(
         uid: currentUser!.uid,
-        fullName: fullName.value,
+        fullName: fullName.value.isEmpty ? 'Unknown User' : fullName.value,
         dayOfBirth: dayOfBirth.value,
         monthOfBirth: monthOfBirth.value,
         yearOfBirth: yearOfBirth.value,

@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:go_router/go_router.dart';
+import 'package:loader_overlay/loader_overlay.dart';
 import 'package:roomate/features/sign_in/view/controller/otp_user_exist_controller.dart';
 
 import '../../../../core/routes/route_constant.dart';
@@ -89,6 +90,37 @@ class SigninController extends GetxController {
     return result.docs.isNotEmpty;
   }
 
+  Future<void>signinFuction({required BuildContext context})async{
+    try {
+      if (mobileNo.value.length != 13) return;
+
+      isLoadingContact.value = true;
+      context.loaderOverlay.show();
+      bool userExists = await checkIfUserExists(
+          contactController.text.trim());
+
+      if (userExists) {
+        // User exists, proceed with sending OTP
+
+        await sendOtp(context: context);
+      } else {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text(
+                'User not found. Please sign up first.'),
+            backgroundColor: Colors.red,
+          ),
+        );
+
+      }
+      isLoadingContact.value = false;
+    }  catch (e) {
+      // TODO
+    }finally{
+
+    }
+  }
+
   // Method to send OTP
   Future<void> sendOtp({required BuildContext context}) async {
     String contactNumber = contactController.text.trim();
@@ -106,10 +138,12 @@ class SigninController extends GetxController {
         verificationCompleted: (PhoneAuthCredential credential) async {
           print('Verification completed');
           await _auth.signInWithCredential(credential);
+          context.loaderOverlay.hide();
         },
         verificationFailed: (FirebaseAuthException e) {
           print('Verification failed: ${e.message}');
           isLoadingContact.value = false;
+          context.loaderOverlay.hide();
           contactError.value =
               e.message ?? "Verification failed due to an unknown error.";
           _showSnackbar(message: contactError.value, context: context);
@@ -118,6 +152,7 @@ class SigninController extends GetxController {
           print('OTP code sent successfully $verId');
           verificationId.value = verId;
           isLoadingContact.value = false;
+          context.loaderOverlay.hide();
           if (context.mounted) {
             context.push(AppRoutes.otp_user_exist_screen);
           }
@@ -126,6 +161,7 @@ class SigninController extends GetxController {
           print('OTP code auto retrieval timeout $verId');
           verificationId.value = verId;
           isLoadingContact.value = false;
+          context.loaderOverlay.hide();
           if (context.mounted) {
             context.push(AppRoutes.otp_user_exist_screen);
           }
@@ -133,9 +169,11 @@ class SigninController extends GetxController {
       );
     } catch (e) {
       isLoadingContact.value = false;
+      context.loaderOverlay.hide();
       contactError.value = "Error while sending OTP. $e";
       _showSnackbar(message: contactError.value, context: context);
     }
+
   }
 
   Future<void> verifyOtpAndLogin({
@@ -171,12 +209,19 @@ class SigninController extends GetxController {
         if (userDoc.exists) {
           Map<String, dynamic> userData =
               userDoc.data() as Map<String, dynamic>;
+
+
+          await _firestore.collection('Users').doc(userCredential.user!.uid).set({
+            'isAppleRegistered': false,
+          }, SetOptions(merge: true));
+
           if (userData['isRegistered'] == true) {
             await saveFCMToken(context: context);
             // If the user is registered, navigate to the home screen
             context.goNamed(RouteConstants.custom_bottom_bar);
           } else if (userData['isRegistered'] == false) {
             // If the user's profile is completed, navigate to the tell us screen
+
             context.goNamed(RouteConstants.tell_us_about_ur_screen);
           } else {
             // If the user is not registered, show error

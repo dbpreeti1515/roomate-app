@@ -15,10 +15,11 @@ class FullNameFieldTellUsWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        SizedBox(height: 16),
+        SizedBox(height: 16),//
         TextFormFieldWithContainer.buildTextField(
           label: "Full Name : ",
           hintText: "Full Name",
+          description: "(We require your full name to personalize your experience, address you properly.)",
           context: context,
           style: theme.textTheme.bodyLarge,
           controller: controller.fullNameController,

@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/cupertino.dart';
+import 'package:flutter_widget_from_html/flutter_widget_from_html.dart';
 import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_state_manager/src/simple/get_controllers.dart';
@@ -16,7 +17,7 @@ class OtpUserExistController extends GetxController {
 
   var isLoading = false.obs;
   RxBool isResendCode = false.obs;
-  RxBool showResendButton = false.obs;
+  RxBool showResendButton = true.obs;
   var isVerifing = false.obs;
   var remainingTime = 30.obs; // Set countdown time (e.g., 30 seconds)
   Timer? _timer;
@@ -25,6 +26,7 @@ class OtpUserExistController extends GetxController {
   @override
   void onInit() {
     super.onInit();
+
     focusNodes[0].requestFocus(); // Initial focus on the first text field
     startTimer(); // Start countdown when the screen loads
   }

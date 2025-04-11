@@ -25,6 +25,7 @@ class OtpController extends GetxController {
   void onInit() {
     super.onInit();
     focusNodes[0].requestFocus(); // Initial focus on the first text field
+    showResendButton.value = true;
     startTimer(); // Start countdown when the screen loads
   }
 

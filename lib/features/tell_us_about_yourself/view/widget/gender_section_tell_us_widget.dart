@@ -22,6 +22,10 @@ class GenderSelectionTellUsWidget extends StatelessWidget {
           fontSize: width*0.041
         )),
         SizedBox(height: 8),
+        Text('(Gender is required to help others find you based on gender preferences. You can update your gender at any time within the app.)', style: theme.textTheme.bodySmall?.copyWith(
+          fontSize: 10
+        )),
+        SizedBox(height: 8),
         Obx(() => Row(
           mainAxisAlignment: MainAxisAlignment.start,
           children: [

@@ -143,6 +143,12 @@ class DobTellUsWidget extends StatelessWidget {
               theme.textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.w500),
         ),
         SizedBox(height: 8),
+        Text(
+          '(We request your date of birth to help others find you easily by filtering based on age)',
+          style:
+              theme.textTheme.bodyLarge?.copyWith(fontSize: 10),
+        ),
+        SizedBox(height: 8),
         InkWell(
           onTap: () async {
             DateTime? pickedDate = await showDatePicker(

@@ -10,6 +10,7 @@ import 'package:get_storage/get_storage.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:roomate/data/repositories/user_repository.dart';
+import 'package:roomate/features/sign_in/view/controller/apple_name_email_controller.dart';
 import 'package:sign_in_with_apple/sign_in_with_apple.dart';
 import '../../commonModals/user_model/userModel.dart';
 import '../../core/routes/route_constant.dart';
@@ -316,6 +317,7 @@ class AuthRepository extends GetxController {
               // Store the new device token if it doesn't exist
               await _db.collection("Users").doc(user.uid).update({
                 'device_token': FieldValue.arrayUnion([deviceToken]),
+                'isAppleRegistered': false,
               });
             }
 
@@ -449,7 +451,9 @@ class AuthRepository extends GetxController {
                 'device_token': FieldValue.arrayUnion([deviceToken]),
               });
             }
-
+            await _db.collection("Users").doc(user.uid).update({
+              'isAppleRegistered': false,
+            });
             // Navigate to the home screen only on successful login
             // ScaffoldMessenger.of(context).showSnackBar(
             //   const SnackBar(
@@ -457,6 +461,7 @@ class AuthRepository extends GetxController {
             //     duration: Duration(seconds: 4),
             //   ),
             // );
+
             isRegistered ?
             context.goNamed(RouteConstants.custom_bottom_bar) : context.goNamed(RouteConstants.tell_us_about_ur_screen);
             return userCredential;
@@ -533,6 +538,10 @@ class AuthRepository extends GetxController {
           AppleIDAuthorizationScopes.fullName,
         ],
       );
+     //  print("----------------apple name : ${appleCredential.givenName} -------apple email : ${appleCredential.email} -----------${appleCredential.authorizationCode}${appleCredential.identityToken}${appleCredential.familyName}------");
+     // AppleNameEmailController appleNameEmailController = Get.put(AppleNameEmailController());
+     // appleNameEmailController.name.value = appleCredential.givenName ?? "";
+     // appleNameEmailController.email.value = appleCredential.email ?? "";
 
       final oauthCredential = OAuthProvider("apple.com").credential(
         idToken: appleCredential.identityToken,
@@ -560,31 +569,42 @@ class AuthRepository extends GetxController {
           UserModal fetchedUser = await userRepository.fetchUserDetails();
           userController.user.value = fetchedUser;
 
-          List<dynamic> deviceTokens = userDoc['device_token'] ?? [];
-          bool status = userDoc['status'] ?? true;
+
+
+          // List<dynamic> deviceTokens = userDoc['device_token'] ?? [];
+          bool isRegistered = userDoc['isRegistered'] ?? false;
 
           controller.saveFCMToken(context: context);
 
-          if (status == true) {
-            if (deviceToken != null && !deviceTokens.contains(deviceToken)) {
-              // Store the new device token if it doesn't exist
-              await _db.collection("Users").doc(user.uid).update({
-                'device_token': FieldValue.arrayUnion([deviceToken]),
-              });
-            }
+          // if (isRegistered == true) {
+          //   if (deviceToken != null && !deviceTokens.contains(deviceToken)) {
+          //     // Store the new device token if it doesn't exist
+          //     await _db.collection("Users").doc(user.uid).update({
+          //       'device_token': FieldValue.arrayUnion([deviceToken]),
+          //     });
+          //   }
+          //
+          //   context.goNamed(RouteConstants.apple_name_email_screen);
+          //   return userCredential;
+          // } else if (isRegistered == false) {
+          //   context.goNamed(RouteConstants.tell_us_about_ur_screen);
+          // }
+          // else {
+          //   // Handle account blocked scenario
+          //   SignupController.showSnackBar(
+          //     context,
+          //     'Please Create an account...',
+          //     isError: true,
+          //   );
+          // }
 
-            context.goNamed(RouteConstants.custom_bottom_bar);
-            return userCredential;
-          } else if (status == false) {
-            context.goNamed(RouteConstants.tell_us_about_ur_screen);
-          } else {
-            // Handle account blocked scenario
-            SignupController.showSnackBar(
-              context,
-              'Please Create an account...',
-              isError: true,
-            );
+
+          if (userDoc.exists) {
+            isRegistered
+                ? context.goNamed(RouteConstants.custom_bottom_bar)
+                : context.goNamed(RouteConstants.tell_us_about_ur_screen);
           }
+
         } else {
           // If the user does not exist in Firestore, add new user data to Firestore
           final newUser = UserModal(
@@ -602,10 +622,18 @@ class AuthRepository extends GetxController {
             isRegistered: false,
           );
 
+          final isAppleRegistered = {
+            'isAppleRegistered': true,
+          };
           await _db
               .collection("Users")
               .doc(newUser.userData.userId)
-              .set(newUser.toJson());
+              .set(newUser.toJson(), );
+                 await _db
+              .collection("Users")
+              .doc(newUser.userData.userId)
+              .set(isAppleRegistered, SetOptions(merge: true));
+
 
           context.goNamed(RouteConstants.tell_us_about_ur_screen);
         }

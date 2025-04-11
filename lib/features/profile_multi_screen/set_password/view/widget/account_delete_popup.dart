@@ -12,7 +12,8 @@ import 'package:roomate/core/routes/route_constant.dart';
 import 'package:roomate/core/snackBar/mySncakBar.dart'; // Import Firebase Authentication
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:roomate/features/profile_screen/controller/profile_screen_controller.dart';
-import 'package:roomate/features/sign_in/view/controller/signin_controller.dart'; // Import Google Sign In
+import 'package:roomate/features/sign_in/view/controller/signin_controller.dart';
+import 'package:sign_in_with_apple/sign_in_with_apple.dart'; // Import Google Sign In
 
 void showDeleteAccountDialog(
     BuildContext context,
@@ -215,17 +216,24 @@ Future<void> deleteUserAccount(BuildContext context) async {
         // );
       } else if (provider == 'google.com') {
         print("🌐 Google provider detected");
-        await _reauthenticateWithGoogle(user).then((_) {
+        await _reauthenticateWithGoogle(user,context).then((_) {
           print("✅ Re-authenticated via Google");
           return _deleteAccount(user, context);
         });
       } else if (provider == 'apple.com') {
         print("🍏 Apple provider detected");
-        final OAuthProvider appleProvider = OAuthProvider('apple.com');
-        await user.reauthenticateWithCredential(appleProvider.credential()).then((_) {
-          print("✅ Re-authenticated via Apple");
-          return _deleteAccount(user, context);
-        });
+
+        // Obtain the credentials from the previous Apple sign-in flow
+        final appleAuthCredential = await _getAppleCredential();
+        if (appleAuthCredential != null) {
+          // Re-authenticate using the Apple OAuth credentials
+          await user.reauthenticateWithCredential(appleAuthCredential).then((_) {
+            print("✅ Re-authenticated via Apple");
+            return _deleteAccount(user, context);
+          });
+        } else {
+          MySnackBar.showError(title: 'Error', message: 'Apple re-authentication failed', context: context);
+        }
       }
     }
   } catch (e, s) {
@@ -241,7 +249,6 @@ Future<void> deleteUserAccount(BuildContext context) async {
     print("🔚 Exiting deleteUserAccount function");
   }
 }
-
 
 // Delete the account from Firestore and Firebase Authentication
 Future<void> _deleteAccount(User user, BuildContext context) async {
@@ -275,12 +282,12 @@ Future<void> _deleteAccount(User user, BuildContext context) async {
     print("✅ User deleted from Firebase Authentication");
 
     // Show success message
-    print("Add Snackbar");
+    MySnackBar.showSuccess(message: "Account Deleted Successfully", context: context);
 
     // Debug: Show that we're about to navigate to the sign-in screen
     print("🔄 Navigating to sign-in screen...");
     Get.delete<CurrentUserController>(); // Navigate to login or initial screen
-
+//
     // Hide loader overlay after successful deletion
     context.loaderOverlay.hide();
     print("✅ Account deletion process completed");
@@ -299,14 +306,16 @@ Future<void> _deleteAccount(User user, BuildContext context) async {
   }
 }
 
-
-Future<void> _reauthenticateWithGoogle(User user) async {
+Future<void> _reauthenticateWithGoogle(User user, BuildContext context) async {
   try {
+    context.loaderOverlay.show();
     final GoogleSignIn googleSignIn = GoogleSignIn();
     final GoogleSignInAccount? googleUser = await googleSignIn.signIn();
 
     if (googleUser == null) {
+      context.loaderOverlay.hide();
       throw FirebaseAuthException(message: 'Google sign-in failed.', code: 'ERROR_SIGN_IN_FAILED');
+
     }
 
     final GoogleSignInAuthentication googleAuth = await googleUser.authentication;
@@ -316,12 +325,12 @@ Future<void> _reauthenticateWithGoogle(User user) async {
       accessToken: googleAuth.accessToken,
     );
     await user.reauthenticateWithCredential(credential);
+
   } catch (e) {
+    context.loaderOverlay.hide();
     throw FirebaseAuthException(message: 'Failed to reauthenticate with Google: $e', code: 'ERROR_REAUTH_FAILED');
   }
 }
-
-
 
 Future<void> reAuthenticateWithOTP(BuildContext context) async {
   try {
@@ -465,6 +474,30 @@ Future<void> deleteUserAccountt(User user, BuildContext context) async {
   } catch (e) {
     print("💥 Error deleting account: $e");
     MySnackBar.showError(title: 'Error', message: 'Failed to delete account: $e', context: context);
+  }
+}
+
+Future<AuthCredential?> _getAppleCredential() async {
+  try {
+    // Trigger the Apple sign-in process
+    final result = await SignInWithApple.getAppleIDCredential(
+      scopes: [
+        AppleIDAuthorizationScopes.email,      // Request email
+        AppleIDAuthorizationScopes.fullName,   // Request full name
+      ],
+    );
+
+    // Create an OAuth credential for Firebase Authentication
+    final OAuthProvider appleProvider = OAuthProvider('apple.com');
+    final AuthCredential credential = appleProvider.credential(
+      idToken: result.identityToken!,
+      accessToken: result.authorizationCode!,
+    );
+
+    return credential;
+  } catch (e) {
+    print("💥 Apple re-authentication failed: $e");
+    return null;
   }
 }
 

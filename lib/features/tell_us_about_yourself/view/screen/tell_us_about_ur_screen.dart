@@ -47,11 +47,11 @@ class _TellMeAboutUrScreenState extends State<TellMeAboutUrScreen> {
             padding: EdgeInsets.symmetric(horizontal: width * 0.034),
             child: Form(
               key: controller.formKey,
-              child: Column(
+              child: controller.isInitialized.value ? Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   ProfileCompletionTextTellUsWidget(),
-                  FullNameFieldTellUsWidget(),
+                  controller.isAppleRegistered.value ? SizedBox() :FullNameFieldTellUsWidget(),
                   DobTellUsWidget(width: width),
                   GenderSelectionTellUsWidget(controller: controller),
                   BioFieldTellUsWidget(width: width),
@@ -59,7 +59,7 @@ class _TellMeAboutUrScreenState extends State<TellMeAboutUrScreen> {
                   UploadPersonalImagesTellUsWidget(controller: controller),
                   InterestsSelectionTellUsWidget(controller: controller),
                 ],
-              ),
+              ) : Center(child: CircularProgressIndicator(),)
             ),
           ),
           bottomNavigationBar: Obx(() {

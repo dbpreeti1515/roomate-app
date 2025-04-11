@@ -196,6 +196,7 @@ class SignupContactController extends GetxController {
         },
         'isRegistered': false,
         'status': true,
+        'isAppleRegistered': false,
       }, SetOptions(merge: true));
       isLoading.value = false;
       if (alreadyExist) {
@@ -259,7 +260,9 @@ class SignupContactController extends GetxController {
         },
         'isRegistered': false,
         'status': true,
+        'isAppleRegistered': false,
       }, SetOptions(merge: true));
+
       isLoading.value = false;
       if (alreadyExist) {
         context.goNamed(RouteConstants.custom_bottom_bar);

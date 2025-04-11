@@ -48,6 +48,7 @@ class RouteConstants{
   static const String flat_detail_screen = '/flat_detail_screen';
   static const String privacyPolicy = '/privacyPolicy';
   static const String relist_your_flat_screen = '/relist_your_flat_screen';
+  // static const String apple_name_email_screen = '/apple_name_email_screen';
 
 }
 
@@ -87,6 +88,7 @@ class AppRoutes {
   static const String address_pickup_screen = '/address_pickup_screen.dart';
   static const String flat_detail_screen = '/flat_detail_screen.dart';
   static const String relist_your_flat_screen = '/relist_your_flat_screen.dart';
-  static const String privacyPolicy = '/privacyPolicy';
+  static const String privacyPolicy = '/privacyPolicy.dart';
+  // static const String apple_name_email_screen = '/apple_name_email_screen.dart';
 
 }
