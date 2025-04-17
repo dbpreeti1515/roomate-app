@@ -9,7 +9,7 @@ import '../../../../core/constant/app_svg.dart';
 class GetInTouchScreen extends StatelessWidget {
   // Function to launch the email app
   Future<void> sendEmail(BuildContext context) async {
-    const String email = 'info@roomies.com';
+    const String email = 'support@roomease.co.in';
     final String subject = Uri.encodeComponent('Help & Support Request');
     final String body = Uri.encodeComponent('Hello, I need assistance with...');
     final Uri emailUri = Uri.parse('mailto:$email?subject=$subject&body=$body');
@@ -102,7 +102,7 @@ class GetInTouchScreen extends StatelessWidget {
                         ),
                         SizedBox(height: 4),
                         Text(
-                          "info@roomies.com",
+                          "support@roomease.co.in",
                           style: theme.textTheme.bodyLarge?.copyWith(
                             color: Colors.white,
                             fontSize: screenWidth * 0.038,

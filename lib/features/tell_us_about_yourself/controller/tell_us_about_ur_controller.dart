@@ -46,7 +46,6 @@ class TellMeAboutUrController extends GetxController {
   RxBool isInitialized = false.obs;
   RxBool isLocationLoading = false.obs;
 
-  ///
 
   TextEditingController fullNameController = TextEditingController();
 
