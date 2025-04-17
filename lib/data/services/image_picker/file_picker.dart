@@ -1,13 +1,8 @@
 import 'dart:developer';
-import 'dart:io';
-
-import 'package:firebase_storage/firebase_storage.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:roomate/features/upload_your_profile_pic/controller/upload_pic_controller.dart';
 
 class FilePickerController extends GetxController {
   static FilePickerController get instance => Get.find();
@@ -16,26 +11,34 @@ class FilePickerController extends GetxController {
   final RxList<XFile> _images = <XFile>[].obs;
   List<XFile> get images => _images;
   XFile? get image => _image.value;
+
   // Pick a single image
   Future<void> pickImage() async {
-    final XFile? pickedImage = await _picker.pickImage(source: ImageSource.gallery);
-    if (pickedImage != null) {
-      _image.value = pickedImage;
+    try {
+      final XFile? pickedImage =
+          await _picker.pickImage(source: ImageSource.gallery);
+      if (pickedImage != null) {
+        _image.value = pickedImage;
+      }
+      update();
+    } catch (error) {
+      log(error.toString());
     }
-    update();
   }
+
   // Pick multiple images from gallery
   Future<void> pickImages(BuildContext context) async {
-
     final List<XFile> pickedImages = await _picker.pickMultiImage();
     _images.addAll(pickedImages);
     update();
   }
+
   // Remove all picked images
   void removeImages() {
     _images.clear();
     update();
   }
+
   // Remove a single picked image
   void removeImageFromIndex(int index) {
     if (index >= 0 && index < _images.length) {
@@ -43,11 +46,13 @@ class FilePickerController extends GetxController {
     }
     update();
   }
+
   // Remove
   void removeImage() {
     _image.value = null;
     update();
   }
+
   // Clear all picked files
   void clearAll() {
     _images.clear();
@@ -65,15 +70,16 @@ class FlatFilePickerController extends GetxController {
   XFile? get image => _image.value;
   // Pick a single image
   Future<void> pickImage() async {
-    final XFile? pickedImage = await _picker.pickImage(source: ImageSource.gallery);
+    final XFile? pickedImage =
+        await _picker.pickImage(source: ImageSource.gallery);
     if (pickedImage != null) {
       _image.value = pickedImage;
     }
     update();
   }
+
   // Pick multiple images from gallery
   Future<void> pickImages(BuildContext context) async {
-
     final List<XFile> pickedImages = await _picker.pickMultiImage();
     _images.addAll(pickedImages);
     update();
@@ -116,29 +122,32 @@ class ProfileImageController extends GetxController {
   XFile? get image => _image.value;
   // Pick a single image
   Future<void> pickImage() async {
-    final XFile? pickedImage = await _picker.pickImage(source: ImageSource.gallery);
+    final XFile? pickedImage =
+        await _picker.pickImage(source: ImageSource.gallery);
     if (pickedImage != null) {
       _image.value = pickedImage;
       log("%%%%%%%%%%%%%%%%%%% Picked Image");
       log(_image.value?.path.toString() ?? "");
-    }else {
+    } else {
       // final controller = ProfileController.instance;
       // controller.isUploaded.value = true;
     }
     update();
   }
+
   // Pick multiple images from gallery
   Future<void> pickImages(BuildContext context) async {
-
     final List<XFile> pickedImages = await _picker.pickMultiImage();
     _images.addAll(pickedImages);
     update();
   }
+
   // Remove all picked images
   void removeImages() {
     _images.clear();
     update();
   }
+
   // Remove a single picked image
   void removeImageFromIndex(int index) {
     if (index >= 0 && index < _images.length) {
@@ -146,11 +155,13 @@ class ProfileImageController extends GetxController {
     }
     update();
   }
+
   // Remove
   void removeImage() {
     _image.value = null;
     update();
   }
+
   // Clear all picked files
   void clearAll() {
     _images.clear();

@@ -9,8 +9,6 @@ import 'package:roomate/features/profile_multi_screen/gallery/controller/video_u
 
 import '../../../../core/common/common_method.dart';
 import '../../../../data/firebase/firebase_storage/firebase_storage_setup.dart';
-import '../../../flat_personal_profile_screen/controller/video_uploader_controller.dart';
-import '../../profile_details/view/widget/profile_updated_dialog.dart';
 
 class GalleryController extends GetxController {
   // Form fields
@@ -118,7 +116,6 @@ class GalleryController extends GetxController {
     // {'title': 'Painting', 'icon': AppSvg.painter},
     // {'title': 'Personal Security', 'icon': AppSvg.personalSecurity},
     // {'title': 'Pest Control', 'icon': AppSvg.pestControl},
-
   ].obs;
 
   // Method to check if the profile is complete
@@ -126,15 +123,13 @@ class GalleryController extends GetxController {
     // print('------1------${personalImages.length == 2 || personalImagesUrls.length==2}');
     // print('-----2-------${personalFlatImages.length == 2 || personalFlatImagesUrls.length==2}');
     // print('------3------${personalFlatVideo.isNotEmpty || personalFlatVideoUrl.isNotEmpty}');
-    return (personalImages.length == 2 || personalImagesUrls.length==2)
-        &&  (personalFlatImages.length == 2 || personalFlatImagesUrls.length==2);
-     // &&  (personalFlatVideo.isNotEmpty || personalFlatVideoUrl.isNotEmpty);
+    return (personalImages.length == 2 || personalImagesUrls.length == 2) &&
+        (personalFlatImages.length == 2 || personalFlatImagesUrls.length == 2);
+    // &&  (personalFlatVideo.isNotEmpty || personalFlatVideoUrl.isNotEmpty);
   }
 
-
   // Save user data to Firebase
-  Future<void> saveUserDataToFirebasePersonal(BuildContext context) async
-  {
+  Future<void> saveUserDataToFirebasePersonal(BuildContext context) async {
     isSaved.value = true;
     try {
       // Get the current Firebase user
@@ -153,15 +148,13 @@ class GalleryController extends GetxController {
       }
 
       List<String> imageUrls = [];
-      if(personalImagesUrls.length ==2 ){
-
+      if (personalImagesUrls.length == 2) {
         await saveUserDataProfilePersonalUpdate(
             uid: currentUser.uid,
             personalImages: imageUrls,
             personalImagesUrls: personalImagesUrls,
-            isSaved: isSaved.value
-        );
-        await  saveUserDataToFirebaseFlat(context);
+            isSaved: isSaved.value);
+        await saveUserDataToFirebaseFlat(context);
         isSaved.value = false;
         return;
       }
@@ -169,14 +162,13 @@ class GalleryController extends GetxController {
       // Upload images and get URLs
 
       for (String imagePath in personalImages) {
-
         // print("----------------$imagePath -------------------");
         File imageFile = File(imagePath);
         // print("----------------$imageFile -------------------");
 
         if (await imageFile.exists()) {
-          String? imageUrl = await FirebaseStorageSetup
-              .uploadUserPersonalImages(
+          String? imageUrl =
+              await FirebaseStorageSetup.uploadUserPersonalImages(
             currentUser.uid,
             imageFile,
           );
@@ -201,22 +193,20 @@ class GalleryController extends GetxController {
           uid: currentUser.uid,
           personalImages: imageUrls,
           personalImagesUrls: personalImagesUrls,
-          isSaved: isSaved.value
-      );
-      await  saveUserDataToFirebaseFlat(context);
+          isSaved: isSaved.value);
+      await saveUserDataToFirebaseFlat(context);
       isSaved.value = false;
-    } catch (e) {
+    } catch (e, stackTrace) {
       isSaved.value = false;
-      print('Error saving user data: $e');
+      print('Error saving user data: $e $stackTrace');
       CM.showSnackBar(message: 'Error ${e.toString()}', context: context);
     }
   }
 
   // Save user data to Firebase
-  Future<void> saveUserDataToFirebaseFlat(BuildContext context) async
-  {
+  Future<void> saveUserDataToFirebaseFlat(BuildContext context) async {
     isSaved.value = true;
-    try  {
+    try {
       // Get the current Firebase user
       final FirebaseAuth _auth = FirebaseAuth.instance;
       User? currentUser = _auth.currentUser;
@@ -225,22 +215,21 @@ class GalleryController extends GetxController {
         throw Exception('User not authenticated');
       }
 
-      if (personalFlatImages.length != 2 && personalFlatImagesUrls.isEmpty)  {
-        CM.showSnackBar(message: 'Please upload exactly 2 images.', context: context);
+      if (personalFlatImages.length != 2 && personalFlatImagesUrls.isEmpty) {
+        CM.showSnackBar(
+            message: 'Please upload exactly 2 images.', context: context);
         isSaved.value = false;
         return;
       }
       List<String> imageUrls = [];
-      if(personalFlatImagesUrls.length ==2 ){
-
+      if (personalFlatImagesUrls.length == 2) {
         await saveUserDataProfileFlatUpdate(
             uid: currentUser.uid,
             personalImages: imageUrls,
             personalImagesUrls: personalFlatImagesUrls,
-            isSaved: isSaved.value
-        );
+            isSaved: isSaved.value);
 
-        await  saveUserDataToFirebaseFlatVideo(context);
+        await saveUserDataToFirebaseFlatVideo(context);
         isSaved.value = false;
         return;
       }
@@ -248,14 +237,13 @@ class GalleryController extends GetxController {
       // Upload images and get URLs
 
       for (String imagePath in personalFlatImages) {
-
         // print("----------------$imagePath -------------------");
         File imageFile = File(imagePath);
         // print("----------------$imageFile -------------------");
 
         if (await imageFile.exists()) {
-          String? imageUrl = await FirebaseStorageSetup
-              .uploadUserPersonalImages(
+          String? imageUrl =
+              await FirebaseStorageSetup.uploadUserPersonalImages(
             currentUser.uid,
             imageFile,
           );
@@ -277,22 +265,20 @@ class GalleryController extends GetxController {
           uid: currentUser.uid,
           personalImages: imageUrls,
           personalImagesUrls: personalImagesUrls,
-          isSaved: isSaved.value
-      );
-      await  saveUserDataToFirebaseFlatVideo(context);
+          isSaved: isSaved.value);
+      await saveUserDataToFirebaseFlatVideo(context);
       isSaved.value = false;
       // CM.showSnackBar(message: 'User data saved successfully!', context: context);
-
-    } catch (e) {
-      print('Error saving user data: $e');
+    } catch (e, s) {
+      print('Error saving user data: $e $s');
       CM.showSnackBar(message: 'Error ${e.toString()}', context: context);
     }
   }
 
   // Save user data to Firebase
-  Future<void> saveUserDataToFirebaseFlatVideo(BuildContext context) async
-  {
-    VideoUploaderUpdateController upController = Get.put(VideoUploaderUpdateController(context: context));
+  Future<void> saveUserDataToFirebaseFlatVideo(BuildContext context) async {
+    VideoUploaderUpdateController upController =
+        Get.put(VideoUploaderUpdateController(context: context));
     isSaved.value = true;
     try {
       // Get the current Firebase user
@@ -303,41 +289,42 @@ class GalleryController extends GetxController {
         throw Exception('User not authenticated');
       }
 
-      if (  personalFlatVideoUrl.isNotEmpty)  {
+      if (personalFlatVideoUrl.isNotEmpty) {
         CM.showSnackBar(message: 'Uploaded...', context: context);
         isSaved.value = false;
         return;
       }
 
-      if(personalFlatVideoUrl.isEmpty ){
-
-        personalFlatVideo.value = await upController.uploadVideoToStorage(currentUser.uid) ?? 'null';
-        await saveUserDataVideoFlatUpdate(uid: currentUser.uid, videoLocal: personalFlatVideo.value, videoUrl: personalFlatVideoUrl.value ,isSaved: isSaved.value);
+      if (personalFlatVideoUrl.isEmpty) {
+        personalFlatVideo.value =
+            await upController.uploadVideoToStorage(currentUser.uid) ?? 'null';
+        await saveUserDataVideoFlatUpdate(
+            uid: currentUser.uid,
+            videoLocal: personalFlatVideo.value,
+            videoUrl: personalFlatVideoUrl.value,
+            isSaved: isSaved.value);
         print('${personalFlatVideo.value}---------xyz-------------------');
         isSaved.value = false;
         return;
       }
       isSaved.value = false;
       return;
-
-      } catch (e) {
-      print('Error saving user data: $e');
+    } catch (e, s) {
+      print('Error saving user data: $e $s');
       isSaved.value = false;
       CM.showSnackBar(message: 'Error ${e.toString()}', context: context);
     }
   }
-
 
   Future<void> saveUserDataProfilePersonalUpdate({
     required List<String> personalImages,
     required String uid,
     required List<String> personalImagesUrls,
     required bool isSaved,
-  }) async
-  {
+  }) async {
     try {
-      if(personalImagesUrls.isNotEmpty){
-        personalImages =personalImagesUrls;
+      if (personalImagesUrls.isNotEmpty) {
+        personalImages = personalImagesUrls;
       }
       // Construct user data
       Map<String, dynamic> updateData = {
@@ -348,7 +335,7 @@ class GalleryController extends GetxController {
       // Perform the Firestore update
       await _firestore.collection('Users').doc(uid).update(updateData);
 
-      isSaved  = true;
+      isSaved = true;
     } catch (e) {
       print('Failed to save user data: $e');
     }
@@ -359,11 +346,10 @@ class GalleryController extends GetxController {
     required String uid,
     required List<String> personalImagesUrls,
     required bool isSaved,
-  }) async
-  {
+  }) async {
     try {
-      if(personalImagesUrls.isNotEmpty){
-        personalImages =personalImagesUrls;
+      if (personalImagesUrls.isNotEmpty) {
+        personalImages = personalImagesUrls;
       }
       // Construct user data
       Map<String, dynamic> updateData = {
@@ -373,7 +359,7 @@ class GalleryController extends GetxController {
       // Perform the Firestore update
       await _firestore.collection('Users').doc(uid).update(updateData);
 
-      isSaved  = true;
+      isSaved = true;
     } catch (e) {
       print('Failed to save user data: $e');
     }
@@ -384,10 +370,9 @@ class GalleryController extends GetxController {
     required String videoLocal,
     required String videoUrl,
     required bool isSaved,
-  }) async
-  {
+  }) async {
     try {
-      if(videoUrl.isNotEmpty){
+      if (videoUrl.isNotEmpty) {
         videoLocal = videoUrl;
       }
       // Construct user data
@@ -398,10 +383,9 @@ class GalleryController extends GetxController {
       // Perform the Firestore update
       await _firestore.collection('Users').doc(uid).update(updateData);
 
-      isSaved  = true;
+      isSaved = true;
     } catch (e) {
       print('Failed to save user data: $e');
     }
   }
-
 }

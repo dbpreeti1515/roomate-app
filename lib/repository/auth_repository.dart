@@ -27,7 +27,7 @@ class FirebaseAuthService {
   }
 
   Future getDeviceToken() async {
-    deviceToken = await NotificationServices().getDeviceToken();
+    //deviceToken = await NotificationServices().getDeviceToken();
   }
 
   Future<bool> isUserLoggedIn(BuildContext context) async {
@@ -37,7 +37,8 @@ class FirebaseAuthService {
     } catch (e) {
       // Handle any unexpected errors
       MySnackBar.showError(
-          message: 'Failed to check login status: ${e.toString()}', context: context,
+        message: 'Failed to check login status: ${e.toString()}',
+        context: context,
       );
       return false;
     }
@@ -66,7 +67,8 @@ class FirebaseAuthService {
       if (!user.emailVerified) {
         await user.sendEmailVerification();
         if (!resend) {
-          Get.toNamed(RouteConstants.EAMIL_VERIFACTION_SCREEN, arguments: user.email);
+          Get.toNamed(RouteConstants.EAMIL_VERIFACTION_SCREEN,
+              arguments: user.email);
         }
       } else {
         // MySnackBar.showError(message: 'Email is already verified');
@@ -163,7 +165,6 @@ class FirebaseAuthService {
   Future<void> updateFcmToken(String userId) async {
     await getDeviceToken();
     try {
-
       // Reference to the user document in Firestore
       DocumentReference userRef = _firestore.collection('Users').doc(userId);
 
@@ -178,7 +179,8 @@ class FirebaseAuthService {
     }
   }
 
-  Future<void> loginWithEmail(String email, String password,BuildContext context) async {
+  Future<void> loginWithEmail(
+      String email, String password, BuildContext context) async {
     if (!isValidEmail(email)) {
       throw BadRequestException('The email address is not valid.');
     }
@@ -206,7 +208,6 @@ class FirebaseAuthService {
             //     RegistrationScreenView());
           }
         });
-
       }
     } on FirebaseAuthException catch (e) {
       throw _handleFirebaseAuthException(e);
@@ -230,7 +231,6 @@ class FirebaseAuthService {
 
   bool _isSigningIn = false;
 
-
   Future<User?> signInWithGoogle(BuildContext context) async {
     await getDeviceToken();
     print('dffdsdfsdfdsfsdfsdfdsfsdsffsdfdsfddSSSÈ');
@@ -244,13 +244,13 @@ class FirebaseAuthService {
         return null; // The user canceled the sign-in
       }
       final GoogleSignInAuthentication googleAuth =
-      await googleUser.authentication;
+          await googleUser.authentication;
       final AuthCredential credential = GoogleAuthProvider.credential(
         accessToken: googleAuth.accessToken,
         idToken: googleAuth.idToken,
       );
       UserCredential userCredential =
-      await _auth.signInWithCredential(credential);
+          await _auth.signInWithCredential(credential);
       User? user = userCredential.user;
       if (user != null) {
         DocumentSnapshot userDoc = await FirebaseFirestore.instance
@@ -264,11 +264,10 @@ class FirebaseAuthService {
           if (profileComplete) {
             Get.offAllNamed(RouteConstants.NAVIGATION_SCREEN);
           } else {
-
             // Get.to(() => RegistrationScreenView());
           }
         } else {
-          await saveUserToFirestore(user,context);
+          await saveUserToFirestore(user, context);
           // Get.to(() => RegistrationScreenView());
         }
       }
@@ -278,28 +277,30 @@ class FirebaseAuthService {
       print(e.toString());
       throw _handleFirebaseAuthException(e);
     } catch (e) {
-      MySnackBar.showError(message: 'Google Sign-In failed: $e',context:context);
+      MySnackBar.showError(
+          message: 'Google Sign-In failed: $e', context: context);
       return null;
     }
   }
 
-  Future<void> saveUserToFirestore(User user,BuildContext context) async {
+  Future<void> saveUserToFirestore(User user, BuildContext context) async {
     await getDeviceToken();
     try {
       String email = user.email ?? '';
       MatchPreferenceModel matchPreference = MatchPreferenceModel(
-          minAgeRange: '',
-          maxAgeRange: '',
-          distanceRange: '',
-          gender: '',
-          searchingFor: '',
-          heightFormat: '',
-          smoking: '',
-          alcohol: '',
-          exercise: '',
-          disability: '',
-          // isGlobalSearch: true
+        minAgeRange: '',
+        maxAgeRange: '',
+        distanceRange: '',
+        gender: '',
+        searchingFor: '',
+        heightFormat: '',
+        smoking: '',
+        alcohol: '',
+        exercise: '',
+        disability: '',
+        // isGlobalSearch: true
       );
+
       UserModel userModel = UserModel(
         uid: user.uid,
         email: email,
@@ -346,11 +347,13 @@ class FirebaseAuthService {
           .collection('match_preferences')
           .doc(user.uid)
           .set(matchPreference.toMap()); // Save match preferences data
-      MySnackBar.showSuccess(message: 'User information saved successfully!',context:context);
+      MySnackBar.showSuccess(
+          message: 'User information saved successfully!', context: context);
     } on FirebaseAuthException catch (e) {
       throw _handleFirebaseAuthException(e);
     } catch (e) {
-      MySnackBar.showError(message: 'Error saving user data: $e',context:context);
+      MySnackBar.showError(
+          message: 'Error saving user data: $e', context: context);
     }
   }
 
@@ -376,11 +379,12 @@ class FirebaseAuthService {
       await removeFcmToken(user.uid);
       await _googleSignIn.signOut();
       await _auth.signOut();
-      MySnackBar.showSuccess(message: 'Signed out successfully.',context:context);
+      MySnackBar.showSuccess(
+          message: 'Signed out successfully.', context: context);
     } on FirebaseAuthException catch (e) {
       throw _handleFirebaseAuthException(e);
     } catch (e) {
-      MySnackBar.showError(message: 'Sign-out failed: $e',context:context);
+      MySnackBar.showError(message: 'Sign-out failed: $e', context: context);
     }
   }
 

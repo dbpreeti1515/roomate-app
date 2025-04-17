@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import '../../../main.dart';
@@ -10,7 +11,7 @@ import 'package:http/http.dart' as http;
 class NotificationService {
   final FirebaseMessaging _firebaseMessaging = FirebaseMessaging.instance;
   final FlutterLocalNotificationsPlugin _flutterLocalNotificationsPlugin =
-  FlutterLocalNotificationsPlugin();
+      FlutterLocalNotificationsPlugin();
   // Flag to prevent duplicate notifications
   bool isNotificationAlreadyShown = false;
   Future<void> initialize() async {
@@ -32,6 +33,13 @@ class NotificationService {
     print("[DEBUG] Notification service initialization complete.");
   }
 
+  Future<void> getAPNSToken() async {
+    if (defaultTargetPlatform == TargetPlatform.iOS) {
+      String? apnsToken = await _firebaseMessaging.getAPNSToken();
+      debugPrint("APNs Token: $apnsToken");
+    }
+  }
+
   Future<void> _requestPermission() async {
     NotificationSettings settings = await _firebaseMessaging.requestPermission(
       alert: true,
@@ -47,9 +55,9 @@ class NotificationService {
 
   Future<void> _initializeLocalNotifications() async {
     const AndroidInitializationSettings androidInitializationSettings =
-    AndroidInitializationSettings('@drawable/ic_launcher');
+        AndroidInitializationSettings('@drawable/ic_launcher');
     const DarwinInitializationSettings iosInitializationSettings =
-    DarwinInitializationSettings(
+        DarwinInitializationSettings(
       requestAlertPermission: true,
       requestBadgePermission: true,
       requestSoundPermission: true,
@@ -58,7 +66,7 @@ class NotificationService {
       defaultPresentSound: true,
     );
     const InitializationSettings initializationSettings =
-    InitializationSettings(
+        InitializationSettings(
       android: androidInitializationSettings,
       iOS: iosInitializationSettings,
     );
@@ -98,18 +106,16 @@ class NotificationService {
       RemoteMessage message) async {
     await Firebase.initializeApp();
     print("[DEBUG] Background notification received: ${message.messageId}");
-
   }
 
   Future<void> showNotification(Map<String, dynamic> message) async {
     print("[DEBUG] New Notification Received: $message");
 
-
     String messageTitle = message['title'] ?? 'No Title';
     String messageContent = message['body'] ?? 'No Content';
 
     const AndroidNotificationDetails androidDetails =
-    AndroidNotificationDetails(
+        AndroidNotificationDetails(
       'default_channel',
       'Default',
       channelDescription: 'Default notification channel',
@@ -150,6 +156,7 @@ class NotificationService {
   }
 
   Future<String> getToken() async {
+    await getAPNSToken();
     String token = await _firebaseMessaging.getToken() ?? '';
     print("[DEBUG] FCM Token retrieved: $token");
     return token;
@@ -176,8 +183,7 @@ class NotificationService {
   /// Comment to commit
   Future<void> sendPushNotification(
       String token, String title, String body) async {
-
-   String toke = await getToken();
+    String toke = await getToken();
     // print("$token = $toke-----------------------------------");
     Uri url = Uri.parse(
         "https://us-central1-roomease-c67ab.cloudfunctions.net/sendNotification"); // :white_check_mark: Updated URL
@@ -194,8 +200,10 @@ class NotificationService {
       );
       if (response.statusCode == 200) {
         print(":white_check_mark: Push notification sent successfully!");
-      } else {//
-        print(":x: Failed to send push notification: ${response.body} ${response.statusCode} ${response.reasonPhrase}");
+      } else {
+        //
+        print(
+            ":x: Failed to send push notification: ${response.body} ${response.statusCode} ${response.reasonPhrase}");
       }
     } catch (e) {
       print(":x: Error sending push notification: $e");

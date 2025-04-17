@@ -1,9 +1,6 @@
 import 'dart:developer';
 
-import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_storage/firebase_storage.dart';
-import 'package:flutter/material.dart';
-import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 import 'dart:io';
@@ -19,7 +16,8 @@ class FirebaseStorageSetup extends GetxController {
 
   // Upload a single image to Firebase Storage and get the download URL
 
-  static Future<String?> uploadUserPersonalImages(String uid, File imageFile) async {
+  static Future<String?> uploadUserPersonalImages(
+      String uid, File imageFile) async {
     try {
       // Create a reference to the Firebase Storage path
       String fileName = imageFile.path.split('/').last;
@@ -27,9 +25,8 @@ class FirebaseStorageSetup extends GetxController {
       // print("-------------------------");
       // print(fileName);
 
-      Reference storageRef = FirebaseStorage.instance
-          .ref()
-          .child('$uid/personalImages/$fileName');
+      Reference storageRef =
+          FirebaseStorage.instance.ref().child('$uid/personalImages/$fileName');
 
       print("-------------------------Storage full path ---------------");
       print(storageRef.fullPath);
@@ -50,7 +47,8 @@ class FirebaseStorageSetup extends GetxController {
     }
   }
 
-  static Future<String?> uploadUserFlatImages(String uid, File imageFile) async {
+  static Future<String?> uploadUserFlatImages(
+      String uid, File imageFile) async {
     try {
       // Create a reference to the Firebase Storage path
       String fileName = imageFile.path.split('/').last;
@@ -58,9 +56,8 @@ class FirebaseStorageSetup extends GetxController {
       // print("-------------------------");
       // print(fileName);
 
-      Reference storageRef = FirebaseStorage.instance
-          .ref()
-          .child('$uid/flatImages/$fileName');
+      Reference storageRef =
+          FirebaseStorage.instance.ref().child('$uid/flatImages/$fileName');
 
       print("-------------------------Storage full path ---------------");
       print(storageRef.fullPath);
@@ -89,15 +86,14 @@ class FirebaseStorageSetup extends GetxController {
       // print("-------------------------");
       // print(fileName);
 
-      Reference storageRef = FirebaseStorage.instance
-          .ref()
-          .child('$uid/profileImage/$fileName');
+      Reference storageRef =
+          FirebaseStorage.instance.ref().child('$uid/profileImage/$fileName');
 
       // print("-------------------------Storage full path ---------------");
       // print(storageRef.fullPath);
 
       // Upload the file to Firebase Storage
-      UploadTask uploadTask = storageRef.putFile(imageFile);
+      UploadTask uploadTask = storageRef.putData(await imageFile.readAsBytes());
 
       // Wait for the upload to complete
       TaskSnapshot snapshot = await uploadTask.whenComplete(() => {});
@@ -123,7 +119,8 @@ class FirebaseStorageSetup extends GetxController {
         log("***************************");
         log("Image file picked $fileName");
 
-        Reference storageRef = FirebaseStorage.instance.ref().child('profile_images//$fileName');
+        Reference storageRef =
+            FirebaseStorage.instance.ref().child('profile_images//$fileName');
 
         // Upload the file to Firebase Storage
         UploadTask uploadTask = storageRef.putFile(imageFile);
@@ -141,5 +138,4 @@ class FirebaseStorageSetup extends GetxController {
     }
     return null;
   }
-
 }

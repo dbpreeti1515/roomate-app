@@ -22,6 +22,14 @@
           }
         },
         {
+          "client_id": "141501828910-7efo8cjtrfsd3nb9s9a1710eitds5di8.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.roomease.roomate",
+            "certificate_hash": "38c383e4a187dc47bd15d5f6c223cd06145bba52"
+          }
+        },
+        {
           "client_id": "141501828910-9ee6qm2duk58tjifr2iii48ff9g01voj.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {

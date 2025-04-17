@@ -62,7 +62,7 @@ class TellMeAboutUrController extends GetxController {
     } else if (fullName.value.trim().length < 3) {
       fullNameError.value = 'Full name must be at least 3 characters long';
       return false;
-    }else if (!regex.hasMatch(fullName.value.trim())) {
+    } else if (!regex.hasMatch(fullName.value.trim())) {
       fullNameError.value = 'Full name must only contain alphabets and spaces';
       return false;
     }
@@ -127,7 +127,7 @@ class TellMeAboutUrController extends GetxController {
     return true;
   }
 
-   bool validateLocation() {
+  bool validateLocation() {
     if (location.value.trim().isEmpty || location.value == "Location") {
       locationError.value = 'Location is required';
       return false;
@@ -185,7 +185,6 @@ class TellMeAboutUrController extends GetxController {
     }
   }
 
-
   void toggleServiceType(String type) {
     if (selectedServiceTypes.contains(type)) {
       selectedServiceTypes.remove(type);
@@ -229,7 +228,7 @@ class TellMeAboutUrController extends GetxController {
     // print("-----------6------- ${selectedServiceTypes.isNotEmpty} ----------------");
     //
     var isValidDob = validateDOB();
-    // var isValidLocation = validateLocation(); 
+    // var isValidLocation = validateLocation();
     var ans = validateFullName() &&
         validateBio() &&
         isValidDob &&
@@ -278,17 +277,23 @@ class TellMeAboutUrController extends GetxController {
         File imageFile = File(imagePath);
         // print("----------------$imageFile -------------------");
 
-        if (await imageFile.exists()) {
+        if (imageFile.existsSync()) {
           // Define a structured file name
- 
-          String fileName = "userProfilePhotos/${currentUser.uid}/profilePhoto_$i";
- 
+
+          String fileName =
+              "userProfilePhotos/${currentUser.uid}/profilePhoto_$i";
+
           Reference ref = FirebaseStorage.instance.ref().child(fileName);
 
           // Upload the file and retrieve the download URL
-          UploadTask uploadTask = ref.putFile(imageFile);
+          UploadTask uploadTask = ref.putData(await imageFile.readAsBytes());
           String imageUrl = await uploadTask.then((taskSnapshot) async {
-            return await taskSnapshot.ref.getDownloadURL();
+            return await taskSnapshot.ref
+                .getDownloadURL()
+                .onError((error, stackTrace) {
+              print("Error getting download URL: $error");
+              return "";
+            });
           });
 
           imageUrls.add(imageUrl);
@@ -296,10 +301,11 @@ class TellMeAboutUrController extends GetxController {
           throw Exception('Image file does not exist: $imagePath');
         }
       }
-
+      print("Saving User Data");
       if (imageUrls.length != 2) {
         throw Exception('Failed to upload one or more images.');
       }
+      print("Saving User Data");
 
       await _repository.saveUserData(
         uid: currentUser.uid,
@@ -320,8 +326,9 @@ class TellMeAboutUrController extends GetxController {
       CM.showSnackBar(
           message: 'User data saved successfully!', context: context);
       context.pushNamed(RouteConstants.upload_your_profile_picture_screen);
-    } catch (e) {
-      print('Error saving user data: $e');
+    } catch (e, stackTrace) {
+      print('Error saving user data and stackTrace: $e $stackTrace');
+      print("StackTrace --> $stackTrace");
       CM.showSnackBar(message: 'Error ${e.toString()}', context: context);
     } finally {
       isSaved.value = false;
