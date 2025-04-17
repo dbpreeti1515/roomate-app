@@ -184,10 +184,6 @@ class CurrentUserController extends GetxController {
     });
   }
 
-
-
-
-
 }
 
 // import 'dart:convert';

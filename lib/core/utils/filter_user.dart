@@ -13,7 +13,6 @@ import 'is_in_range.dart';
 
 bool filteredUser({required OverallModel user}) {//
 
-  // print("))))))))))))))))))))))))))))))))))))))))))))))${user.userData.userId}");
   late FilterExploreController filterController = Get.put(FilterExploreController());
   late CurrentUserController currentUserController = Get.put(CurrentUserController());
   late ExploreController exploreController = Get.put(ExploreController());
@@ -190,7 +189,6 @@ bool filteredByRoomiePreference({required OverallModel user}) {
 
   //other user data
 
-
    var tellUsOther = user.tellUsAboutYourself;
    int ageOther = int.parse (calculateAge(int.parse(tellUsOther.dayOfBirth), int.parse(tellUsOther.monthOfBirth), int.parse(tellUsOther.yearOfBirth)) );
   String genderOther = tellUsOther.gender;
@@ -214,15 +212,12 @@ bool filteredByRoomiePreference({required OverallModel user}) {
   // double latB = double.parse(user.tellUsAboutYourself.latitude);
   // double lonB = double.parse(user.tellUsAboutYourself.longitude);
 
-
   bool result = true ;
 
   // log("-----------*************************************------------------");
   // log(" ");
   // log(" ");
   // log("$latA $lonA $latB $lonB $minArea $maxArea");
-
-
 
   if(result &&  minAge != 0 && maxAge != 0){
     result = ageOther >= minAge && ageOther <= maxAge  ;
