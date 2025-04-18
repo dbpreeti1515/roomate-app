@@ -38,7 +38,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
     currentUserController = Get.put(CurrentUserController());
     filterController = Get.put(FilterExploreController());
     controller = Get.put(ExploreController());
-    currentUserController.fetchUserDataUid(context);
+
     // controller.fetchCurrentUser(context);
     controller.fetchUserData(context);
     super.initState();
@@ -59,15 +59,15 @@ class _ExploreScreenState extends State<ExploreScreen> {
 
   @override
   Widget build(BuildContext context) {
-    // print("------------------------------buuild method runnn ");////
+    log("-----------------------------dsd-${currentUserController.currentUserData.value?.tellUsAboutYourself.fullName ?? 'Unknown User'} ");////
 
+    // String name = currentUserController.currentUserData.value?.tellUsAboutYourself.fullName ?? "User";
     ExploreRepository exploreRepository = ExploreRepository();
     final width = MediaQuery.of(context).size.width;
     final height = MediaQuery.of(context).size.height;
 
     return Scaffold(
       body: Column(
-
         // mainAxisAlignment: MainAxisAlignment.start,
         // crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -82,7 +82,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                 () => controller.isUserFetched.value
                     ? MyTextPoppins(
                   textAlign: TextAlign.start,
-                 text : "Hi, ${currentUserController.currentUserData.value?.tellUsAboutYourself.fullName.split(' ').first}",
+                 text : "Hi, ${currentUserController.currentUserData.value!.tellUsAboutYourself.fullName.split(' ').first.isEmpty ? currentUserController.currentUserData.value!.tellUsAboutYourself.fullName : currentUserController.currentUserData.value!.tellUsAboutYourself.fullName.split(' ').first}",
                     fontWeight: FontWeight.w600,
                   fontSize: AppSizer.fontSize22,
                 )
@@ -130,12 +130,12 @@ class _ExploreScreenState extends State<ExploreScreen> {
                   padding: EdgeInsets.symmetric(horizontal: width * 0.041),
                   child: InkWell(
                     onTap: ()  async{
+
                       // // FilterExploreScreen().showFilterExploreScreen(context);
                       // controller.isRoomie.value
                       //     ? FilterExploreScreen()
                       //     : FilterExploreFlatScreen()
                       //         .showFilterExploreScreen(context);
-
                       /// ---- updated
                       print('isRoomie: ${controller.isRoomie.value}');
                       await  FilterExploreScreen().showFilterExploreScreen(context);
@@ -206,7 +206,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                                 filterController.isFilterRequired.value = false;
                                 controller.isFullDataFetchRqd.value = true;
                                 controller.swipeItems.value = [];
-                                await currentUserController.fetchUserDataUid(context);
+                                // await currentUserController.fetchUserDataUid(context);
                                 await controller.fetchUserData(context); //
                                 //setState((){});////
 
@@ -226,11 +226,11 @@ class _ExploreScreenState extends State<ExploreScreen> {
                             : Expanded(
                           child: SwipeCards(
                             matchEngine: controller.matchEngine,
-                            itemBuilder: (BuildContext context, int index) {
+                            itemBuilder: (BuildContext contextt, int index) {
                               final user = controller.swipeItems.value[index].content
                               as OverallModel;
                               return ProfileCard(
-                                user: user,
+                                user: user, //
                                 onLike: () async {
                                   controller.matchEngine.currentItem?.like();
 
@@ -252,21 +252,21 @@ class _ExploreScreenState extends State<ExploreScreen> {
                                   // await exploreRepository.addToLikedProfiles(likedUserId: user.userData.userId, context: context);
                                 },
                                 onNope: () async {
-
-                                  ScaffoldMessenger.of(context).showSnackBar(
-                                    SnackBar(
-                                      content: Row(
-                                        children: [
-                                          Icon(Icons.heart_broken, color: Colors.white), // Heart icon
-                                          SizedBox(width: 10),
-                                          Text('${user.tellUsAboutYourself.fullName} Disliked!', style: TextStyle(color: Colors.white)),
-                                        ],
-                                      ),
-                                      backgroundColor: Colors.red,  // Green background
-                                      behavior: SnackBarBehavior.floating, // Floating style Snackbar
-                                      duration: Duration(seconds: 2), // Duration for visibility
-                                    ),
-                                  );
+                                    print("--------------distlikedd ${user.tellUsAboutYourself.fullName}");
+                                  // ScaffoldMessenger.of(context).showSnackBar(
+                                  //   SnackBar(
+                                  //     content: Row(
+                                  //       children: [
+                                  //         Icon(Icons.heart_broken, color: Colors.white), // Heart icon
+                                  //         SizedBox(width: 10),
+                                  //         Text('${user.tellUsAboutYourself.fullName} Disliked!', style: TextStyle(color: Colors.white)),
+                                  //       ],
+                                  //     ),
+                                  //     backgroundColor: Colors.red,  // Green background
+                                  //     behavior: SnackBarBehavior.floating, // Floating style Snackbar
+                                  //     duration: Duration(seconds: 2), // Duration for visibility
+                                  //   ),
+                                  // );
 
                                   controller.matchEngine.currentItem?.nope();
                                   // await exploreRepository.addToDislikedProfiles(dislikedUserId: user.userData.userId, context: context);

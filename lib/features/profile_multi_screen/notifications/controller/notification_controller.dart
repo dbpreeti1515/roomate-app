@@ -4,8 +4,8 @@ import 'package:roomate/core/common/controller/current_user_controller.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class NotificationController extends GetxController {
-  RxBool pushNotifications = false.obs;
-  RxBool availableBids = false.obs;
+  RxBool pushNotifications = true.obs;
+  RxBool availableBids = true.obs;
   RxBool bidConfirmations = true.obs; // Default true
 
   CurrentUserController currentUserController = Get.put(CurrentUserController());
@@ -19,8 +19,8 @@ class NotificationController extends GetxController {
   /// Load preferences from SharedPreferences & Firestore
   Future<void> loadPreferences() async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
-    pushNotifications.value = prefs.getBool('match_notification') ?? false;
-    availableBids.value = prefs.getBool('message_notification') ?? false;
+    pushNotifications.value = prefs.getBool('match_notification') ?? true;
+    availableBids.value = prefs.getBool('message_notification') ?? true;
     bidConfirmations.value = prefs.getBool('app_update_notification') ?? true;
 
     String docId = currentUserController.currentUserData.value?.userData.userId ?? "";

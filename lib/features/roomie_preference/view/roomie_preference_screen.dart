@@ -17,10 +17,12 @@ class RoomiePreferenceScreen extends StatelessWidget {
     final height = MediaQuery.of(context).size.height;
 
     return Obx(
-      () => GestureDetector(
-        onTap: () => FocusScope.of(context).unfocus(),
-        child: Stack(children: [
-          Scaffold(
+      () => Stack(children: [
+        GestureDetector(
+          onTap:  (){
+            FocusScope.of(context).requestFocus(FocusNode());
+    },
+          child: Scaffold(
             appBar: PreferredSize(
               preferredSize: Size.fromHeight(height * 0.09),
               child: Column(
@@ -218,12 +220,12 @@ class RoomiePreferenceScreen extends StatelessWidget {
               ),
             ),
           ),
-          if (controller.isSaved.value)
-            Container(
-              color: Colors.black.withOpacity(0.5),
-            ),
-        ]),
-      ),
+        ),
+        if (controller.isSaved.value)
+          Container(
+            color: Colors.black.withOpacity(0.5),
+          ),
+      ]),
     );
   }
 
