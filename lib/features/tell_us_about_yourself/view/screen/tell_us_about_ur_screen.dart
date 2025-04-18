@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:roomate/features/tell_us_about_yourself/view/widget/appbar_tell_us_widget.dart';
@@ -66,7 +64,7 @@ class _TellMeAboutUrScreenState extends State<TellMeAboutUrScreen> {
           ),
           bottomNavigationBar: controller.isInitialized.value
               ? BottomNavTellUsWidget(width: width, height: height)
-              : SizedBox(),
+              : SizedBox(), 
         ),
         if (controller.isSaved.value)
           Container(

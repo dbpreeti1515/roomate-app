@@ -114,7 +114,7 @@ class UploadYourProfilePictureScreen extends StatelessWidget {
             // update by me
             onTap: () {
               if (controller.personalImage.value.isNotEmpty) {
-                controller.updateUserDataToFirebase(
+                controller.saveUserDataToFirebase(
                   context,
                   onComplete: () {
                     // Navigate to the next screen only after the save operation is complete

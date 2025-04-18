@@ -13,7 +13,6 @@ import 'package:roomate/features/flat_personal_profile_screen/controller/flat_pe
 
 import '../../../../core/constant/app_svg.dart';
 import '../../../../core/snackBar/mySncakBar.dart';
-import '../../../../core/utils/my_shared_preference.dart';
 import '../../../../data/models/overrall_model.dart';
 import '../../../../data/services/notifications/notification_service.dart';
 import '../../../chat/controllers/chat_controller.dart';
@@ -82,7 +81,7 @@ class BottomActionBarProfile extends StatelessWidget {
                 List<String>? tokens = likedProfileData.fcm_token?.cast<String>() ?? [];
 //
                 String myName = currentUserController.currentUserData.value?.tellUsAboutYourself.fullName ?? 'Someone';
-                bool isMatchNotifAllowed = await MySharedPreference.instance.getMatchNotification() ?? true;
+               bool isMatchNotifAllowed =  likedProfileData.notificationModel?.matchNotification ?? true;
                if(isMatchNotifAllowed){
                  for(String  e in tokens) {
                    await NotificationService().sendPushNotification(e, '$myName Liked Back Your Profile 🤝', '$myName Liked Back Your Profile');

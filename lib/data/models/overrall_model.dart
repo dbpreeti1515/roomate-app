@@ -28,7 +28,7 @@ class OverallModel {
     this.blockedUsers,
     this.listOFMyFlats,
     this.instagramUser,
-    // this.notificationModel, // Added NotificationModel
+    this.notificationModel, // Added NotificationModel
     // this.likedFlat,
     // this.disLikedFlat,
     // this.likedByFlat,
@@ -58,7 +58,7 @@ class OverallModel {
   List<dynamic>? fcm_token;
   bool? hasFlat;
   bool? deactivate;
-  // NotificationModel? notificationModel; // Added NotificationModel
+  NotificationModel? notificationModel; // Added NotificationModel
 
   OverallModel.fromJson(Map<String, dynamic> json) {
     listYourFlat = json['list_your_flat'] != null
@@ -105,9 +105,9 @@ class OverallModel {
     listOFMyFlats = (json['listOFMyFlats'] as List?)
         ?.map((e) => FlatModel.fromJson(e as Map<String, dynamic>))
         .toList();
-    // notificationModel = json['notifications'] != null
-    //     ? NotificationModel.fromJson(json['notifications'] as Map<String, dynamic>)
-    //     : null;
+    notificationModel = json['notifications'] != null
+        ? NotificationModel.fromJson(json['notifications'] as Map<String, dynamic>)
+        : null;
   }
 
   Map<String, dynamic> toJson() {
@@ -133,7 +133,7 @@ class OverallModel {
     _data['dislikedProfiles'] = dislikedProfiles?.map((e) => e.toJson()).toList();
     _data['blockedUsers'] = blockedUsers?.map((e) => e.toJson()).toList();
     _data['listOFMyFlats'] = listOFMyFlats?.map((e) => e.toJson()).toList();
-    // _data['notifications'] = notificationModel?.toJson();
+    _data['notifications'] = notificationModel?.toJson();
     return _data;
   }
 

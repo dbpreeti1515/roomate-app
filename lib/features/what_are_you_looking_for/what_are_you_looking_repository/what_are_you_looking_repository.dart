@@ -12,7 +12,7 @@ class WhatAreYouLookingForRepository {
       // Get the current Firebase user
       final User? currentUser = FirebaseAuth.instance.currentUser;
       if (currentUser == null) {
-       return;
+        throw Exception('User not authenticated');
       }
 
       // Firestore document path: Users -> uid
