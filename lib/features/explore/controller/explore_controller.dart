@@ -11,6 +11,7 @@ import 'package:roomate/features/explore/repo/explore_flat_repository.dart';
 import 'package:roomate/features/explore/repo/explore_repository.dart';
 import 'package:roomate/repository/userRepository.dart';
 import 'package:swipe_cards/swipe_cards.dart';
+import '../../../core/utils/calculate_distance.dart';
 import '../../../data/models/overrall_model.dart';
 import '../widget/filter_explore_widget.dart';
 
@@ -72,7 +73,7 @@ class ExploreController extends GetxController {
   //     isUserFetched.value = true;
   //   }
   // }
-
+///************
   Future<void> fetchUserData(BuildContext context) async {
 
     try {
@@ -96,18 +97,21 @@ class ExploreController extends GetxController {
       QuerySnapshot usersSnapshot = await FirebaseFirestore.instance
           .collection('Users')
           .where('isRegistered', isEqualTo: true)
+          .where('deactivate', isEqualTo: false)
           .get();
 
       if(!isFullDataFetchRqd.value){
         bool hasFlat = false;
         if(whatAreYouLookingFor == 'Flat'){
           hasFlat = true;
+        }else if(whatAreYouLookingFor == 'Roomie'){
+          hasFlat = false;
         }
-        if(hasFlat){
+        if(whatAreYouLookingFor != 'Both'){
           usersSnapshot = await FirebaseFirestore.instance
               .collection('Users')
               .where('isRegistered', isEqualTo: true)
-              .where('hasFlat', isEqualTo: true)
+              .where('hasFlat', isEqualTo: hasFlat)
               .get();
         }
       }
@@ -142,7 +146,9 @@ class ExploreController extends GetxController {
           // print("-------------------overall-------------------------");
           // log("-----overall-------${user}");
           // print("--------------------------------------------");//
-          // print("------------user ${user.userData.userId} registered = ${jsonEncodableData['isRegistered']} ----------------");
+          //
+
+          print("------------user ${user.userData.userId} registered = ${jsonEncodableData['isRegistered']} -----hasFlat = $deactivate-----------");
 
           // log("------------likedUser---------------- ${user.likedProfiles?.length}");
           // log("------------filteredUser---------------- ${filteredUser(user: user)}");
@@ -156,17 +162,46 @@ class ExploreController extends GetxController {
               && !deactivate
               && filteredUser(user : user)
           ) {
-           // print("_____________111 _____ ${user.userData.userId}");
+
+            log("------------user ${user.userData.userId} registered = ${jsonEncodableData['isRegistered']} -----user.hasFlat = ${user.hasFlat} -----------");
             swipeItems.value.add(
               SwipeItem(
                 content: user,
                 nopeAction: () {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(
+                      content: Row(
+                        children: [
+                          Icon(Icons.heart_broken, color: Colors.white), // Heart icon
+                          SizedBox(width: 10),
+                          Text('${user.tellUsAboutYourself.fullName} Disliked!', style: TextStyle(color: Colors.white)),
+                        ],
+                      ),
+                      backgroundColor: Colors.red,  // Green background
+                      behavior: SnackBarBehavior.floating, // Floating style Snackbar
+                      duration: Duration(seconds: 2), // Duration for visibility
+                    ),
+                  );
                   exploreRepository.addToDislikedProfiles(
                     dislikedUserId: user.userData.userId,
                     context: context,
                   );
                 },
                 likeAction: () {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(
+                      content: Row(
+                        children: [
+                          Icon(Icons.favorite, color: Colors.white), // Heart icon
+                          SizedBox(width: 10),
+                          Text('${user?.tellUsAboutYourself.fullName} Liked!', style: TextStyle(color: Colors.white)),
+                        ],
+                      ),
+                      backgroundColor: Colors.green,  // Green background
+                      behavior: SnackBarBehavior.floating, // Floating style Snackbar
+                      duration: Duration(seconds: 2), // Duration for visibility
+                    ),
+                  );
                   exploreRepository.addToLikedProfiles(
                     likedUserId: user.userData.userId,
                     context: context,
@@ -222,19 +257,22 @@ class ExploreController extends GetxController {
             // print("========We ARE IN ${user.userData.userId} ${swipeItems.length}");
           }
 
+
           // print("------------ swipe items ${swipeItems.length} ----------------");
 
         } else {
           // print("User data is null for document ID");
         }
       }
+
+      log("---------${swipeItems.length}-----------------");
       matchEngine = MatchEngine(swipeItems: swipeItems.value);
 
       // print("-------------------------------list ------${swipeItems.length} ");
       swipeItems.refresh();
       update(); // Notify UI to rebuild
     } catch (e, stackTrace) {
-      // log("Error fetching user data: $e $stackTrace");
+      log("Error fetching user data: $e $stackTrace");
     } finally {
       matchEngine = MatchEngine(swipeItems:swipeItems.value );
       isLoading.value = false;
@@ -246,6 +284,246 @@ class ExploreController extends GetxController {
 
 
   }
+
+
+  // Fetch User Data sorted !!
+  // Future<void> fetchUserData(BuildContext context) async {
+  //
+  //   try {
+  //     stackFinished.value = false;
+  //     isLoading.value = true;
+  //     isProfileLoadRequired.value = true;
+  //     isUserFetched.value = false;
+  //     currentUser = FirebaseAuth.instance.currentUser;
+  //     var currentUserData = currentUserController.currentUserData.value;
+  //
+  //     if(currentUserData == null){
+  //       await currentUserController.fetchUserDataUid(context);
+  //     }
+  //
+  //     String? whatAreYouLookingFor = currentUserController.currentUserData.value?.whatAreYouLookingFor;
+  //
+  //     if(filterController.isFilterRequired.value){
+  //       whatAreYouLookingFor = filterController.selectedOption.value;
+  //     }
+  //
+  //     QuerySnapshot usersSnapshot = await FirebaseFirestore.instance
+  //         .collection('Users')
+  //         .where('isRegistered', isEqualTo: true)
+  //         .where('deactivate', isEqualTo: false)
+  //         .get();
+  //
+  //     if(!isFullDataFetchRqd.value){
+  //       bool hasFlat = false;
+  //       if(whatAreYouLookingFor == 'Flat'){
+  //         hasFlat = true;
+  //       }else if(whatAreYouLookingFor == 'Roomie'){
+  //         hasFlat = false;
+  //       }
+  //       if(whatAreYouLookingFor != 'Both'){
+  //         usersSnapshot = await FirebaseFirestore.instance
+  //             .collection('Users')
+  //             .where('isRegistered', isEqualTo: true)
+  //             .where('hasFlat', isEqualTo: hasFlat)
+  //             .get();
+  //       }
+  //     }
+  //
+  //     swipeItems.value.clear();
+  //
+  //     for (var doc in usersSnapshot.docs) {
+  //       Map<String, dynamic>? userData = doc.data() as Map<String, dynamic>?;
+  //       // print('-------------------${userData?['user_data']['user_id']}');
+  //       if (userData != null) {
+  //         Map<String, dynamic>? jsonEncodableData =
+  //         _convertToJsonEncodable(userData);
+  //
+  //         // log("--------------------------------------------");
+  //         // log("--------------------------------------------");
+  //         // log("--------------------------------------------");
+  //         // log("${jsonEncodableData}");
+  //         // log("--------------------------------------------");
+  //         // log("--------------------------------------------");
+  //         // log("--------------------------------------------");
+  //         // log("--------------------------------------------");
+  //
+  //         // Parse the user model
+  //
+  //         OverallModel user = OverallModel.fromJson(jsonEncodableData);
+  //
+  //         // print("^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^${user.userData.userId} - ${user.tellUsAboutYourself.fullName}");
+  //
+  //         var deactivate = user.deactivate ?? false ;
+  //
+  //         // print('0000000000000000000          ${user.userData.userId}     user deact $deactivate');
+  //         // print("-------------------overall-------------------------");
+  //         // log("-----overall-------${user}");
+  //         // print("--------------------------------------------");//
+  //         //
+  //         // print("------------user ${user.userData.userId} registered = ${jsonEncodableData['isRegistered']} -----hasFlat = $deactivate-----------");
+  //
+  //         // log("------------likedUser---------------- ${user.likedProfiles?.length}");
+  //         // log("------------filteredUser---------------- ${filteredUser(user: user)}");
+  //
+  //         // filteredUser(user: user);
+  //
+  //         // log("----------is workingg :${user.userData.userId=='wZ3nVtfuIGZkm7cKZ2cxwHqyUeH2'} ${userData.length}");
+  //         // print("----------is workingg : $deactivate");//
+  //
+  //         if (currentUserController.currentUserData.value!.userData.userId != user.userData.userId
+  //             && !deactivate
+  //             && filteredUser(user : user)
+  //         ) {
+  //           List<Map<String , dynamic>>usersWithDistance = [];
+  //
+  //
+  //           // Calculate the distance from the current user to the profile user
+  //           double? userLat = double.parse(user.tellUsAboutYourself.latitude ?? '0');
+  //           double? userLon = double.parse(user.tellUsAboutYourself.longitude ?? '0');
+  //           double? currentUserLat = double.parse(currentUserData?.tellUsAboutYourself.latitude ?? '0');
+  //           double? currentUserLon = double.parse(currentUserData?.tellUsAboutYourself.longitude ?? '0');
+  //           if (userLat != null && userLon != null && currentUserLat != null && currentUserLon != null) {
+  //             double distance = calculateDistance(currentUserLat, currentUserLon, userLat, userLon);
+  //             usersWithDistance.add({
+  //               'user': user,
+  //               'distance': distance,
+  //             });
+  //             log("-----user distance = ${distance} : useruid = ${user.userData.userId} user location = ${user.tellUsAboutYourself.location}  ");
+  //
+  //           }
+  //
+  //           // Sort the users by distance (closest first)
+  //           usersWithDistance.sort((a, b) => a['distance'].compareTo(b['distance']));
+  //
+  //
+  //           // Add the users to swipeItems in sorted order
+  //           for (var userWithDistance in usersWithDistance) {
+  //             var user =userWithDistance['user'];
+  //             // print("user distance = ${userWithDistance['distance']} : user location = ${user.tellUsAboutYourself.location}  ");
+  //             // log("-----user distance = ${userWithDistance['distance']} : user location = ${user.tellUsAboutYourself.location}  ");
+  //             swipeItems.value.add(
+  //               SwipeItem(
+  //                 content:  user,
+  //                 nopeAction: () {
+  //                   ScaffoldMessenger.of(context).showSnackBar(
+  //                     SnackBar(
+  //                       content: Row(
+  //                         children: [
+  //                           Icon(Icons.heart_broken, color: Colors.white), // Heart icon
+  //                           SizedBox(width: 10),
+  //                           Text('${user.tellUsAboutYourself.fullName} Disliked!', style: TextStyle(color: Colors.white)),
+  //                         ],
+  //                       ),
+  //                       backgroundColor: Colors.red,  // Green background
+  //                       behavior: SnackBarBehavior.floating, // Floating style Snackbar
+  //                       duration: Duration(seconds: 2), // Duration for visibility
+  //                     ),
+  //                   );
+  //                   exploreRepository.addToDislikedProfiles(
+  //                     dislikedUserId: user.userData.userId,
+  //                     context: context,
+  //                   );
+  //                 },
+  //                 likeAction: () {
+  //                   ScaffoldMessenger.of(context).showSnackBar(
+  //                     SnackBar(
+  //                       content: Row(
+  //                         children: [
+  //                           Icon(Icons.favorite, color: Colors.white), // Heart icon
+  //                           SizedBox(width: 10),
+  //                           Text('${user?.tellUsAboutYourself.fullName} Liked!', style: TextStyle(color: Colors.white)),
+  //                         ],
+  //                       ),
+  //                       backgroundColor: Colors.green,  // Green background
+  //                       behavior: SnackBarBehavior.floating, // Floating style Snackbar
+  //                       duration: Duration(seconds: 2), // Duration for visibility
+  //                     ),
+  //                   );
+  //                   exploreRepository.addToLikedProfiles(
+  //                     likedUserId: user.userData.userId,
+  //                     context: context,
+  //                   );
+  //
+  //                   List<String>? tokens =  user.fcm_token as List<String>? ?? [];
+  //                   String myName = currentUserData?.tellUsAboutYourself.fullName ?? 'Someone';
+  //                   for(String  e in tokens) NotificationService().sendPushNotification(e, '$myName Liked Your Profile', '$myName Liked Your Profile');
+  //
+  //                 },
+  //                 superlikeAction: () => log("Superliked: ${user.userData.name}"),
+  //                 // onSlideUpdate: (SlideRegion? region) async {
+  //                 //   log("Region : $region ------------------------");
+  //                 //
+  //                 //   if (region == SlideRegion.inLikeRegion) {
+  //                 //     ScaffoldMessenger.of(context).showSnackBar(
+  //                 //       SnackBar(
+  //                 //         content: Row(
+  //                 //           children: [
+  //                 //             Icon(Icons.favorite, color: Colors.white),
+  //                 //             SizedBox(width: 10),
+  //                 //             Text('${user.tellUsAboutYourself.fullName} Liked!', style: TextStyle(color: Colors.white)),
+  //                 //           ],
+  //                 //         ),
+  //                 //         backgroundColor: Colors.green,
+  //                 //         behavior: SnackBarBehavior.floating,
+  //                 //         duration: Duration(seconds: 1),
+  //                 //       ),
+  //                 //     );
+  //                 //   } else if (region == SlideRegion.inNopeRegion) {
+  //                 //     ScaffoldMessenger.of(context).showSnackBar(
+  //                 //       SnackBar(
+  //                 //         content: Row(
+  //                 //           children: [
+  //                 //             Icon(Icons.close, color: Colors.white),
+  //                 //             SizedBox(width: 10),
+  //                 //             Text('${user.tellUsAboutYourself.fullName} Disliked!', style: TextStyle(color: Colors.white)),
+  //                 //           ],
+  //                 //         ),
+  //                 //         backgroundColor: Colors.red,
+  //                 //         behavior: SnackBarBehavior.floating,
+  //                 //         duration: Duration(seconds: 1),
+  //                 //       ),
+  //                 //     );
+  //                 //   } else if (region == null) {
+  //                 //     log("User stopped swiping or returned to center.");
+  //                 //   }
+  //                 // }
+  //               ),
+  //             );
+  //
+  //             // log("========We ARE IN ${user.userData.userId} ${swipeItems.length}");
+  //             // print("========We ARE IN ${user.userData.userId} ${swipeItems.length}");
+  //
+  //           }
+  //
+  //
+  //         }
+  //
+  //         matchEngine = MatchEngine(swipeItems: swipeItems.value);
+  //
+  //         // print("-------------------------------list ------${swipeItems.length} ");
+  //         swipeItems.refresh();
+  //         update(); // Notify UI to rebuild
+  //       }
+  //
+  //     }
+  //     log("-------------------------------list ------${swipeItems.length} ");
+  //   }
+  //   catch (e, stackTrace) {
+  //     log("Error fetching user data: $e $stackTrace");
+  //   } finally {
+  //     matchEngine = MatchEngine(swipeItems:swipeItems.value );
+  //     isLoading.value = false;
+  //     isFullDataFetchRqd.value = false;
+  //     isUserFetched.value = true;
+  //     isProfileLoadRequired.value = false;
+  //     // print("------------------------finally-----------------------${swipeItems.length}-----------------------------------------------");
+  //   }
+  //
+  //
+  // }
+
+  ///*******
+
 
   // Future<void> fetchUserDataForFlat(BuildContext context) async {
   //   isLoadingFlat.value = true;

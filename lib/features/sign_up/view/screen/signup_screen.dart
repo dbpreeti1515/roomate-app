@@ -90,13 +90,13 @@ class SignupScreen extends GetView {
                       },
                     ),
             ),
-            SizedBox(height: height * 0.025),
-            SideOutlineButton(
-              title: "Continue With Apple",
-              iconpath: AppSvg.apple,
-              buttonWidth: width * 0.235,
-              buttonHeight: height * 0.035,
-            ),
+            // SizedBox(height: height * 0.025),
+            // SideOutlineButton(
+            //   title: "Continue With Apple",
+            //   iconpath: AppSvg.apple,
+            //   buttonWidth: width * 0.235,
+            //   buttonHeight: height * 0.035,
+            // ),
             SizedBox(height: height * 0.035),
             RichText(
                 text: TextSpan(

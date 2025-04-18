@@ -10,6 +10,7 @@ import 'package:roomate/core/constant/app_images.dart';
 import 'package:roomate/features/tell_us_about_yourself/repository/tell_me_about_ur_repository.dart';
 
 import '../../../core/routes/route_constant.dart';
+import '../../../core/snackBar/mySncakBar.dart';
 
 class TellMeAboutUrController extends GetxController {
   static TellMeAboutUrController get instance => Get.find();
@@ -255,6 +256,10 @@ class TellMeAboutUrController extends GetxController {
   // Save user data to Firebase
   Future<void> saveUserDataToFirebase(BuildContext context) async {
     isSaved.value = true;
+    if(!validateLocation()){
+      MySnackBar.showError(message: "LOCATION REQUIRED", context: context);
+      return;
+    }
     try {
       // Get the current Firebase user
       final FirebaseAuth _auth = FirebaseAuth.instance;
@@ -316,8 +321,8 @@ class TellMeAboutUrController extends GetxController {
         gender: gender.value,
         bio: bio.value,
         location: location.value,
-        latitude: latitude.value,
-        longitude: longitude.value,
+        latitude: latitude.value.isEmpty ? "0": latitude.value,
+        longitude: longitude.value.isEmpty ? "0": longitude.value,
         personalImages: imageUrls,
         selectedServiceTypes: selectedServiceTypes,
         isSaved: isSaved.value,

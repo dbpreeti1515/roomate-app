@@ -339,6 +339,7 @@ class AuthRepository extends GetxController {
           final newUser = UserModal(
             status: true,
             isRegistered: false,
+            isAppleRegistered: false,
             userData: UserData(
               userId: userCredential.user!.uid.toString(),
               name: user.displayName ?? '',
@@ -348,7 +349,7 @@ class AuthRepository extends GetxController {
               address: '',
               createdAt: DateTime.now(),
             ),
-            deviceToken: <String>[],
+            deviceToken: <String>[], deactivate: false,
           );
 
           await _db
@@ -477,6 +478,9 @@ class AuthRepository extends GetxController {
             ),
             deviceToken: deviceToken != null ? [deviceToken] : [],
             isRegistered: false,
+            deactivate: false,
+            isAppleRegistered: false,
+
           );
 
           await _db.collection("Users").doc(newUser.userData.userId).set(newUser.toJson());

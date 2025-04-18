@@ -23,6 +23,7 @@ import '../../../core/common/common_widget.dart';
 import '../../../core/components/text/my_text_poppins.dart';
 import '../../../core/components/text/my_textfont.dart';
 import '../../../core/constant/app_colors.dart';
+import '../../../core/utils/my_shared_preference.dart';
 import '../../../data/models/overrall_model.dart';
 import '../../../repository/chatRepo.dart';
 import '../../chat/views/widgets/customeImageView.dart';
@@ -900,8 +901,10 @@ class _ChateDetailScreenViewState extends State<ChateDetailScreenView> {
                                   vertical: height * 0.01,
                                   horizontal: width * 0.035),
                               child:GestureDetector(
-                                  onTap: () {
-                                    bool isNotifAllowed = widget.overallModel.notificationModel?.messageNotification ?? true;
+                                  onTap: () async {
+
+                                    bool isNotifAllowed = await MySharedPreference.instance.getMessageNotification() ?? true;
+
                                     if (controller.textController.value.text.trim().isNotEmpty) {
                                       // print("---------${widget.overallModel.fcm_token}");
                                       controller.sendMessage(widget.overallModel.fcm_token??[] ,controller
