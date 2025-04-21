@@ -68,7 +68,7 @@ class RoomiePreferenceController extends GetxController {
   Future<void> savePreferences(BuildContext context,) async {
     isSaved.value =true;
     if (!validatePreferredAge()) {
-      MySnackBar.showError(message: "Please enter valid preferred age ", context: context);
+      MySnackBar.showError(message: "Please enter valid preferred age : Range [13-99] ", context: context);
       print("111111111111111111111111111111111111111111111");
       isSaved.value = false;
       return;

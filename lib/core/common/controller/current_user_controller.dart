@@ -22,6 +22,9 @@ class CurrentUserController extends GetxController {
   RxBool isLoading = true.obs;
   var isInstagramVerified = false.obs;
 
+  RxBool isFullDataFetchRqd = false.obs;
+  RxInt rangeFactor = 2.obs;
+
   @override
   void onInit(){
     super.onInit();

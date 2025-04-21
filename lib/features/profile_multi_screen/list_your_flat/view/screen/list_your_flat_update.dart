@@ -71,7 +71,7 @@ class _ListYourFlatUpdateScreenState extends State<ListYourFlatUpdateScreen> {
     await _initializeData();
   }
 
-  void _onLoading() async{
+  void _onLoading() async {
     // monitor network fetch
     await Future.delayed(Duration(milliseconds: 1000));
     // if failed,use loadFailed(),if no data return,use LoadNodata()
@@ -146,7 +146,6 @@ class _ListYourFlatUpdateScreenState extends State<ListYourFlatUpdateScreen> {
           ),
           body: SmartRefresher(
           enablePullDown: true,
-          enablePullUp: true,
           // header: WaterDropHeader(),
           controller: _refreshController,
           onRefresh: _onRefresh,

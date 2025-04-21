@@ -1,3 +1,4 @@
+import 'dart:developer';
 import 'dart:io';
 import 'package:firebase_storage/firebase_storage.dart';
 import 'package:flutter/material.dart';
@@ -5,6 +6,8 @@ import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:roomate/core/snackBar/mySncakBar.dart';
+
+import '../../list_your_flat_screen/controller/list_your_flat_controller.dart';
 
 class VideoUploaderController extends GetxController {
   BuildContext context ;
@@ -18,15 +21,18 @@ class VideoUploaderController extends GetxController {
   /// Method to pick a video from the gallery
   Future<void> pickVideo() async {
     try {
+      log("----------------sssvideouuudd} ------------------");
       final ImagePicker picker = ImagePicker();
       final XFile? video = await picker.pickVideo(source: ImageSource.gallery);
 
+      log("----------------videouuu} ------------------");
       if (video != null) {
 
-        print("------------------ ${video.path} ------------------");
+        log("----------------videopath-- ${video.path} ------------------");
         videoPath.value = video.path;
 
-
+        ListYourFlatController listYourFlatController = Get.put(ListYourFlatController());
+        listYourFlatController.personalVideo.value = videoPath.value;
       }
     } catch (e) {
       MySnackBar.showError(title: 'Error', message: 'Failed to pick video: $e', context: context);

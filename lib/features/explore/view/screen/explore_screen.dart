@@ -5,8 +5,10 @@ import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:roomate/core/common/controller/current_user_controller.dart';
 import 'package:roomate/core/components/text/my_text_poppins.dart';
+import 'package:roomate/core/constant/app_colors.dart';
 import 'package:roomate/core/constant/app_sizer.dart';
 import 'package:roomate/core/constant/app_svg.dart';
+import 'package:roomate/core/snackBar/mySncakBar.dart';
 import 'package:roomate/data/models/flat_overall_model.dart';
 import 'package:roomate/features/explore/controller/profile_card_controller.dart';
 import 'package:roomate/features/explore/repo/explore_repository.dart';
@@ -34,7 +36,6 @@ class _ExploreScreenState extends State<ExploreScreen> {
 
   @override
   void initState() {
-
     currentUserController = Get.put(CurrentUserController());
     filterController = Get.put(FilterExploreController());
     controller = Get.put(ExploreController());
@@ -59,7 +60,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
 
   @override
   Widget build(BuildContext context) {
-    log("-----------------------------dsd-${currentUserController.currentUserData.value?.tellUsAboutYourself.fullName ?? 'Unknown User'} ");////
+    log("-----------------------------dsd-${currentUserController.currentUserData.value?.tellUsAboutYourself.fullName ?? 'Unknown User'} "); ////
 
     // String name = currentUserController.currentUserData.value?.tellUsAboutYourself.fullName ?? "User";
     ExploreRepository exploreRepository = ExploreRepository();
@@ -81,11 +82,12 @@ class _ExploreScreenState extends State<ExploreScreen> {
               child: Obx(
                 () => controller.isUserFetched.value
                     ? MyTextPoppins(
-                  textAlign: TextAlign.start,
-                 text : "Hi, ${currentUserController.currentUserData.value!.tellUsAboutYourself.fullName.split(' ').first.isEmpty ? currentUserController.currentUserData.value!.tellUsAboutYourself.fullName : currentUserController.currentUserData.value!.tellUsAboutYourself.fullName.split(' ').first}",
-                    fontWeight: FontWeight.w600,
-                  fontSize: AppSizer.fontSize22,
-                )
+                        textAlign: TextAlign.start,
+                        text:
+                            "Hi, ${currentUserController.currentUserData.value!.tellUsAboutYourself.fullName.split(' ').first.isEmpty ? currentUserController.currentUserData.value!.tellUsAboutYourself.fullName : currentUserController.currentUserData.value!.tellUsAboutYourself.fullName.split(' ').first}",
+                        fontWeight: FontWeight.w600,
+                        fontSize: AppSizer.fontSize22,
+                      )
                     : SizedBox(
                         width: width * 0.01,
                         height: height * 0.01,
@@ -99,38 +101,36 @@ class _ExploreScreenState extends State<ExploreScreen> {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                 Row(
-                   crossAxisAlignment: CrossAxisAlignment.center,
-                   children: [
-                     RichText(
-                       text: TextSpan(
-                         text: "Let's find your ideal  ",
-                         style: theme.textTheme.bodyLarge?.copyWith(
-                           color: Colors.black,
-                           fontWeight: FontWeight.w400,
-                           fontSize: width*0.041,
-                         ),
-
-                         children: [
-                           TextSpan(
-                             text: "Roomie!",
-                             style: theme.textTheme.bodyLarge?.copyWith(
-                               color: theme.primaryColor,
-                               fontWeight: FontWeight.w400,
-                               fontSize: width*0.041,
-                               // Underline added
-                             ),
-                           ),
-                         ],
-                       ),
-                     ),
-                   ],
-                 ),
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    RichText(
+                      text: TextSpan(
+                        text: "Let's find your ideal  ",
+                        style: theme.textTheme.bodyLarge?.copyWith(
+                          color: Colors.black,
+                          fontWeight: FontWeight.w400,
+                          fontSize: width * 0.041,
+                        ),
+                        children: [
+                          TextSpan(
+                            text: "Roomie!",
+                            style: theme.textTheme.bodyLarge?.copyWith(
+                              color: theme.primaryColor,
+                              fontWeight: FontWeight.w400,
+                              fontSize: width * 0.041,
+                              // Underline added
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
                 Padding(
                   padding: EdgeInsets.symmetric(horizontal: width * 0.041),
                   child: InkWell(
-                    onTap: ()  async{
-
+                    onTap: () async {
                       // // FilterExploreScreen().showFilterExploreScreen(context);
                       // controller.isRoomie.value
                       //     ? FilterExploreScreen()
@@ -138,7 +138,8 @@ class _ExploreScreenState extends State<ExploreScreen> {
                       //         .showFilterExploreScreen(context);
                       /// ---- updated
                       print('isRoomie: ${controller.isRoomie.value}');
-                      await  FilterExploreScreen().showFilterExploreScreen(context);
+                      await FilterExploreScreen()
+                          .showFilterExploreScreen(context);
 
                       log("%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%");
                       // setState(() {
@@ -151,7 +152,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                           'Filter',
                           style: theme.textTheme.bodyMedium?.copyWith(
                             fontWeight: FontWeight.w500,
-                            fontSize: width*0.041,
+                            fontSize: width * 0.041,
                           ),
                         ),
                         SizedBox(width: 4),
@@ -168,132 +169,194 @@ class _ExploreScreenState extends State<ExploreScreen> {
           ),
           SizedBox(height: height * 0.02),
           // ProfileCard(),
-          Obx(
-             () {
-              return controller.isUserFetched.value ?  Obx(
-                      (){
-                        // log("%%%%%%%%%% ${controller.stackFinished.value}");
-                        return controller.stackFinished.value ||
+          Obx(() {
+            return controller.isUserFetched.value
+                ? Obx(() {
+                    // log("%%%%%%%%%% ${controller.stackFinished.value}");
+                    return controller.stackFinished.value ||
                             controller.swipeItems.isEmpty
-                            ? Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          crossAxisAlignment: CrossAxisAlignment.center,
-                          children: [
-                            SizedBox(
-                              height: height * 0.3,
-                            ),
-                            Center(
-                              child: SvgPicture.asset(
-                                'assets/svg/icons/empty-box.svg',
-                                width: width * 0.3,
-                              ),
-                            ),
-                            MySubHeadingText(
-                              text: (controller.stackFinished.value)
-                                  ? 'No Profile available'
-                                  : 'No more Profile available',
-                              fontSize: width * 0.036,
-                              fontWeight: FontWeight.w600,
-                              color: Colors.black,
-                            ),
-                            SizedBox(
-                              height: height * 0.01,
-                            ),
-                            InkWell(
-                              onTap: () async {
+                        ? Padding(
+                            padding:
+                                EdgeInsets.symmetric(horizontal: width * 0.08),
+                            child: Column(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              crossAxisAlignment: CrossAxisAlignment.center,
+                              children: [
+                                SizedBox(
+                                  height: height * 0.20,
+                                ),
+                                Center(
+                                  child: SvgPicture.asset(
+                                    'assets/svg/icons/empty-box.svg',
+                                    width: width * 0.3,
+                                  ),
+                                ),
+                                SizedBox(
+                                  height: height * 0.034,
+                                ),
+                                MySubHeadingText(
+                                  text: (controller.stackFinished.value)
+                                      ? 'No Profile Available'
+                                      : 'No More Profile Available',
+                                  fontSize: width * 0.048,
+                                  fontWeight: FontWeight.w600,
+                                  color: AppColor.primaryColor,
+                                ),
+                                SizedBox(
+                                  height: height * 0.008,
+                                ),
 
-                                controller.isUserFetched.value = false;
-                                filterController.isFilterRequired.value = false;
-                                controller.isFullDataFetchRqd.value = true;
-                                controller.swipeItems.value = [];
-                                // await currentUserController.fetchUserDataUid(context);
-                                await controller.fetchUserData(context); //
-                                //setState((){});////
+                                // MySubHeadingText(
+                                //   text: (controller.stackFinished.value)
+                                //       ? 'We could not find profile in ${((10*currentUserController.rangeFactor.value)/2).toInt()} KM of range. Click below to expand the search.'
+                                //       : 'in ${10*currentUserController.rangeFactor.value}KM of Range',
+                                //   fontSize: width * 0.037,
+                                //   fontWeight: FontWeight.w500,
+                                //   color: Colors.black.withOpacity(0.8),
+                                // ),
 
-                              },
-                              child: MySubHeadingText(
-                                text: "view more",
-                                fontSize: width * 0.036,
-                                fontWeight: FontWeight.w600,
-                                color: Colors.blueAccent,
-                                textDecoration: TextDecoration.underline, // Add underline here
-                              ),
-                            ),
-                            
-
-                          ],
-                        )
-                            : Expanded(
-                          child: SwipeCards(
-                            matchEngine: controller.matchEngine,
-                            itemBuilder: (BuildContext contextt, int index) {
-                              final user = controller.swipeItems.value[index].content
-                              as OverallModel;
-                              return ProfileCard(
-                                user: user, //
-                                onLike: () async {
-                                  controller.matchEngine.currentItem?.like();
-
-                                  ScaffoldMessenger.of(context).showSnackBar(
-                                    SnackBar(
-                                      content: Row(
-                                        children: [
-                                          Icon(Icons.favorite, color: Colors.white), // Heart icon
-                                          SizedBox(width: 10),
-                                          Text('${user?.tellUsAboutYourself.fullName} Liked!', style: TextStyle(color: Colors.white)),
-                                        ],
-                                      ),
-                                      backgroundColor: Colors.green,  // Green background
-                                      behavior: SnackBarBehavior.floating, // Floating style Snackbar
-                                      duration: Duration(seconds: 2), // Duration for visibility
+                                Row(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    MyTextPoppins(
+                                      text: 'We could not find profiles in ',
+                                      fontSize: width * 0.037,
+                                      fontWeight: FontWeight.w500,
+                                      color: Colors.black.withOpacity(0.8),
                                     ),
-                                  );
+                                    MyTextPoppins(
+                                      text:
+                                         filterController.isFilterRequired.value ?'${filterController.locationMinController.text}-${filterController.locationMaxController.text} KM'  : '${((10 * currentUserController.rangeFactor.value) / 2).toInt()} KM',
 
-                                  // await exploreRepository.addToLikedProfiles(likedUserId: user.userData.userId, context: context);
-                                },
-                                onNope: () async {
-                                    print("--------------distlikedd ${user.tellUsAboutYourself.fullName}");
-                                  // ScaffoldMessenger.of(context).showSnackBar(
-                                  //   SnackBar(
-                                  //     content: Row(
-                                  //       children: [
-                                  //         Icon(Icons.heart_broken, color: Colors.white), // Heart icon
-                                  //         SizedBox(width: 10),
-                                  //         Text('${user.tellUsAboutYourself.fullName} Disliked!', style: TextStyle(color: Colors.white)),
-                                  //       ],
-                                  //     ),
-                                  //     backgroundColor: Colors.red,  // Green background
-                                  //     behavior: SnackBarBehavior.floating, // Floating style Snackbar
-                                  //     duration: Duration(seconds: 2), // Duration for visibility
-                                  //   ),
-                                  // );
+                                      fontSize: width * 0.037,
+                                      fontWeight: FontWeight.w600,
+                                      color: AppColor
+                                          .primaryColor, // Applying primary color here
+                                    ),
+                                  ],
+                                ),
+                                MyTextPoppins(
+                                  text:
+                                      ' of range. Click below to expand the search.',
+                                  fontSize: width * 0.037,
+                                  fontWeight: FontWeight.w500,
+                                  color: Colors.black.withOpacity(0.8),
+                                ),
+                                SizedBox(
+                                  height: height * 0.03,
+                                ),
+                                InkWell(
+                                  onTap: () async {
+                                    if((10*currentUserController.rangeFactor.value <= 200 )){
+                                      controller.isUserFetched.value = false;
+                                      filterController.isFilterRequired.value =
+                                      false;
+                                      currentUserController
+                                          .isFullDataFetchRqd.value = true;
+                                      controller.swipeItems.value = [];
+                                      // await currentUserController.fetchUserDataUid(context); //To Refresh the current user
+                                      await controller.fetchUserData(context); //
+                                      //setState((){});////
+                                    }else{
+                                    MySnackBar.showToast(message: "You exceed the search range!");
+                                    currentUserController.rangeFactor.value =2;
+                                    }
 
-                                  controller.matchEngine.currentItem?.nope();
-                                  // await exploreRepository.addToDislikedProfiles(dislikedUserId: user.userData.userId, context: context);
-                                },
-                              ); // Pass the user to ProfileCard
-                            },
-                            onStackFinished: () {
-                              // controller.fetchUserData(context);
-                              controller.stackFinished.value = true;
-                            },
-                            upSwipeAllowed: false,
-                            fillSpace: true,
-                            itemChanged: (swipItem, i) {
-                              exploreRepository.addToViewedProfiles(
-                                  viewedUserId: controller.swipeItems.value[i].content.userData.userId,
-                                  context: context);
-                              print(i);
-                            },
-                          ),
-                        );
-                      }
-                    ) : SizedBox(
-                height: height*0.7,
-                      child: Center(child: CircularProgressIndicator() ),
-                    );
-            }
-          )  ,
+                                  },
+                                  child: MySubHeadingText(
+                                    text:  "View More Profiles",
+                                    fontSize: width * 0.045,
+                                    fontWeight: FontWeight.w600,
+                                    color: Colors.blueAccent,
+                                    textDecoration: TextDecoration
+                                        .underline, // Add underline here
+                                  ),
+
+                                ),
+                              ],
+                            ),
+                          )
+                        : Expanded(
+                            child: SwipeCards(
+                              matchEngine: controller.matchEngine,
+                              itemBuilder: (BuildContext contextt, int index) {
+                                final user = controller.swipeItems.value[index]
+                                    .content as OverallModel;
+                                return ProfileCard(
+                                  user: user, //
+                                  onLike: () async {
+                                    controller.matchEngine.currentItem?.like();
+
+                                    ScaffoldMessenger.of(context).showSnackBar(
+                                      SnackBar(
+                                        content: Row(
+                                          children: [
+                                            Icon(Icons.favorite,
+                                                color:
+                                                    Colors.white), // Heart icon
+                                            SizedBox(width: 10),
+                                            Text(
+                                                '${user?.tellUsAboutYourself.fullName} Liked!',
+                                                style: TextStyle(
+                                                    color: Colors.white)),
+                                          ],
+                                        ),
+                                        backgroundColor:
+                                            Colors.green, // Green background
+                                        behavior: SnackBarBehavior
+                                            .floating, // Floating style Snackbar
+                                        duration: Duration(
+                                            seconds:
+                                                2), // Duration for visibility
+                                      ),
+                                    );
+
+                                    // await exploreRepository.addToLikedProfiles(likedUserId: user.userData.userId, context: context);
+                                  },
+                                  onNope: () async {
+                                    print(
+                                        "--------------distlikedd ${user.tellUsAboutYourself.fullName}");
+                                    // ScaffoldMessenger.of(context).showSnackBar(
+                                    //   SnackBar(
+                                    //     content: Row(
+                                    //       children: [
+                                    //         Icon(Icons.heart_broken, color: Colors.white), // Heart icon
+                                    //         SizedBox(width: 10),
+                                    //         Text('${user.tellUsAboutYourself.fullName} Disliked!', style: TextStyle(color: Colors.white)),
+                                    //       ],
+                                    //     ),
+                                    //     backgroundColor: Colors.red,  // Green background
+                                    //     behavior: SnackBarBehavior.floating, // Floating style Snackbar
+                                    //     duration: Duration(seconds: 2), // Duration for visibility
+                                    //   ),
+                                    // );
+
+                                    controller.matchEngine.currentItem?.nope();
+                                    // await exploreRepository.addToDislikedProfiles(dislikedUserId: user.userData.userId, context: context);
+                                  },
+                                ); // Pass the user to ProfileCard
+                              },
+                              onStackFinished: () {
+                                // controller.fetchUserData(context);
+                                controller.stackFinished.value = true;
+                              },
+                              upSwipeAllowed: false,
+                              fillSpace: true,
+                              itemChanged: (swipItem, i) {
+                                exploreRepository.addToViewedProfiles(
+                                    viewedUserId: controller.swipeItems.value[i]
+                                        .content.userData.userId,
+                                    context: context);
+                                print(i);
+                              },
+                            ),
+                          );
+                  })
+                : SizedBox(
+                    height: height * 0.7,
+                    child: Center(child: CircularProgressIndicator()),
+                  );
+          }),
 
           // Obx(
           //         () => controller.stackFlatFinished.value ||
@@ -366,10 +429,8 @@ class _ExploreScreenState extends State<ExploreScreen> {
           //                 ),
           //               ),
           //       )
-
         ],
       ),
     );
   }
-
 }

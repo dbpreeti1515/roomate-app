@@ -1,5 +1,6 @@
 import 'dart:io';
-import 'dart:math';
+// import 'dart:math';
+import 'dart:developer';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_storage/firebase_storage.dart';
 import 'package:flutter/cupertino.dart';
@@ -140,7 +141,13 @@ class ListYourFlatController extends GetxController {
       if (currentUser == null) {
         throw Exception('User not authenticated');
       }
-
+      // print(" --------- upController.videoPath.value.length = ${upController.videoPath.value.isEmpty}");
+      // log(" --------- upController.videoPath.value.length = ${upController.videoPath.value.isEmpty}");
+      if (upController.videoPath.value.isEmpty) {
+        CM.showSnackBar(
+            message: 'Please upload an video.', context: context);
+        return;
+      }
       if (personalImages.length != 2) {
         CM.showSnackBar(
             message: 'Please upload exactly 2 images.', context: context);

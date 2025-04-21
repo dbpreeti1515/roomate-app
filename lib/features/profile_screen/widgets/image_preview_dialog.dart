@@ -24,6 +24,7 @@ class ImagePreviewDialog extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final ProfileScreenController profileScreenController = Get.put(ProfileScreenController(context));
+
     return Dialog(
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
       child: Padding(
@@ -55,6 +56,7 @@ class ImagePreviewDialog extends StatelessWidget {
                 ElevatedButton(
                   onPressed: (){
                     Navigator.pop(context);
+                    profileScreenController.isLoading.value = false;
                   },
                   style: ElevatedButton.styleFrom(
                     backgroundColor: Colors.grey[300],

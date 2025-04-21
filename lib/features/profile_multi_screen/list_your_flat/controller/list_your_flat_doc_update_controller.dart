@@ -1,3 +1,4 @@
+import 'dart:developer';
 import 'dart:io';
 
 import 'package:firebase_auth/firebase_auth.dart';
@@ -13,6 +14,7 @@ import '../../../../core/common/common_method.dart';
 import '../../../../core/routes/route_constant.dart';
 import '../../../../data/firebase/firebase_storage/firebase_storage_setup.dart';
 import '../../../list_your_flat_screen/repo/list_your_flat_repository.dart';
+import '../../gallery/controller/video_uploader_update_controller.dart';
 
 
 class ListYourFlatDocUpdateController extends GetxController {
@@ -40,20 +42,21 @@ class ListYourFlatDocUpdateController extends GetxController {
 
   void updateIsReadyToSubmit() {
 
-    print("----------------------------------------------");
-    print( '------- + ${personalVideo.isNotEmpty || personalVideoUrl.isNotEmpty}');
-    print("--------  - ${personalImages.length == 2 || personalImagesUrls.length == 2}");
+
+    log("selectedFlatType.isNotEmpty: ${selectedFlatType.value.isNotEmpty}");
+    log("rentPerPersonController.text.isNotEmpty: ${rentPerPersonController.text.isNotEmpty}");
+    log("selectedAmenities.isNotEmpty: ${selectedAmenities.isNotEmpty}");
+    log("personalImagesUrls.length == 2: ${personalImages.length == 2 || personalImagesUrls.length==2}");
+    // log("personalVideo.isNotEmpty: ${(personalVideo.isNotEmpty || personalVideoUrl.isNotEmpty)}");
+
+    // log("Final Condition: ${selectedFlatType.value.isNotEmpty && rentPerPersonController.text.isNotEmpty && selectedAmenities.isNotEmpty && (personalImages.length == 2 || personalImagesUrls.length == 2) && (personalVideo.isNotEmpty || personalVideoUrl.isNotEmpty
 
     isReadyToSubmit.value = selectedFlatType.value.isNotEmpty &&
         rentPerPersonController.text.isNotEmpty &&
-        selectedAmenities.isNotEmpty && (personalImages.length == 2 || personalImagesUrls.length==2)
-     &&  (personalVideo.isNotEmpty || personalVideoUrl.isNotEmpty);
+        selectedAmenities.isNotEmpty && (personalImages.length == 2 || personalImagesUrls.length==2);
+     // &&  (personalVideo.isNotEmpty || personalVideoUrl.isNotEmpty);
 
 
-    // print(selectedFlatType.isNotEmpty &&
-    // flatDescription.isNotEmpty &&
-    // rentPerPersonController.text.isNotEmpty &&
-    // selectedAmenities.isNotEmpty );
 
   }
 
@@ -79,8 +82,19 @@ class ListYourFlatDocUpdateController extends GetxController {
 
   Future<void> saveFlatData(BuildContext context, {required String docId}) async {
     isSaved.value = true;
-    VideoUploaderController upController = Get.put(VideoUploaderController(context: context));
+    VideoUploaderUpdateController upController = Get.put(VideoUploaderUpdateController(context: context));
     try {
+
+      log("----------------upController.videoPath.isEmpty ===== ${upController.videoPath.value.isEmpty}");
+      log("----------------personalVideoUrl.isNotEmpty ===== ${personalVideoUrl.isEmpty}");
+      log("-------------------value of video path ${upController.videoPath.value}");
+      print("----------------personalVideoUrl.isNotEmpty ${upController.videoPath.isEmpty}");
+      if(personalVideoUrl.isEmpty){
+        if(upController.videoPath.value.isEmpty){
+          MySnackBar.showError(message: "Please Upload an video", context: context);
+          return;
+        }
+      }
       // Get the current Firebase user
       final FirebaseAuth _auth = FirebaseAuth.instance;
       User? currentUser = _auth.currentUser;
@@ -90,10 +104,9 @@ class ListYourFlatDocUpdateController extends GetxController {
       }
 
       if(personalImagesUrls.length == 2){
-        imageUrls = personalImagesUrls;;
+        imageUrls = personalImagesUrls;
       }
       else{
-
         if (personalImages.length != 2) {
           CM.showSnackBar(
               message: 'Please upload exactly 2 images.', context: context);
@@ -155,7 +168,9 @@ class ListYourFlatDocUpdateController extends GetxController {
       MySnackBar.showSuccess(message: 'Flat data saved successfully!', context: context);
       Navigator.pop(context);
 
-    } catch (e) {
+    } catch (e,s) {
+      print("----------------------$e $s");//
+      log("----------------------$e $s");//
       MySnackBar.showError(message: e.toString(), context: context) ;
     } finally{
       isSaved.value = false;

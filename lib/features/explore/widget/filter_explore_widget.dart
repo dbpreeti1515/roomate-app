@@ -3,6 +3,7 @@ import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:roomate/core/common/controller/current_user_controller.dart';
 import 'package:roomate/core/components/appbar/inner_app_bar.dart';
 import 'package:roomate/core/routes/route_constant.dart';
 import 'package:roomate/features/explore/controller/explore_controller.dart';
@@ -12,6 +13,7 @@ import 'package:roomate/features/tell_us_about_yourself/controller/tell_us_about
 import '../../../../core/common/common_widget.dart';
 import '../../../../theme/theme_helper.dart';
 import '../../../core/constant/app_images.dart';
+import '../../../core/snackBar/mySncakBar.dart';
 import '../../tell_us_about_yourself/view/widget/my_choice_clip.dart';
 import 'my_choice_clip_filter.dart';
 
@@ -188,6 +190,8 @@ class FilterExploreScreen extends StatelessWidget {
                   // log("apply filter triggered _____________________________");
                   exploreController.isLoading.value = true ;
 
+                  Navigator.pop(context);
+                  MySnackBar.showToast(message : "Filter Cleared! Roomie Preference Activated Again");
                   await exploreController.initilisation(context);
                 },//
                 child: Text(
@@ -221,7 +225,7 @@ class FilterExploreScreen extends StatelessWidget {
               // Location Range Section with Sliders and Input Fields
               buildRangeSection(
                 context,
-                'Location (in km) : ',
+                'Location (in km) ',
                 controller.locationRange,
                 controller.locationMinController,
                 controller.locationMaxController,
@@ -538,14 +542,17 @@ class FilterExploreScreen extends StatelessWidget {
       String title,
       Rx<RangeValues> rangeValues,
       TextEditingController minController,
-      TextEditingController maxController, {
+
+      TextEditingController maxController,
+      {
         required String unit,
         required double minRange,
         required double maxRange,
-      }) {
+      }
+      ) {
     final width = MediaQuery.of(context).size.width;
     final height = MediaQuery.of(context).size.height;
-
+    CurrentUserController currentUserController = Get.put(CurrentUserController());
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -556,6 +563,13 @@ class FilterExploreScreen extends StatelessWidget {
             fontSize: width * 0.041,
           ),
         ),
+        unit == 'km' ? Text(
+           'My Location : ${currentUserController.currentUserData.value?.tellUsAboutYourself.location}',
+          style: theme.textTheme.bodyLarge?.copyWith(
+            fontWeight: FontWeight.w500,
+            fontSize: width * 0.031,
+          ),
+        ) : SizedBox(),
         Obx(() => Column(
           children: [
             // Slider
