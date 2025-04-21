@@ -10,6 +10,7 @@ import 'package:go_router/go_router.dart';
 import 'package:lottie/lottie.dart';
 import 'package:roomate/core/common/controller/current_user_controller.dart';
 import 'package:roomate/core/routes/route_constant.dart';
+import 'package:roomate/core/snackBar/mySncakBar.dart';
 import 'package:roomate/features/explore/controller/profile_card_controller.dart';
 import 'package:roomate/features/explore/repo/explore_repository.dart';
 import 'package:roomate/repository/userRepository.dart';
@@ -21,6 +22,7 @@ import '../../../core/constant/app_sizer.dart';
 import '../../../core/constant/app_svg.dart';
 import '../../../core/constant/app_text.dart';
 import '../../../core/utils/calculate_age.dart';
+import '../../../core/utils/calculate_distance.dart';
 import '../../../theme/theme_helper.dart';
 import '../../chat/views/widgets/customeImageView.dart';
 import '../controller/explore_controller.dart';
@@ -149,6 +151,7 @@ class _ProfileCardState extends State<ProfileCard>
               ),
             )
           : InkWell(
+
               onTap: () {
                 // log("-------------ON TAPPPP : ${exploreController.isProfileLoadRequired.value}");
                 context.pushNamed(
@@ -159,6 +162,16 @@ class _ProfileCardState extends State<ProfileCard>
                   },
                 );
               },
+        onLongPress: (){
+                CurrentUserController currentUserController = Get.put(CurrentUserController());
+                var tellUs = currentUserController.currentUserData.value?.tellUsAboutYourself;
+         try{
+          var distance =  calculateDistance(double.parse(tellUs!.latitude), double.parse(tellUs!.longitude),double.parse(widget.user.tellUsAboutYourself.latitude), double.parse(widget.user.tellUsAboutYourself.longitude) );
+          MySnackBar.showToast(message: "You are ${distance.round()} km away from ${widget.user.tellUsAboutYourself.fullName}");
+         }catch(e){
+           MySnackBar.showToast(message: "Unable to calculate distance...");
+         }
+        },
               child: Center(
                 child: Stack(children: [
                   Container(
