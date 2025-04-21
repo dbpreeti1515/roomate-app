@@ -16,9 +16,9 @@ import '../../../../core/constant/app_svg.dart';
 import '../../../../core/routes/route_constant.dart';
 import '../../../../data/repositories/auth_repository.dart';
 import '../../../../theme/theme_helper.dart';
+
 //2STAR
 class SigninScreen extends StatelessWidget {
-
   const SigninScreen({super.key});
 
   @override
@@ -83,16 +83,16 @@ class SigninScreen extends StatelessWidget {
               ),
 
               CW.commonTextField(
-                // lableText: 'Contact Number',
-                hintText: 'Contact Number',
-                hintStyle: theme.textTheme.bodyLarge
-                    ?.copyWith(color: Colors.grey, fontWeight: FontWeight.w500),
-                maxLength: 13,
+                lableText: 'Contact Number',
+                // hintText: 'Contact Number',
+                // hintStyle: theme.textTheme.bodyLarge
+                //     ?.copyWith(color: Colors.grey, fontWeight: FontWeight.w500),
+                maxLength: 10,
                 inputFormatters: [
                   FilteringTextInputFormatter.allow(
                       RegExp(r'^[+\d]*$')), // Allow only numbers and "+91"
                   LengthLimitingTextInputFormatter(
-                      13), // Ensure length does not exceed +91 + 10 digits
+                      10), // Ensure length does not exceed +91 + 10 digits
                 ],
                 prefixIcon: Padding(
                   padding: EdgeInsets.all(width * 0.03),
@@ -116,19 +116,23 @@ class SigninScreen extends StatelessWidget {
                     ),
                   ),
                 ),
+                prefixText: '+91 ',
                 keyboardType: TextInputType.phone,
                 controller: controller.contactController,
                 onChanged: (value) {
+                  print('Mobile number value: ${controller.mobileNo.value}');
+                  print("----------- value : $value");
                   // Automatically validate and ensure +91 prefix
-                  if (!value.startsWith('+91')) {
-                    controller.contactController.text = '+91';
-                    controller.contactController.selection =
-                        TextSelection.fromPosition(
-                      TextPosition(
-                          offset: controller.contactController.text.length),
-                    );
-                  }
+                  // if (!value.startsWith('+91')) {
+                  //   controller.contactController.text = '+91';
+                  //   controller.contactController.selection =
+                  //       TextSelection.fromPosition(
+                  //     TextPosition(
+                  //         offset: controller.contactController.text.length),
+                  //   );
+                  // }
                   controller.mobileNo.value =  controller.contactController.text;
+                  // controller.mobileNo.value = value;
 
                   controller.validateContactNumber();
                 },
@@ -180,14 +184,17 @@ class SigninScreen extends StatelessWidget {
                     ? CircularProgressIndicator()
                     : AppButton(
                         title: "Sign in",
-                        color: controller.mobileNo.value.length  == 13 && controller.contactError.value.isEmpty ? theme.primaryColor :  Colors.grey,
+                        color: controller.mobileNo.value.length == 10 &&
+                                controller.contactError.value.isEmpty
+                            ? theme.primaryColor
+                            : Colors.grey,
                         onTap: () async {
                           print('sign in button clicked');
-                          if(controller.mobileNo.value.length != 13) return;
+                          if (controller.mobileNo.value.length != 10) return;
 
                           controller.isLoadingContact.value = true;
                           bool userExists = await controller.checkIfUserExists(
-                              controller.contactController.text.trim());
+                              '+91${controller.contactController.text.trim()}');
 
                           if (userExists) {
                             // User exists, proceed with sending OTP
@@ -310,5 +317,4 @@ class SigninScreen extends StatelessWidget {
       print(e.toString());
     }
   }
-
 }

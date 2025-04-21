@@ -22,6 +22,14 @@
           }
         },
         {
+          "client_id": "141501828910-7efo8cjtrfsd3nb9s9a1710eitds5di8.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.roomease.roomate",
+            "certificate_hash": "38c383e4a187dc47bd15d5f6c223cd06145bba52"
+          }
+        },
+        {
           "client_id": "141501828910-9ee6qm2duk58tjifr2iii48ff9g01voj.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
@@ -35,6 +43,14 @@
           "android_info": {
             "package_name": "com.roomease.roomate",
             "certificate_hash": "d44863f96fc98010a7f3d32b42bce33f9827b5f2"
+          }
+        },
+        {
+          "client_id": "141501828910-vo408hjcd2ajo8ip2c94k06id429feui.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.roomease.roomate",
+            "certificate_hash": "f3711219b342db9921af048841f673b249d2b98f"
           }
         },
         {

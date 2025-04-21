@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CLIENT_ID</key>
+	<string>141501828910-17mj1i1vu1tse32n0lpii5cqfjh7lrb7.apps.googleusercontent.com</string>
+	<key>REVERSED_CLIENT_ID</key>
+	<string>com.googleusercontent.apps.141501828910-17mj1i1vu1tse32n0lpii5cqfjh7lrb7</string>
+	<key>ANDROID_CLIENT_ID</key>
+	<string>141501828910-1mmchsvem6u8ngsmc9c8347p086gd18n.apps.googleusercontent.com</string>
+	<key>API_KEY</key>
+	<string>AIzaSyBzEsdReAdxyvYLYwpDnJDzydLXSGCk_NI</string>
+	<key>GCM_SENDER_ID</key>
+	<string>141501828910</string>
+	<key>PLIST_VERSION</key>
+	<string>1</string>
+	<key>BUNDLE_ID</key>
+	<string>com.roomease.roomate</string>
+	<key>PROJECT_ID</key>
+	<string>roomease-c67ab</string>
+	<key>STORAGE_BUCKET</key>
+	<string>roomease-c67ab.firebasestorage.app</string>
+	<key>IS_ADS_ENABLED</key>
+	<false></false>
+	<key>IS_ANALYTICS_ENABLED</key>
+	<false></false>
+	<key>IS_APPINVITE_ENABLED</key>
+	<true></true>
+	<key>IS_GCM_ENABLED</key>
+	<true></true>
+	<key>IS_SIGNIN_ENABLED</key>
+	<true></true>
+	<key>GOOGLE_APP_ID</key>
+	<string>1:141501828910:ios:ddb1bac7b994a0010f74bf</string>
+</dict>
+</plist>

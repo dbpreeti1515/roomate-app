@@ -51,6 +51,7 @@ class CW {
     double? elevation,
     String? hintText,
     String? lableText,
+    String? prefixText,
     TextAlign? textAlign,
     EdgeInsetsGeometry? contentPadding,
     TextEditingController? controller,
@@ -108,6 +109,7 @@ class CW {
         alignLabelWithHint: true,
         filled: true,
         prefixIcon: prefixIcon,
+        prefixText: prefixText,
         suffixIcon: suffixIcon,
         labelText: lableText,
 

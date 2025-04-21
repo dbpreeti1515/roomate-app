@@ -64,7 +64,7 @@ class DefaultFirebaseOptions {
     messagingSenderId: '141501828910',
     projectId: 'roomease-c67ab',
     storageBucket: 'roomease-c67ab.firebasestorage.app',
-    androidClientId: '141501828910-9ee6qm2duk58tjifr2iii48ff9g01voj.apps.googleusercontent.com',
+    androidClientId: '141501828910-1mmchsvem6u8ngsmc9c8347p086gd18n.apps.googleusercontent.com',
     iosClientId: '141501828910-17mj1i1vu1tse32n0lpii5cqfjh7lrb7.apps.googleusercontent.com',
     iosBundleId: 'com.roomease.roomate',
   );
