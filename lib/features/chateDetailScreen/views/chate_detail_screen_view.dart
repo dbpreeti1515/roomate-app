@@ -313,7 +313,7 @@ class _ChateDetailScreenViewState extends State<ChateDetailScreenView> {
                       ),
                       onSelected: (value) async {
                         if (value == 'Block') {
-
+                          print("------------ Blocked User Id is ${widget.overallModel.userData.userId}");
                           showModalBottomSheet(
                             context: context,
                             shape: const RoundedRectangleBorder(
@@ -767,6 +767,8 @@ class _ChateDetailScreenViewState extends State<ChateDetailScreenView> {
                     child:
                     Obx(
                        () {//
+                         log("-------------------isUserBlockedYou = ${widget.isUserBlockedYou}");
+                          log("-------------------areYouBlockedUser = ${widget.areYouBlockedUser}");
                         return Row(
                           children: [
                             SizedBox(
