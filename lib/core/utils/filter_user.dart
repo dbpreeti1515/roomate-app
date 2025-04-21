@@ -3,6 +3,7 @@ import 'dart:developer';
 import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:roomate/core/common/controller/current_user_controller.dart';
+import 'package:roomate/core/snackBar/mySncakBar.dart';
 import 'package:roomate/features/explore/controller/explore_controller.dart';
 import 'package:roomate/features/flat_personal_profile_screen/model/blocked_user_model.dart';
 
@@ -237,7 +238,12 @@ bool filteredByRoomiePreference({required OverallModel user,required OverallMode
 
   if(result){
 
-    result = isInRange(latA: latA, lonA: lonA, latB: latB, lonB: lonB, minDistance: 0, maxDistance: 10);
+
+    if(currentUserController.isFullDataFetchRqd.value){
+      result = isInRange(latA: latA, lonA: lonA, latB: latB, lonB: lonB, minDistance: 0, maxDistance: 10.0*(currentUserController.rangeFactor.value));
+    }else{
+      result = isInRange(latA: latA, lonA: lonA, latB: latB, lonB: lonB, minDistance: 0, maxDistance: 10.0);
+    }
     // log("----------my location ${currentUserController.currentUserData.value!.tellUsAboutYourself.location}-----InisInRange -----$result  ----User Name ${user.tellUsAboutYourself.fullName} ${user.userData.userId}");
     //  if(result) log("${user.userData.userId} : ${user.tellUsAboutYourself.location}");
   }

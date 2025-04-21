@@ -91,6 +91,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                   context); // Close the dialog after saving
                             },
                             onReplace: () {
+                              profileScreenController.isLoading.value = false;
                               Navigator.pop(
                                   context); // Close the dialog to pick a new image
                             },

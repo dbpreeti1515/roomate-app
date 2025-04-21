@@ -43,30 +43,33 @@ class _TellMeAboutUrScreenState extends State<TellMeAboutUrScreen> {
     return Obx(
       () => Stack(
         children: [
-        Scaffold(
-          appBar: AppBarTellUsWidget(height: height),
-          body: SingleChildScrollView(
-            padding: EdgeInsets.symmetric(horizontal: width * 0.034),
-            child: Form(
-              key: controller.formKey,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  ProfileCompletionTextTellUsWidget(),
-                  FullNameFieldTellUsWidget(),
-                  DobTellUsWidget(width: width),
-                  GenderSelectionTellUsWidget(controller: controller),
-                  BioFieldTellUsWidget(width: width),
-                  LocationsFieldTellUsWidget(),
-                  UploadPersonalImagesTellUsWidget(controller: controller),
-                  InterestsSelectionTellUsWidget(controller: controller),
-                ],
+        GestureDetector(
+          onTap: () =>  FocusScope.of(context).requestFocus(FocusNode()),
+          child: Scaffold(
+            appBar: AppBarTellUsWidget(height: height),
+            body: SingleChildScrollView(
+              padding: EdgeInsets.symmetric(horizontal: width * 0.034),
+              child: Form(
+                key: controller.formKey,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    ProfileCompletionTextTellUsWidget(),
+                    FullNameFieldTellUsWidget(),
+                    DobTellUsWidget(width: width),
+                    GenderSelectionTellUsWidget(controller: controller),
+                    BioFieldTellUsWidget(width: width),
+                    LocationsFieldTellUsWidget(),
+                    UploadPersonalImagesTellUsWidget(controller: controller),
+                    InterestsSelectionTellUsWidget(controller: controller),
+                  ],
+                ),
               ),
             ),
+            bottomNavigationBar: controller.isInitialized.value
+                ? BottomNavTellUsWidget(width: width, height: height)
+                : SizedBox(),
           ),
-          bottomNavigationBar: controller.isInitialized.value
-              ? BottomNavTellUsWidget(width: width, height: height)
-              : SizedBox(),
         ),
         if (controller.isSaved.value)
           Container(
