@@ -197,7 +197,7 @@ class ChateDetailScreenController extends GetxController {
                 onPressed: () {
                   Get.back();
                 },
-                child: Text('Calncel'),
+                child: Text('Cancel'),
               ),
             ],
           );
