@@ -88,14 +88,16 @@ class SigninScreen extends StatelessWidget {
                 ),
 
                 CW.commonTextField(
-                  //lableText: 'Contact Number',
-                  hintText: 'Contact Number',
-                  hintStyle: theme.textTheme.bodyLarge
-                      ?.copyWith(color: Colors.grey, fontWeight: FontWeight.w500),
-                  maxLength: 13,
+                  lableText: 'Contact Number',
+                  // hintText: 'Contact Number',
+                  // hintStyle: theme.textTheme.bodyLarge
+                  //     ?.copyWith(color: Colors.grey, fontWeight: FontWeight.w500),
+                  maxLength: 10,
                   inputFormatters: [
-                    FilteringTextInputFormatter.allow(RegExp(r'^[+\d]*$')),
-                    LengthLimitingTextInputFormatter(13),
+                    FilteringTextInputFormatter.allow(
+                        RegExp(r'^[+\d]*$')), // Allow only numbers and "+91"
+                    LengthLimitingTextInputFormatter(
+                        10), // Ensure length does not exceed +91 + 10 digits
                   ],
                   prefixIcon: Padding(
                     padding: EdgeInsets.all(width * 0.03),
@@ -119,23 +121,28 @@ class SigninScreen extends StatelessWidget {
                       ),
                     ),
                   ),
+                  prefixText: '+91 ',
                   keyboardType: TextInputType.phone,
                   controller: controller.contactController,
                   onChanged: (value) {
+                    print('Mobile number value: ${controller.mobileNo.value}');
+                    print("----------- value : $value");
                     // Automatically validate and ensure +91 prefix
-                    if (!value.startsWith('+91')) {
-                      controller.contactController.text = '+91';
-                      controller.contactController.selection =
-                          TextSelection.fromPosition(
-                        TextPosition(
-                            offset: controller.contactController.text.length),
-                      );
-                    }
-                    controller.mobileNo.value = controller.contactController.text;
+                    // if (!value.startsWith('+91')) {
+                    //   controller.contactController.text = '+91';
+                    //   controller.contactController.selection =
+                    //       TextSelection.fromPosition(
+                    //     TextPosition(
+                    //         offset: controller.contactController.text.length),
+                    //   );
+                    // }
+                    controller.mobileNo.value =  controller.contactController.text;
+                    // controller.mobileNo.value = value;
 
                     controller.validateContactNumber();
                   },
                 ),
+
                 Align(
                   alignment: Alignment.topLeft,
                   child: Obx(
@@ -178,19 +185,71 @@ class SigninScreen extends StatelessWidget {
                 // ),
 
                 Obx(
-                  () => controller.isLoadingContact.value
+                      () => controller.isLoadingContact.value
                       ? CircularProgressIndicator()
                       : AppButton(
-                          title: "Sign in",
-                          color: controller.mobileNo.value.length == 13 &&
-                                  controller.contactError.value.isEmpty
-                              ? theme.primaryColor
-                              : Colors.grey,
-                          onTap: () async {
-                           controller.signinFuction(context: context);
-                          },
-                        ),
+                    title: "Sign in",
+                    color: controller.mobileNo.value.length == 10 &&
+                        controller.contactError.value.isEmpty
+                        ? theme.primaryColor
+                        : Colors.grey,
+                    onTap: () async {
+                      print('sign in button clicked');
+                      if (controller.mobileNo.value.length != 10) return;
+
+                      controller.isLoadingContact.value = true;
+                      bool userExists = await controller.checkIfUserExists(
+                          '+91${controller.contactController.text.trim()}');
+
+                      if (userExists) {
+                        // User exists, proceed with sending OTP
+
+                        await controller.sendOtp(context: context);
+
+                        while (controller.verificationId.isEmpty) {
+                          await Future.delayed(Duration(milliseconds: 100));
+                        }
+                        if (controller.verificationId.isNotEmpty) {
+                          context.pushNamed(
+                              RouteConstants.otp_user_exist_screen);
+                        }
+
+                        // context.pushNamed(RouteConstants.otp_user_exist_screen);
+                        // Wait until verificationId is set
+                        // while (signupContactController.verificationId.isEmpty) {
+                        //   await Future.delayed(Duration(milliseconds: 100));
+                        // }
+                        // if (signupContactController.verificationId.isNotEmpty) {
+                        //   // OTP verification succeeded, navigate to explore screen
+                        //   context.pushNamed(RouteConstants.explore_screen);
+                        // }
+                      } else {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          const SnackBar(
+                            content: Text(
+                                'User not found. Please sign up first.'),
+                            backgroundColor: Colors.red,
+                          ),
+                        );
+                      }
+                      controller.isLoadingContact.value = false;
+                    },
+                  ),
                 ),
+                // Obx(
+                //   () => controller.isLoadingContact.value
+                //       ? CircularProgressIndicator()
+                //       : AppButton(
+                //           title: "Sign in",
+                //           color: controller.mobileNo.value.length == 10 &&
+                //                   controller.contactError.value.isEmpty
+                //               ? theme.primaryColor
+                //               : Colors.grey,
+                //           onTap: () async {
+                //            controller.signinFuction(context: context);
+                //           },
+                //         ),
+                // ),
 
                 SizedBox(height: height * 0.015),
                 RichText(

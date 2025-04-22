@@ -68,14 +68,14 @@ class RoomiePreferenceController extends GetxController {
   Future<void> savePreferences(BuildContext context,) async {
     isSaved.value =true;
     if (!validatePreferredAge()) {
-      MySnackBar.showError(message: "Please enter valid preferred age Minimum 13 , Max 99 and Min <= Max ", context: context);
-      // print("111111111111111111111111111111111111111111111");
+      MySnackBar.showError(message: "Please enter valid preferred age : Range [13-99] ", context: context);
+      print("111111111111111111111111111111111111111111111");
       isSaved.value = false;
       return;
     }
     if (!validateForm()) {
       MySnackBar.showError(message: "Please fill all the fields", context: context);
-      // print("---------------------------------------------");
+      print("---------------------------------------------");
       isSaved.value =false;
       return;
     }

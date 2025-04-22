@@ -104,6 +104,8 @@ class _ChateDetailScreenViewState extends State<ChateDetailScreenView> {
   @override
   Widget build(BuildContext context) {
 
+
+     log("-------------------isUserBlockedYou = ${widget.isUserBlockedYou} areYouBlockedUser ${widget.areYouBlockedUser}");
     var width = MediaQuery.of(context).size.width;
     var height = MediaQuery.of(context).size.height;
     // controller.getOppUser(oppositeParticipant.userId);

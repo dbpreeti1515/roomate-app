@@ -1,8 +1,8 @@
 import 'dart:math';
 
-bool isInRange(
+bool isInRange2(
     {
-       required double latA,
+      required double latA,
       required double lonA,
       required double latB,
       required double lonB,

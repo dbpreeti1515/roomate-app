@@ -6,6 +6,7 @@ import '../../../../../core/components/appbar/inner_app_bar.dart';
 import '../../../../../theme/theme_helper.dart';
 import '../../controller/notification_controller.dart';
 
+
 class NotificationScreen extends StatelessWidget {
   final NotificationController controller = Get.put(NotificationController());
 
@@ -37,27 +38,27 @@ class NotificationScreen extends StatelessWidget {
           children: [
             SizedBox(height: screenHeight * 0.02),
             _buildNotificationOption(
-              title: "Match Notifications",
-              description:
-              "Get notified when you match with a potential roommate",
-              switchValue: controller.pushNotifications,
-              onToggle: controller.togglePushNotifications,
-              titleSize: screenWidth*0.0451,
-              subtitleSize: screenWidth*0.036
-            ),
-            _buildNotificationOption(
-              title: "Message Notifications",
-              description: "Receive alerts for new messages from matches.",
-              switchValue: controller.availableBids,
-              onToggle: controller.toggleAvailableBids,
+                title: "Match Notifications",
+                description:
+                "Get notified when you match with a potential roommate",
+                switchValue: controller.pushNotifications,
+                onToggle: controller.togglePushNotifications,
                 titleSize: screenWidth*0.0451,
                 subtitleSize: screenWidth*0.036
             ),
             _buildNotificationOption(
-              title: "App Updates & Announcements",
-              description: "Stay informed about new features and updates.",
-              switchValue: controller.bidConfirmations,
-              onToggle: controller.toggleBidConfirmations,
+                title: "Message Notifications",
+                description: "Receive alerts for new messages from matches.",
+                switchValue: controller.availableBids,
+                onToggle: controller.toggleAvailableBids,
+                titleSize: screenWidth*0.0451,
+                subtitleSize: screenWidth*0.036
+            ),
+            _buildNotificationOption(
+                title: "App Updates & Announcements",
+                description: "Stay informed about new features and updates.",
+                switchValue: controller.bidConfirmations,
+                onToggle: controller.toggleBidConfirmations,
                 titleSize: screenWidth*0.0451,
                 subtitleSize: screenWidth*0.036
             ),
@@ -106,20 +107,20 @@ class NotificationScreen extends StatelessWidget {
           ),
           Obx(
                 () => Switch(
-                  value: switchValue.value,
-                  onChanged: (value) => onToggle(),
-                  activeColor: theme.primaryColor,           // Primary color when the switch is ON
-                  inactiveThumbColor: Colors.white,           // Thumb color when switch is OFF
-                  inactiveTrackColor: Color(0xffE0E0E0),      // Track color when switch is OFF
-                  trackOutlineColor: WidgetStateProperty.resolveWith<Color?>(
-                        (states) {
-                      if (states.contains(WidgetState.selected)) {
-                        return Colors.transparent;                  // Outline color when the switch is ON
-                      }
-                      return Color(0xffE0E0E0);                    // Outline color when the switch is OFF
-                    },
-                  ),
-                ),
+              value: switchValue.value,
+              onChanged: (value) => onToggle(),
+              activeColor: theme.primaryColor,           // Primary color when the switch is ON
+              inactiveThumbColor: Colors.white,           // Thumb color when switch is OFF
+              inactiveTrackColor: Color(0xffE0E0E0),      // Track color when switch is OFF
+              trackOutlineColor: WidgetStateProperty.resolveWith<Color?>(
+                    (states) {
+                  if (states.contains(WidgetState.selected)) {
+                    return Colors.transparent;                  // Outline color when the switch is ON
+                  }
+                  return Color(0xffE0E0E0);                    // Outline color when the switch is OFF
+                },
+              ),
+            ),
 
 
           ),

@@ -33,10 +33,10 @@ class ListYourFlatUpdateScreen extends StatefulWidget {
 
 class _ListYourFlatUpdateScreenState extends State<ListYourFlatUpdateScreen> {
   final ListYourFlatDocUpdateController controller =
-      Get.put(ListYourFlatDocUpdateController());
+  Get.put(ListYourFlatDocUpdateController());
 
   final CurrentUserController currentUserController =
-      Get.put(CurrentUserController());
+  Get.put(CurrentUserController());
   // final TextEditingController textEditingController = TextEditingController();
 
   ListYourFlat? flatData;
@@ -71,7 +71,7 @@ class _ListYourFlatUpdateScreenState extends State<ListYourFlatUpdateScreen> {
     await _initializeData();
   }
 
-  void _onLoading() async{
+  void _onLoading() async {
     // monitor network fetch
     await Future.delayed(Duration(milliseconds: 1000));
     // if failed,use loadFailed(),if no data return,use LoadNodata()
@@ -83,7 +83,7 @@ class _ListYourFlatUpdateScreenState extends State<ListYourFlatUpdateScreen> {
     }
     _refreshController.loadComplete();
   }
-  
+
   @override
   void initState() {
     super.initState();
@@ -126,9 +126,9 @@ class _ListYourFlatUpdateScreenState extends State<ListYourFlatUpdateScreen> {
     final width = MediaQuery.of(context).size.width;
     final height = MediaQuery.of(context).size.height;
     final TextEditingController bioController =
-        TextEditingController(text: controller.flatDescription.value);
+    TextEditingController(text: controller.flatDescription.value);
     return  Obx(
-      () => Stack(
+          () => Stack(
         children: [ Scaffold(
           appBar: PreferredSize(
             preferredSize: Size.fromHeight(height * 0.090),
@@ -145,12 +145,11 @@ class _ListYourFlatUpdateScreenState extends State<ListYourFlatUpdateScreen> {
             ),
           ),
           body: SmartRefresher(
-          enablePullDown: true,
-          enablePullUp: true,
-          // header: WaterDropHeader(),
-          controller: _refreshController,
-          onRefresh: _onRefresh,
-          onLoading: _onLoading,
+            enablePullDown: true,
+            // header: WaterDropHeader(),
+            controller: _refreshController,
+            onRefresh: _onRefresh,
+            onLoading: _onLoading,
             child: controller.isFlatDataNull.value ? Column(
               mainAxisAlignment: MainAxisAlignment.center,
               crossAxisAlignment: CrossAxisAlignment.center,
@@ -170,18 +169,18 @@ class _ListYourFlatUpdateScreenState extends State<ListYourFlatUpdateScreen> {
                 SizedBox(height: height*0.02,),
 
                 ElevatedButton(
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: AppColor.primaryColor,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(10),
-                      ),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: AppColor.primaryColor,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(10),
                     ),
-                    onPressed: (){
-                      context.pushNamed(RouteConstants.relist_your_flat_screen);
-                    }, child: Padding(
-                      padding: const EdgeInsets.all(15.0),
-                      child: MyTextPoppins(text: "  List Your Flat  ", color: Colors.white, fontSize: width * 0.04,fontWeight: FontWeight.w600,),
-                    ),
+                  ),
+                  onPressed: (){
+                    context.pushNamed(RouteConstants.relist_your_flat_screen);
+                  }, child: Padding(
+                  padding: const EdgeInsets.all(15.0),
+                  child: MyTextPoppins(text: "  List Your Flat  ", color: Colors.white, fontSize: width * 0.04,fontWeight: FontWeight.w600,),
+                ),
                 )
               ],
             ) : SingleChildScrollView(
@@ -201,7 +200,7 @@ class _ListYourFlatUpdateScreenState extends State<ListYourFlatUpdateScreen> {
                       ),
                     ),
                     SizedBox(height: height * 0.03),
-            
+
                     Text('Flat Description',
                         style: theme.textTheme.headlineSmall
                             ?.copyWith(fontWeight: FontWeight.bold)),
@@ -247,7 +246,7 @@ class _ListYourFlatUpdateScreenState extends State<ListYourFlatUpdateScreen> {
                           ),
                         )),
                         SizedBox(height: height * 0.03),
-            
+
                         // Flat Description
                         Text('Flat Description',
                             style: theme.textTheme.bodyLarge),
@@ -269,9 +268,9 @@ class _ListYourFlatUpdateScreenState extends State<ListYourFlatUpdateScreen> {
                           },
                           controller: bioController,
                         ),
-            
+
                         SizedBox(height: height * 0.03),
-            
+
                         // Monthly Rent Per Person
                         Text('Monthly Rent Per Person:',
                             style: theme.textTheme.bodyLarge),
@@ -283,7 +282,7 @@ class _ListYourFlatUpdateScreenState extends State<ListYourFlatUpdateScreen> {
                           },
                         ),
                         SizedBox(height: height * 0.03),
-            
+
                         // Amenities Section
                         Text('Amenities', style: theme.textTheme.bodyLarge),
                         SizedBox(height: height * 0.01),
@@ -316,7 +315,7 @@ class _ListYourFlatUpdateScreenState extends State<ListYourFlatUpdateScreen> {
                                 AppSvg.safety_and_security, context),
                           ],
                         ),
-            
+
                         SizedBox(height: height * 0.02),
                         Text(
                           'Upload Flat Images : ',
@@ -331,7 +330,7 @@ class _ListYourFlatUpdateScreenState extends State<ListYourFlatUpdateScreen> {
                         SizedBox(
                           height: height * 0.01,
                         ),
-            
+
                         // Obx(() => Row(
                         //   children: List.generate(
                         //     2,
@@ -369,16 +368,16 @@ class _ListYourFlatUpdateScreenState extends State<ListYourFlatUpdateScreen> {
                         //       ),
                         //   ),
                         // )),
-            
+
                         // Upload2PhotosFlatWidget(personalImages: controller.personalImages,),
-            
+
                         Upload2PhotosFlatUpdateWidget(
                             personalImages: controller.personalImages,
                             personalImagesUrls:
                             controller.personalImagesUrls),
-            
+
                         SizedBox(height: height * 0.02),
-            
+
                         Text(
                           'Upload Flat Video : ',
                           style: theme.textTheme.bodyLarge
@@ -392,7 +391,7 @@ class _ListYourFlatUpdateScreenState extends State<ListYourFlatUpdateScreen> {
                         SizedBox(
                           height: height * 0.01,
                         ),
-            
+
                         // Obx(() => Row(
                         //   children: List.generate(
                         //     2,
@@ -430,12 +429,12 @@ class _ListYourFlatUpdateScreenState extends State<ListYourFlatUpdateScreen> {
                         //       ),
                         //   ),
                         // )),
-            
+
                         // Upload1VideoWidget(),
                         Upload1VideoWidgetUp(
                             personalVideo: controller.personalVideo,
                             personalVideoUrl: controller.personalVideoUrl),
-            
+
                         SizedBox(height: height * 0.02),
                       ],
                     ),
@@ -461,40 +460,40 @@ class _ListYourFlatUpdateScreenState extends State<ListYourFlatUpdateScreen> {
                 ),
                 onPressed: controller.isReadyToSubmit.value
                     ? () async {
-                        try {
-                          await controller.saveFlatData(context,
-                              docId: "widget.docId"
-                          );
-                        } catch (e) {
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(content: Text(e.toString())),
-                          );
-                        }
-                      }
+                  try {
+                    await controller.saveFlatData(context,
+                        docId: "widget.docId"
+                    );
+                  } catch (e) {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(content: Text(e.toString())),
+                    );
+                  }
+                }
                     : () {},
                 child: Obx(
-                  () => controller.isSaved.value
+                      () => controller.isSaved.value
                       ? const CircularProgressIndicator(
-                          color: Colors.white,
-                        )
+                    color: Colors.white,
+                  )
                       : const Text(
-                          'Save Changes',
-                          style: TextStyle(
-                            fontSize: 18,
-                            color: Colors.white,
-                            fontWeight:
-                                FontWeight.w400, // Optional, if you want bold text
-                          ),
-                        ),
+                    'Save Changes',
+                    style: TextStyle(
+                      fontSize: 18,
+                      color: Colors.white,
+                      fontWeight:
+                      FontWeight.w400, // Optional, if you want bold text
+                    ),
+                  ),
                 ),
               ),
             );
           }),
         ),
-        if (controller.isSaved.value)
-          Container(
-            color: Colors.black.withOpacity(0.5),
-          ),
+          if (controller.isSaved.value)
+            Container(
+              color: Colors.black.withOpacity(0.5),
+            ),
         ],
       ),
     );
@@ -510,34 +509,34 @@ class _ListYourFlatUpdateScreenState extends State<ListYourFlatUpdateScreen> {
         controller.updateIsReadyToSubmit();
       },
       child: Obx(() => Container(
-            width: width * 0.2,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.center,
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                SvgPicture.asset(
-                  icon,
-                  width: width * 0.15,
-                  height: height * 0.07,
-                  color: controller.selectedAmenities.contains(amenity)
-                      ? theme.primaryColor
-                      : Colors.black,
-                ),
-                SizedBox(
-                  height: height * 0.005,
-                ),
-                Text(
-                  amenity,
-                  textAlign: TextAlign.center,
-                  style: theme.textTheme.bodyMedium?.copyWith(
-                    color: controller.selectedAmenities.contains(amenity)
-                        ? theme.primaryColor
-                        : Colors.black,
-                  ),
-                ),
-              ],
+        width: width * 0.2,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            SvgPicture.asset(
+              icon,
+              width: width * 0.15,
+              height: height * 0.07,
+              color: controller.selectedAmenities.contains(amenity)
+                  ? theme.primaryColor
+                  : Colors.black,
             ),
-          )),
+            SizedBox(
+              height: height * 0.005,
+            ),
+            Text(
+              amenity,
+              textAlign: TextAlign.center,
+              style: theme.textTheme.bodyMedium?.copyWith(
+                color: controller.selectedAmenities.contains(amenity)
+                    ? theme.primaryColor
+                    : Colors.black,
+              ),
+            ),
+          ],
+        ),
+      )),
     );
   }
 }

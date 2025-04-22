@@ -28,6 +28,7 @@ class SigninController extends GetxController {
   var contactError = ''.obs;
   RxString mobileNo = ''.obs;
 
+
   // Method to validate contact number
   // void validateContactNumber() {
   //   String contactNumber = contactController.text.trim();
@@ -47,21 +48,30 @@ class SigninController extends GetxController {
   //   }
   // }
 
+//   void validateContactNumber() {
+//   String contactNumber = contactController.text.trim();
+//
+//   // Ensure the input always starts with +91
+//   if (!contactNumber.startsWith('+91')) {
+//     contactController.text = '+91';
+//     contactController.selection = TextSelection.fromPosition(
+//       TextPosition(offset: contactController.text.length),
+//     );
+//   }
+//
+//   // Validate the number length and format
+//   if (contactNumber.length < 13) {
+//     contactError.value = 'Please enter a valid 10-digit number';
+//   } else if (!RegExp(r'^\+91\d{10}$').hasMatch(contactNumber)) {
+//     contactError.value = 'Please enter a valid 10-digit number';
+//   } else {
+//     contactError.value = '';
+//   }
+// }
+
   void validateContactNumber() {
-    String contactNumber = contactController.text.trim();
-
-    // Ensure the input always starts with +91
-    if (!contactNumber.startsWith('+91')) {
-      contactController.text = '+91';
-      contactController.selection = TextSelection.fromPosition(
-        TextPosition(offset: contactController.text.length),
-      );
-    }
-
-    // Validate the number length and format
-    if (contactNumber.length < 13) {
-      contactError.value = 'Please enter a valid 10-digit number';
-    } else if (!RegExp(r'^\+91\d{10}$').hasMatch(contactNumber)) {
+    String number = contactController.text.trim();
+    if (number.length != 10) {
       contactError.value = 'Please enter a valid 10-digit number';
     } else {
       contactError.value = '';
@@ -123,7 +133,7 @@ class SigninController extends GetxController {
 
   // Method to send OTP
   Future<void> sendOtp({required BuildContext context}) async {
-    String contactNumber = contactController.text.trim();
+    String contactNumber = ('+91${contactController.text.trim()}');
 
     if (contactNumber.isEmpty || contactError.value.isNotEmpty) {
       contactError.value = "Enter a valid contact number.";

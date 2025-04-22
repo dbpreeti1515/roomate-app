@@ -5,12 +5,15 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart'; // For state management
 import 'package:roomate/core/common/controller/current_user_controller.dart';
+import 'package:roomate/core/constant/app_sizer.dart';
+import 'package:roomate/core/snackBar/mySncakBar.dart';
 import 'package:roomate/core/utils/filter_user.dart';
 import 'package:roomate/data/services/notifications/notification_service.dart';
 import 'package:roomate/features/explore/repo/explore_flat_repository.dart';
 import 'package:roomate/features/explore/repo/explore_repository.dart';
 import 'package:roomate/repository/userRepository.dart';
 import 'package:swipe_cards/swipe_cards.dart';
+import '../../../core/utils/calculate_distance.dart';
 import '../../../data/models/overrall_model.dart';
 import '../widget/filter_explore_widget.dart';
 
@@ -49,7 +52,6 @@ class ExploreController extends GetxController {
   RxBool isLoading = true.obs;
   // RxBool isLoadingFlat = true.obs;
   RxBool isUserFetched = false.obs;
-  RxBool isFullDataFetchRqd = false.obs;
   RxBool stackFinished = false.obs;
   // RxBool stackFlatFinished = false.obs;
   RxBool isRoomie = true.obs;
@@ -72,7 +74,220 @@ class ExploreController extends GetxController {
   //     isUserFetched.value = true;
   //   }
   // }
+  ///************
+//   Future<void> fetchUserData(BuildContext context) async {
+//
+//     try {
+//       stackFinished.value = false;
+//       isLoading.value = true;
+//       isProfileLoadRequired.value = true;
+//       isUserFetched.value = false;
+//       currentUser = FirebaseAuth.instance.currentUser;
+//       var currentUserData = currentUserController.currentUserData.value;
+//
+//       if(currentUserData == null){
+//         await currentUserController.fetchUserDataUid(context);
+//       }
+//
+//       String? whatAreYouLookingFor = currentUserController.currentUserData.value?.whatAreYouLookingFor;
+//
+//       if(filterController.isFilterRequired.value){
+//         whatAreYouLookingFor = filterController.selectedOption.value;
+//       }
+//
+//       QuerySnapshot usersSnapshot = await FirebaseFirestore.instance
+//           .collection('Users')
+//           .where('isRegistered', isEqualTo: true)
+//           .where('deactivate', isEqualTo: false)
+//           .get();
+//
+//       if(!isFullDataFetchRqd.value){
+//         bool hasFlat = false;
+//         if(whatAreYouLookingFor == 'Flat'){
+//           hasFlat = true;
+//         }else if(whatAreYouLookingFor == 'Roomie'){
+//           hasFlat = false;
+//         }
+//         if(whatAreYouLookingFor != 'Both'){
+//           usersSnapshot = await FirebaseFirestore.instance
+//               .collection('Users')
+//               .where('isRegistered', isEqualTo: true)
+//               .where('hasFlat', isEqualTo: hasFlat)
+//               .get();
+//         }
+//       }
+//
+//       swipeItems.value.clear();
+//
+//       for (var doc in usersSnapshot.docs) {
+//         Map<String, dynamic>? userData = doc.data() as Map<String, dynamic>?;
+//         // print('-------------------${userData?['user_data']['user_id']}');
+//         if (userData != null) {
+//           Map<String, dynamic>? jsonEncodableData =
+//           _convertToJsonEncodable(userData);
+//
+//           // log("--------------------------------------------");
+//           // log("--------------------------------------------");
+//           // log("--------------------------------------------");
+//           // log("${jsonEncodableData}");
+//           // log("--------------------------------------------");
+//           // log("--------------------------------------------");
+//           // log("--------------------------------------------");
+//           // log("--------------------------------------------");
+//
+//           // Parse the user model
+//
+//           OverallModel user = OverallModel.fromJson(jsonEncodableData);
+//
+//           // print("^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^${user.userData.userId} - ${user.tellUsAboutYourself.fullName}");
+//
+//           var deactivate = user.deactivate ?? false ;
+//
+//           // print('0000000000000000000          ${user.userData.userId}     user deact $deactivate');
+//           // print("-------------------overall-------------------------");
+//           // log("-----overall-------${user}");
+//           // print("--------------------------------------------");//
+//           //
+//
+//           print("------------user ${user.userData.userId} registered = ${jsonEncodableData['isRegistered']} -----hasFlat = $deactivate-----------");
+//
+//           // log("------------likedUser---------------- ${user.likedProfiles?.length}");
+//           // log("------------filteredUser---------------- ${filteredUser(user: user)}");
+//
+//           // filteredUser(user: user);
+//
+//           // log("----------is workingg :${user.userData.userId=='wZ3nVtfuIGZkm7cKZ2cxwHqyUeH2'} ${userData.length}");
+//           // print("----------is workingg : $deactivate");//
+//
+//           if (currentUserController.currentUserData.value!.userData.userId != user.userData.userId
+//               && !deactivate
+//               && filteredUser(user : user)
+//           ) {
+//
+//             log("------------user ${user.userData.userId} registered = ${jsonEncodableData['isRegistered']} -----user.hasFlat = ${user.hasFlat} -----------");
+//             swipeItems.value.add(
+//               SwipeItem(
+//                 content: user,
+//                 nopeAction: () {
+//                   ScaffoldMessenger.of(context).showSnackBar(
+//                     SnackBar(
+//                       content: Row(
+//                         children: [
+//                           Icon(Icons.heart_broken, color: Colors.white), // Heart icon
+//                           SizedBox(width: 10),
+//                           Text('${user.tellUsAboutYourself.fullName} Disliked!', style: TextStyle(color: Colors.white)),
+//                         ],
+//                       ),
+//                       backgroundColor: Colors.red,  // Green background
+//                       behavior: SnackBarBehavior.floating, // Floating style Snackbar
+//                       duration: Duration(seconds: 2), // Duration for visibility
+//                     ),
+//                   );
+//                   exploreRepository.addToDislikedProfiles(
+//                     dislikedUserId: user.userData.userId,
+//                     context: context,
+//                   );
+//                 },
+//                 likeAction: () {
+//                   ScaffoldMessenger.of(context).showSnackBar(
+//                     SnackBar(
+//                       content: Row(
+//                         children: [
+//                           Icon(Icons.favorite, color: Colors.white), // Heart icon
+//                           SizedBox(width: 10),
+//                           Text('${user?.tellUsAboutYourself.fullName} Liked!', style: TextStyle(color: Colors.white)),
+//                         ],
+//                       ),
+//                       backgroundColor: Colors.green,  // Green background
+//                       behavior: SnackBarBehavior.floating, // Floating style Snackbar
+//                       duration: Duration(seconds: 2), // Duration for visibility
+//                     ),
+//                   );
+//                   exploreRepository.addToLikedProfiles(
+//                     likedUserId: user.userData.userId,
+//                     context: context,
+//                   );
+//
+//                   List<String>? tokens =  user.fcm_token as List<String>? ?? [];
+//                   String myName = currentUserData?.tellUsAboutYourself.fullName ?? 'Someone';
+//                   for(String  e in tokens) NotificationService().sendPushNotification(e, '$myName Liked Your Profile', '$myName Liked Your Profile');
+//
+//                 },
+//                 superlikeAction: () => log("Superliked: ${user.userData.name}"),
+//                 // onSlideUpdate: (SlideRegion? region) async {
+//                 //   log("Region : $region ------------------------");
+//                 //
+//                 //   if (region == SlideRegion.inLikeRegion) {
+//                 //     ScaffoldMessenger.of(context).showSnackBar(
+//                 //       SnackBar(
+//                 //         content: Row(
+//                 //           children: [
+//                 //             Icon(Icons.favorite, color: Colors.white),
+//                 //             SizedBox(width: 10),
+//                 //             Text('${user.tellUsAboutYourself.fullName} Liked!', style: TextStyle(color: Colors.white)),
+//                 //           ],
+//                 //         ),
+//                 //         backgroundColor: Colors.green,
+//                 //         behavior: SnackBarBehavior.floating,
+//                 //         duration: Duration(seconds: 1),
+//                 //       ),
+//                 //     );
+//                 //   } else if (region == SlideRegion.inNopeRegion) {
+//                 //     ScaffoldMessenger.of(context).showSnackBar(
+//                 //       SnackBar(
+//                 //         content: Row(
+//                 //           children: [
+//                 //             Icon(Icons.close, color: Colors.white),
+//                 //             SizedBox(width: 10),
+//                 //             Text('${user.tellUsAboutYourself.fullName} Disliked!', style: TextStyle(color: Colors.white)),
+//                 //           ],
+//                 //         ),
+//                 //         backgroundColor: Colors.red,
+//                 //         behavior: SnackBarBehavior.floating,
+//                 //         duration: Duration(seconds: 1),
+//                 //       ),
+//                 //     );
+//                 //   } else if (region == null) {
+//                 //     log("User stopped swiping or returned to center.");
+//                 //   }
+//                 // }
+//               ),
+//             );
+//
+//             // log("========We ARE IN ${user.userData.userId} ${swipeItems.length}");
+//             // print("========We ARE IN ${user.userData.userId} ${swipeItems.length}");
+//           }
+//
+//
+//           // print("------------ swipe items ${swipeItems.length} ----------------");
+//
+//         } else {
+//           // print("User data is null for document ID");
+//         }
+//       }
+//
+//       log("---------${swipeItems.length}-----------------");
+//       matchEngine = MatchEngine(swipeItems: swipeItems.value);
+//
+//       // print("-------------------------------list ------${swipeItems.length} ");
+//       swipeItems.refresh();
+//       update(); // Notify UI to rebuild
+//     } catch (e, stackTrace) {
+//       log("Error fetching user data: $e $stackTrace");
+//     } finally {
+//       matchEngine = MatchEngine(swipeItems:swipeItems.value );
+//       isLoading.value = false;
+//       isFullDataFetchRqd.value = false;
+//       isUserFetched.value = true;
+//       isProfileLoadRequired.value = false;
+//       // print("------------------------finally-----------------------${swipeItems.length}-----------------------------------------------");
+//     }
+//
+//
+//   }
 
+
+  // Fetch User Data sorted !!
   Future<void> fetchUserData(BuildContext context) async {
 
     try {
@@ -83,9 +298,8 @@ class ExploreController extends GetxController {
       currentUser = FirebaseAuth.instance.currentUser;
       var currentUserData = currentUserController.currentUserData.value;
 
-      if(currentUserData == null){
-        await currentUserController.fetchUserDataUid(context);
-      }
+      await currentUserController.fetchUserDataUid(context);
+
 
       String? whatAreYouLookingFor = currentUserController.currentUserData.value?.whatAreYouLookingFor;
 
@@ -96,25 +310,25 @@ class ExploreController extends GetxController {
       QuerySnapshot usersSnapshot = await FirebaseFirestore.instance
           .collection('Users')
           .where('isRegistered', isEqualTo: true)
+          .where('deactivate', isEqualTo: false)
           .get();
 
-      if(!isFullDataFetchRqd.value){
-        bool hasFlat = false;
-        if(whatAreYouLookingFor == 'Flat'){
-          hasFlat = true;
-        }
-        if(hasFlat){
-          usersSnapshot = await FirebaseFirestore.instance
-              .collection('Users')
-              .where('isRegistered', isEqualTo: true)
-              .where('hasFlat', isEqualTo: true)
-              .get();
-        }
+      bool hasFlat = false;
+      if(whatAreYouLookingFor == 'Flat'){
+        hasFlat = true;
+      }else if(whatAreYouLookingFor == 'Roomie'){
+        hasFlat = false;
+      }
+      if(whatAreYouLookingFor != 'Both'){
+        usersSnapshot = await FirebaseFirestore.instance
+            .collection('Users')
+            .where('isRegistered', isEqualTo: true)
+            .where('hasFlat', isEqualTo: hasFlat)
+            .get();
       }
 
+
       swipeItems.value.clear();
-
-
 
       for (var doc in usersSnapshot.docs) {
         Map<String, dynamic>? userData = doc.data() as Map<String, dynamic>?;
@@ -144,7 +358,8 @@ class ExploreController extends GetxController {
           // print("-------------------overall-------------------------");
           // log("-----overall-------${user}");
           // print("--------------------------------------------");//
-          // print("------------user ${user.userData.userId} registered = ${jsonEncodableData['isRegistered']} ----------------");
+          //
+          // print("------------user ${user.userData.userId} registered = ${jsonEncodableData['isRegistered']} -----hasFlat = $deactivate-----------");
 
           // log("------------likedUser---------------- ${user.likedProfiles?.length}");
           // log("------------filteredUser---------------- ${filteredUser(user: user)}");
@@ -154,103 +369,177 @@ class ExploreController extends GetxController {
           // log("----------is workingg :${user.userData.userId=='wZ3nVtfuIGZkm7cKZ2cxwHqyUeH2'} ${userData.length}");
           // print("----------is workingg : $deactivate");//
 
-          // print(" _1____ ${currentUserController.currentUserData.value!.userData.userId != user.userData.userId} __________2 _____ ${!deactivate} _____________3 _____ ${filteredUser(user : user)}");
-
-
           if (currentUserController.currentUserData.value!.userData.userId != user.userData.userId
               && !deactivate
-              && filteredUser(user : user)
+              && filteredUser(user : user,)
           ) {
+            List<Map<String , dynamic>>usersWithDistance = [];
 
-            swipeItems.value.add(
-              SwipeItem(
-                content: user,
-                nopeAction: () {
-                  exploreRepository.addToDislikedProfiles(
-                    dislikedUserId: user.userData.userId,
-                    context: context,
-                  );
-                },
-                likeAction: () {
-                  exploreRepository.addToLikedProfiles(
-                    likedUserId: user.userData.userId,
-                    context: context,
-                  );
 
-                  List<String>? tokens =  user.fcm_token as List<String>? ?? [];
-                  String myName = currentUserData?.tellUsAboutYourself.fullName ?? 'Someone';
-                  for(String  e in tokens) NotificationService().sendPushNotification(e, '$myName Liked Your Profile', '$myName Liked Your Profile');
+            // Calculate the distance from the current user to the profile user
+            double? userLat = double.parse(user.tellUsAboutYourself.latitude ?? '0');
+            double? userLon = double.parse(user.tellUsAboutYourself.longitude ?? '0');
+            double? currentUserLat = double.parse(currentUserData?.tellUsAboutYourself.latitude ?? '0');
+            double? currentUserLon = double.parse(currentUserData?.tellUsAboutYourself.longitude ?? '0');
+            if (userLat != null && userLon != null && currentUserLat != null && currentUserLon != null) {
+              double distance = calculateDistance(currentUserLat, currentUserLon, userLat, userLon);
+              usersWithDistance.add({
+                'user': user,
+                'distance': distance,
+              });
+              // log("-----user distance = ${distance} : useruid = ${user.userData.userId} user location = ${user.tellUsAboutYourself.location}  ");
 
-                },
-                superlikeAction: () => log("Superliked: ${user.userData.name}"),
-                // onSlideUpdate: (SlideRegion? region) async {
-                //   log("Region : $region ------------------------");
-                //
-                //   if (region == SlideRegion.inLikeRegion) {
-                //     ScaffoldMessenger.of(context).showSnackBar(
-                //       SnackBar(
-                //         content: Row(
-                //           children: [
-                //             Icon(Icons.favorite, color: Colors.white),
-                //             SizedBox(width: 10),
-                //             Text('${user.tellUsAboutYourself.fullName} Liked!', style: TextStyle(color: Colors.white)),
-                //           ],
-                //         ),
-                //         backgroundColor: Colors.green,
-                //         behavior: SnackBarBehavior.floating,
-                //         duration: Duration(seconds: 1),
-                //       ),
-                //     );
-                //   } else if (region == SlideRegion.inNopeRegion) {
-                //     ScaffoldMessenger.of(context).showSnackBar(
-                //       SnackBar(
-                //         content: Row(
-                //           children: [
-                //             Icon(Icons.close, color: Colors.white),
-                //             SizedBox(width: 10),
-                //             Text('${user.tellUsAboutYourself.fullName} Disliked!', style: TextStyle(color: Colors.white)),
-                //           ],
-                //         ),
-                //         backgroundColor: Colors.red,
-                //         behavior: SnackBarBehavior.floating,
-                //         duration: Duration(seconds: 1),
-                //       ),
-                //     );
-                //   } else if (region == null) {
-                //     log("User stopped swiping or returned to center.");
-                //   }
-                // }
-              ),
-            );
+            }
 
-            // log("========We ARE IN ${user.userData.userId} ${swipeItems.length}");
-            // print("========We ARE IN ${user.userData.userId} ${swipeItems.length}");
+
+            // Sort the users by distance (closest first)
+            usersWithDistance.sort((a, b) => a['distance'].compareTo(b['distance']));
+
+            log("-----usersWithDistance= ${usersWithDistance}  is user with distance" );
+            // Add the users to swipeItems in sorted order
+            for (var userWithDistance in usersWithDistance) {
+              log("-----------------${filterController.isFilterRequired.value}  ${userWithDistance['distance']}-----------------");
+              var user =userWithDistance['user'];
+              // print("user distance = ${userWithDistance['distance']} : user location = ${user.tellUsAboutYourself.location}  ");
+              // log("-----user distance = ${userWithDistance['distance']} : user location = ${user.tellUsAboutYourself.location}  ");
+              swipeItems.value.add(
+                SwipeItem(
+                  content:  user,
+                  nopeAction: () {
+
+                    try{
+
+                      log("-----------------${filterController.isFilterRequired.value}  ${userWithDistance['distance']}-----------------");
+
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(
+                          content: Row(
+                            children: [
+                              Icon(Icons.heart_broken, color: Colors.white), // Heart icon
+                              SizedBox(width: 10),
+                              Text('${user.tellUsAboutYourself.fullName} Disliked!', style: TextStyle(color: Colors.white)),
+                            ],
+                          ),
+                          backgroundColor: Colors.red,  // Green background
+                          behavior: SnackBarBehavior.floating, // Floating style Snackbar
+                          duration: Duration(seconds: 2), // Duration for visibility
+                        ),
+                      );
+                      exploreRepository.addToDislikedProfiles(
+                        dislikedUserId: user.userData.userId,
+                        context: context,
+                      );
+
+                    }catch(e,s){
+                      log("Error in nopeAction: $e $s");
+                    }
+                  },
+                  likeAction: () {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(
+                        content: Row(
+                          children: [
+                            Icon(Icons.favorite, color: Colors.white), // Heart icon
+                            SizedBox(width: 10),
+                            Text('${user?.tellUsAboutYourself.fullName} Liked!', style: TextStyle(color: Colors.white)),
+                          ],
+                        ),
+                        backgroundColor: Colors.green,  // Green background
+                        behavior: SnackBarBehavior.floating, // Floating style Snackbar
+                        duration: Duration(seconds: 2), // Duration for visibility
+                      ),
+                    );
+                    exploreRepository.addToLikedProfiles(
+                      likedUserId: user.userData.userId,
+                      context: context,
+                    );
+
+                    List<String>? tokens =  user.fcm_token as List<String>? ?? [];
+                    String myName = currentUserData?.tellUsAboutYourself.fullName ?? 'Someone';
+                    for(String  e in tokens) NotificationService().sendPushNotification(e, '$myName Liked Your Profile', '$myName Liked Your Profile');
+
+                  },
+                  superlikeAction: () => log("Superliked: ${user.userData.name}"),
+                  // onSlideUpdate: (SlideRegion? region) async {
+                  //   log("Region : $region ------------------------");
+                  //
+                  //   if (region == SlideRegion.inLikeRegion) {
+                  //     ScaffoldMessenger.of(context).showSnackBar(
+                  //       SnackBar(
+                  //         content: Row(
+                  //           children: [
+                  //             Icon(Icons.favorite, color: Colors.white),
+                  //             SizedBox(width: 10),
+                  //             Text('${user.tellUsAboutYourself.fullName} Liked!', style: TextStyle(color: Colors.white)),
+                  //           ],
+                  //         ),
+                  //         backgroundColor: Colors.green,
+                  //         behavior: SnackBarBehavior.floating,
+                  //         duration: Duration(seconds: 1),
+                  //       ),
+                  //     );
+                  //   } else if (region == SlideRegion.inNopeRegion) {
+                  //     ScaffoldMessenger.of(context).showSnackBar(
+                  //       SnackBar(
+                  //         content: Row(
+                  //           children: [
+                  //             Icon(Icons.close, color: Colors.white),
+                  //             SizedBox(width: 10),
+                  //             Text('${user.tellUsAboutYourself.fullName} Disliked!', style: TextStyle(color: Colors.white)),
+                  //           ],
+                  //         ),
+                  //         backgroundColor: Colors.red,
+                  //         behavior: SnackBarBehavior.floating,
+                  //         duration: Duration(seconds: 1),
+                  //       ),
+                  //     );
+                  //   } else if (region == null) {
+                  //     log("User stopped swiping or returned to center.");
+                  //   }
+                  // }
+                ),
+              );
+
+              // log("========We ARE IN ${user.userData.userId} ${swipeItems.length}");
+              // print("========We ARE IN ${user.userData.userId} ${swipeItems.length}");
+
+            }
+
+
           }
 
-          // print("------------ swipe items ${swipeItems.length} ----------------");
+          matchEngine = MatchEngine(swipeItems: swipeItems.value);
 
-        } else {
-          // print("User data is null for document ID");
+          // print("-------------------------------list ------${swipeItems.length} ");
+          swipeItems.refresh();
+          update(); // Notify UI to rebuild
         }
       }
-      matchEngine = MatchEngine(swipeItems: swipeItems.value);
+      if(swipeItems.isEmpty && currentUserController.isFullDataFetchRqd.value){
 
-      // print("-------------------------------list ------${swipeItems.length} ");
-      swipeItems.refresh();
-      update(); // Notify UI to rebuild
-    } catch (e, stackTrace) {
+        // MySnackBar.showError(message: "No More Profile available in ${(10*currentUserController.rangeFactor.value)} KM ", context: context);
+        MySnackBar.showToast(message: "No More Profile available in ${(10*currentUserController.rangeFactor.value)} KM ");
+        if(10*currentUserController.rangeFactor.value <= 200 ){
+          currentUserController.rangeFactor.value *=2;
+        }
+        log("-------------------------------list ------${currentUserController.rangeFactor.value} ");
+      }
+      log("-------------------------------list ------${swipeItems.length} ");
+    }
+    catch (e, stackTrace) {
       log("Error fetching user data: $e $stackTrace");
     } finally {
       matchEngine = MatchEngine(swipeItems:swipeItems.value );
       isLoading.value = false;
-      isFullDataFetchRqd.value = false;
+      currentUserController.isFullDataFetchRqd.value = false;
       isUserFetched.value = true;
       isProfileLoadRequired.value = false;
       // print("------------------------finally-----------------------${swipeItems.length}-----------------------------------------------");
     }
-
-
   }
+
+  ///*******
+
 
   // Future<void> fetchUserDataForFlat(BuildContext context) async {
   //   isLoadingFlat.value = true;
@@ -343,47 +632,37 @@ class ExploreController extends GetxController {
   //   }
   // }
 
-  Future<void> initilizeSwipeCard() async {
-    // Add a SwipeItem for this user
-    swipeItems..add(
-      SwipeItem(
-        content: userModel.value,
-        likeAction: () {
-          log("Liked: ${userModel.value?.userData.name}");
-        },
-        nopeAction: () {
-          log("Nope: ${userModel.value?.userData.name}");
-        },
-        superlikeAction: () {
-          log("Superliked: ${userModel.value?.userData.name}");
-        },
-      ),
-    );
-
-    // Initialize the MatchEngine with the swipeItems.value
-    matchEngine = MatchEngine(swipeItems: swipeItems.value);
-    swipeItems.refresh();
-
-    //***************************************** Flat Card Initialization *******************************
-
-
-  }
+  // Future<void> initilizeSwipeCard() async {
+  //   // Add a SwipeItem for this user
+  //   swipeItems..add(
+  //     SwipeItem(
+  //       content: userModel.value,
+  //       likeAction: () {
+  //         log("Liked: ${userModel.value?.userData.name}");
+  //       },
+  //       nopeAction: () {
+  //         log("Nope: ${userModel.value?.userData.name}");
+  //       },
+  //       superlikeAction: () {
+  //         log("Superliked: ${userModel.value?.userData.name}");
+  //       },
+  //     ),
+  //   );
+  //
+  //   // Initialize the MatchEngine with the swipeItems.value
+  //   matchEngine = MatchEngine(swipeItems: swipeItems.value);
+  //   swipeItems.refresh();
+  //
+  //   //***************************************** Flat Card Initialization *******************************
+  //
+  //
+  // }
 
   Future<void> initilisation(BuildContext context)async{
+    print("------------------------initilisation-----------------------");
     currentUserController = Get.put(CurrentUserController());
     filterController = Get.put(FilterExploreController());
-
-    ExploreController controller = Get.put(ExploreController());
-
-    // // Listen to changes in isInitialise and trigger setState()
-    // ever(filterController.isFilterRequired, (bool value) {
-    //   setState(() {}); // Rebuilds the screen when the RxBool changes
-    // });
-
-    await currentUserController.fetchUserDataUid(context);
-
-    // controller.fetchCurrentUser(context);
-    await controller.fetchUserData(context);
+    await fetchUserData(context);
   }
 }
 

@@ -3,17 +3,18 @@ import 'dart:developer';
 import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:roomate/core/common/controller/current_user_controller.dart';
+import 'package:roomate/core/snackBar/mySncakBar.dart';
 import 'package:roomate/features/explore/controller/explore_controller.dart';
 import 'package:roomate/features/flat_personal_profile_screen/model/blocked_user_model.dart';
 
 import '../../data/models/overrall_model.dart';
 import '../../features/explore/widget/filter_explore_widget.dart';
 import 'calculate_age.dart';
+import 'calculate_distance.dart';
 import 'is_in_range.dart';
 
 bool filteredUser({required OverallModel user}) {//
 
-  // print("))))))))))))))))))))))))))))))))))))))))))))))${user.userData.userId}");
   late FilterExploreController filterController = Get.put(FilterExploreController());
   late CurrentUserController currentUserController = Get.put(CurrentUserController());
   late ExploreController exploreController = Get.put(ExploreController());
@@ -37,7 +38,7 @@ bool filteredUser({required OverallModel user}) {//
   // log("isFilterRequired =================== ${filterController.isFilterRequired.value}");
   // print("isFilterRequired =================== ${filterController.isFilterRequired.value}");
   if (filterController.isFilterRequired.value==false ){
-    return filteredByRoomiePreference(user: user);
+    return filteredByRoomiePreference(user: user, curUser: curUser);
   }
 
   // print("----------01-- $minRent $maxRent------ $minAge   $maxAge $male------ $female ------------>-----------");
@@ -69,7 +70,7 @@ bool filteredUser({required OverallModel user}) {//
   double lonB = user.tellUsAboutYourself.latitude.isEmpty ? 0 : double.parse(user.tellUsAboutYourself.longitude);
 
 
-     bool result = true ;
+  bool result = true ;
 
 
   // log("----------uid === -${user.userData.userId}------------------");
@@ -125,8 +126,9 @@ bool filteredUser({required OverallModel user}) {//
 
 
   if(result){
+
     result = isInRange(latA: latA, lonA: lonA, latB: latB, lonB: lonB, minDistance: minArea, maxDistance: maxArea);
-    // log("-----------InisInRange -----$result  ---- ${user.tellUsAboutYourself.location}------------ ");
+    // log("----------my location ${currentUserController.currentUserData.value!.tellUsAboutYourself.location}-----InisInRange -----$result  ----User Name ${user.tellUsAboutYourself.fullName} ${user.userData.userId}");
   }
   // print("-------CHECKING FALSE CONDITION---interests----InisInRange -----$result  ---- ${user.tellUsAboutYourself.location}-------------.>--------");
   log("");
@@ -145,7 +147,6 @@ bool isUidAllowed(String uid, List<BlockUserModel>? blockedUsers, List<Profile>?
       if (blockedUser.blockedUserUid == uid) {
         return false; // UID found in blocked users
       }
-
     }
   }
 
@@ -163,10 +164,15 @@ bool isUidAllowed(String uid, List<BlockUserModel>? blockedUsers, List<Profile>?
   return true; // UID not found in either list
 }
 
-bool filteredByRoomiePreference({required OverallModel user}) {
+bool filteredByRoomiePreference({required OverallModel user,required OverallModel curUser}) {
 
   // late FilterExploreController filterController = Get.put(FilterExploreController());
   late CurrentUserController currentUserController = Get.put(CurrentUserController());
+
+  double latA = double.parse(currentUserController.currentUserData.value!.tellUsAboutYourself.latitude);
+  double lonA = double.parse(currentUserController.currentUserData.value!.tellUsAboutYourself.longitude);
+  double latB = user.tellUsAboutYourself.latitude.isEmpty ? 0 : double.parse(user.tellUsAboutYourself.latitude);
+  double lonB = user.tellUsAboutYourself.latitude.isEmpty ? 0 : double.parse(user.tellUsAboutYourself.longitude);
 
   var curUser = currentUserController.currentUserData.value;
   if(curUser == null) return false;
@@ -189,9 +195,8 @@ bool filteredByRoomiePreference({required OverallModel user}) {
 
   //other user data
 
-
-   var tellUsOther = user.tellUsAboutYourself;
-   int ageOther = int.parse (calculateAge(int.parse(tellUsOther.dayOfBirth), int.parse(tellUsOther.monthOfBirth), int.parse(tellUsOther.yearOfBirth)) );
+  var tellUsOther = user.tellUsAboutYourself;
+  int ageOther = int.parse (calculateAge(int.parse(tellUsOther.dayOfBirth), int.parse(tellUsOther.monthOfBirth), int.parse(tellUsOther.yearOfBirth)) );
   String genderOther = tellUsOther.gender;
   // String drinkingOther = roomiePreferenceOther.drinking;
   // String smokingOther = roomiePreferenceOther.smoking;
@@ -213,14 +218,7 @@ bool filteredByRoomiePreference({required OverallModel user}) {
   // double latB = double.parse(user.tellUsAboutYourself.latitude);
   // double lonB = double.parse(user.tellUsAboutYourself.longitude);
 
-
   bool result = true ;
-
-  // log("-----------*************************************------------------");
-  // log(" ");
-  // log(" ");
-  // log("$latA $lonA $latB $lonB $minArea $maxArea");
-
 
 
   if(result &&  minAge != 0 && maxAge != 0){
@@ -236,6 +234,18 @@ bool filteredByRoomiePreference({required OverallModel user}) {
     result = lookingForGenderList.contains(genderOther)  ;
     // log("----------01--result OTHER = genders.contains(userGender) $result------------>-----------------------");
     // print("----------01--result OTHER = genders.contains(userGender) $result------------>-----------------------");
+  }
+
+  if(result){
+
+
+    if(currentUserController.isFullDataFetchRqd.value){
+      result = isInRange(latA: latA, lonA: lonA, latB: latB, lonB: lonB, minDistance: 0, maxDistance: 10.0*(currentUserController.rangeFactor.value));
+    }else{
+      result = isInRange(latA: latA, lonA: lonA, latB: latB, lonB: lonB, minDistance: 0, maxDistance: 10.0);
+    }
+    // log("----------my location ${currentUserController.currentUserData.value!.tellUsAboutYourself.location}-----InisInRange -----$result  ----User Name ${user.tellUsAboutYourself.fullName} ${user.userData.userId}");
+    //  if(result) log("${user.userData.userId} : ${user.tellUsAboutYourself.location}");
   }
 
   // log("------userid - ${user.userData.userId}----01--result OTHER = genders.contains(userGender) $result------------>-----------------------");

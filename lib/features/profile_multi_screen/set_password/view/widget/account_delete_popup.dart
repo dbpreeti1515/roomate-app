@@ -13,7 +13,9 @@ import 'package:roomate/core/snackBar/mySncakBar.dart'; // Import Firebase Authe
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:roomate/features/profile_screen/controller/profile_screen_controller.dart';
 import 'package:roomate/features/sign_in/view/controller/signin_controller.dart';
-import 'package:sign_in_with_apple/sign_in_with_apple.dart'; // Import Google Sign In
+import 'package:sign_in_with_apple/sign_in_with_apple.dart';
+
+import '../../../../../data/repositories/auth_repository.dart'; // Import Google Sign In
 
 void showDeleteAccountDialog(
     BuildContext context,
@@ -283,10 +285,11 @@ Future<void> _deleteAccount(User user, BuildContext context) async {
 
     // Show success message
     MySnackBar.showSuccess(message: "Account Deleted Successfully", context: context);
-
+    await AuthRepository().logout(context);
+    // Get.delete<CurrentUserController>(); // Navigate to login or initial screen
+    Get.deleteAll();
     // Debug: Show that we're about to navigate to the sign-in screen
     print("🔄 Navigating to sign-in screen...");
-    Get.delete<CurrentUserController>(); // Navigate to login or initial screen
 //
     // Hide loader overlay after successful deletion
     context.loaderOverlay.hide();
@@ -465,8 +468,9 @@ Future<void> deleteUserAccountt(User user, BuildContext context) async {
 
     // Make sure context is still valid for navigation
     if (context.mounted) {
+      await AuthRepository().logout(context);
+      Get.deleteAll();
       MySnackBar.showSuccess(message: "Account Deleted Successfully", context: context);
-
       context.goNamed(RouteConstants.signin_screen); // Replace 'sign_in' with the correct route name for your sign-in screen
     }
     print("Add Snackbar");

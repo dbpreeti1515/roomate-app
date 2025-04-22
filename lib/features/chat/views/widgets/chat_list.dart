@@ -65,16 +65,8 @@ class _ChatListState extends State<ChatList> {
                   controller.chatRoomDisplayList.value[index].unreadCount > 0;
 
               return InkWell(
-                onTap: () {
-                  // Get.toNamed(
-                  //   RouteConstants.CHATE_DETAIL_SCREEN,
-                  //   arguments: {
-                  //     'Value':
-                  //     controller.chatRoomDisplayList.value[index].chatRoom,
-                  //     'UserName':
-                  //     controller.chatRoomDisplayList.value[index].userName,
-                  //   },
-                  // );
+                onTap: () async {
+                  await controller.currentUserController.fetchUserDataUid(context);
                   var currentUserBlockList = controller.currentUserController
                           .currentUserData.value?.blockedUsers ??
                       [];

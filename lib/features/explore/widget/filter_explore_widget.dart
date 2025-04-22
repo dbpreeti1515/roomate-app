@@ -3,6 +3,7 @@ import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:roomate/core/common/controller/current_user_controller.dart';
 import 'package:roomate/core/components/appbar/inner_app_bar.dart';
 import 'package:roomate/core/routes/route_constant.dart';
 import 'package:roomate/features/explore/controller/explore_controller.dart';
@@ -12,6 +13,7 @@ import 'package:roomate/features/tell_us_about_yourself/controller/tell_us_about
 import '../../../../core/common/common_widget.dart';
 import '../../../../theme/theme_helper.dart';
 import '../../../core/constant/app_images.dart';
+import '../../../core/snackBar/mySncakBar.dart';
 import '../../tell_us_about_yourself/view/widget/my_choice_clip.dart';
 import 'my_choice_clip_filter.dart';
 
@@ -150,11 +152,11 @@ class FilterExploreController extends GetxController {
 }
 
 class FilterExploreScreen extends StatelessWidget {
-
+BuildContext xContext;
   final FilterExploreController controller = Get.put(FilterExploreController());
   final TellMeAboutUrController tellMeAboutUrController = Get.put(TellMeAboutUrController());
-
-   FilterExploreScreen({super.key});
+  // BuildContext context1 ;
+  FilterExploreScreen( {super.key,required this.xContext});
 
   @override
   Widget build(BuildContext context) {
@@ -162,220 +164,227 @@ class FilterExploreScreen extends StatelessWidget {
     final width = MediaQuery.of(context).size.width;
     final height = MediaQuery.of(context).size.height;
 
-    return Scaffold(
-      backgroundColor: Colors.white,
-      appBar: AppBar(
+    return GestureDetector(
+      onTap: (){
+        FocusScope.of(context).unfocus();
+      },
+      child: Scaffold(
         backgroundColor: Colors.white,
-        elevation: 0,
-        leading: IconButton(
-          icon: Icon(Icons.arrow_back_ios, color: Colors.black, size: width * 0.05),
-          onPressed: () => Navigator.of(context).pop(),
-        ),
-        title: Text(
-          'Filters',
-          style: theme.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w500),
-        ),
-        actions: [
-          Padding(
-            padding: EdgeInsets.all(8.0),
-            child: Center(
-              child: GestureDetector(
-                onTap: () async {
-                  controller.clearAllFilters();
-                  controller.isFilterRequired.value = false;
-                  ExploreController exploreController = Get.put( ExploreController() );
-                  exploreController.swipeItems.value = [];
-                  // log("apply filter triggered _____________________________");
-                  exploreController.isLoading.value = true ;
+        appBar: AppBar(
+          backgroundColor: Colors.white,
+          elevation: 0,
+          leading: IconButton(
+            icon: Icon(Icons.arrow_back_ios, color: Colors.black, size: width * 0.05),
+            onPressed: () => Navigator.of(context).pop(),
+          ),
+          title: Text(
+            'Filters',
+            style: theme.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w500),
+          ),
+          actions: [
+            Padding(
+              padding: EdgeInsets.all(8.0),
+              child: Center(
+                child: GestureDetector(
+                  onTap: () async {
+                    controller.clearAllFilters();
+                    controller.isFilterRequired.value = false;
+                    ExploreController exploreController = Get.put( ExploreController() );
+                    exploreController.swipeItems.value = [];
+                    // log("apply filter triggered _____________________________");
+                    exploreController.isLoading.value = true ;
 
-                  await exploreController.initilisation(context);
-                },//
-                child: Text(
-                  'CLEAR ALL',
-                  style: theme.textTheme.bodyMedium?.copyWith(
-                    color: theme.primaryColor,
-                    fontWeight: FontWeight.bold,
+                    Navigator.pop(context);
+                    MySnackBar.showToast(message : "Filter Cleared! Roomie Preference Activated Again");
+                    await exploreController.initilisation(context);
+                  },//
+                  child: Text(
+                    'CLEAR ALL',
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                      color: theme.primaryColor,
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
                 ),
               ),
             ),
-          ),
-        ],
+          ],
 
-      ),
-      body: SingleChildScrollView(
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16.0),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              // Age Range Section
-              CW.buildAgeRangeSection(context, title: 'Age Range', minAgeController: controller.minAgeController, maxAgeController : controller.maxAgeController),
+        ),
+        body: SingleChildScrollView(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16.0),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                // Age Range Section
+                CW.buildAgeRangeSection(context, title: 'Age Range', minAgeController: controller.minAgeController, maxAgeController : controller.maxAgeController),
 
-              Divider(
-                height: height*0.05,
-                color: Colors.grey.withOpacity(0.4),
-              ),
-
-
-              // Location Range Section with Sliders and Input Fields
-              buildRangeSection(
-                context,
-                'Location (in km) : ',
-                controller.locationRange,
-                controller.locationMinController,
-                controller.locationMaxController,
-                unit: 'km',
-                minRange: 0,
-                maxRange: 100,
-              ),
-
-              Divider(
-                height: height*0.05,
-                color: Colors.grey.withOpacity(0.4),
-
-              ),
-
-              RoomieFlatSelectionWidget(),
-
-              Divider(
-                height: height*0.05,
-                color: Colors.grey.withOpacity(0.4),
-
-              ),
-
-              // Rent Range Section with Sliders and Input Fields
-              buildRangeSection(
-                context,
-                'Rent',
-                controller.rentRange,
-                controller.rentMinController,
-                controller.rentMaxController,
-                unit: 'Rs',
-                minRange: 1000,
-                maxRange: 99000,
-              ),
-
-              Divider(
-                height: height*0.05,
-                color: Colors.grey.withOpacity(0.4),
-
-              ),
-
-              // Gender Section
-              Text(
-                'Gender :',
-                style: theme.textTheme.bodyLarge?.copyWith(
-                  fontWeight: FontWeight.w600,
-                  fontSize: width * 0.041,
+                Divider(
+                  height: height*0.05,
+                  color: Colors.grey.withOpacity(0.4),
                 ),
-              ),
-              Obx(() => Row(
-                children: [
-                  Checkbox(
-                    checkColor: Colors.white,
-                    value: controller.isMaleSelected.value,
-                    onChanged: (bool? value) {
-                      controller.isMaleSelected.value = value ?? false;
-                    },
-                    activeColor: Colors.teal,
-                  ),
-                  Text('Male', style: theme.textTheme.bodyLarge?.copyWith(
-                    fontSize: width * 0.041,
-                  )),
-                  Checkbox(
-                    checkColor: Colors.white,
-                    value: controller.isFemaleSelected.value,
-                    onChanged: (bool? value) {
-                      controller.isFemaleSelected.value = value ?? false;
-                    },
-                    activeColor: Colors.teal,
-                  ),
-                  Text('Female', style: theme.textTheme.bodyLarge?.copyWith(
-                    fontSize: width * 0.041,
-                  )),
-                  Checkbox(
-                    checkColor: Colors.white,
-                    value: controller.isNonBinarySelected.value,
-                    onChanged: (bool? value) {
-                      controller.isNonBinarySelected.value = value ?? false;
-                    },
-                    activeColor: Colors.teal,
-                  ),
-                  Text('Non-Binary', style: theme.textTheme.bodyLarge?.copyWith(
-                    fontSize: width * 0.041,
-                  )),
-                ],
-              )),
 
-              Divider(
-                height: height*0.1,
-                color: Colors.grey.withOpacity(0.4),
 
-              ),
-
-              // Search by Interests Section
-              Text(
-                'Search By Interests : ',
-                style: theme.textTheme.bodyLarge?.copyWith(
-                  fontWeight: FontWeight.w600,
-                  fontSize: width * 0.041,
+                // Location Range Section with Sliders and Input Fields
+                buildRangeSection(
+                  context,
+                  'Location (in km) ',
+                  controller.locationRange,
+                  controller.locationMinController,
+                  controller.locationMaxController,
+                  unit: 'km',
+                  minRange: 0,
+                  maxRange: 100,
                 ),
-              ),
 
-              SizedBox(
-                height: height*0.02,
-              ),
+                Divider(
+                  height: height*0.05,
+                  color: Colors.grey.withOpacity(0.4),
 
-              Obx(() => Wrap(
-                spacing: 6, // Adjusted for more filters per row
-                runSpacing: 6, // Vertical space between rows
-                children: [
-                  ...MyChoiceClipFilter.buildServiceList(controller.services, context),
-                ],
-              )),
+                ),
 
-              SizedBox(
-                height: height*0.05,
-              )
+                RoomieFlatSelectionWidget(),
 
-            ],
+                Divider(
+                  height: height*0.05,
+                  color: Colors.grey.withOpacity(0.4),
+
+                ),
+
+                // Rent Range Section with Sliders and Input Fields
+                buildRangeSection(
+                  context,
+                  'Rent',
+                  controller.rentRange,
+                  controller.rentMinController,
+                  controller.rentMaxController,
+                  unit: 'Rs',
+                  minRange: 1000,
+                  maxRange: 99000,
+                ),
+
+                Divider(
+                  height: height*0.05,
+                  color: Colors.grey.withOpacity(0.4),
+
+                ),
+
+                // Gender Section
+                Text(
+                  'Gender :',
+                  style: theme.textTheme.bodyLarge?.copyWith(
+                    fontWeight: FontWeight.w600,
+                    fontSize: width * 0.041,
+                  ),
+                ),
+                Obx(() => Row(
+                  children: [
+                    Checkbox(
+                      checkColor: Colors.white,
+                      value: controller.isMaleSelected.value,
+                      onChanged: (bool? value) {
+                        controller.isMaleSelected.value = value ?? false;
+                      },
+                      activeColor: Colors.teal,
+                    ),
+                    Text('Male', style: theme.textTheme.bodyLarge?.copyWith(
+                      fontSize: width * 0.041,
+                    )),
+                    Checkbox(
+                      checkColor: Colors.white,
+                      value: controller.isFemaleSelected.value,
+                      onChanged: (bool? value) {
+                        controller.isFemaleSelected.value = value ?? false;
+                      },
+                      activeColor: Colors.teal,
+                    ),
+                    Text('Female', style: theme.textTheme.bodyLarge?.copyWith(
+                      fontSize: width * 0.041,
+                    )),
+                    Checkbox(
+                      checkColor: Colors.white,
+                      value: controller.isNonBinarySelected.value,
+                      onChanged: (bool? value) {
+                        controller.isNonBinarySelected.value = value ?? false;
+                      },
+                      activeColor: Colors.teal,
+                    ),
+                    Text('Non-Binary', style: theme.textTheme.bodyLarge?.copyWith(
+                      fontSize: width * 0.041,
+                    )),
+                  ],
+                )),
+
+                Divider(
+                  height: height*0.1,
+                  color: Colors.grey.withOpacity(0.4),
+
+                ),
+
+                // Search by Interests Section
+                Text(
+                  'Search By Interests : ',
+                  style: theme.textTheme.bodyLarge?.copyWith(
+                    fontWeight: FontWeight.w600,
+                    fontSize: width * 0.041,
+                  ),
+                ),
+
+                SizedBox(
+                  height: height*0.02,
+                ),
+
+                Obx(() => Wrap(
+                  spacing: 6, // Adjusted for more filters per row
+                  runSpacing: 6, // Vertical space between rows
+                  children: [
+                    ...MyChoiceClipFilter.buildServiceList(controller.services, context),
+                  ],
+                )),
+
+                SizedBox(
+                  height: height*0.05,
+                )
+
+              ],
+            ),
           ),
         ),
-      ),
 
-      bottomNavigationBar: InkWell(
-        onTap: () async {
-          controller.isLoadingApply.value= true;
+        bottomNavigationBar: InkWell(
+          onTap: () async {
+            controller.isLoadingApply.value= true;
 
-          ExploreController exploreController = Get.put( ExploreController() );
-          exploreController.swipeItems.value = [];
-          // controller.appliedFilter.value = true ;
-          controller.isFilterRequired.value = true ;
-          // log("apply filter triggered _____________________________");
-          exploreController.isLoading.value = true ;
+            ExploreController exploreController = Get.put( ExploreController() );
+            exploreController.swipeItems.value = [];
+            // controller.appliedFilter.value = true ;
+            controller.isFilterRequired.value = true ;
+            // log("apply filter triggered _____________________________");
+            exploreController.isLoading.value = true ;
 
-          await exploreController.initilisation(context);
+            await exploreController.initilisation(xContext);
 
-          // context.pushReplacementNamed(RouteConstants.custom_bottom_bar);
+            // context.pushReplacementNamed(RouteConstants.custom_bottom_bar);
 
-          Future.delayed(Duration(seconds: 4), (){
-            controller.isLoadingApply.value= false;
+            Future.delayed(Duration(seconds: 4), (){
+              controller.isLoadingApply.value= false;
 
-            Navigator.pop(context);
-          },);
-        },
-        child: Container(
-          color: theme.primaryColor,
-          height: 60,
-          child: Obx(
-             () =>  Center(
+              Navigator.pop(context);
+            },);
+          },
+          child: Container(
+            color: theme.primaryColor,
+            height: 60,
+            child: Obx(
+                  () =>  Center(
                 child:controller.isLoadingApply.value ? CircularProgressIndicator(color: Colors.white,) : Text(
                   'Apply Filters',
                   style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
                 ),
               ),
 
+            ),
           ),
         ),
       ),
@@ -538,14 +547,17 @@ class FilterExploreScreen extends StatelessWidget {
       String title,
       Rx<RangeValues> rangeValues,
       TextEditingController minController,
-      TextEditingController maxController, {
+
+      TextEditingController maxController,
+      {
         required String unit,
         required double minRange,
         required double maxRange,
-      }) {
+      }
+      ) {
     final width = MediaQuery.of(context).size.width;
     final height = MediaQuery.of(context).size.height;
-
+    CurrentUserController currentUserController = Get.put(CurrentUserController());
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -556,6 +568,13 @@ class FilterExploreScreen extends StatelessWidget {
             fontSize: width * 0.041,
           ),
         ),
+        unit == 'km' ? Text(
+          'My Location : ${currentUserController.currentUserData.value?.tellUsAboutYourself.location}',
+          style: theme.textTheme.bodyLarge?.copyWith(
+            fontWeight: FontWeight.w500,
+            fontSize: width * 0.031,
+          ),
+        ) : SizedBox(),
         Obx(() => Column(
           children: [
             // Slider
@@ -685,7 +704,7 @@ class FilterExploreScreen extends StatelessWidget {
 
   Future<void> showFilterExploreScreen(BuildContext context) async {
     await showModalBottomSheet(
-      context: context,
+      context: xContext,
       isScrollControlled: true,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
@@ -693,7 +712,7 @@ class FilterExploreScreen extends StatelessWidget {
       builder: (BuildContext context) {
         return FractionallySizedBox(
           heightFactor: 0.9, // This sets the height of the bottom sheet to 90% of the screen height
-          child: FilterExploreScreen(),
+          child: FilterExploreScreen(xContext: xContext,),
         );
       },
     );

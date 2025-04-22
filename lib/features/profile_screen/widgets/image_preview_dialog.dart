@@ -13,7 +13,7 @@ class ImagePreviewDialog extends StatelessWidget {
   final VoidCallback onReplace;
   final BuildContext context;
 
-   ImagePreviewDialog({
+  ImagePreviewDialog({
     super.key,
     required this.imagePath,
     required this.onSave,
@@ -24,6 +24,7 @@ class ImagePreviewDialog extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final ProfileScreenController profileScreenController = Get.put(ProfileScreenController(context));
+
     return Dialog(
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
       child: Padding(
@@ -55,6 +56,7 @@ class ImagePreviewDialog extends StatelessWidget {
                 ElevatedButton(
                   onPressed: (){
                     Navigator.pop(context);
+                    profileScreenController.isLoading.value = false;
                   },
                   style: ElevatedButton.styleFrom(
                     backgroundColor: Colors.grey[300],
@@ -63,15 +65,15 @@ class ImagePreviewDialog extends StatelessWidget {
                   child: Text("Cancel"),
                 ),
                 Obx(
-                   () {
-                    return ElevatedButton(
-                      onPressed: onSave,
-                      style: ElevatedButton.styleFrom(//
-                        minimumSize: const Size(140, 60), // Set width and height//
-                      ),
-                      child: profileScreenController.isLoading.value ? CircularProgressIndicator( color: Colors.white,strokeWidth: 4,) :  Text("Save", style: TextStyle(color: Colors.white)),
-                    );
-                  }
+                        () {
+                      return ElevatedButton(
+                        onPressed: onSave,
+                        style: ElevatedButton.styleFrom(//
+                          minimumSize: const Size(140, 60), // Set width and height//
+                        ),
+                        child: profileScreenController.isLoading.value ? CircularProgressIndicator( color: Colors.white,strokeWidth: 4,) :  Text("Save", style: TextStyle(color: Colors.white)),
+                      );
+                    }
                 ),
               ],
             ),

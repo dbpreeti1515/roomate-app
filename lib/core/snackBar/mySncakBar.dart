@@ -6,6 +6,7 @@ import 'package:get/get.dart';
 
 import '../components/text/my_textfont.dart';
 import '../constant/app_colors.dart';
+import '../constant/app_sizer.dart';
 import 'AppDebouncer.dart';
 
 class MySnackBar {
@@ -115,6 +116,7 @@ class MySnackBar {
         overlayEntry.remove();
       }
     });
+
   }
 
 
@@ -228,9 +230,9 @@ class MySnackBar {
 
   static void showWarning(
       {String title = 'Check Your Input',
-      required String message,
-      int durationInSeconds = 5,
-      required BuildContext context}) {
+        required String message,
+        int durationInSeconds = 5,
+        required BuildContext context}) {
     var height = MediaQuery.of(context).size.height;
     var width = MediaQuery.of(context).size.width;
     _debouncer.run(() {
@@ -314,17 +316,17 @@ class MySnackBar {
   }
 
 
-  // static void showToast(
-  //     {String message = 'Some thing went wrong. Please try again later.'}) {
-  //   _debouncer.run(() {
-  //     Fluttertoast.showToast(
-  //         msg: message,
-  //         toastLength: Toast.LENGTH_SHORT,
-  //         gravity: ToastGravity.BOTTOM,
-  //         timeInSecForIosWeb: 1,
-  //         backgroundColor: Colors.grey.shade900,
-  //         textColor: Colors.white,
-  //         fontSize: Get.width * 0.03);
-  //   });
-  // }
+  static void showToast(
+      {String message = 'Some thing went wrong. Please try again later.'} ) {
+    _debouncer.run(() {
+      Fluttertoast.showToast(
+          msg: message,
+          toastLength: Toast.LENGTH_SHORT,
+          gravity: ToastGravity.BOTTOM,
+          timeInSecForIosWeb: 2,
+          backgroundColor: Colors.grey.shade900,
+          textColor: Colors.white,
+          fontSize: AppRes.width*0.041);
+    });
+  }
 }

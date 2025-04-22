@@ -7,7 +7,7 @@ import '../controller/roomie_preference_controller.dart';
 
 class RoomiePreferenceScreen extends StatelessWidget {
   final RoomiePreferenceController controller =
-      Get.put(RoomiePreferenceController());
+  Get.put(RoomiePreferenceController());
 
   RoomiePreferenceScreen({super.key});
 
@@ -17,203 +17,202 @@ class RoomiePreferenceScreen extends StatelessWidget {
     final height = MediaQuery.of(context).size.height;
 
     return Obx(
-      () => GestureDetector(
-        onTap: () => FocusScope.of(context).unfocus(),
-        child: Stack(children: [
-          GestureDetector(
-            onTap: () => FocusScope.of(context).unfocus(),
-            child: Scaffold(
-              appBar: PreferredSize(
-                preferredSize: Size.fromHeight(height * 0.09),
-                child: Column(
-                  children: [
-                    InnerAppBar(
-                      arrowColor: Colors.black,
-                      title: 'Roomie Preferences',
-                      isBack: true,
-                      centerTitle: true,
-                      onTap: () => Navigator.pop(context),
-                    ),
-                  ],
-                ),
+          () => Stack(children: [
+        GestureDetector(
+          onTap:  (){
+            FocusScope.of(context).requestFocus(FocusNode());
+          },
+          child: Scaffold(
+            appBar: PreferredSize(
+              preferredSize: Size.fromHeight(height * 0.09),
+              child: Column(
+                children: [
+                  InnerAppBar(
+                    arrowColor: Colors.black,
+                    title: 'Roomie Preferences',
+                    isBack: true,
+                    centerTitle: true,
+                    onTap: () => Navigator.pop(context),
+                  ),
+                ],
               ),
-              body: LayoutBuilder(
-                builder: (context, constraints) {
-                  return SingleChildScrollView(
-                    child: Padding(
-                      padding: EdgeInsets.all(width * 0.05),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Padding(
-                            padding:
-                                EdgeInsets.symmetric(horizontal: width * 0.05),
-                            child: Text(
-                              'Choose the qualities and habits you value in a roommate to help refine your search.',
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .bodyMedium
-                                  ?.copyWith(color: Colors.black87),
-                              textAlign: TextAlign.center,
-                            ),
+            ),
+            body: LayoutBuilder(
+              builder: (context, constraints) {
+                return SingleChildScrollView(
+                  child: Padding(
+                    padding: EdgeInsets.all(width * 0.05),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Padding(
+                          padding:
+                          EdgeInsets.symmetric(horizontal: width * 0.05),
+                          child: Text(
+                            'Choose the qualities and habits you value in a roommate to help refine your search.',
+                            style: Theme.of(context)
+                                .textTheme
+                                .bodyMedium
+                                ?.copyWith(color: Colors.black87),
+                            textAlign: TextAlign.center,
                           ),
-
-                          SizedBox(height: height * 0.02),
-
-                          // Looking For (Gender Preference)
-                          buildCheckboxSection(
-                            context: context,
-                            title: 'Looking for :',
-                            options: ['Male', 'Female', 'Non-Binary'],
-                            selectedValues: controller.lookingFor,
-                            onChanged: controller.updateLookingFor,
-                          ),
-
-                          Divider(color: Colors.grey.withOpacity(0.5)),
-                          SizedBox(height: height * 0.02),
-
-                          // Preferred Age Section
-                          buildAgeRangeSection(context, controller),
-
-                          SizedBox(height: height * 0.02),
-
-                          Divider(color: Colors.grey.withOpacity(0.5)),
-                          SizedBox(height: height * 0.02),
-
-                          // Drinking Section
-                          buildRadioSection(
-                            // context: context,
-                            title: 'Drinking :',
-                            options: ['Yes', 'Sometimes', 'No'],
-                            selectedValue: controller.drinking,
-                            onChanged: controller.updateDrinking,
-                          ),
-
-                          spacerDivider(height),
-
-                          // Smoking Section
-                          buildRadioSection(
-                            // context: context,
-                            title: 'Smoking :',
-                            options: ['Yes', 'Sometimes', 'No'],
-                            selectedValue: controller.smoking,
-                            onChanged: controller.updateSmoking,
-                          ),
-
-                          spacerDivider(height),
-                          // Diet Section
-                          buildRadioSection(
-                            // context: context,
-                            title: 'Diet :',
-                            options: ['Veg', 'Non-Veg', 'Both'],
-                            selectedValue: controller.diet,
-                            onChanged: controller.updateDiet,
-                          ),
-
-                          spacerDivider(height),
-
-                          // Cleanliness Section
-                          buildRadioSection(
-                            title: 'Cleanliness :',
-                            options: ['Super Tidy', 'Clean', 'Slob'],
-                            selectedValue: controller.cleanliness,
-                            onChanged: controller.updateCleanliness,
-                          ),
-
-                          spacerDivider(height),
-
-                          // Outgoingness Section
-                          buildRadioSection(
-                            title: 'Outgoingness :',
-                            options: ['Extrovert', 'Ambivert', 'Introvert'],
-                            selectedValue: controller.outgoingness,
-                            onChanged: controller.updateOutgoingness,
-                          ),
-
-                          spacerDivider(height),
-
-                          // Relationship Status Section
-                          buildRadioSection(
-                            // context: context,
-                            title: 'Relationship Status :',
-                            options: ['Single', 'Committed', 'Married'],
-                            selectedValue: controller.relationshipStatus,
-                            onChanged: controller.updateRelationshipStatus,
-                          ),
-
-                          spacerDivider(height),
-
-                          // Music Lover Section
-                          buildRadioSection(
-                            // context: context,
-                            title: 'Music Lover :',
-                            options: [
-                              'Music Enthusiast',
-                              'Casual Listener',
-                              'Not Interested'
-                            ],
-                            selectedValue: controller.musicLover,
-                            onChanged: controller.updateMusicLover,
-                          ),
-
-                          spacerDivider(height),
-
-                          // Sleeping Schedule Section
-                          buildRadioSection(
-                            // context: context,
-                            title: 'Sleeping Schedule :',
-                            options: ['Night Owl', 'Morning Bird'],
-                            selectedValue: controller.sleepingSchedule,
-                            onChanged: controller.updatesleepingSchedule,
-                          ),
-
-                          spacerDivider(height),
-
-                          // Spending Habits Section
-                          buildRadioSection(
-                            // context: context,
-                            title: 'Spending Habits :',
-                            options: ['High', 'On a Budget'],
-                            selectedValue: controller.spendingHabits,
-                            onChanged: controller.updatespendingHabits,
-                          ),
-                          SizedBox(height: height * 0.02),
-                        ],
-                      ),
-                    ),
-                  );
-                },
-              ),
-              bottomNavigationBar: Container(
-                color: Colors.white,
-                height: height * 0.1,
-                child: Container(
-                  margin:
-                      EdgeInsets.only(right: width * 0.05, bottom: width * 0.06),
-                  child: Align(
-                    alignment: Alignment.bottomRight,
-                    child: InkWell(
-                      onTap: () {
-                        controller.savePreferences(context);
-                      },
-                      child: Obx(
-                        () => CircleAvatar(
-                          backgroundColor: controller.validateForm() &&
-                                  controller.validatePreferredAge()
-                              ? Theme.of(context).primaryColor
-                              : Colors.black45,
-                          radius: width * 0.06,
-                          child: controller.isSaved.value
-                              ? const Padding(
-                                  padding: EdgeInsets.all(12.0),
-                                  child: CircularProgressIndicator(
-                                    color: Colors.white,
-                                    strokeWidth: 2,
-                                  ),
-                                )
-                              : const Icon(Icons.arrow_forward_ios,
-                                  color: Colors.white),
                         ),
+
+                        SizedBox(height: height * 0.02),
+
+                        // Looking For (Gender Preference)
+                        buildCheckboxSection(
+                          context: context,
+                          title: 'Looking for :',
+                          options: ['Male', 'Female', 'Non-Binary'],
+                          selectedValues: controller.lookingFor,
+                          onChanged: controller.updateLookingFor,
+                        ),
+
+                        Divider(color: Colors.grey.withOpacity(0.5)),
+                        SizedBox(height: height * 0.02),
+
+                        // Preferred Age Section
+                        buildAgeRangeSection(context, controller),
+
+                        SizedBox(height: height * 0.02),
+
+                        Divider(color: Colors.grey.withOpacity(0.5)),
+                        SizedBox(height: height * 0.02),
+
+                        // Drinking Section
+                        buildRadioSection(
+                          // context: context,
+                          title: 'Drinking :',
+                          options: ['Yes', 'Sometimes', 'No'],
+                          selectedValue: controller.drinking,
+                          onChanged: controller.updateDrinking,
+                        ),
+
+                        spacerDivider(height),
+
+                        // Smoking Section
+                        buildRadioSection(
+                          // context: context,
+                          title: 'Smoking :',
+                          options: ['Yes', 'Sometimes', 'No'],
+                          selectedValue: controller.smoking,
+                          onChanged: controller.updateSmoking,
+                        ),
+
+                        spacerDivider(height),
+                        // Diet Section
+                        buildRadioSection(
+                          // context: context,
+                          title: 'Diet :',
+                          options: ['Veg', 'Non-Veg', 'Both'],
+                          selectedValue: controller.diet,
+                          onChanged: controller.updateDiet,
+                        ),
+
+                        spacerDivider(height),
+
+                        // Cleanliness Section
+                        buildRadioSection(
+                          title: 'Cleanliness :',
+                          options: ['Super Tidy', 'Clean', 'Slob'],
+                          selectedValue: controller.cleanliness,
+                          onChanged: controller.updateCleanliness,
+                        ),
+
+                        spacerDivider(height),
+
+                        // Outgoingness Section
+                        buildRadioSection(
+                          title: 'Outgoingness :',
+                          options: ['Extrovert', 'Ambivert', 'Introvert'],
+                          selectedValue: controller.outgoingness,
+                          onChanged: controller.updateOutgoingness,
+                        ),
+
+                        spacerDivider(height),
+
+                        // Relationship Status Section
+                        buildRadioSection(
+                          // context: context,
+                          title: 'Relationship Status :',
+                          options: ['Single', 'Committed', 'Married'],
+                          selectedValue: controller.relationshipStatus,
+                          onChanged: controller.updateRelationshipStatus,
+                        ),
+
+                        spacerDivider(height),
+
+                        // Music Lover Section
+                        buildRadioSection(
+                          // context: context,
+                          title: 'Music Lover :',
+                          options: [
+                            'Music Enthusiast',
+                            'Casual Listener',
+                            'Not Interested'
+                          ],
+                          selectedValue: controller.musicLover,
+                          onChanged: controller.updateMusicLover,
+                        ),
+
+                        spacerDivider(height),
+
+                        // Sleeping Schedule Section
+                        buildRadioSection(
+                          // context: context,
+                          title: 'Sleeping Schedule :',
+                          options: ['Night Owl', 'Morning Bird'],
+                          selectedValue: controller.sleepingSchedule,
+                          onChanged: controller.updatesleepingSchedule,
+                        ),
+
+                        spacerDivider(height),
+
+                        // Spending Habits Section
+                        buildRadioSection(
+                          // context: context,
+                          title: 'Spending Habits :',
+                          options: ['High', 'On a Budget'],
+                          selectedValue: controller.spendingHabits,
+                          onChanged: controller.updatespendingHabits,
+                        ),
+                        SizedBox(height: height * 0.02),
+                      ],
+                    ),
+                  ),
+                );
+              },
+            ),
+            bottomNavigationBar: Container(
+              color: Colors.white,
+              height: height * 0.1,
+              child: Container(
+                margin:
+                EdgeInsets.only(right: width * 0.05, bottom: width * 0.06),
+                child: Align(
+                  alignment: Alignment.bottomRight,
+                  child: InkWell(
+                    onTap: () {
+                      controller.savePreferences(context);
+                    },
+                    child: Obx(
+                          () => CircleAvatar(
+                        backgroundColor: controller.validateForm() &&
+                            controller.validatePreferredAge()
+                            ? Theme.of(context).primaryColor
+                            : Colors.black45,
+                        radius: width * 0.06,
+                        child: controller.isSaved.value
+                            ? const Padding(
+                          padding: EdgeInsets.all(12.0),
+                          child: CircularProgressIndicator(
+                            color: Colors.white,
+                            strokeWidth: 2,
+                          ),
+                        )
+                            : const Icon(Icons.arrow_forward_ios,
+                            color: Colors.white),
                       ),
                     ),
                   ),
@@ -221,12 +220,12 @@ class RoomiePreferenceScreen extends StatelessWidget {
               ),
             ),
           ),
-          if (controller.isSaved.value)
-            Container(
-              color: Colors.black.withOpacity(0.5),
-            ),
-        ]),
-      ),
+        ),
+        if (controller.isSaved.value)
+          Container(
+            color: Colors.black.withOpacity(0.5),
+          ),
+      ]),
     );
   }
 
@@ -244,7 +243,7 @@ class RoomiePreferenceScreen extends StatelessWidget {
         Text(
           title,
           style:
-              theme.textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.w600),
+          theme.textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.w600),
         ),
         SizedBox(height: 8),
 
@@ -254,7 +253,7 @@ class RoomiePreferenceScreen extends StatelessWidget {
           runSpacing: 4.0, // Space between lines if wrapped
           children: options.map((option) {
             return Obx(
-              () => Row(
+                  () => Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Radio<String>(
@@ -318,31 +317,31 @@ class RoomiePreferenceScreen extends StatelessWidget {
             alignment: WrapAlignment.start,
             children: options.map((option) {
               return Obx(() => SizedBox(
-                    width: MediaQuery.of(context).size.width * 0.3,
-                    child: CheckboxListTile(
-                      contentPadding: EdgeInsets.zero,
-                      dense: true,
-                      materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                      controlAffinity: ListTileControlAffinity
-                          .leading, // Align the checkbox next to the text
-                      title: Text(
-                        option,
-                        style: Theme.of(context)
-                            .textTheme
-                            .bodyMedium
-                            ?.copyWith(fontWeight: FontWeight.w500),
-                      ),
-                      value: selectedValues.contains(option),
-                      checkColor: Colors.white,
-                      onChanged: (bool? value) {
-                        if (value == true) {
-                          onChanged(option);
-                        } else {
-                          selectedValues.remove(option);
-                        }
-                      },
-                    ),
-                  ));
+                width: MediaQuery.of(context).size.width * 0.3,
+                child: CheckboxListTile(
+                  contentPadding: EdgeInsets.zero,
+                  dense: true,
+                  materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                  controlAffinity: ListTileControlAffinity
+                      .leading, // Align the checkbox next to the text
+                  title: Text(
+                    option,
+                    style: Theme.of(context)
+                        .textTheme
+                        .bodyMedium
+                        ?.copyWith(fontWeight: FontWeight.w500),
+                  ),
+                  value: selectedValues.contains(option),
+                  checkColor: Colors.white,
+                  onChanged: (bool? value) {
+                    if (value == true) {
+                      onChanged(option);
+                    } else {
+                      selectedValues.remove(option);
+                    }
+                  },
+                ),
+              ));
             }).toList(),
           ),
         ),
@@ -379,11 +378,11 @@ class RoomiePreferenceScreen extends StatelessWidget {
                   counterText: '',
                   hintText: '18',
                   hintStyle: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                        color: Colors.grey,
-                        fontWeight: FontWeight.w500,
-                      ),
+                    color: Colors.grey,
+                    fontWeight: FontWeight.w500,
+                  ),
                   contentPadding:
-                      EdgeInsets.symmetric(vertical: 10, horizontal: 10),
+                  EdgeInsets.symmetric(vertical: 10, horizontal: 10),
                   border: OutlineInputBorder(),
                 ),
                 onChanged: (value) {
@@ -427,7 +426,7 @@ class RoomiePreferenceScreen extends StatelessWidget {
                       .bodyLarge
                       ?.copyWith(color: Colors.grey),
                   contentPadding:
-                      EdgeInsets.symmetric(vertical: 10, horizontal: 10),
+                  EdgeInsets.symmetric(vertical: 10, horizontal: 10),
                   border: OutlineInputBorder(),
                 ),
                 onChanged: (value) {
@@ -445,7 +444,7 @@ class RoomiePreferenceScreen extends StatelessWidget {
                         (int.tryParse(controller.minAgeValue.value) ?? 13)) {
                       MySnackBar.showError(
                           message:
-                              "Maximum age must be greater than or equal to minimum age.",
+                          "Maximum age must be greater than or equal to minimum age.",
                           context: context);
                       return;
                     }

@@ -1,11 +1,11 @@
-import 'package:cloud_firestore/cloud_firestore.dart';
+
 import 'package:get/get.dart';
 import 'package:roomate/core/common/controller/current_user_controller.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class NotificationController extends GetxController {
-  RxBool pushNotifications = false.obs;
-  RxBool availableBids = false.obs;
+  RxBool pushNotifications = true.obs;
+  RxBool availableBids = true.obs;
   RxBool bidConfirmations = true.obs; // Default true
 
   CurrentUserController currentUserController = Get.put(CurrentUserController());
@@ -19,36 +19,37 @@ class NotificationController extends GetxController {
   /// Load preferences from SharedPreferences & Firestore
   Future<void> loadPreferences() async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
-    pushNotifications.value = prefs.getBool('match_notification') ?? false;
-    availableBids.value = prefs.getBool('message_notification') ?? false;
+    pushNotifications.value = prefs.getBool('match_notification') ?? true;
+    availableBids.value = prefs.getBool('message_notification') ?? true;
     bidConfirmations.value = prefs.getBool('app_update_notification') ?? true;
 
-    String docId = currentUserController.currentUserData.value?.userData.userId ?? "";
+    // String docId = currentUserController.currentUserData.value?.userData.userId ?? "";
     // Fetch from Firestore
-    DocumentSnapshot userDoc = await FirebaseFirestore.instance
-        .collection("Users")
-        .doc(docId)
-        .get();
+    // DocumentSnapshot userDoc = await FirebaseFirestore.instance
+    //     .collection("Users")
+    //     .doc(docId)
+    //     .get();
+    //
+    // if (userDoc.exists) {
+    //   var data = userDoc.data() as Map<String, dynamic>;
+    //   var notifications = data["notifications"] ?? {};
+    //
+    //   pushNotifications.value = notifications['match_notification'] ?? false;
+    //   availableBids.value = notifications['message_notification'] ?? false;
+    //   bidConfirmations.value = notifications['app_update_notification'] ?? true;
+    // }
 
-    if (userDoc.exists) {
-      var data = userDoc.data() as Map<String, dynamic>;
-      var notifications = data["notifications"] ?? {};
-
-      pushNotifications.value = notifications['match_notification'] ?? false;
-      availableBids.value = notifications['message_notification'] ?? false;
-      bidConfirmations.value = notifications['app_update_notification'] ?? true;
-    }
   }
 
   /// Save to both SharedPreferences and Firestore
   Future<void> saveToStorage(String key, bool value) async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     await prefs.setBool(key, value);
-    String docId = currentUserController.currentUserData.value?.userData.userId ?? "";
-
-    await FirebaseFirestore.instance.collection("Users").doc(docId).update({
-      "notifications.$key": value, // Save under "notifications" map in Firestore
-    });
+    // String docId = currentUserController.currentUserData.value?.userData.userId ?? "";
+    //
+    // await FirebaseFirestore.instance.collection("Users").doc(docId).update({
+    //   "notifications.$key": value, // Save under "notifications" map in Firestore
+    // });
   }
 
   /// Toggle Push Notifications

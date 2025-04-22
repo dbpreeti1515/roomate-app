@@ -453,6 +453,7 @@ class AuthRepository extends GetxController {
             }
             await _db.collection("Users").doc(user.uid).update({
               'isAppleRegistered': false,
+              "deactivate": false,
             });
             // Navigate to the home screen only on successful login
             // ScaffoldMessenger.of(context).showSnackBar(

@@ -51,6 +51,7 @@ class CW {
     double? elevation,
     String? hintText,
     String? lableText,
+    String? prefixText,
     TextAlign? textAlign,
     EdgeInsetsGeometry? contentPadding,
     TextEditingController? controller,
@@ -85,7 +86,7 @@ class CW {
       focusNode: focusNode,
       controller: controller,
       onChanged: onChanged ??
-          (value) {
+              (value) {
             value = value.trim();
             if (value.isEmpty || value.replaceAll(" ", "").isEmpty) {
               controller?.text = "";
@@ -108,13 +109,14 @@ class CW {
         alignLabelWithHint: true,
         filled: true,
         prefixIcon: prefixIcon,
+        prefixText: prefixText,
         suffixIcon: suffixIcon,
         labelText: lableText,
 
         labelStyle: lableStyle ??
             theme.textTheme.bodyMedium!.copyWith(color: Colors.black),
         contentPadding:
-            contentPadding ?? const EdgeInsets.symmetric(horizontal: 10),
+        contentPadding ?? const EdgeInsets.symmetric(horizontal: 10),
         hintStyle: hintStyle ??
             theme
                 .textTheme
@@ -138,8 +140,8 @@ class CW {
         enabledBorder: OutlineInputBorder(
             borderSide: wantBorder
                 ? BorderSide(
-                    color: initialBorderColor ?? theme.primaryColor,
-                    width: initialBorderWidth ?? 1)
+                color: initialBorderColor ?? theme.primaryColor,
+                width: initialBorderWidth ?? 1)
                 : BorderSide.none,
             borderRadius: BorderRadius.circular(borderRadius ?? 5)),
         errorBorder: OutlineInputBorder(

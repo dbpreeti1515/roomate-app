@@ -22,26 +22,35 @@ class SignupContactController extends GetxController {
 
   // Method to validate contact number
   void validateContactNumber() {
-    String contactNumber = contactController.text.trim();
-
-    if (!contactNumber.startsWith('+91')) {
-      contactController.text = '+91' + contactNumber;
-      contactController.selection = TextSelection.fromPosition(
-        TextPosition(offset: contactController.text.length),
-      );
-    } else if (contactNumber.length != 13) {
+    String number = contactController.text.trim();
+    if (number.length != 10) {
       contactError.value = 'Please enter a valid 10-digit number';
     } else {
       contactError.value = '';
     }
   }
 
+  // void validateContactNumber() {
+  //   String contactNumber = contactController.text.trim();
+  //
+  //   if (!contactNumber.startsWith('+91')) {
+  //     contactController.text = '+91' + contactNumber;
+  //     contactController.selection = TextSelection.fromPosition(
+  //       TextPosition(offset: contactController.text.length),
+  //     );
+  //   } else if (contactNumber.length != 13) {
+  //     contactError.value = 'Please enter a valid 10-digit number';
+  //   } else {
+  //     contactError.value = '';
+  //   }
+  // }
+
   // Method to send OTP
   Future<void> sendOtp({
     required BuildContext context,
     bool skipUserCheck = false,
   }) async {
-    String contactNumber = contactController.text.trim();
+    String contactNumber = '+91${contactController.text.trim()}';
 
     if (contactNumber.isEmpty || contactError.value.isNotEmpty) {
       contactError.value = "Enter a valid contact number.";
@@ -174,7 +183,8 @@ class SignupContactController extends GetxController {
 
       // Fetch the user's UID and contact number
       String userId = userCredential.user!.uid;
-      int? contactNumber = int.tryParse(contactController.text.trim());
+      // int? contactNumber = int.tryParse(contactController.text.trim());
+      int? contactNumber = int.tryParse('91${contactController.text.trim()}');
 
       // if (contactNumber == null) {
       //   isLoading.value = false;
@@ -196,6 +206,7 @@ class SignupContactController extends GetxController {
         },
         'isRegistered': false,
         'status': true,
+        'deactivate': false,
         'isAppleRegistered': false,
       }, SetOptions(merge: true));
       isLoading.value = false;

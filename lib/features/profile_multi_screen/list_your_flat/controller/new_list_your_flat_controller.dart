@@ -37,7 +37,7 @@ class NewListYourFlatController extends GetxController {
     isReadyToSubmit.value = selectedFlatType.value.isNotEmpty &&
         rentPerPersonController.text.isNotEmpty &&
         selectedAmenities.isNotEmpty ;
-    print("----------------------------------------------");
+    // print("----------------------------------------------");
     print(selectedFlatType.value.isNotEmpty);
     print(selectedAmenities.isNotEmpty);
 
