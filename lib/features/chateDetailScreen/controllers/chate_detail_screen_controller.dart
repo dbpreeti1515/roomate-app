@@ -292,7 +292,7 @@ class ChateDetailScreenController extends GetxController {
 
     for(String  e in tokens) {
       if(myName.value != '' && isMessageNotifAllowed ){
-        print("-----------------------tt = $e, myName = $myName");//
+        log("-----------------------tt = $e, myName = $myName");
         NotificationService().sendPushNotification(e, myName.value, message.length > 30 ? message.substring(0, 30)  : message);
       }
     }
