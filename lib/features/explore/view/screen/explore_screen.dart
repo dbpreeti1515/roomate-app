@@ -2,12 +2,14 @@ import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:roomate/core/common/controller/current_user_controller.dart';
 import 'package:roomate/core/components/text/my_text_poppins.dart';
 import 'package:roomate/core/constant/app_colors.dart';
 import 'package:roomate/core/constant/app_sizer.dart';
 import 'package:roomate/core/constant/app_svg.dart';
+import 'package:roomate/core/routes/route_constant.dart';
 import 'package:roomate/core/snackBar/mySncakBar.dart';
 import 'package:roomate/data/models/flat_overall_model.dart';
 import 'package:roomate/features/explore/controller/profile_card_controller.dart';
@@ -77,23 +79,58 @@ class _ExploreScreenState extends State<ExploreScreen> {
           ),
           Padding(
             padding: EdgeInsets.only(left: 18.0, top: 40),
+
+            // child: Container(
+            //   width: double.infinity,
+            //   child: Obx(
+            //     () => controller.isUserFetched.value
+            //         ? MyTextPoppins(
+            //             textAlign: TextAlign.start,
+            //             text:
+            //                 "Hi, ${currentUserController.currentUserData.value!.tellUsAboutYourself.fullName.split(' ').first.isEmpty ? currentUserController.currentUserData.value!.tellUsAboutYourself.fullName : currentUserController.currentUserData.value!.tellUsAboutYourself.fullName.split(' ').first}",
+            //             fontWeight: FontWeight.w600,
+            //             fontSize: AppSizer.fontSize22,
+            //           )
+            //         : SizedBox(
+            //             width: width * 0.01,
+            //             height: height * 0.01,
+            //             child: Text('...')),
+            //   ),
+            // ),
+
             child: Container(
               width: double.infinity,
               child: Obx(
-                () => controller.isUserFetched.value
-                    ? MyTextPoppins(
-                        textAlign: TextAlign.start,
-                        text:
-                            "Hi, ${currentUserController.currentUserData.value!.tellUsAboutYourself.fullName.split(' ').first.isEmpty ? currentUserController.currentUserData.value!.tellUsAboutYourself.fullName : currentUserController.currentUserData.value!.tellUsAboutYourself.fullName.split(' ').first}",
-                        fontWeight: FontWeight.w600,
-                        fontSize: AppSizer.fontSize22,
-                      )
+                    () => controller.isUserFetched.value
+                    ? Row(
+                  children: [
+                    // Name display
+                    MyTextPoppins(
+                      textAlign: TextAlign.start,
+                      text:
+                      "Hi, ${currentUserController.currentUserData.value!.tellUsAboutYourself.fullName.split(' ').first.isEmpty ? currentUserController.currentUserData.value!.tellUsAboutYourself.fullName : currentUserController.currentUserData.value!.tellUsAboutYourself.fullName.split(' ').first}",
+                      fontWeight: FontWeight.w600,
+                      fontSize: AppSizer.fontSize22,
+                    ),
+
+                    // If the first name is "Unknown", show the "i" button
+                    if (currentUserController.currentUserData.value!.tellUsAboutYourself.fullName.split(' ').first == 'Unknown')
+                      IconButton(
+                        icon: Icon(Icons.info_outline), // The "i" button
+                        onPressed: () {
+                          context.pushNamed(RouteConstants.profile_detail_screen);
+                        },
+                      ),
+                  ],
+                )
                     : SizedBox(
-                        width: width * 0.01,
-                        height: height * 0.01,
-                        child: Text('...')),
+                  width: width * 0.01,
+                  height: height * 0.01,
+                  child: Text('...'),
+                ),
               ),
             ),
+
           ),
           Padding(
             padding: EdgeInsets.symmetric(
@@ -138,10 +175,10 @@ class _ExploreScreenState extends State<ExploreScreen> {
                       //         .showFilterExploreScreen(context);
                       /// ---- updated
                       print('isRoomie: ${controller.isRoomie.value}');
-                      await FilterExploreScreen()
+                      await FilterExploreScreen(xContext: context,)
                           .showFilterExploreScreen(context);
 
-                      log("%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%");
+                      // log("%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%");
                       // setState(() {
                       //   controller.initilisation(context);
                       // });

@@ -37,15 +37,15 @@ class _FlatPersonalProfileScreenState extends State<FlatPersonalProfileScreen> {
 
   @override
   void initState() {
-    super.initState();
 
+    super.initState();
     // Find the controller or create if not found
     controller = Get.put(FlatPersonalProfileController());
 
     // Initialize the FlatDetails visibility state here
     controller.initializeFlatDetails(
-        widget.likeProfileData.listYourFlat?.flatDescription ??
-            'description not available');
+    widget.likeProfileData.listYourFlat?.flatDescription ??
+        'description not available');
   }
 
   @override

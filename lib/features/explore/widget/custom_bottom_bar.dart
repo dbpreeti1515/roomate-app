@@ -14,14 +14,13 @@ import '../view/screen/explore_screen.dart';
 class CustomBottomNavBar extends StatefulWidget {
   @override
   _CustomBottomNavBarState createState() => _CustomBottomNavBarState();
-
 }
 
 class _CustomBottomNavBarState extends State<CustomBottomNavBar> {
 
   // List of screens to navigate to
   final List<Widget> _screens = [
-    ExploreScreen(),       // Explore Screen
+    ExploreScreen(),       // Explore Scree
     LikedUsersScreen(),
     ChatScreen(),  // Explore Screen
     ProfileScreen(),    // Liked Users Screen

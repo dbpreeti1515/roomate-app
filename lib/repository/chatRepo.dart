@@ -14,10 +14,10 @@ class ChatRepository {
   final FirebaseFirestore _firestore = FirebaseFirestore.instance;
   final FirebaseAuth _auth = FirebaseAuth.instance;
 
- 
+
 
   //  Future<ChatRoomModel?> createChatRoom(String secondUserId) async {
- 
+
   //   try {
   //     User? currentUser = FirebaseAuth.instance.currentUser;
   //     if (currentUser == null) {
@@ -607,7 +607,7 @@ class ChatRepository {
           .get();
       List<dynamic> participants = chatRoomSnapshot['participants'];
       List<String> participantIds =
-          participants.map((p) => p['userId'].toString()).toList();
+      participants.map((p) => p['userId'].toString()).toList();
 
       Map<String, bool> isSeenBy = {
         for (String id in participantIds) id: false
@@ -642,8 +642,8 @@ class ChatRepository {
         String lastMessage = textMessage.isNotEmpty
             ? textMessage
             : (imageFilePath != null
-                ? 'Sent a file'
-                : (audioFilePath != null ? 'Sent a voice message' : ''));
+            ? 'Sent a file'
+            : (audioFilePath != null ? 'Sent a voice message' : ''));
 
         transaction.update(
             FirebaseFirestore.instance.collection('chatRooms').doc(chatRoomId),
@@ -886,7 +886,7 @@ class ChatRepository {
 
         if (jsonEncodableData.containsKey('matchedUserList')) {
           final currentList =
-              List<String>.from(jsonEncodableData['matchedUserList'] as List<dynamic>);
+          List<String>.from(jsonEncodableData['matchedUserList'] as List<dynamic>);
           if (currentList.toString() != previousList.toString()) {
             previousList = currentList;
             return currentList;
@@ -1039,8 +1039,8 @@ class ChatRepository {
         .orderBy('createdAt', descending: true)
         .snapshots()
         .map((snapshot) => snapshot.docs
-            .map((doc) => MessageModel.fromMap(doc.data()))
-            .toList());
+        .map((doc) => MessageModel.fromMap(doc.data()))
+        .toList());
   }
 
   // Stream<List<ChatRoomModel>> streamChatRoomsForCurrentUser() {
@@ -1098,13 +1098,36 @@ class ChatRepository {
       return _firestore
           .collection('chatRooms')
           .where('participants',
-              arrayContains: {'userId': currentUserId, 'isUserBlock': false})
+          arrayContains: {'userId': currentUserId, 'isUserBlock': false})
           .snapshots()
           .map((snapshot) {
-            return snapshot.docs.map((doc) {
-              return ChatRoomModel.fromMap(doc.data() as Map<String, dynamic>);
-            }).toList();
-          });
+        return snapshot.docs.map((doc) {
+          return ChatRoomModel.fromMap(doc.data());
+        }).toList();
+      });
+      // return _firestore
+      //     .collection('chatRooms')
+      //     .where('participants', arrayContains: {'userId': currentUserId}) // This will get rooms containing currentUserId
+      //     .snapshots()
+      //     .map((snapshot) {
+      //   return snapshot.docs.map((doc) {
+      //     // Get the participants array from the document
+      //     List participants = doc['participants'];
+      //
+      //     log("--------------- leongth of fetched chatlist = ${}");
+      //     // Filter the participants to find the one with the matching userId
+      //     var filteredParticipants = participants.where((participant) => participant['userId'] == currentUserId).toList();
+      //
+      //     // You can now map the filtered result back into your model, ignoring 'isUserBlock'
+      //     return ChatRoomModel.fromMap({
+      //       ...doc.data(),
+      //       'participants': filteredParticipants, // Only include the filtered participants
+      //     });
+      //   }).toList();
+      // });
+
+
+
     } catch (e) {
       print('Error fetching real-time chat rooms: $e');
       return Stream.empty();
@@ -1128,6 +1151,7 @@ class ChatRepository {
       throw 'Something wen wrong. Please try again';
     }
   }
+
 
 // Future<List<ChatRoomModel>> getChatRoomsForCurrentUser() async {
 //   try {
@@ -1168,7 +1192,10 @@ class ChatRepository {
 //     return [];
 //   }
 // }
+
+
 }
+
 
 // Future<ChatRoomModel?> createChatRoom(String secondUserId) async {
 //   try {

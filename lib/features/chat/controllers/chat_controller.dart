@@ -90,7 +90,7 @@ class ChatController extends GetxController {
       chatRepository
           .streamChatRoomsForCurrentUser()
           .listen((fetchedChats) async {
-            // print("-----..--- ${fetchedChats.length} ----");
+        // print("-----..--- ${fetchedChats.length} ----");
         // UserModel? currentUser = await userRepository.getCurrentUser(context);
         OverallModel? currentUser =  currentUserController.currentUserData.value;
 
@@ -103,11 +103,11 @@ class ChatController extends GetxController {
         for (var chatRoom in fetchedChats) {
           // Find the opposite participant
           var oppositeParticipant = chatRoom.participants!.firstWhere(
-              (participant) => participant.userId != currentUser.userData.userId);
+                  (participant) => participant.userId != currentUser.userData.userId);
 
           // Fetch the opposite user's details
           OverallModel? oppositeUser =
-              await userRepository.fetchUserById(oppositeParticipant.userId,context);
+          await userRepository.fetchUserById(oppositeParticipant.userId,context);
           if (oppositeUser != null) {
             // Calculate unread message count
             int unreadCount = await chatRepository.getUnreadMessageCount(
@@ -115,13 +115,13 @@ class ChatController extends GetxController {
 
             // Check if the chat room already exists in the display list
             int existingIndex = chatRoomDisplayList.indexWhere((display) =>
-                display.chatRoom.chatRoomId == chatRoom.chatRoomId);
+            display.chatRoom.chatRoomId == chatRoom.chatRoomId);
 
             ChatRoomDisplayModel updatedChatDisplay = ChatRoomDisplayModel(
               chatRoom: chatRoom, // Passing the full ChatRoomModel
               userName: oppositeUser.tellUsAboutYourself.fullName,
               userProfileUrl: oppositeUser.profilePic ?? oppositeUser.userData.userImage ??
-                   'https://via.placeholder.com/150',
+                  'https://via.placeholder.com/150',
               unreadCount: unreadCount,
               overallModel: oppositeUser,
             );
@@ -132,7 +132,7 @@ class ChatController extends GetxController {
 
               // Only update the last message and unread count if they are different
               if (existingChatDisplay.lastMessage !=
-                      updatedChatDisplay.lastMessage ||
+                  updatedChatDisplay.lastMessage ||
                   existingChatDisplay.unreadCount !=
                       updatedChatDisplay.unreadCount ||
                   existingChatDisplay.lastMessageTime !=
@@ -332,7 +332,7 @@ class ChatController extends GetxController {
 
   var connections = List.generate(
     7,
-    (index) => 'assets/images/new_connection_user.png',
+        (index) => 'assets/images/new_connection_user.png',
   ).obs;
 }
 
