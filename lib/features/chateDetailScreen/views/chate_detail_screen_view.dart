@@ -32,13 +32,12 @@ import '../controllers/chate_detail_screen_controller.dart';
 
 class ChateDetailScreenView extends StatefulWidget {
 
-  ChateDetailScreenView({super.key, required this.chatRoom, required this.myName, required this.overallModel, required this.userName, required this.isUserBlockedYou,required this.areYouBlockedUser});
+  ChateDetailScreenView({super.key, required this.chatRoom, required this.myName, required this.overallModel, required this.userName});
   ChatRoomModel chatRoom;
   String userName;
   var myName;
   OverallModel overallModel;
-  bool isUserBlockedYou ;
-  bool areYouBlockedUser;
+
 
   @override
   State<ChateDetailScreenView> createState() => _ChateDetailScreenViewState();
@@ -306,7 +305,7 @@ class _ChateDetailScreenViewState extends State<ChateDetailScreenView> {
                       ],
                     ),
                     Spacer(),
-                   widget.areYouBlockedUser ? SizedBox(): PopupMenuButton<String>(
+                   controller.isBlocked.value ? SizedBox(): PopupMenuButton<String>(
                       icon: Icon(
                         Icons.more_vert,
                         color: Colors.white,
@@ -753,6 +752,285 @@ class _ChateDetailScreenViewState extends State<ChateDetailScreenView> {
                       )
                     : SizedBox(),
               ),
+              // Container(
+              //   padding: EdgeInsets.all(width*0.03),
+              //   color: AppChatColor.chatScreenBlue.withOpacity(0.15),
+              //   height: height * 0.095,
+              //   child: Container(
+              //     decoration: BoxDecoration(
+              //       color: Colors.white,
+              //       borderRadius: BorderRadius.circular(width * 0.1),
+              //     ),
+              //     child: Padding(
+              //       padding: EdgeInsets.symmetric(horizontal: width * 0.02),
+              //       child:
+              //       Obx(
+              //          () {//
+              //            log("-------------------isUserBlockedYou = ${widget.isUserBlockedYou}");
+              //             log("-------------------areYouBlockedUser = ${widget.areYouBlockedUser}");
+              //           return Row(
+              //             children: [
+              //               SizedBox(
+              //                 width: widget.isUserBlockedYou || widget.areYouBlockedUser ? width*0.8 : width*0.6,
+              //                 child: Container(
+              //                   decoration: BoxDecoration(
+              //                     color: Colors.white,
+              //                     borderRadius: BorderRadius.circular(width * 0.1),
+              //                   ),
+              //                   child: widget.isUserBlockedYou || controller.isBlockedByOppositeUser.value ? Padding(
+              //                     padding: const EdgeInsets.all(18.0),
+              //                     child: Text("${widget.overallModel.tellUsAboutYourself.fullName ?? "User" } Blocked You!",style: theme.textTheme.bodyLarge!.copyWith()),
+              //                   ) :  widget.areYouBlockedUser || controller.isBlocked.value ? Padding(
+              //                     padding: const EdgeInsets.all(18.0),
+              //                     child: Text("You have Blocked ${widget.overallModel.tellUsAboutYourself.fullName ?? "User" }!  " ,style: theme.textTheme.bodyLarge!.copyWith()),
+              //                   )  : TextField(
+              //                     controller: controller.textController.value,
+              //                     onChanged: (value) {
+              //                       controller.messageText.value = value;
+              //
+              //                       print(controller.messageText.value);
+              //                       print("############################################################################");
+              //
+              //                     },
+              //                     decoration: InputDecoration(
+              //                       // suffixIcon: Obx(() {
+              //                       //   return controller.messageText.value.isEmpty
+              //                       //       ? SizedBox(
+              //                       //           width: width * 0.16,
+              //                       //           child: Row(
+              //                       //             mainAxisAlignment:
+              //                       //                 MainAxisAlignment.end,
+              //                       //             children: [
+              //                       //               IconButton(
+              //                       //                 onPressed: () {
+              //                       //                   _showAttachmentOptions(
+              //                       //                       context,
+              //                       //                       width,
+              //                       //                       controller.chatRoomData
+              //                       //                           .value.chatRoomId!);
+              //                       //                 },
+              //                       //                 icon: SvgPicture.asset(
+              //                       //                     'assets/svg/icons/chatDetailScreen/clipIcon.svg'),
+              //                       //               ),
+              //                       //               SizedBox(
+              //                       //                 width: width * 0.035,
+              //                       //               ),
+              //                       //
+              //                       //               // IconButton(
+              //                       //               //   onPressed: () {
+              //                       //               //     if (controller.textController.value.text
+              //                       //               //         .isNotEmpty) {
+              //                       //               //       controller.sendMessage(controller
+              //                       //               //           .textController.value.text);
+              //                       //               //       controller.textController.value
+              //                       //               //           .clear();
+              //                       //               //       _scrollController.animateTo(
+              //                       //               //         _scrollController
+              //                       //               //             .position.minScrollExtent,
+              //                       //               //         duration: const Duration(
+              //                       //               //             milliseconds: 300),
+              //                       //               //         curve: Curves.easeOut,
+              //                       //               //       );
+              //                       //               //     }
+              //                       //               //   },
+              //                       //               //   icon: SvgPicture.asset(
+              //                       //               //       'assets/svg/icons/chatDetailScreen/Send.svg'),
+              //                       //               // ),
+              //                       //             ],
+              //                       //           ),
+              //                       //         )
+              //                       //       : SizedBox();
+              //                       // }),
+              //                       fillColor: Colors.white,
+              //                       hintText: 'Start typing...',
+              //                       border: OutlineInputBorder(
+              //                         borderRadius: BorderRadius.circular(15),
+              //                         borderSide: BorderSide.none,
+              //                       ),
+              //                       contentPadding: const EdgeInsets.symmetric(
+              //                           horizontal: 16.0, vertical: 14.0),
+              //                       hintStyle: TextStyle(fontSize: width * 0.04),
+              //                     ),
+              //                     style: TextStyle(fontSize: width * 0.04),
+              //                   ),
+              //                 ),
+              //               ),
+              //
+              //               // Obx(() => AnimatedContainer(
+              //               //       duration: const Duration(milliseconds: 500),
+              //               //       width:
+              //               //           controller.isRecording.value ? width * 0.2 : 0,
+              //               //       height:
+              //               //           controller.isRecording.value ? height * 0.1 : 0,
+              //               //       child: Lottie.asset(
+              //               //         'assets/lottieFiles/soundAnimation1.json',
+              //               //         height: height * 0.5,
+              //               //       ),
+              //               //     )),
+              //               // Obx(() => AnimatedContainer(
+              //               //       // color: Colors.green,
+              //               //       duration: const Duration(milliseconds: 500),
+              //               //       width:
+              //               //           controller.isRecording.value ? width * 0.18 : 0,
+              //               //       // Pulsing effect
+              //               //       height:
+              //               //           controller.isRecording.value ? height * 0.1 : 0,
+              //               //
+              //               //       child: Center(
+              //               //         child: MyTextPoppins(
+              //               //           text: controller.recordingDuration.value,
+              //               //           color: Colors.black,
+              //               //           fontSize: width * 0.04,
+              //               //           fontWeight: FontWeight.w700,
+              //               //         ),
+              //               //       ),
+              //               //     )),
+              //
+              //
+              //               widget.isUserBlockedYou || widget.areYouBlockedUser ?  SizedBox(): IconButton(onPressed: (){
+              //                 _showAttachmentOptions(
+              //                     context,
+              //                     width,
+              //                     controller
+              //                         .chatRoomData
+              //                         .value
+              //                         .chatRoomId!);
+              //               }, icon: SvgPicture.asset( 'assets/svg/icons/chatDetailScreen/clipIcon.svg', width: width*0.06,),),
+              //
+              //               widget.isUserBlockedYou || widget.areYouBlockedUser ? SizedBox() :Padding(
+              //                 padding: EdgeInsets.symmetric(
+              //                     vertical: height * 0.01,
+              //                     horizontal: width * 0.035),
+              //                 child:GestureDetector(
+              //                     onTap: () async {
+              //
+              //                       bool isNotifAllowed = await MySharedPreference.instance.getMessageNotification() ?? true;
+              //
+              //                       if (controller.textController.value.text.trim().isNotEmpty) {
+              //                         // print("---------${widget.overallModel.fcm_token}");
+              //                         controller.sendMessage(widget.overallModel.fcm_token??[] ,controller
+              //                             .textController.value.text,isNotifAllowed);
+              //
+              //                         controller.messageText.value = '';
+              //                         print(controller.messageText.value);
+              //                         controller.textController.value.clear();
+              //                         _scrollController.animateTo(
+              //                           _scrollController
+              //                               .position.minScrollExtent,
+              //                           duration:
+              //                           const Duration(milliseconds: 300),
+              //                           curve: Curves.easeOut,
+              //                         );
+              //                       }//
+              //                     },
+              //                     child:  Container(
+              //                       width: width * 0.1,
+              //                       height: height * 0.9,
+              //                       decoration: BoxDecoration(
+              //                         color: theme.primaryColor,
+              //                         shape: BoxShape.circle,
+              //                       ),
+              //                       child: Padding(
+              //                         padding: EdgeInsets.all(width * 0.001),
+              //                         child:
+              //                         Icon(Icons.send, color: Colors.white,size: width*0.05,),
+              //                         // SvgPicture.asset(
+              //                         // 'assets/svg/icons/chatDetailScreen/sendicon_white.svg',
+              //                         // ),
+              //                       ),
+              //                     ))
+              //                 // Obx(() {
+              //                 //   return GestureDetector(
+              //                 //       onTap: () {
+              //                 //         if (controller.textController.value.text
+              //                 //             .isNotEmpty) {
+              //                 //           controller.sendMessage(controller
+              //                 //               .textController.value.text);
+              //                 //
+              //                 //           controller.messageText.value = '';
+              //                 //           print(controller.messageText.value);
+              //                 //           controller.textController.value.clear();
+              //                 //           _scrollController.animateTo(
+              //                 //             _scrollController
+              //                 //                 .position.minScrollExtent,
+              //                 //             duration:
+              //                 //             const Duration(milliseconds: 300),
+              //                 //             curve: Curves.easeOut,
+              //                 //           );
+              //                 //         }
+              //                 //       },
+              //                 //       child:  Container(
+              //                 //         width: width * 0.1,
+              //                 //         height: height * 0.9,
+              //                 //         decoration: BoxDecoration(
+              //                 //           color: theme.primaryColor,
+              //                 //           shape: BoxShape.circle,
+              //                 //         ),
+              //                 //         child: Padding(
+              //                 //           padding: EdgeInsets.all(width * 0.001),
+              //                 //           child:
+              //                 //           Icon(Icons.send, color: Colors.white,size: width*0.05,),
+              //                 //           // SvgPicture.asset(
+              //                 //           // 'assets/svg/icons/chatDetailScreen/sendicon_white.svg',
+              //                 //           // ),
+              //                 //         ),
+              //                 //       ));
+              //                 // }),
+              //               ) ,
+              //
+              //               // Padding(
+              //               //   padding: EdgeInsets.symmetric(
+              //               //       vertical: height * 0.01, horizontal: width * 0.03),
+              //               //   child: Container(
+              //               //     decoration: const BoxDecoration(
+              //               //       color: AppColor.appColorPurple,
+              //               //       shape: BoxShape.circle,
+              //               //     ),
+              //               //     child: GestureDetector(
+              //               //       onTapDown: (_) async {
+              //               //         // Start recording when button is pressed
+              //               //         // await controller.startRecording();
+              //               //         print('tttttttt');
+              //               //       },
+              //               //       onTapUp: (_) async {
+              //               //         // Stop recording and send the audio when button is released
+              //               //         // await controller.stopAndSendAudio(controller.chatRoomData.value.chatRoomId!);
+              //               //         print('ttttyyyyyyyyyyy');
+              //               //       },
+              //               //       child: Padding(
+              //               //         padding:  EdgeInsets.all(15.0),
+              //               //         child: SvgPicture.asset('assets/svg/icons/chatDetailScreen/Voice.svg'),
+              //               //       ),
+              //               //     ),
+              //               //   ),
+              //               // ),
+              //
+              //               // Padding(
+              //               //   padding: EdgeInsets.symmetric(
+              //               //       vertical: height * 0.01, horizontal: width * 0.03),
+              //               //   child: Container(
+              //               //     decoration: const BoxDecoration(
+              //               //       color: AppColor.appColorPurple,
+              //               //       shape: BoxShape.circle,
+              //               //     ),
+              //               //     child: IconButton(
+              //               //       icon: SvgPicture.asset(
+              //               //           'assets/svg/icons/chatDetailScreen/Voice.svg'),
+              //               //       onPressed: () {
+              //               //         // Handle voice input
+              //               //       },
+              //               //     ),
+              //               //   ),
+              //               // ),
+              //             ],
+              //           );
+              //         }
+              //       ),
+              //     ),
+              //   ),
+              // ),
+
+
               Container(
                 padding: EdgeInsets.all(width*0.03),
                 color: AppChatColor.chatScreenBlue.withOpacity(0.15),
@@ -766,266 +1044,268 @@ class _ChateDetailScreenViewState extends State<ChateDetailScreenView> {
                     padding: EdgeInsets.symmetric(horizontal: width * 0.02),
                     child:
                     Obx(
-                       () {//
-                         log("-------------------isUserBlockedYou = ${widget.isUserBlockedYou}");
-                          log("-------------------areYouBlockedUser = ${widget.areYouBlockedUser}");
-                        return Row(
-                          children: [
-                            SizedBox(
-                              width: widget.isUserBlockedYou || widget.areYouBlockedUser ? width*0.8 : width*0.6,
-                              child: Container(
-                                decoration: BoxDecoration(
-                                  color: Colors.white,
-                                  borderRadius: BorderRadius.circular(width * 0.1),
-                                ),
-                                child: widget.isUserBlockedYou || controller.isBlockedByOppositeUser.value ? Padding(
-                                  padding: const EdgeInsets.all(18.0),
-                                  child: Text("${widget.overallModel.tellUsAboutYourself.fullName ?? "User" } Blocked You!",style: theme.textTheme.bodyLarge!.copyWith()),
-                                ) :  widget.areYouBlockedUser || controller.isBlocked.value ? Padding(
-                                  padding: const EdgeInsets.all(18.0),
-                                  child: Text("You have Blocked ${widget.overallModel.tellUsAboutYourself.fullName ?? "User" }!  " ,style: theme.textTheme.bodyLarge!.copyWith()),
-                                )  : TextField(
-                                  controller: controller.textController.value,
-                                  onChanged: (value) {
-                                    controller.messageText.value = value;
-
-                                    print(controller.messageText.value);
-                                    print("############################################################################");
-
-                                  },
-                                  decoration: InputDecoration(
-                                    // suffixIcon: Obx(() {
-                                    //   return controller.messageText.value.isEmpty
-                                    //       ? SizedBox(
-                                    //           width: width * 0.16,
-                                    //           child: Row(
-                                    //             mainAxisAlignment:
-                                    //                 MainAxisAlignment.end,
-                                    //             children: [
-                                    //               IconButton(
-                                    //                 onPressed: () {
-                                    //                   _showAttachmentOptions(
-                                    //                       context,
-                                    //                       width,
-                                    //                       controller.chatRoomData
-                                    //                           .value.chatRoomId!);
-                                    //                 },
-                                    //                 icon: SvgPicture.asset(
-                                    //                     'assets/svg/icons/chatDetailScreen/clipIcon.svg'),
-                                    //               ),
-                                    //               SizedBox(
-                                    //                 width: width * 0.035,
-                                    //               ),
-                                    //
-                                    //               // IconButton(
-                                    //               //   onPressed: () {
-                                    //               //     if (controller.textController.value.text
-                                    //               //         .isNotEmpty) {
-                                    //               //       controller.sendMessage(controller
-                                    //               //           .textController.value.text);
-                                    //               //       controller.textController.value
-                                    //               //           .clear();
-                                    //               //       _scrollController.animateTo(
-                                    //               //         _scrollController
-                                    //               //             .position.minScrollExtent,
-                                    //               //         duration: const Duration(
-                                    //               //             milliseconds: 300),
-                                    //               //         curve: Curves.easeOut,
-                                    //               //       );
-                                    //               //     }
-                                    //               //   },
-                                    //               //   icon: SvgPicture.asset(
-                                    //               //       'assets/svg/icons/chatDetailScreen/Send.svg'),
-                                    //               // ),
-                                    //             ],
-                                    //           ),
-                                    //         )
-                                    //       : SizedBox();
-                                    // }),
-                                    fillColor: Colors.white,
-                                    hintText: 'Start typing...',
-                                    border: OutlineInputBorder(
-                                      borderRadius: BorderRadius.circular(15),
-                                      borderSide: BorderSide.none,
-                                    ),
-                                    contentPadding: const EdgeInsets.symmetric(
-                                        horizontal: 16.0, vertical: 14.0),
-                                    hintStyle: TextStyle(fontSize: width * 0.04),
+                            () {//
+                              controller.isBlocked.value ;
+                              controller.isBlockedByOppositeUser.value;
+                          log("-------------------isUserBlockedYou = ${controller.isBlockedByOppositeUser.value}");
+                          log("-------------------areYouBlockedUser = ${controller.isBlocked.value}");
+                          return Row(
+                            children: [
+                              SizedBox(
+                                width: controller.isBlockedByOppositeUser.value || controller.isBlocked.value ? width*0.8 : width*0.6,
+                                child: Container(
+                                  decoration: BoxDecoration(
+                                    color: Colors.white,
+                                    borderRadius: BorderRadius.circular(width * 0.1),
                                   ),
-                                  style: TextStyle(fontSize: width * 0.04),
+                                  child: controller.isBlockedByOppositeUser.value || controller.isBlockedByOppositeUser.value ? Padding(
+                                    padding: const EdgeInsets.all(18.0),
+                                    child: Text("${widget.overallModel.tellUsAboutYourself.fullName ?? "User" } Blocked You!",style: theme.textTheme.bodyLarge!.copyWith()),
+                                  ) :  controller.isBlocked.value || controller.isBlocked.value ? Padding(
+                                    padding: const EdgeInsets.all(18.0),
+                                    child: Text("You have Blocked ${widget.overallModel.tellUsAboutYourself.fullName ?? "User" }!  " ,style: theme.textTheme.bodyLarge!.copyWith()),
+                                  )  : TextField(
+                                    controller: controller.textController.value,
+                                    onChanged: (value) {
+                                      controller.messageText.value = value;
+
+                                      print(controller.messageText.value);
+                                      print("############################################################################");
+
+                                    },
+                                    decoration: InputDecoration(
+                                      // suffixIcon: Obx(() {
+                                      //   return controller.messageText.value.isEmpty
+                                      //       ? SizedBox(
+                                      //           width: width * 0.16,
+                                      //           child: Row(
+                                      //             mainAxisAlignment:
+                                      //                 MainAxisAlignment.end,
+                                      //             children: [
+                                      //               IconButton(
+                                      //                 onPressed: () {
+                                      //                   _showAttachmentOptions(
+                                      //                       context,
+                                      //                       width,
+                                      //                       controller.chatRoomData
+                                      //                           .value.chatRoomId!);
+                                      //                 },
+                                      //                 icon: SvgPicture.asset(
+                                      //                     'assets/svg/icons/chatDetailScreen/clipIcon.svg'),
+                                      //               ),
+                                      //               SizedBox(
+                                      //                 width: width * 0.035,
+                                      //               ),
+                                      //
+                                      //               // IconButton(
+                                      //               //   onPressed: () {
+                                      //               //     if (controller.textController.value.text
+                                      //               //         .isNotEmpty) {
+                                      //               //       controller.sendMessage(controller
+                                      //               //           .textController.value.text);
+                                      //               //       controller.textController.value
+                                      //               //           .clear();
+                                      //               //       _scrollController.animateTo(
+                                      //               //         _scrollController
+                                      //               //             .position.minScrollExtent,
+                                      //               //         duration: const Duration(
+                                      //               //             milliseconds: 300),
+                                      //               //         curve: Curves.easeOut,
+                                      //               //       );
+                                      //               //     }
+                                      //               //   },
+                                      //               //   icon: SvgPicture.asset(
+                                      //               //       'assets/svg/icons/chatDetailScreen/Send.svg'),
+                                      //               // ),
+                                      //             ],
+                                      //           ),
+                                      //         )
+                                      //       : SizedBox();
+                                      // }),
+                                      fillColor: Colors.white,
+                                      hintText: 'Start typing...',
+                                      border: OutlineInputBorder(
+                                        borderRadius: BorderRadius.circular(15),
+                                        borderSide: BorderSide.none,
+                                      ),
+                                      contentPadding: const EdgeInsets.symmetric(
+                                          horizontal: 16.0, vertical: 14.0),
+                                      hintStyle: TextStyle(fontSize: width * 0.04),
+                                    ),
+                                    style: TextStyle(fontSize: width * 0.04),
+                                  ),
                                 ),
                               ),
-                            ),
 
-                            // Obx(() => AnimatedContainer(
-                            //       duration: const Duration(milliseconds: 500),
-                            //       width:
-                            //           controller.isRecording.value ? width * 0.2 : 0,
-                            //       height:
-                            //           controller.isRecording.value ? height * 0.1 : 0,
-                            //       child: Lottie.asset(
-                            //         'assets/lottieFiles/soundAnimation1.json',
-                            //         height: height * 0.5,
-                            //       ),
-                            //     )),
-                            // Obx(() => AnimatedContainer(
-                            //       // color: Colors.green,
-                            //       duration: const Duration(milliseconds: 500),
-                            //       width:
-                            //           controller.isRecording.value ? width * 0.18 : 0,
-                            //       // Pulsing effect
-                            //       height:
-                            //           controller.isRecording.value ? height * 0.1 : 0,
-                            //
-                            //       child: Center(
-                            //         child: MyTextPoppins(
-                            //           text: controller.recordingDuration.value,
-                            //           color: Colors.black,
-                            //           fontSize: width * 0.04,
-                            //           fontWeight: FontWeight.w700,
-                            //         ),
-                            //       ),
-                            //     )),
-
-
-                            widget.isUserBlockedYou || widget.areYouBlockedUser ?  SizedBox(): IconButton(onPressed: (){
-                              _showAttachmentOptions(
-                                  context,
-                                  width,
-                                  controller
-                                      .chatRoomData
-                                      .value
-                                      .chatRoomId!);
-                            }, icon: SvgPicture.asset( 'assets/svg/icons/chatDetailScreen/clipIcon.svg', width: width*0.06,),),
-
-                            widget.isUserBlockedYou || widget.areYouBlockedUser ? SizedBox() :Padding(
-                              padding: EdgeInsets.symmetric(
-                                  vertical: height * 0.01,
-                                  horizontal: width * 0.035),
-                              child:GestureDetector(
-                                  onTap: () async {
-
-                                    bool isNotifAllowed = await MySharedPreference.instance.getMessageNotification() ?? true;
-
-                                    if (controller.textController.value.text.trim().isNotEmpty) {
-                                      // print("---------${widget.overallModel.fcm_token}");
-                                      controller.sendMessage(widget.overallModel.fcm_token??[] ,controller
-                                          .textController.value.text,isNotifAllowed);
-
-                                      controller.messageText.value = '';
-                                      print(controller.messageText.value);
-                                      controller.textController.value.clear();
-                                      _scrollController.animateTo(
-                                        _scrollController
-                                            .position.minScrollExtent,
-                                        duration:
-                                        const Duration(milliseconds: 300),
-                                        curve: Curves.easeOut,
-                                      );
-                                    }//
-                                  },
-                                  child:  Container(
-                                    width: width * 0.1,
-                                    height: height * 0.9,
-                                    decoration: BoxDecoration(
-                                      color: theme.primaryColor,
-                                      shape: BoxShape.circle,
-                                    ),
-                                    child: Padding(
-                                      padding: EdgeInsets.all(width * 0.001),
-                                      child:
-                                      Icon(Icons.send, color: Colors.white,size: width*0.05,),
-                                      // SvgPicture.asset(
-                                      // 'assets/svg/icons/chatDetailScreen/sendicon_white.svg',
-                                      // ),
-                                    ),
-                                  ))
-                              // Obx(() {
-                              //   return GestureDetector(
-                              //       onTap: () {
-                              //         if (controller.textController.value.text
-                              //             .isNotEmpty) {
-                              //           controller.sendMessage(controller
-                              //               .textController.value.text);
+                              // Obx(() => AnimatedContainer(
+                              //       duration: const Duration(milliseconds: 500),
+                              //       width:
+                              //           controller.isRecording.value ? width * 0.2 : 0,
+                              //       height:
+                              //           controller.isRecording.value ? height * 0.1 : 0,
+                              //       child: Lottie.asset(
+                              //         'assets/lottieFiles/soundAnimation1.json',
+                              //         height: height * 0.5,
+                              //       ),
+                              //     )),
+                              // Obx(() => AnimatedContainer(
+                              //       // color: Colors.green,
+                              //       duration: const Duration(milliseconds: 500),
+                              //       width:
+                              //           controller.isRecording.value ? width * 0.18 : 0,
+                              //       // Pulsing effect
+                              //       height:
+                              //           controller.isRecording.value ? height * 0.1 : 0,
                               //
-                              //           controller.messageText.value = '';
-                              //           print(controller.messageText.value);
-                              //           controller.textController.value.clear();
-                              //           _scrollController.animateTo(
-                              //             _scrollController
-                              //                 .position.minScrollExtent,
-                              //             duration:
-                              //             const Duration(milliseconds: 300),
-                              //             curve: Curves.easeOut,
-                              //           );
-                              //         }
+                              //       child: Center(
+                              //         child: MyTextPoppins(
+                              //           text: controller.recordingDuration.value,
+                              //           color: Colors.black,
+                              //           fontSize: width * 0.04,
+                              //           fontWeight: FontWeight.w700,
+                              //         ),
+                              //       ),
+                              //     )),
+
+
+                              controller.isBlockedByOppositeUser.value || controller.isBlocked.value ?  SizedBox(): IconButton(onPressed: (){
+                                _showAttachmentOptions(
+                                    context,
+                                    width,
+                                    controller
+                                        .chatRoomData
+                                        .value
+                                        .chatRoomId!);
+                              }, icon: SvgPicture.asset( 'assets/svg/icons/chatDetailScreen/clipIcon.svg', width: width*0.06,),),
+
+                              controller.isBlockedByOppositeUser.value || controller.isBlocked.value ? SizedBox() :Padding(
+                                  padding: EdgeInsets.symmetric(
+                                      vertical: height * 0.01,
+                                      horizontal: width * 0.035),
+                                  child:GestureDetector(
+                                      onTap: () async {
+
+                                        bool isNotifAllowed = await MySharedPreference.instance.getMessageNotification() ?? true;
+
+                                        if (controller.textController.value.text.trim().isNotEmpty) {
+                                          // print("---------${widget.overallModel.fcm_token}");
+                                          controller.sendMessage(widget.overallModel.fcm_token??[] ,controller
+                                              .textController.value.text,isNotifAllowed);
+
+                                          controller.messageText.value = '';
+                                          print(controller.messageText.value);
+                                          controller.textController.value.clear();
+                                          _scrollController.animateTo(
+                                            _scrollController
+                                                .position.minScrollExtent,
+                                            duration:
+                                            const Duration(milliseconds: 300),
+                                            curve: Curves.easeOut,
+                                          );
+                                        }//
+                                      },
+                                      child:  Container(
+                                        width: width * 0.1,
+                                        height: height * 0.9,
+                                        decoration: BoxDecoration(
+                                          color: theme.primaryColor,
+                                          shape: BoxShape.circle,
+                                        ),
+                                        child: Padding(
+                                          padding: EdgeInsets.all(width * 0.001),
+                                          child:
+                                          Icon(Icons.send, color: Colors.white,size: width*0.05,),
+                                          // SvgPicture.asset(
+                                          // 'assets/svg/icons/chatDetailScreen/sendicon_white.svg',
+                                          // ),
+                                        ),
+                                      ))
+                                // Obx(() {
+                                //   return GestureDetector(
+                                //       onTap: () {
+                                //         if (controller.textController.value.text
+                                //             .isNotEmpty) {
+                                //           controller.sendMessage(controller
+                                //               .textController.value.text);
+                                //
+                                //           controller.messageText.value = '';
+                                //           print(controller.messageText.value);
+                                //           controller.textController.value.clear();
+                                //           _scrollController.animateTo(
+                                //             _scrollController
+                                //                 .position.minScrollExtent,
+                                //             duration:
+                                //             const Duration(milliseconds: 300),
+                                //             curve: Curves.easeOut,
+                                //           );
+                                //         }
+                                //       },
+                                //       child:  Container(
+                                //         width: width * 0.1,
+                                //         height: height * 0.9,
+                                //         decoration: BoxDecoration(
+                                //           color: theme.primaryColor,
+                                //           shape: BoxShape.circle,
+                                //         ),
+                                //         child: Padding(
+                                //           padding: EdgeInsets.all(width * 0.001),
+                                //           child:
+                                //           Icon(Icons.send, color: Colors.white,size: width*0.05,),
+                                //           // SvgPicture.asset(
+                                //           // 'assets/svg/icons/chatDetailScreen/sendicon_white.svg',
+                                //           // ),
+                                //         ),
+                                //       ));
+                                // }),
+                              ) ,
+
+                              // Padding(
+                              //   padding: EdgeInsets.symmetric(
+                              //       vertical: height * 0.01, horizontal: width * 0.03),
+                              //   child: Container(
+                              //     decoration: const BoxDecoration(
+                              //       color: AppColor.appColorPurple,
+                              //       shape: BoxShape.circle,
+                              //     ),
+                              //     child: GestureDetector(
+                              //       onTapDown: (_) async {
+                              //         // Start recording when button is pressed
+                              //         // await controller.startRecording();
+                              //         print('tttttttt');
                               //       },
-                              //       child:  Container(
-                              //         width: width * 0.1,
-                              //         height: height * 0.9,
-                              //         decoration: BoxDecoration(
-                              //           color: theme.primaryColor,
-                              //           shape: BoxShape.circle,
-                              //         ),
-                              //         child: Padding(
-                              //           padding: EdgeInsets.all(width * 0.001),
-                              //           child:
-                              //           Icon(Icons.send, color: Colors.white,size: width*0.05,),
-                              //           // SvgPicture.asset(
-                              //           // 'assets/svg/icons/chatDetailScreen/sendicon_white.svg',
-                              //           // ),
-                              //         ),
-                              //       ));
-                              // }),
-                            ) ,
+                              //       onTapUp: (_) async {
+                              //         // Stop recording and send the audio when button is released
+                              //         // await controller.stopAndSendAudio(controller.chatRoomData.value.chatRoomId!);
+                              //         print('ttttyyyyyyyyyyy');
+                              //       },
+                              //       child: Padding(
+                              //         padding:  EdgeInsets.all(15.0),
+                              //         child: SvgPicture.asset('assets/svg/icons/chatDetailScreen/Voice.svg'),
+                              //       ),
+                              //     ),
+                              //   ),
+                              // ),
 
-                            // Padding(
-                            //   padding: EdgeInsets.symmetric(
-                            //       vertical: height * 0.01, horizontal: width * 0.03),
-                            //   child: Container(
-                            //     decoration: const BoxDecoration(
-                            //       color: AppColor.appColorPurple,
-                            //       shape: BoxShape.circle,
-                            //     ),
-                            //     child: GestureDetector(
-                            //       onTapDown: (_) async {
-                            //         // Start recording when button is pressed
-                            //         // await controller.startRecording();
-                            //         print('tttttttt');
-                            //       },
-                            //       onTapUp: (_) async {
-                            //         // Stop recording and send the audio when button is released
-                            //         // await controller.stopAndSendAudio(controller.chatRoomData.value.chatRoomId!);
-                            //         print('ttttyyyyyyyyyyy');
-                            //       },
-                            //       child: Padding(
-                            //         padding:  EdgeInsets.all(15.0),
-                            //         child: SvgPicture.asset('assets/svg/icons/chatDetailScreen/Voice.svg'),
-                            //       ),
-                            //     ),
-                            //   ),
-                            // ),
-
-                            // Padding(
-                            //   padding: EdgeInsets.symmetric(
-                            //       vertical: height * 0.01, horizontal: width * 0.03),
-                            //   child: Container(
-                            //     decoration: const BoxDecoration(
-                            //       color: AppColor.appColorPurple,
-                            //       shape: BoxShape.circle,
-                            //     ),
-                            //     child: IconButton(
-                            //       icon: SvgPicture.asset(
-                            //           'assets/svg/icons/chatDetailScreen/Voice.svg'),
-                            //       onPressed: () {
-                            //         // Handle voice input
-                            //       },
-                            //     ),
-                            //   ),
-                            // ),
-                          ],
-                        );
-                      }
+                              // Padding(
+                              //   padding: EdgeInsets.symmetric(
+                              //       vertical: height * 0.01, horizontal: width * 0.03),
+                              //   child: Container(
+                              //     decoration: const BoxDecoration(
+                              //       color: AppColor.appColorPurple,
+                              //       shape: BoxShape.circle,
+                              //     ),
+                              //     child: IconButton(
+                              //       icon: SvgPicture.asset(
+                              //           'assets/svg/icons/chatDetailScreen/Voice.svg'),
+                              //       onPressed: () {
+                              //         // Handle voice input
+                              //       },
+                              //     ),
+                              //   ),
+                              // ),
+                            ],
+                          );
+                        }
                     ),
                   ),
                 ),

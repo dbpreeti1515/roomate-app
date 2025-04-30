@@ -152,11 +152,11 @@ class FilterExploreController extends GetxController {
 }
 
 class FilterExploreScreen extends StatelessWidget {
-
+  BuildContext xContext;
   final FilterExploreController controller = Get.put(FilterExploreController());
   final TellMeAboutUrController tellMeAboutUrController = Get.put(TellMeAboutUrController());
-
-   FilterExploreScreen({super.key});
+  // BuildContext context1 ;
+  FilterExploreScreen( {super.key,required this.xContext});
 
   @override
   Widget build(BuildContext context) {
@@ -363,7 +363,7 @@ class FilterExploreScreen extends StatelessWidget {
             // log("apply filter triggered _____________________________");
             exploreController.isLoading.value = true ;
 
-            await exploreController.initilisation(context);
+            await exploreController.initilisation(xContext);
 
             // context.pushReplacementNamed(RouteConstants.custom_bottom_bar);
 
@@ -377,12 +377,12 @@ class FilterExploreScreen extends StatelessWidget {
             color: theme.primaryColor,
             height: 60,
             child: Obx(
-               () =>  Center(
-                  child:controller.isLoadingApply.value ? CircularProgressIndicator(color: Colors.white,) : Text(
-                    'Apply Filters',
-                    style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
-                  ),
+                  () =>  Center(
+                child:controller.isLoadingApply.value ? CircularProgressIndicator(color: Colors.white,) : Text(
+                  'Apply Filters',
+                  style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
                 ),
+              ),
 
             ),
           ),
@@ -569,7 +569,7 @@ class FilterExploreScreen extends StatelessWidget {
           ),
         ),
         unit == 'km' ? Text(
-           'My Location : ${currentUserController.currentUserData.value?.tellUsAboutYourself.location}',
+          'My Location : ${currentUserController.currentUserData.value?.tellUsAboutYourself.location}',
           style: theme.textTheme.bodyLarge?.copyWith(
             fontWeight: FontWeight.w500,
             fontSize: width * 0.031,
@@ -704,7 +704,7 @@ class FilterExploreScreen extends StatelessWidget {
 
   Future<void> showFilterExploreScreen(BuildContext context) async {
     await showModalBottomSheet(
-      context: context,
+      context: xContext,
       isScrollControlled: true,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
@@ -712,7 +712,7 @@ class FilterExploreScreen extends StatelessWidget {
       builder: (BuildContext context) {
         return FractionallySizedBox(
           heightFactor: 0.9, // This sets the height of the bottom sheet to 90% of the screen height
-          child: FilterExploreScreen(),
+          child: FilterExploreScreen(xContext: xContext,),
         );
       },
     );

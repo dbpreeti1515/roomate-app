@@ -8,6 +8,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:loader_overlay/loader_overlay.dart';
 
 import 'package:path_provider/path_provider.dart';
 import 'package:permission_handler/permission_handler.dart';
@@ -16,6 +17,7 @@ import 'package:roomate/data/services/notifications/notification_service.dart';
 import '../../../commonModals/chatRoomModel.dart' as chatModel ;
 import '../../../commonModals/chatRoomModel.dart';
 import '../../../commonModals/user_model/userModel.dart';
+import '../../../core/common/controller/current_user_controller.dart';
 import '../../../global_user_controller/globalUserController.dart';
 import '../../../repository/chatRepo.dart';
 import '../../../repository/userRepository.dart';
@@ -47,7 +49,7 @@ class ChateDetailScreenController extends GetxController {
   // final FlutterSoundPlayer _audioPlayer = FlutterSoundPlayer();
   // final AudioPlayer _audioPlayer = AudioPlayer();
   RxInt progressDuration = 0.obs;
-
+  CurrentUserController currentUserController = Get.put(CurrentUserController());
 
   // var isPlaying = false.obs;
   var recordingDuration = '00:00'.obs; // Observable to track duration
@@ -262,7 +264,8 @@ class ChateDetailScreenController extends GetxController {
   }
 
   Future<void> fetchCurrentUser(BuildContext context) async {
-    currentUser = await UserRepository().getCurrentUser(context);
+    // currentUser = await UserRepository().getCurrentUser(context);
+    currentUser = currentUserController.currentUserData.value;
   }
 
   void fetchMessages(String chatRoomId) {
@@ -364,8 +367,8 @@ class ChateDetailScreenController extends GetxController {
 
   void initializeBlockStatus() {
     // Ensure `oppositeUser` and `currentUser` are available
-
-
+    currentUser = currentUserController.currentUserData.value;
+    log('11111111111************************ ${oppositeUser.value} ${currentUser}');
     if (oppositeUser.value != null && currentUser != null) {
       String oppositeUserId = oppositeUser.value!.userData.userId;
       String currentUserId = currentUser!.userData.userId;
@@ -378,20 +381,29 @@ class ChateDetailScreenController extends GetxController {
       isBlockedByOppositeUser.value = chatRoomData.value.participants!
           .firstWhere((participant) => participant.userId == currentUserId)
           .isUserBlock;
-      print('************************');
 
-      print("Current user blocked opposite user: ${isBlocked.value}");
-      print(
+      isBlocked.refresh();
+      isBlockedByOppositeUser.refresh();
+
+      update();
+      log('************************');
+
+      log("Current user blocked opposite user: ${isBlocked.value}");
+      log(
           "Opposite user blocked current user: ${isBlockedByOppositeUser.value}");
+    }else{
+      log('22222222************************');
     }
   }
 
 
-  Future<void> updateBlockStatus(BuildContext context, bool blockStatus,String oppUserId) async {
+  // Update Block Status
+  Future<void> updateBlockStatus(BuildContext context, bool blockStatus) async {
     try {
-      // _context.loaderOverlay.show();
-      isBlockingUser.value = true;
+      context.loaderOverlay.show();
 
+      isBlockingUser.value = true;
+      final oppUserId = oppositeUser.value!.userData.userId;
 
       // Update the block status in the chat room participants list
       List<Participant> updatedParticipants =
@@ -424,12 +436,12 @@ class ChateDetailScreenController extends GetxController {
 
       print('User with id $oppUserId  block status updated to $blockStatus');
     } catch (error, stackTrace) {
-      print("______________________$error $stackTrace");
+      // ChatHelper.onErrorHandler(error, stackTrace);
     } finally {
+      context.loaderOverlay.hide();
       isBlockingUser.value = false;
     }
   }
-
 
 
   void listenChatRoom() {

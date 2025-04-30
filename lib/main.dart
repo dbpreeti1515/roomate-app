@@ -6,13 +6,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
-import 'package:uuid/uuid.dart';      
+import 'package:loader_overlay/loader_overlay.dart';
+import 'package:uuid/uuid.dart';
+import 'core/constant/app_colors.dart';
 import 'core/routes/app_routes.dart';
 import 'data/repositories/auth_repository.dart';
 import 'data/services/notifications/notification_service.dart';
 import 'firebase_options.dart';
 import 'theme/theme_helper.dart';
-import 'package:firebase_app_check/firebase_app_check.dart';
 
 var uuid = const Uuid();
 
@@ -24,6 +25,8 @@ Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
   final notificationService = NotificationService();
   notificationService.initialize();
   notificationService.showNotification(message.data);
+  notificationService.getToken();
+  print("FCM Token: ${notificationService.getToken()}");
   print("Background Message: ${message.data}");
   final context = navigatorKey.currentContext;
   if (context != null) {
@@ -47,18 +50,18 @@ void main() async {
   notificationService.initialize();
   notificationService.getToken();
 
-  if (!kDebugMode) {
-    await FirebaseAppCheck.instance.activate(
-      androidProvider: AndroidProvider.playIntegrity,
-      appleProvider: AppleProvider.appAttest,
-      webProvider: ReCaptchaV3Provider('recaptcha-v3-site-key'),
-    );
-  } else {
-    await FirebaseAppCheck.instance.activate(
-      androidProvider: AndroidProvider.debug,
-      appleProvider: AppleProvider.debug,
-    );
-  }
+  // if (!kDebugMode) {
+  //   await FirebaseAppCheck.instance.activate(
+  //     androidProvider: AndroidProvider.playIntegrity,
+  //     appleProvider: AppleProvider.appAttest,
+  //     webProvider: ReCaptchaV3Provider('recaptcha-v3-site-key'),
+  //   );
+  // } else {
+  //   await FirebaseAppCheck.instance.activate(
+  //     androidProvider: AndroidProvider.debug,
+  //     appleProvider: AppleProvider.debug,
+  //   );
+  // }
 
   await GetStorage.init();
 
@@ -75,13 +78,24 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp.router(
-      debugShowCheckedModeBanner: false,
-      routeInformationParser: AppRouter.router.routeInformationParser,
-      routerDelegate: AppRouter.router.routerDelegate,
-      routeInformationProvider: AppRouter.router.routeInformationProvider,
-      title: 'RoomMateApp',
-      theme: theme,
+    return GlobalLoaderOverlay(
+      duration: Durations.medium4,
+      reverseDuration: Durations.medium4,
+      overlayColor: Colors.grey.withOpacity(0.6),
+      overlayWidgetBuilder: (_) {
+        //ignored progress for the moment
+        return  Center(
+          child: CircularProgressIndicator(color: AppColor.primaryColor),
+        );
+      },
+      child: MaterialApp.router(
+        debugShowCheckedModeBanner: false,
+        routeInformationParser: AppRouter.router.routeInformationParser,
+        routerDelegate: AppRouter.router.routerDelegate,
+        routeInformationProvider: AppRouter.router.routeInformationProvider,
+        title: 'RoomMateApp',
+        theme: theme,
+      ),
     );
   }
 }
