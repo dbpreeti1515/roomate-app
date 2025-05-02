@@ -386,8 +386,7 @@ class ExploreController extends GetxController {
                 'user': user,
                 'distance': distance,
               });
-              log("-----user distance = ${distance} : useruid = ${user.userData.userId} user location = ${user.tellUsAboutYourself.location}  ");
-
+              // log("-----user distance = ${distance} : useruid = ${user.userData.userId} user location = ${user.tellUsAboutYourself.location}  ");
             }
 
             // Sort the users by distance (closest first)
@@ -516,6 +515,7 @@ class ExploreController extends GetxController {
     }
     catch (e, stackTrace) {
       log("Error fetching user data: $e $stackTrace");
+
     } finally {
       matchEngine = MatchEngine(swipeItems:swipeItems.value );
       isLoading.value = false;
@@ -523,6 +523,7 @@ class ExploreController extends GetxController {
       isUserFetched.value = true;
       isProfileLoadRequired.value = false;
       // print("------------------------finally-----------------------${swipeItems.length}-----------------------------------------------");
+
     }
   }
 

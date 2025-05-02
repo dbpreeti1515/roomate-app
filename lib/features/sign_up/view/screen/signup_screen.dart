@@ -155,7 +155,7 @@ class SignupScreen extends GetView {
       // }
 
       var sign = await Get.put(AuthRepository())
-          .signInWIthGoogleUserExistOrNot(router, context);
+          .signInWIthGoogleUserExistOrNot(context);
       print('${sign?.user} and ${sign?.credential}');
 
       signupController.isLoading.value = false;

@@ -57,6 +57,7 @@ class LikedUserController extends GetxController {
         return;
       }
 
+
       Map<String, dynamic>? data = userSnapshot.data() as Map<String, dynamic>?;
 
       if (data == null) {
@@ -125,6 +126,8 @@ class LikedUserController extends GetxController {
       // }
       // Fetch user data for each liked profile
 
+      log("""-------------------length of likedby ${allLikedProfiles.length} my uid ${currentUser.uid}-------------------------""");
+
       for (Profile likedProfile in allLikedProfiles ?? []) {
         String? likedUserId = likedProfile.uid;
 
@@ -149,10 +152,14 @@ class LikedUserController extends GetxController {
 
           OverallModel parsedLikedProfile = OverallModel.fromJson(jsonEncodableData);
 
-          tempLikedProfiles.add(parsedLikedProfile);
-
+           var isDeactivate = parsedLikedProfile.deactivate ?? false;
+          if(!isDeactivate){
+            tempLikedProfiles.add(parsedLikedProfile);
+          }
         }
       }
+
+      //
 
       // Assign all the updated liked profiles to the RxList
       likeProfile.assignAll(tempLikedProfiles);
@@ -160,7 +167,6 @@ class LikedUserController extends GetxController {
       // Sort profiles by timestamp (if present)
       // likeProfile.sort((a, b) => b.updatedAt.compareTo(a.updatedAt));
       //     // Sort profiles by timestamp (if present)
-
 
       log("Liked Profiles: $likeProfile");
     } catch (e, stackTrace) {

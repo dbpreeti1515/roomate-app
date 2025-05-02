@@ -19,6 +19,29 @@ class SplashController extends GetxController {
     super.onInit();
     String? token = await NotificationService().getToken();
     print("_______________________________________$token");
+    printDocIdsWithNotifications();
+  }
+
+
+
+  Future<void> printDocIdsWithNotifications() async {
+    try {
+      // Get a reference to the Firestore instance
+      FirebaseFirestore firestore = FirebaseFirestore.instance;
+
+      // Get a reference to the "Users" collection
+      CollectionReference usersCollection = firestore.collection('Users');
+
+      // Query to find documents where the 'notifications' field exists
+      QuerySnapshot querySnapshot = await usersCollection.where('notifications', isNotEqualTo: null).get();
+
+      // Print all document IDs
+      for (var doc in querySnapshot.docs) {
+        // print('-----------=DocId: ${doc.id}');
+      }
+    } catch (e) {
+      print('------Error: $e');
+    }
   }
 
   /// "rndcktfydr@privaterelay.appleid.com"

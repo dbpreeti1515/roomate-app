@@ -227,7 +227,7 @@ class UserModel {
       describeDisability: describeDisability ?? this.describeDisability,
       whomToConnectWidth: whomToConnectWidth ?? this.whomToConnectWidth,
       whatAreYouSearchingFor:
-          whatAreYouSearchingFor ?? this.whatAreYouSearchingFor,
+      whatAreYouSearchingFor ?? this.whatAreYouSearchingFor,
       fcmToken: fcmToken ?? this.fcmToken,
       isOnCall: isOnCall ?? this.isOnCall,
       profilePhotoUrls: profilePhotoUrls ?? List.from(this.profilePhotoUrls),
@@ -245,7 +245,7 @@ class UserModel {
       messageNotification: messageNotification ?? this.messageNotification,
       pushNotification: pushNotification ?? this.pushNotification,
       blockedUsers:
-          blockedUsers ?? List.from(this.blockedUsers), // New field in copyWith
+      blockedUsers ?? List.from(this.blockedUsers), // New field in copyWith
     );
   }
 }
@@ -489,8 +489,6 @@ class UserModel {
 
 class UserModal {
   bool status;
-  bool deactivate;
-  bool isAppleRegistered;
   List<String> deviceToken;
   UserData userData;
   bool isRegistered;
@@ -500,8 +498,6 @@ class UserModal {
     required this.deviceToken,
     required this.userData,
     required this.isRegistered,
-    required this.deactivate,
-    required this.isAppleRegistered,
   });
 
   // Factory constructor for parsing JSON data
@@ -511,8 +507,6 @@ class UserModal {
       deviceToken: List<String>.from(json['device_token'] as List),
       userData: UserData.fromJson(json['user_data'] as Map<String, dynamic>),
       isRegistered: json['isRegistered'] as bool,
-      deactivate: json['deactivate'] as bool,
-      isAppleRegistered: json['isAppleRegistered'] as bool,
     );
   }
 
@@ -523,8 +517,6 @@ class UserModal {
       'device_token': deviceToken,
       'user_data': userData.toJson(),
       'isRegistered': isRegistered,
-      'deactivate': deactivate,
-      'isAppleRegistered': isAppleRegistered,
     };
   }
 
@@ -532,8 +524,6 @@ class UserModal {
       status: true,
       deviceToken: [],
       isRegistered: false,
-      deactivate: false,
-      isAppleRegistered: false,
       userData: UserData(
           name: 'name',
           email: '',
@@ -550,13 +540,11 @@ class UserModal {
 
         return UserModal(
           status: data['status'] ?? true,
-          deactivate: data['deactivate'] ?? false,
-          isAppleRegistered: data['isAppleRegistered'] ?? false,
           isRegistered: data['isRegistered'] ?? false,
           userData: UserData.fromJson(data['user_data']),
           deviceToken: (data['deviceToken'] as List<dynamic>?)
-                  ?.map((e) => e.toString())
-                  .toList() ??
+              ?.map((e) => e.toString())
+              .toList() ??
               [],
         );
       }

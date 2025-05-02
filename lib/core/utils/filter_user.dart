@@ -196,7 +196,12 @@ bool filteredByRoomiePreference({required OverallModel user,required OverallMode
   //other user data
 
    var tellUsOther = user.tellUsAboutYourself;
-   int ageOther = int.parse (calculateAge(int.parse(tellUsOther.dayOfBirth), int.parse(tellUsOther.monthOfBirth), int.parse(tellUsOther.yearOfBirth)) );
+   int ageOther = 22 ;
+   try{
+     ageOther=  int.parse (calculateAge(int.parse(tellUsOther.dayOfBirth), int.parse(tellUsOther.monthOfBirth), int.parse(tellUsOther.yearOfBirth)) );
+   }catch(e){
+     print("DOB issue  uid = ${user.userData.userId}--------- ${tellUsOther.dayOfBirth}");
+   }
   String genderOther = tellUsOther.gender;
   // String drinkingOther = roomiePreferenceOther.drinking;
   // String smokingOther = roomiePreferenceOther.smoking;

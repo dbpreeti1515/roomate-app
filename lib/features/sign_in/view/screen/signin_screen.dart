@@ -309,7 +309,7 @@ class SigninScreen extends StatelessWidget {
       controller.isLoadingGmail.value = true;
 
       var sign = await Get.put(AuthRepository())
-          .signInWIthGoogleUserExistOrNot(router, context);
+          .signInWIthGoogleUserExistOrNot(context);
       print('${sign?.user} and ${sign?.credential}');
       controller.isLoadingGmail.value = false;
     } catch (e) {
