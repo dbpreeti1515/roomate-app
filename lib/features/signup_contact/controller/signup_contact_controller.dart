@@ -78,7 +78,8 @@ class SignupContactController extends GetxController {
       await _auth.verifyPhoneNumber(
         phoneNumber: contactNumber,
         verificationCompleted: (PhoneAuthCredential credential) async {
-          await _auth.signInWithCredential(credential);
+          // await _auth.signInWithCredential(credential);
+          print("--------auto verification off intentionally....");
         },
         verificationFailed: (FirebaseAuthException e) {
           isLoading.value = false;

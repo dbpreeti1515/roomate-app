@@ -24,10 +24,11 @@ class SigninController extends GetxController {
   var isLoadingGmail = false.obs;
   var isLoadingApple = false.obs;
   var verificationId = ''.obs;
+  // var autoVerify = false.obs;
   // var verificationId = ''.obs;
   var contactError = ''.obs;
   RxString mobileNo = ''.obs;
-
+ // var isRegistered = false.obs;
 
   // Method to validate contact number
   // void validateContactNumber() {
@@ -133,6 +134,7 @@ class SigninController extends GetxController {
 
   // Method to send OTP
   Future<void> sendOtp({required BuildContext context}) async {
+    // autoVerify.value = false;
     String contactNumber = ('+91${contactController.text.trim()}');
 
     if (contactNumber.isEmpty || contactError.value.isNotEmpty) {
@@ -145,11 +147,53 @@ class SigninController extends GetxController {
     try {
       await _auth.verifyPhoneNumber(
         phoneNumber: contactNumber,
-        verificationCompleted: (PhoneAuthCredential credential) async {
-          print('Verification completed');
-          await _auth.signInWithCredential(credential);
-          context.loaderOverlay.hide();
+
+        // verificationCompleted: (PhoneAuthCredential credential) async {
+        //   log('-----------Verification completed---------');
+        //   /////
+        //   UserCredential userCredential =
+        //   await _auth.signInWithCredential(credential);
+        //
+        //   if (userCredential.user != null) {
+        //     // User successfully logged in
+        //     String userId = userCredential.user!.uid;
+        //
+        //   DocumentSnapshot userDoc =
+        //   await _firestore.collection('Users').doc(userId).get();
+        //
+        //   if (userDoc.exists) {
+        //     Map<String, dynamic> userData =
+        //     userDoc.data() as Map<String, dynamic>;
+        //
+        //     await _firestore.collection('Users').doc(userCredential.user!.uid).set({
+        //       'isAppleRegistered': false,
+        //     }, SetOptions(merge: true));
+        //     log("---------we are in otp verication auto");
+        //     if (userData['isRegistered'] == true) {
+        //       await saveFCMToken(context: context);
+        //       // If the user is registered, navigate to the home screen
+        //
+        //       context.goNamed(RouteConstants.custom_bottom_bar);
+        //     }else {
+        //       context.goNamed(RouteConstants.tell_us_about_ur_screen);
+        //     }
+        //   } else {
+        //     // If user document doesn't exist, show error
+        //     contactError.value = "Account not exists. Please sign up instead.";
+        //     _showSnackbar(message: contactError.value, context: context);
+        //   }
+        //
+        //   }
+        //
+        //   context.loaderOverlay.hide();
+        // },
+
+        ///autoverify logics added ---
+        verificationCompleted:(PhoneAuthCredential credential){
+          // autoVerify.value = true;
+          // whenAutoVerifyOtp(credential, context);
         },
+
         verificationFailed: (FirebaseAuthException e) {
           print('Verification failed: ${e.message}');
           isLoadingContact.value = false;
@@ -158,6 +202,7 @@ class SigninController extends GetxController {
               e.message ?? "Verification failed due to an unknown error.";
           _showSnackbar(message: contactError.value, context: context);
         },
+
         codeSent: (String verId, int? resendToken) {
           print('OTP code sent successfully $verId');
           verificationId.value = verId;
@@ -168,14 +213,15 @@ class SigninController extends GetxController {
             return ;
           }
         },
+
         codeAutoRetrievalTimeout: (String verId) {
           print('OTP code auto retrieval timeout $verId');
           verificationId.value = verId;
           isLoadingContact.value = false;
           context.loaderOverlay.hide();
-          if (context.mounted) {
-            context.push(AppRoutes.otp_user_exist_screen);
-          }
+          // if (context.mounted) {
+          //   context.push(AppRoutes.otp_user_exist_screen);
+          // }
         },
       );
     } catch (e) {
@@ -191,6 +237,8 @@ class SigninController extends GetxController {
     required BuildContext context,
     required String otp,
   }) async {
+
+
     if (otp.isEmpty) {
       contactError.value = "Enter the OTP.";
       return;
@@ -201,6 +249,16 @@ class SigninController extends GetxController {
     try {
       // Verify the OTP and get the credentials
       otpController2.showResendButton.value = false;
+
+      // Check if OTP is already automatically verified
+      if (verificationId.value.isEmpty) {
+        log("--------------verificationId.value.isEmpty ${verificationId.value.isEmpty}");
+        contactError.value = "OTP session expired, please try again.";
+        _showSnackbar(message: contactError.value, context: context);
+        otpController2.showResendButton.value = true;
+        return;
+      }
+
       PhoneAuthCredential credential = PhoneAuthProvider.credential(
         verificationId: verificationId.value,
         smsCode: otp,
@@ -224,19 +282,13 @@ class SigninController extends GetxController {
           await _firestore.collection('Users').doc(userCredential.user!.uid).set({
             'isAppleRegistered': false,
           }, SetOptions(merge: true));
-
+          // isRegistered.value = userData['isRegistered'];
           if (userData['isRegistered'] == true) {
             await saveFCMToken(context: context);
             // If the user is registered, navigate to the home screen
             context.goNamed(RouteConstants.custom_bottom_bar);
-          } else if (userData['isRegistered'] == false) {
-            // If the user's profile is completed, navigate to the tell us screen
-
+          }else {
             context.goNamed(RouteConstants.tell_us_about_ur_screen);
-          } else {
-            // If the user is not registered, show error
-            contactError.value = "Account not exists. Please sign up instead.";
-            _showSnackbar(message: contactError.value, context: context);
           }
         } else {
           // If user document doesn't exist, show error
@@ -245,11 +297,13 @@ class SigninController extends GetxController {
         }
       } else {
         // Handle case where userCredential.user is null
-        throw Exception("Failed to log in. User not found.");
+        _showSnackbar(message:"Failed to log in. User not found.", context: context);
+        return;
       }
 
       isLoadingContact.value = false;
     } catch (e) {
+
       isLoadingContact.value = false;
       contactError.value = "Invalid OTP or login failed. $e";
       _showSnackbar(context: context, message: contactError.value);
@@ -257,6 +311,48 @@ class SigninController extends GetxController {
       otpController2.startTimer();
     }
   }
+
+//   Future<void> whenAutoVerifyOtp(PhoneAuthCredential credential , BuildContext context) async {
+//   log('-----------Verification completed---------');
+//   print('-----------Verification completed---------');
+//   /////
+//   UserCredential userCredential =
+//   await _auth.signInWithCredential(credential);
+//
+//   if (userCredential.user != null) {
+//   // User successfully logged in
+//   String userId = userCredential.user!.uid;
+//
+//   DocumentSnapshot userDoc =
+//   await _firestore.collection('Users').doc(userId).get();
+//
+//   if (userDoc.exists) {
+//   Map<String, dynamic> userData =
+//   userDoc.data() as Map<String, dynamic>;
+//
+//   await _firestore.collection('Users').doc(userCredential.user!.uid).set({
+//   'isAppleRegistered': false,
+//   }, SetOptions(merge: true));
+//   log("---------we are in otp verication auto");
+//   print("---------we are in otp verication auto");
+//   if (userData['isRegistered'] == true) {
+//   await saveFCMToken(context: context);
+//   // If the user is registered, navigate to the home screen
+//
+//   context.goNamed(RouteConstants.custom_bottom_bar);
+//   }else {
+//   context.goNamed(RouteConstants.tell_us_about_ur_screen);
+//   }
+//   } else {
+//   // If user document doesn't exist, show error
+//   contactError.value = "Account not exists. Please sign up instead.";
+//   _showSnackbar(message: contactError.value, context: context);
+//   }
+//
+//   }
+//
+//   context.loaderOverlay.hide();
+// }
 
   // Method to show Snackbar
   void _showSnackbar({required String message, required BuildContext context}) {
