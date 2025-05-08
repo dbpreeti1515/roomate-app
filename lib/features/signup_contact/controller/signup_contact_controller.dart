@@ -46,6 +46,7 @@ class SignupContactController extends GetxController {
   // }
 
   // Method to send OTP
+
   Future<void> sendOtp({
     required BuildContext context,
     bool skipUserCheck = false,

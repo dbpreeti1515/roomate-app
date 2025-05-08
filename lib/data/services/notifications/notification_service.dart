@@ -5,6 +5,10 @@ import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import 'package:get/get.dart';
+import 'package:get/get_core/src/get_main.dart';
+import 'package:roomate/core/constant/app_images.dart';
+import '../../../core/common/controller/current_user_controller.dart';
 import '../../../main.dart';
 import 'package:http/http.dart' as http;
 
@@ -55,7 +59,7 @@ class NotificationService {
 
   Future<void> _initializeLocalNotifications() async {
     const AndroidInitializationSettings androidInitializationSettings =
-        AndroidInitializationSettings('@drawable/ic_launcher');
+        AndroidInitializationSettings('@drawable/notification_icon');
     const DarwinInitializationSettings iosInitializationSettings =
         DarwinInitializationSettings(
       requestAlertPermission: true,
@@ -183,14 +187,16 @@ class NotificationService {
   /// Comment to commit
   Future<void> sendPushNotification(
       String token, String title, String body) async {
-    String toke = await getToken();
+    // String toke = await getToken();
     // print("$token = $toke-----------------------------------");
+
     Uri url = Uri.parse(
         "https://us-central1-roomease-c67ab.cloudfunctions.net/sendNotification"); // :white_check_mark: Updated URL
     Map<String, dynamic> notificationData = {
       "token": token,
       "title": title,
       "body": body,
+      "icon": 'notification_icon.png',  // Set the icon here
     };
     try {
       var response = await http.post(

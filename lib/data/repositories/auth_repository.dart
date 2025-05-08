@@ -386,8 +386,13 @@ class AuthRepository extends GetxController {
       BuildContext context) async {
     final SigninController controller = Get.put(SigninController());
     try {
+
       // Set loading state to true
       controller.isLoadingGmail.value = true;
+
+      print("-------------Logout first");
+      await _googleSignIn.signOut();
+      await _auth.signOut();
 
       // Trigger the Google sign-in process
       final GoogleSignInAccount? googleUser = await GoogleSignIn().signIn();
