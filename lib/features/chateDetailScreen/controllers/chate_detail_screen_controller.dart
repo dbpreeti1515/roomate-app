@@ -291,8 +291,7 @@ class ChateDetailScreenController extends GetxController {
 
     // SharedPreferences prefs = await SharedPreferences.getInstance();
 
-    // print("-----------------------isMessageNotificationEnabled = $isMessageNotifAllowed ");
-   tokens = currentUserController.currentUserData.value?.fcm_token?? [];
+    // print("-----------------------isMessageNotificationEnabled = $isMessageNotifAllowed ")
     for(String  e in tokens) {
       if(myName.value != '' && isMessageNotifAllowed ){
 
