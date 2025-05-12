@@ -348,14 +348,11 @@ class AppRouter {
             final userName = arguments['UserName'];
             final myName = arguments['myName'];
             final overallModel = arguments['overallModel'];
-            final isUserBlockedYou = arguments['isUserBlockedYou'];
-            final areYouBlockedUser = arguments['areYouBlockedUser'];
             return ChateDetailScreenView(
               chatRoom: chatRoom, //
               userName: userName,
               myName: myName,
-              overallModel: overallModel, isUserBlockedYou: isUserBlockedYou,
-              areYouBlockedUser: areYouBlockedUser,
+              overallModel: overallModel
             );
           },
         ),

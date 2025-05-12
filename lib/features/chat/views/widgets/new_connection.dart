@@ -12,7 +12,7 @@ import 'customeImageView.dart';
 class NewConnectionsSection extends GetView<ChatController> {
   const NewConnectionsSection({super.key});
 
-///without stream builder
+  ///without stream builder
   @override
   Widget build(BuildContext context) {
     // CurrentUserController currentUserController = Get.put(CurrentUserController());

@@ -6,7 +6,6 @@ import '../../../../../core/components/appbar/inner_app_bar.dart';
 import '../../../../../theme/theme_helper.dart';
 import '../../controller/notification_controller.dart';
 
-
 class NotificationScreen extends StatelessWidget {
   final NotificationController controller = Get.put(NotificationController());
 

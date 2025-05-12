@@ -37,8 +37,8 @@ class _FlatPersonalProfileScreenState extends State<FlatPersonalProfileScreen> {
 
   @override
   void initState() {
-    super.initState();
 
+    super.initState();
     // Find the controller or create if not found
     controller = Get.put(FlatPersonalProfileController());
 
@@ -55,7 +55,7 @@ class _FlatPersonalProfileScreenState extends State<FlatPersonalProfileScreen> {
     UserData userData = widget.likeProfileData.userData;
 
     return Obx(
-      () => Stack(
+          () => Stack(
         children: [
           Scaffold(
             appBar: ProfileAppBar(
@@ -75,19 +75,19 @@ class _FlatPersonalProfileScreenState extends State<FlatPersonalProfileScreen> {
                     Obx(() {
                       return controller.showFlatDetails.value
                           ? FlatDetailsSection(
-                              controller: controller,
-                              likeProfileData: widget.likeProfileData,
-                              screenWidth: screenWidth,
-                              listYourFlatScreen: ListYourFlatScreen(),
-                            )
+                        controller: controller,
+                        likeProfileData: widget.likeProfileData,
+                        screenWidth: screenWidth,
+                        listYourFlatScreen: ListYourFlatScreen(),
+                      )
                           : PersonalDetailsSection(
-                              controller: controller,
-                              userData: userData,
-                              likeProfileData: widget.likeProfileData,
-                              screenWidth: screenWidth,
-                              tellMeAboutUrController:
-                                  Get.put(TellMeAboutUrController()),
-                            );
+                        controller: controller,
+                        userData: userData,
+                        likeProfileData: widget.likeProfileData,
+                        screenWidth: screenWidth,
+                        tellMeAboutUrController:
+                        Get.put(TellMeAboutUrController()),
+                      );
                     }),
                   ],
                 ),
@@ -95,11 +95,11 @@ class _FlatPersonalProfileScreenState extends State<FlatPersonalProfileScreen> {
             ),
             bottomNavigationBar: widget.fromScreen == 'liked'
                 ? BottomActionBarProfile(
-                    screenWidth: screenWidth,
-                    screenHeight: screenHeight,
-                    dislikedUid: widget.likeProfileData.userData.userId,
-                    likedProfileData: widget.likeProfileData,
-                  )
+              screenWidth: screenWidth,
+              screenHeight: screenHeight,
+              dislikedUid: widget.likeProfileData.userData.userId,
+              likedProfileData: widget.likeProfileData,
+            )
                 : SizedBox(),
           ),
           if (controller.isSaved.value)
@@ -135,45 +135,45 @@ class FlatDetailsSection extends StatelessWidget {
 
     return hasFlat
         ? Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              FlatDetailsFP(
-                controller: controller,
-                likedProfileData: likeProfileData,
-                screenWidth: screenWidth,
-              ),
-              const SizedBox(height: 20),
-              RentAndFlatType(
-                screenWidth: screenWidth,
-                overallModel: likeProfileData,
-              ),
-              const SizedBox(height: 20),
-              AmenitiesSectionPersonal(
-                listyourFlatScreen: listYourFlatScreen,
-                overallModel: likeProfileData,
-              ),
-            ],
-          )
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        FlatDetailsFP(
+          controller: controller,
+          likedProfileData: likeProfileData,
+          screenWidth: screenWidth,
+        ),
+        const SizedBox(height: 20),
+        RentAndFlatType(
+          screenWidth: screenWidth,
+          overallModel: likeProfileData,
+        ),
+        const SizedBox(height: 20),
+        AmenitiesSectionPersonal(
+          listyourFlatScreen: listYourFlatScreen,
+          overallModel: likeProfileData,
+        ),
+      ],
+    )
         : Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              SizedBox(height: 20),
-              Center(
-                child: SvgPicture.asset(
-                  'assets/svg/icons/empty-box.svg',
-                  width: 100,
-                  height: 100,
-                ),
-              ),
-              MySubHeadingText(
-                text: 'Flats not available',
-                fontSize: 16,
-                fontWeight: FontWeight.w600,
-                color: Colors.black,
-              ),
-            ],
-          );
+      mainAxisAlignment: MainAxisAlignment.center,
+      crossAxisAlignment: CrossAxisAlignment.center,
+      children: [
+        SizedBox(height: 20),
+        Center(
+          child: SvgPicture.asset(
+            'assets/svg/icons/empty-box.svg',
+            width: 100,
+            height: 100,
+          ),
+        ),
+        MySubHeadingText(
+          text: 'Flats not available',
+          fontSize: 16,
+          fontWeight: FontWeight.w600,
+          color: Colors.black,
+        ),
+      ],
+    );
   }
 }
 

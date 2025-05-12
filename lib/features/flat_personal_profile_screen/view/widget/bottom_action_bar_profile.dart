@@ -6,6 +6,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:roomate/core/common/controller/current_user_controller.dart';
+import 'package:roomate/core/utils/notification_permission_manager.dart';
 import 'package:roomate/features/chat/views/widgets/chat.dart';
 import 'package:roomate/features/explore/controller/explore_controller.dart';
 import 'package:roomate/features/explore/repo/explore_repository.dart';
@@ -80,15 +81,14 @@ class BottomActionBarProfile extends StatelessWidget {
                 await exploreRepo.addToMatchListProfiles(likedUserId: likedProfileData.userData.userId, context: context) ;
                 // List<String>? tokens =  likedProfileData.fcm_token as List<String>? ?? [];
                 List<String>? tokens = likedProfileData.fcm_token?.cast<String>() ?? [];
-//
                 String myName = currentUserController.currentUserData.value?.tellUsAboutYourself.fullName ?? 'Someone';
-                bool isMatchNotifAllowed = await MySharedPreference.instance.getMatchNotification() ?? true;
+                bool isMatchNotifAllowed = await NotificationPermissionManager.instance.isMatchNotificationEnabled(likedProfileData.userData.userId) ?? true;
+                print("------------------------------isMatchNotifAllowed = $isMatchNotifAllowed");
                 if(isMatchNotifAllowed){
                   for(String  e in tokens) {
                     await NotificationService().sendPushNotification(e, '$myName Liked Back Your Profile 🤝', '$myName Liked Back Your Profile');
                   }
                 }
-
 
                 currentUserController.currentUserData;
                 var user = currentUserController.currentUserData.value ;

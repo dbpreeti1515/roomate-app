@@ -152,7 +152,7 @@ class FilterExploreController extends GetxController {
 }
 
 class FilterExploreScreen extends StatelessWidget {
-BuildContext xContext;
+  BuildContext xContext;
   final FilterExploreController controller = Get.put(FilterExploreController());
   final TellMeAboutUrController tellMeAboutUrController = Get.put(TellMeAboutUrController());
   // BuildContext context1 ;

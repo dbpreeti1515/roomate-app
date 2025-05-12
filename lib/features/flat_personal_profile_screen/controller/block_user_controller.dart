@@ -32,7 +32,7 @@ class BlockUserController extends GetxController {
       // Get the reference to the user's document
       DocumentReference userDocRef = FirebaseFirestore.instance.collection('Users').doc(currentUser.uid);
 
-      // Add block information as a new document in blocked_users subcollection
+      // Add block information as a new document in blocked_users sub-collection
       final blockedUsers = {
         'blockedUserUid': blockedUserUid,
         'message': message,
@@ -40,16 +40,16 @@ class BlockUserController extends GetxController {
       };
 
       // Reference to the blocked_users subcollection inside that user's document
-     userDocRef.update({
-       'blocked_users' :FieldValue.arrayUnion([blockedUsers]), // Append new blocked user data to the array
-     }
+      userDocRef.update({
+        'blocked_users' :FieldValue.arrayUnion([blockedUsers]), // Append new blocked user data to the array
+      }
+      );
 
-     );
       Get.delete<BlockUserController>();
       // Get.delete<CurrentUserController>();
       await Get.put(CurrentUserController()).fetchUserDataUid(context);
       var chatDetailScreenController = Get.put(ChateDetailScreenController());
-      chatDetailScreenController.updateBlockStatus(context, true, blockedUserUid);
+      chatDetailScreenController.updateBlockStatus(context, true);
 
       Future.delayed(Duration(seconds: 1), () {
         // context.pushReplacement(AppRoutes.custom_bottom_bar);
@@ -57,7 +57,7 @@ class BlockUserController extends GetxController {
         Navigator.pop(context);
       });
 
-      MySnackBar.showSuccess(message: "User Blocked Successfully", context: context);// Hide loading indicator
+      MySnackBar.showSuccess(message: "User Blocked Successfully...", context: context);// Hide loading indicator
     } catch (e) {
       // Handle error
     } finally {
