@@ -1,3 +1,4 @@
+import 'dart:developer';
 import 'dart:io';
 import 'package:firebase_storage/firebase_storage.dart';
 import 'package:flutter/material.dart';
@@ -20,12 +21,12 @@ class VideoUploaderUpdateController extends GetxController {
     try {
       final ImagePicker picker = ImagePicker();
       final XFile? video = await picker.pickVideo(source: ImageSource.gallery);
-      print('-------- $video -----------------');
+      log('--------vidoe -  $video -----------------');
       if (video != null) {
-        print('-------- $video -----------------');
+        log('-------- video in - ${video.path} -----------------');
         videoPath.value = video.path;
       }
-    } catch (e) {
+    } catch (e,s) {
       Get.snackbar('Error', 'Failed to pick video: $e');
     }
   }

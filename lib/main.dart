@@ -43,7 +43,14 @@ void main() async {
       .then((FirebaseApp value) {
     Get.put(AuthRepository());
   });
+  await GetStorage.init();
 
+  SystemChrome.setPreferredOrientations([
+    DeviceOrientation.portraitUp,
+    DeviceOrientation.portraitDown,
+  ]);
+
+  runApp(const MyApp());
   FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
 
   final notificationService = NotificationService();
@@ -63,14 +70,8 @@ void main() async {
   //   );
   // }
 
-  await GetStorage.init();
 
-  SystemChrome.setPreferredOrientations([
-    DeviceOrientation.portraitUp,
-    DeviceOrientation.portraitDown,
-  ]);
 
-  runApp(const MyApp());
 }
 
 class MyApp extends StatelessWidget {

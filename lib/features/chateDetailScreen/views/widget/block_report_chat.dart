@@ -13,7 +13,7 @@ import 'confirm_block_report_chat.dart';
 
 
 class BlockReportChat extends StatelessWidget {
-   RxBool  isReport = false.obs;
+  RxBool  isReport = false.obs;
   String userId = '';
   bool isChatRoomIdListCheckRequest = false;
   BlockReportChat(this.isReport , this.isChatRoomIdListCheckRequest,{super.key, required this.userId});
@@ -42,7 +42,7 @@ class BlockReportChat extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-             isReport.value ? "Reason :" :"Reason (Optional) :",
+              isReport.value ? "Reason :" :"Reason (Optional) :",
               style: TextStyle(
                 fontWeight: FontWeight.bold,
                 fontSize: screenWidth * 0.04, // Responsive font size

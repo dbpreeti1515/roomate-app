@@ -10,6 +10,7 @@ import 'package:roomate/core/routes/route_constant.dart';
 import '../../../../core/components/text/my_textfont.dart';
 import '../../../../core/utils/utils.dart';
 import '../../../../repository/chatRepo.dart';
+import '../../../chateDetailScreen/controllers/chat_controller.dart';
 import '../../../flat_personal_profile_screen/model/blocked_user_model.dart';
 import '../../controllers/chat_controller.dart';
 import 'customeImageView.dart';

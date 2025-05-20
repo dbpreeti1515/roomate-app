@@ -169,6 +169,7 @@ import 'package:roomate/features/chat/views/widgets/chat.dart';
 import '../../../../core/components/appbar/inner_app_bar.dart';
 import '../../../../core/components/text/my_textfont.dart';
 import '../../../../theme/theme_helper.dart';
+import '../../../chateDetailScreen/controllers/chat_controller.dart';
 import '../../controllers/chat_controller.dart';
 import '../widgets/chat_list.dart';
 import '../widgets/new_connection.dart';

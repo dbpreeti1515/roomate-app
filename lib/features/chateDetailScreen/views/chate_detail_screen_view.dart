@@ -28,6 +28,7 @@ import '../../../core/utils/notification_permission_manager.dart';
 import '../../../data/models/overrall_model.dart';
 import '../../../data/services/notifications/notification_service.dart';
 import '../../../repository/chatRepo.dart';
+import '../../chat/controllers/chat_controller.dart';
 import '../../chat/views/widgets/customeImageView.dart';
 import '../../flat_personal_profile_screen/view/widget/block_report_bottom_sheet.dart';
 import '../controllers/chate_detail_screen_controller.dart';
@@ -493,7 +494,6 @@ class _ChateDetailScreenViewState extends State<ChateDetailScreenView> {
                                   text: message.message,
                                   color: isSent ? Colors.black : Colors.black,
                                   fontSize: width * 0.041,
-                                  maxLines: 1001,
                                   fontWeight: FontWeight.w500,
                                   textAlign: TextAlign.start,
                                 ),
@@ -1254,7 +1254,7 @@ class _ChateDetailScreenViewState extends State<ChateDetailScreenView> {
                                     if (controller.textController.value.text
                                         .trim()
                                         .isNotEmpty) {
-                                      print("--------end user - -${widget.overallModel.userData.userId}");
+                                      // print("---------${widget.overallModel.fcm_token}");
                                       controller.sendMessage(
                                           widget.overallModel.fcm_token ??
                                               [],

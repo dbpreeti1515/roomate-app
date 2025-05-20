@@ -6,6 +6,7 @@ import '../../../../commonModals/user_model/userModel.dart';
 import '../../../../core/components/text/my_textfont.dart';
 import '../../../../data/models/overrall_model.dart';
 import '../../../../theme/theme_helper.dart';
+import '../../../chateDetailScreen/controllers/chat_controller.dart';
 import '../../controllers/chat_controller.dart';
 import 'customeImageView.dart';
 
@@ -41,9 +42,7 @@ class NewConnectionsSection extends GetView<ChatController> {
           SizedBox(height: height * 0.02),
           Expanded(
             child: Obx(
-
                   () {
-                    print("--------controller.newConnectionList.length=---${controller.newConnectionList.length}");
                 if(controller.isLoading.value){
                   return Center(child: CircularProgressIndicator());
                 }

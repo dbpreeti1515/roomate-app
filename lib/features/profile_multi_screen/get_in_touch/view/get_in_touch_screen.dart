@@ -66,8 +66,7 @@ class GetInTouchScreen extends StatelessWidget {
               onTap: () => sendEmail(context), // Call the email function on tap
               child: Container(
                 padding: EdgeInsets.symmetric(
-                    vertical: screenHeight * 0.02,
-                    horizontal: screenWidth * 0.04),
+                    vertical: screenHeight * 0.02, horizontal: screenWidth * 0.04),
                 decoration: BoxDecoration(
                   color: theme.primaryColor,
                   borderRadius: BorderRadius.circular(8),
@@ -78,8 +77,7 @@ class GetInTouchScreen extends StatelessWidget {
                     Padding(
                       padding: EdgeInsets.only(right: screenWidth * 0.04),
                       child: SvgPicture.asset(
-                        AppSvg
-                            .email_black, // Replace with the actual email SVG icon
+                        AppSvg.email_black, // Replace with the actual email SVG icon
                         color: Colors.white,
                         height: screenHeight * 0.04,
                       ),

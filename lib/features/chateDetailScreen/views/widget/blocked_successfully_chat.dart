@@ -10,6 +10,7 @@ import 'package:roomate/features/chat/controllers/chat_controller.dart';
 
 import '../../../../theme/theme_helper.dart';
 import '../../../flat_personal_profile_screen/controller/block_user_controller.dart';
+import '../../controllers/chat_controller.dart';
 
 class BlockedSuccessfullyChat extends StatelessWidget {
   const BlockedSuccessfullyChat({super.key});

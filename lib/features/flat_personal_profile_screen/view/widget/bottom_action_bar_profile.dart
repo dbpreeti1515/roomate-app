@@ -18,6 +18,7 @@ import '../../../../core/utils/my_shared_preference.dart';
 import '../../../../data/models/overrall_model.dart';
 import '../../../../data/services/notifications/notification_service.dart';
 import '../../../chat/controllers/chat_controller.dart';
+import '../../../chateDetailScreen/controllers/chat_controller.dart';
 
 class BottomActionBarProfile extends StatelessWidget {
   final double screenWidth;

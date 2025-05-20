@@ -18,16 +18,16 @@ class ConfirmBlockReportChat extends StatelessWidget {
   String userId;
   bool isChatRoomIdListCheckRequest = false;
   ConfirmBlockReportChat(
-    this.isChatRoomIdListCheckRequest, {
-    required this.userId,
-  });
+      this.isChatRoomIdListCheckRequest, {
+        required this.userId,
+      });
 
   @override
   Widget build(BuildContext context) {
     final screenWidth = MediaQuery.of(context).size.width;
     final screenHeight = MediaQuery.of(context).size.height;
     final BlockUserController controller =
-        Get.put(BlockUserController()); // Instantiate the controller
+    Get.put(BlockUserController()); // Instantiate the controller
     return Padding(
       padding: EdgeInsets.all(screenWidth * 0.08),
       child: Column(
@@ -78,11 +78,11 @@ class ConfirmBlockReportChat extends StatelessWidget {
               ElevatedButton(
                 onPressed: () async {
                   final timeStamp = DateTime.now().toIso8601String();
-                   print("------------------------controller.isOtherSelected.value---------${controller.isOtherSelected.value}");
+                  print("------------------------controller.isOtherSelected.value---------${controller.isOtherSelected.value}");
                   await controller.blockUser(
                       isChatRoomIdListCheckRequest,
                       userId,
-                     controller.isOtherSelected.value ? controller.reasonController.text : controller.selectedReason.value,
+                      controller.isOtherSelected.value ? controller.reasonController.text : controller.selectedReason.value,
                       timeStamp,
                       context);
 
@@ -92,7 +92,7 @@ class ConfirmBlockReportChat extends StatelessWidget {
                   //
                   // // Get.put(CustomBottomBarController()).selectedIndex.value = 0;
                   // context.pushReplacementNamed(RouteConstants.custom_bottom_bar);
-                 //
+                  //
                   // Navigator.pushReplacement(
                   //   context,
                   //   MaterialPageRoute(

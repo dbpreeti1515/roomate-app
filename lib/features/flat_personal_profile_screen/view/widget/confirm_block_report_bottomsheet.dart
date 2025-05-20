@@ -10,22 +10,23 @@ import 'package:roomate/features/flat_personal_profile_screen/view/widget/blocke
 
 import '../../../../theme/theme_helper.dart';
 import '../../../chat/controllers/chat_controller.dart';
+import '../../../chateDetailScreen/controllers/chat_controller.dart';
 import '../../controller/block_user_controller.dart';
 
 class ConfirmBlockReportBottomSheet extends StatelessWidget {
   String userId;
   bool isChatRoomIdListCheckRequest = false;
   ConfirmBlockReportBottomSheet(
-    this.isChatRoomIdListCheckRequest, {
-    required this.userId,
-  });
+      this.isChatRoomIdListCheckRequest, {
+        required this.userId,
+      });
 
   @override
   Widget build(BuildContext context) {
     final screenWidth = MediaQuery.of(context).size.width;
     final screenHeight = MediaQuery.of(context).size.height;
     final BlockUserController controller =
-        Get.put(BlockUserController()); // Instantiate the controller
+    Get.put(BlockUserController()); // Instantiate the controller
     return Padding(
       padding: EdgeInsets.all(screenWidth * 0.08),
       child: Column(
@@ -107,8 +108,8 @@ class ConfirmBlockReportBottomSheet extends StatelessWidget {
 
                   Get.delete<BlockUserController>();
                   Get.delete<CurrentUserController>();
-                 await Get.put(CurrentUserController()).fetchUserDataUid(context);
-                 Get.put(ChatController(context));
+                  await Get.put(CurrentUserController()).fetchUserDataUid(context);
+                  Get.put(ChatController(context));
                   //
                   // print("888888888888888888888888BLaCKKK");
 

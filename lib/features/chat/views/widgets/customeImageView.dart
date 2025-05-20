@@ -15,7 +15,7 @@ class CustomeImageview extends StatelessWidget {
       backgroundColor: Colors.grey[200],
       child: CachedNetworkImage(
         imageUrl:
-            imageUrl.isNotEmpty ? imageUrl : 'https://via.placeholder.com/150',
+        imageUrl.isNotEmpty ? imageUrl : 'https://via.placeholder.com/150',
         placeholder: (context, url) => Shimmer.fromColors(
           baseColor: Colors.grey[300]!,
           highlightColor: Colors.grey[100]!,

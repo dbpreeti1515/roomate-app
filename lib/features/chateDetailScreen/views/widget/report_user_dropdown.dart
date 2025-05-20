@@ -143,12 +143,12 @@ class ReportUserDropdown extends StatelessWidget {
                     ),
                   );
                 }//
-                : (){  reportController.reasonText.value.isNotEmpty;
+                    : (){  reportController.reasonText.value.isNotEmpty;
                   // var bool = (reportController.selectedReason.value.isNotEmpty &&
                   //   (reportController.selectedReason.value != "Other" ||
                   //       reportController.reasonText.value.isNotEmpty));
                   //    print("___________________________ $bool");
-                  },
+                },
                 style: ElevatedButton.styleFrom(
                   minimumSize: Size(double.infinity, screenHeight * 0.07),
                   backgroundColor: (reportController.selectedReason.value.isNotEmpty &&
