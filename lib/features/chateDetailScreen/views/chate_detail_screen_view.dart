@@ -493,6 +493,7 @@ class _ChateDetailScreenViewState extends State<ChateDetailScreenView> {
                                   text: message.message,
                                   color: isSent ? Colors.black : Colors.black,
                                   fontSize: width * 0.041,
+                                  maxLines: 1001,
                                   fontWeight: FontWeight.w500,
                                   textAlign: TextAlign.start,
                                 ),
@@ -1253,7 +1254,7 @@ class _ChateDetailScreenViewState extends State<ChateDetailScreenView> {
                                     if (controller.textController.value.text
                                         .trim()
                                         .isNotEmpty) {
-                                      // print("---------${widget.overallModel.fcm_token}");
+                                      print("--------end user - -${widget.overallModel.userData.userId}");
                                       controller.sendMessage(
                                           widget.overallModel.fcm_token ??
                                               [],

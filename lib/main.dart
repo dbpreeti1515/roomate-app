@@ -23,8 +23,8 @@ final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
 Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
   await Firebase.initializeApp();
   final notificationService = NotificationService();
-  notificationService.initialize();
-  notificationService.showNotification(message.data);
+  await notificationService.initialize();
+  await notificationService.showNotification(message.data);
   notificationService.getToken();
   print("FCM Token: ${notificationService.getToken()}");
   print("Background Message: ${message.data}");

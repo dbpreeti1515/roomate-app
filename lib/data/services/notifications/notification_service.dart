@@ -16,7 +16,7 @@ class NotificationService {
   bool isNotificationAlreadyShown = false;
   Future<void> initialize() async {
     print("[DEBUG] Initializing Firebase...");
-    await Firebase.initializeApp();
+    // await Firebase.initializeApp();
     print("[DEBUG] Firebase initialized.");
     print("[DEBUG] Requesting notification permissions...");
     await _requestPermission();
@@ -81,7 +81,7 @@ class NotificationService {
   }
 
   void setupForegroundNotificationHandler() {
-    FirebaseMessaging.onMessage.listen((RemoteMessage message) {
+    FirebaseMessaging.onMessage.listen((RemoteMessage message) async {
       print("[DEBUG] Foreground notification received: ${message.data}");
       // Only show manual notification if the message does NOT already have a "notification" payload
 
@@ -89,7 +89,7 @@ class NotificationService {
       AndroidNotification? android = message.notification?.android;
 
       if (notification != null && android != null) {
-        showNotification(
+        await showNotification(
             {"title": notification.title, "body": notification.body});
       } else {
         print(
@@ -111,6 +111,11 @@ class NotificationService {
   Future<void> showNotification(Map<String, dynamic> message) async {
     print("[DEBUG] New Notification Received: $message");
 
+    if(
+      message['title'] == null || message['body'] == null) {
+      print("[DEBUG] -------- Notification title or body is null, skipping notification.");
+      return;
+    }
     String messageTitle = message['title'] ?? 'No Title';
     String messageContent = message['body'] ?? 'No Content';
 
@@ -181,32 +186,76 @@ class NotificationService {
   }
 
   /// Comment to commit
-  Future<void> sendPushNotification(
-      String token, String title, String body) async {
+  // Future<void> sendPushNotification(
+  //     String token, String title, String body) async {
+  //   String toke = await getToken();
+  //   // print("$token = $toke-----------------------------------");
+  //   Uri url = Uri.parse(
+  //       "https://us-central1-roomease-c67ab.cloudfunctions.net/sendNotification"); // :white_check_mark: Updated URL
+  //   Map<String, dynamic> notificationData = {
+  //     "token": token,
+  //     "title": title,
+  //     "body": body,
+  //   };
+  //   try {
+  //     var response = await http.post(
+  //       url,
+  //       headers: {"Content-Type": "application/json"},
+  //       body: jsonEncode(notificationData),
+  //     );
+  //     if (response.statusCode == 200) {
+  //       print(":white_check_mark: Push notification sent successfully!");
+  //     } else {
+  //       //
+  //       print(
+  //           ":x: Failed to send push notification 88888: ${response.body} ${response.statusCode} ${response.reasonPhrase}");
+  //     }
+  //   } catch (e) {
+  //     print(":x: Error sending push notification: $e");
+  //   }
+  // }
+
+  Future<void> sendPushNotification(String token, String title, String body) async {
     String toke = await getToken();
-    // print("$token = $toke-----------------------------------");
+    // print("Sending notification:");
+    // print("Token passed: $token");
+    // print("Device token: $toke");
+    // print("Title: $title");
+    // print("Body: $body");
+
+    if(title.isEmpty || body.isEmpty) {
+      print("❌ Title or body is empty. Notification not sent.");
+      return;
+    }
     Uri url = Uri.parse(
-        "https://us-central1-roomease-c67ab.cloudfunctions.net/sendNotification"); // :white_check_mark: Updated URL
+        "https://us-central1-roomease-c67ab.cloudfunctions.net/sendNotification"); // Updated URL
+
     Map<String, dynamic> notificationData = {
       "token": token,
       "title": title,
       "body": body,
     };
+
     try {
       var response = await http.post(
         url,
         headers: {"Content-Type": "application/json"},
         body: jsonEncode(notificationData),
       );
+
+      print("Response status code: ${response.statusCode}");
+      print("Response body: ${response.body}");
+
       if (response.statusCode == 200) {
-        print(":white_check_mark: Push notification sent successfully!");
+        print("✅ Push notification sent successfully!");
       } else {
-        //
-        print(
-            ":x: Failed to send push notification: ${response.body} ${response.statusCode} ${response.reasonPhrase}");
+        print("❌ Failed to send push notification:---");
+        print("Status: ${response.statusCode} ${response.reasonPhrase}");
+        print("Response body: ${response.body}");
       }
-    } catch (e) {
-      print(":x: Error sending push notification: $e");
+    } catch (e,s) {
+      print("❌ Error sending push notification: $e");
     }
   }
+
 }

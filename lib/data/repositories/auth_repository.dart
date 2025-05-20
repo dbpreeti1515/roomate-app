@@ -391,6 +391,8 @@ class AuthRepository extends GetxController {
       // Set loading state to true
       controller.isLoadingGmail.value = true;
 
+      await _auth.signOut();
+      await GoogleSignIn().signOut();
       // Trigger the Google sign-in process
       final GoogleSignInAccount? googleUser = await GoogleSignIn().signIn();
 

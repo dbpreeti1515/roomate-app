@@ -41,7 +41,9 @@ class NewConnectionsSection extends GetView<ChatController> {
           SizedBox(height: height * 0.02),
           Expanded(
             child: Obx(
+
                   () {
+                    print("--------controller.newConnectionList.length=---${controller.newConnectionList.length}");
                 if(controller.isLoading.value){
                   return Center(child: CircularProgressIndicator());
                 }
