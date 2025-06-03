@@ -291,11 +291,15 @@ class ChateDetailScreenController extends GetxController {
 
     // SharedPreferences prefs = await SharedPreferences.getInstance();
 
-    // print("-----------------------isMessageNotificationEnabled = $isMessageNotifAllowed ");
-
+    // print("-----------------------isMessageNotificationEnabled = $isMessageNotifAllowed ")
     for(String  e in tokens) {
       if(myName.value != '' && isMessageNotifAllowed ){
-        print("-----------------------tt = $e, myName = $myName");//
+
+        var currentUserController =  Get.put(CurrentUserController());
+       // var token = currentUserController.currentUserData.value?.fcm_token?.last ?? "";
+       // var uid = currentUserController.currentUserData.value?.userData?.userId ?? "";
+        print("-----------------------tt = ${e}");//
+
         NotificationService().sendPushNotification(e, myName.value, message.length > 30 ? message.substring(0, 30)  : message);
       }
     }

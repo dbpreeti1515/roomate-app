@@ -177,6 +177,8 @@ print(hobbiesList);
           // print("--------------------------------------------");
 
           OverallModel parsedLikedProfile = OverallModel.fromJson(jsonEncodableData);
+
+          if(parsedLikedProfile.deactivate ?? false){return null;}
           return parsedLikedProfile;
         }
 

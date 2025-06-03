@@ -153,7 +153,7 @@ class _ProfileCardState extends State<ProfileCard>
           : InkWell(
 
               onTap: () {
-                // log("-------------ON TAPPPP : ${exploreController.isProfileLoadRequired.value}");
+                log("-------------ON TAPPPP : ${widget.user.userData.userId}");
                 context.pushNamed(
                   RouteConstants.flat_personal_profile_screen,
                   extra: {
@@ -310,7 +310,7 @@ class _ProfileCardState extends State<ProfileCard>
                               Text(
                                 widget.user.hasFlat == null
                                     ? 'Detail : Unavailable'
-                                    : widget.user.hasFlat!
+                                    : widget.user.hasFlat! && widget.user.listYourFlat != null
                                         ? "${widget.user.listYourFlat?.flatType} , ${widget.user.listYourFlat?.rentPerPerson} / month"
                                         : 'No Flat Available',
                                 style: theme.textTheme.bodyMedium?.copyWith(

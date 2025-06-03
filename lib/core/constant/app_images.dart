@@ -12,6 +12,7 @@ class AppImage {
   static String fanCeiling2 = '$basePath/fan_ceiling2.png';
   static String fanCeiling3 = '$basePath/fan_ceiling3.png';
   static String cross = '$basePath/cross.png';
+  static String roomease = '$basePath/roomease.png';
 
 
   //hobbies

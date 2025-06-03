@@ -29,6 +29,7 @@ class SignupContactController extends GetxController {
       contactError.value = '';
     }
   }
+
   // void validateContactNumber() {
   //   String contactNumber = contactController.text.trim();
   //
@@ -45,11 +46,12 @@ class SignupContactController extends GetxController {
   // }
 
   // Method to send OTP
-  Future<void> sendOtp(
-      {required BuildContext context, bool skipUserCheck = false}) async
-  {
+
+  Future<void> sendOtp({
+    required BuildContext context,
+    bool skipUserCheck = false,
+  }) async {
     String contactNumber = '+91${contactController.text.trim()}';
-    // String contactNumber = contactController.text.trim();
 
     if (contactNumber.isEmpty || contactError.value.isNotEmpty) {
       contactError.value = "Enter a valid contact number.";
@@ -77,7 +79,8 @@ class SignupContactController extends GetxController {
       await _auth.verifyPhoneNumber(
         phoneNumber: contactNumber,
         verificationCompleted: (PhoneAuthCredential credential) async {
-          await _auth.signInWithCredential(credential);
+          // await _auth.signInWithCredential(credential);
+          print("--------auto verification off intentionally....");
         },
         verificationFailed: (FirebaseAuthException e) {
           isLoading.value = false;
@@ -104,8 +107,7 @@ class SignupContactController extends GetxController {
 
   // Method to send OTP
   Future<void> sendOtpFromLogin(
-      {required BuildContext context, bool skipUserCheck = false}) async
-  {
+      {required BuildContext context, bool skipUserCheck = false}) async {
     String contactNumber = contactController.text.trim();
 
     if (contactNumber.isEmpty || contactError.value.isNotEmpty) {
@@ -162,30 +164,28 @@ class SignupContactController extends GetxController {
   // Method to verify OTP and create user in Firestore
   Future<void> verifyOtpAndSignUp(
       {required BuildContext context,
-      required String otp,
-      required bool alreadyExist}) async
-  {
+        required String otp,
+        required bool alreadyExist}) async {
     if (otp.isEmpty) {
       contactError.value = "Enter the OTP.";
       return;
     }
 
     isLoading.value = true;
-    var otpController2 =  Get.put(OtpController());
+    var otpController2 = Get.put(OtpController());
     try {
-      otpController2.showResendButton.value  = false;
+      otpController2.showResendButton.value = false;
       PhoneAuthCredential credential = PhoneAuthProvider.credential(
         verificationId: verificationId.value,
         smsCode: otp,
       );
 
       UserCredential userCredential =
-          await _auth.signInWithCredential(credential);
+      await _auth.signInWithCredential(credential);
 
       // Fetch the user's UID and contact number
       String userId = userCredential.user!.uid;
       // int? contactNumber = int.tryParse(contactController.text.trim());
-
       int? contactNumber = int.tryParse('91${contactController.text.trim()}');
 
       // if (contactNumber == null) {
@@ -201,15 +201,15 @@ class SignupContactController extends GetxController {
           'user_id': userId,
           'address': 'Unknown Address',
           'email': 'unknown@gmail.com',
-          'name': 'Unknown Name',
+          'name': 'Unknown',
           'user_image':
-              'https://st3.depositphotos.com/6672868/13701/v/450/depositphotos_137014128-stock-illustration-user-profile-icon.jpg',
+          'https://st3.depositphotos.com/6672868/13701/v/450/depositphotos_137014128-stock-illustration-user-profile-icon.jpg',
           'created_at': DateTime.now().toIso8601String(),
         },
         'isRegistered': false,
         'status': true,
-        'isAppleRegistered': false,
         'deactivate': false,
+        'isAppleRegistered': false,
       }, SetOptions(merge: true));
       isLoading.value = false;
       if (alreadyExist) {
@@ -220,34 +220,34 @@ class SignupContactController extends GetxController {
     } catch (e) {
       isLoading.value = false;
       contactError.value = "Invalid OTP or sign-up failed. $e";
-      _showSnackbar(context: context, message: "Invalid OTP or sign-up failed.");//
+      _showSnackbar(
+          context: context, message: "Invalid OTP or sign-up failed."); //
 
-      otpController2.showResendButton.value  = true;
+      otpController2.showResendButton.value = true;
       otpController2.startTimer();
     }
   }
 
   Future<void> verifyOtpAndSignIn(
       {required BuildContext context,
-      required String otp,
-      required bool alreadyExist}) async
-  {
+        required String otp,
+        required bool alreadyExist}) async {
     if (otp.isEmpty) {
       contactError.value = "Enter the OTP.";
       return;
     }
 
     isLoading.value = true;
-    var otpController2 =  Get.put(OtpUserExistController());
+    var otpController2 = Get.put(OtpUserExistController());
     try {
-      otpController2.showResendButton.value  = false;
+      otpController2.showResendButton.value = false;
       PhoneAuthCredential credential = PhoneAuthProvider.credential(
         verificationId: verificationId.value,
         smsCode: otp,
       );
 
       UserCredential userCredential =
-          await _auth.signInWithCredential(credential);
+      await _auth.signInWithCredential(credential);
 
       // Fetch the user's UID and contact number
       String userId = userCredential.user!.uid;
@@ -268,12 +268,14 @@ class SignupContactController extends GetxController {
           'email': 'unknown@gmail.com',
           'name': 'Unknown',
           'user_image':
-              'https://st3.depositphotos.com/6672868/13701/v/450/depositphotos_137014128-stock-illustration-user-profile-icon.jpg',
+          'https://st3.depositphotos.com/6672868/13701/v/450/depositphotos_137014128-stock-illustration-user-profile-icon.jpg',
           'created_at': DateTime.now().toIso8601String(),
         },
         'isRegistered': false,
         'status': true,
+        'isAppleRegistered': false,
       }, SetOptions(merge: true));
+
       isLoading.value = false;
       if (alreadyExist) {
         context.goNamed(RouteConstants.custom_bottom_bar);
@@ -283,14 +285,12 @@ class SignupContactController extends GetxController {
     } catch (e) {
       isLoading.value = false;
       contactError.value = "Invalid OTP or sign-up failed. $e";
-      _showSnackbar(context: context, message: "Invalid OTP or sign-up failed.");//
+      _showSnackbar(
+          context: context, message: "Invalid OTP or sign-up failed."); //
 
-      otpController2.showResendButton.value  = true;
+      otpController2.showResendButton.value = true;
       otpController2.startTimer();
-    }
-    finally{
-
-    }
+    } finally {}
   }
 
   @override
@@ -311,11 +311,11 @@ class SignupContactController extends GetxController {
   void _showSnackbar({required String message, required BuildContext context}) {
     context != null
         ? ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text(message),
-              backgroundColor: Colors.red,
-            ),
-          )
+      SnackBar(
+        content: Text(message),
+        backgroundColor: Colors.red,
+      ),
+    )
         : null;
   }
 }

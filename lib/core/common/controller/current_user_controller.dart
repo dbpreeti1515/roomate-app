@@ -21,7 +21,7 @@ class CurrentUserController extends GetxController {
   RxList<Map<String, dynamic>> recentlyViewedProfiles = <Map<String, dynamic>>[].obs;
   RxBool isLoading = true.obs;
   var isInstagramVerified = false.obs;
-
+  RxBool isCurrentUserNull = false.obs;
   RxBool isFullDataFetchRqd = false.obs;
   RxInt rangeFactor = 2.obs;
 
@@ -37,6 +37,7 @@ class CurrentUserController extends GetxController {
     // await printJson(context);
 
     try {
+      isCurrentUserNull.value = false;
       isLoading.value = true;
 
       User? currentUser = FirebaseAuth.instance.currentUser;
@@ -109,6 +110,7 @@ class CurrentUserController extends GetxController {
 
     } catch (e,s) {
       log("Error fetching user data: $e $s");
+      isCurrentUserNull.value = true;
     } finally {
       isLoading.value = false;
     }

@@ -5,6 +5,7 @@ import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_state_manager/src/simple/get_controllers.dart';
 import 'package:roomate/core/common/common_method.dart';
+import 'package:roomate/features/sign_in/view/controller/signin_controller.dart';
 
 import '../../../signup_contact/controller/signup_contact_controller.dart';
 
@@ -20,11 +21,12 @@ class OtpUserExistController extends GetxController {
   var isVerifing = false.obs;
   var remainingTime = 30.obs; // Set countdown time (e.g., 30 seconds)
   Timer? _timer;
-
+  SigninController signinController = Get.put(SigninController());
 
   @override
   void onInit() {
     super.onInit();
+
     focusNodes[0].requestFocus(); // Initial focus on the first text field
     startTimer(); // Start countdown when the screen loads
   }

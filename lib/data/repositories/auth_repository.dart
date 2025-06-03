@@ -259,7 +259,8 @@ class AuthRepository extends GetxController {
   //   }
   // }
 
-  Future<UserCredential?> signInWIthGoogle( GoRouter router, BuildContext context) async {
+  Future<UserCredential?> signInWIthGoogle(
+      GoRouter router, BuildContext context) async {
     try {
       // Trigger the Google sign-in process
       print(1);
@@ -267,8 +268,7 @@ class AuthRepository extends GetxController {
 
       if (googleUser == null) {
         // The user canceled the sign-in
-        SignupController.showSnackBar(
-            context, "Registration/Login Failed",
+        SignupController.showSnackBar(context, "Registration/Login Failed",
             isError: true);
 
         SnackBar(
@@ -315,6 +315,7 @@ class AuthRepository extends GetxController {
               // Store the new device token if it doesn't exist
               await _db.collection("Users").doc(user.uid).update({
                 'device_token': FieldValue.arrayUnion([deviceToken]),
+                'isAppleRegistered': false,
               });
             }
 
@@ -339,7 +340,6 @@ class AuthRepository extends GetxController {
           final newUser = UserModal(
             status: true,
             isRegistered: false,
-            isAppleRegistered: false,
             userData: UserData(
               userId: userCredential.user!.uid.toString(),
               name: user.displayName ?? '',
@@ -349,7 +349,7 @@ class AuthRepository extends GetxController {
               address: '',
               createdAt: DateTime.now(),
             ),
-            deviceToken: <String>[], deactivate: false,
+            deviceToken: <String>[],
           );
 
           await _db
@@ -382,18 +382,25 @@ class AuthRepository extends GetxController {
     return null;
   }
 
-  Future<UserCredential?> signInWIthGoogleUserExistOrNot(GoRouter router, BuildContext context) async {
+  Future<UserCredential?> signInWIthGoogleUserExistOrNot(
+      BuildContext context) async {
     final SigninController controller = Get.put(SigninController());
     try {
+
       // Set loading state to true
       controller.isLoadingGmail.value = true;
+
+      print("-------------Logout first");
+      await _googleSignIn.signOut();
+      await _auth.signOut();
 
       // Trigger the Google sign-in process
       final GoogleSignInAccount? googleUser = await GoogleSignIn().signIn();
 
       if (googleUser == null) {
         // The user canceled the sign-in
-        SignupController.showSnackBar(context, "Registration/Login Failed", isError: true);
+        SignupController.showSnackBar(context, "Registration/Login Failed",
+            isError: true);
 
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
@@ -408,7 +415,8 @@ class AuthRepository extends GetxController {
       }
 
       // Obtain the auth details from the request
-      final GoogleSignInAuthentication googleAuth = await googleUser.authentication;
+      final GoogleSignInAuthentication googleAuth =
+      await googleUser.authentication;
 
       // Create a new credential
       final OAuthCredential credential = GoogleAuthProvider.credential(
@@ -417,7 +425,8 @@ class AuthRepository extends GetxController {
       );
 
       // Sign in the user with the credential
-      final UserCredential userCredential = await _auth.signInWithCredential(credential);
+      final UserCredential userCredential =
+      await _auth.signInWithCredential(credential);
       final User? user = userCredential.user;
 
       if (user != null) {
@@ -433,6 +442,7 @@ class AuthRepository extends GetxController {
           userController.user.value = fetchedUser;
 
           List<dynamic> deviceTokens = userDoc['device_token'] ?? [];
+          bool isRegistered = userDoc['isRegistered'] ?? false;
           bool status = userDoc['status'] ?? true;
 
           controller.saveFCMToken(context: context);
@@ -444,7 +454,10 @@ class AuthRepository extends GetxController {
                 'device_token': FieldValue.arrayUnion([deviceToken]),
               });
             }
-
+            await _db.collection("Users").doc(user.uid).update({
+              'isAppleRegistered': false,
+              "deactivate": false,
+            });
             // Navigate to the home screen only on successful login
             // ScaffoldMessenger.of(context).showSnackBar(
             //   const SnackBar(
@@ -453,7 +466,8 @@ class AuthRepository extends GetxController {
             //   ),
             // );
 
-            router.goNamed(RouteConstants.custom_bottom_bar);
+            isRegistered ?
+            context.goNamed(RouteConstants.custom_bottom_bar) : context.goNamed(RouteConstants.tell_us_about_ur_screen);
             return userCredential;
           } else {
             // Handle account blocked scenario
@@ -478,12 +492,12 @@ class AuthRepository extends GetxController {
             ),
             deviceToken: deviceToken != null ? [deviceToken] : [],
             isRegistered: false,
-            deactivate: false,
-            isAppleRegistered: false,
-
           );
 
-          await _db.collection("Users").doc(newUser.userData.userId).set(newUser.toJson());
+          await _db
+              .collection("Users")
+              .doc(newUser.userData.userId)
+              .set(newUser.toJson());
 
           // Navigate to tell us about yourself screen
           // SignupController.showSnackBar(
@@ -496,14 +510,18 @@ class AuthRepository extends GetxController {
       }
     } on FirebaseAuthException catch (e) {
       // Handle FirebaseAuth-specific exceptions
-      SignupController.showSnackBar(context, 'Authentication error: ${e.message}', isError: true);
+      SignupController.showSnackBar(
+          context, 'Authentication error: ${e.message}',
+          isError: true);
     } on FirebaseException catch (e) {
       // Handle Firestore-specific exceptions
-      SignupController.showSnackBar(context, 'Firestore error: ${e.message}', isError: true);
+      SignupController.showSnackBar(context, 'Firestore error: ${e.message}',
+          isError: true);
     } catch (e, stackTrace) {
       // Handle any other generic errors
       print('google sign-in error: $e and $stackTrace');
-      SignupController.showSnackBar(context, 'An error occurred: $e', isError: true);
+      SignupController.showSnackBar(context, 'An error occurred: $e',
+          isError: true);
     } finally {
       // Set loading state to false
       controller.isLoadingGmail.value = false;
@@ -513,8 +531,129 @@ class AuthRepository extends GetxController {
     return null;
   }
 
+  // -- Apple Login
+  // Future<UserCredential?> signInWIthApple(BuildContext context) async {
+  //   final SigninController controller = Get.put(SigninController());
+  //   try {
+  //     controller.isLoadingApple.value = true;
+  //     final appleCredential = await SignInWithApple.getAppleIDCredential(
+  //       scopes: [
+  //         AppleIDAuthorizationScopes.email,
+  //         AppleIDAuthorizationScopes.fullName,
+  //       ],
+  //     );
+  //     //  print("----------------apple name : ${appleCredential.givenName} -------apple email : ${appleCredential.email} -----------${appleCredential.authorizationCode}${appleCredential.identityToken}${appleCredential.familyName}------");
+  //     // AppleNameEmailController appleNameEmailController = Get.put(AppleNameEmailController());
+  //     // appleNameEmailController.name.value = appleCredential.givenName ?? "";
+  //     // appleNameEmailController.email.value = appleCredential.email ?? "";
+  //
+  //     final oauthCredential = OAuthProvider("apple.com").credential(
+  //       idToken: appleCredential.identityToken,
+  //       accessToken: appleCredential.authorizationCode,
+  //     );
+  //
+  //     // Sign in to Firebase
+  //     final userCredential =
+  //     await FirebaseAuth.instance.signInWithCredential(oauthCredential);
+  //
+  //     final User? user = userCredential.user;
+  //
+  //     print(
+  //         'User Details --------${user?.email} and ${user?.displayName} , ${user?.phoneNumber} , ${user?.uid}');
+  //
+  //     if (user != null) {
+  //       // Fetch the FCM device token
+  //       String? deviceToken = await FirebaseMessaging.instance.getToken();
+  //
+  //       // Check if the user exists in Firestore
+  //       final userDoc = await _db.collection("Users").doc(user.uid).get();
+  //
+  //       if (userDoc.exists) {
+  //         // User exists in Firestore, fetch the user data and update token
+  //         UserModal fetchedUser = await userRepository.fetchUserDetails();
+  //         userController.user.value = fetchedUser;
+  //
+  //
+  //
+  //         // List<dynamic> deviceTokens = userDoc['device_token'] ?? [];
+  //         bool isRegistered = userDoc['isRegistered'] ?? false;
+  //
+  //         controller.saveFCMToken(context: context);
+  //
+  //         // if (isRegistered == true) {
+  //         //   if (deviceToken != null && !deviceTokens.contains(deviceToken)) {
+  //         //     // Store the new device token if it doesn't exist
+  //         //     await _db.collection("Users").doc(user.uid).update({
+  //         //       'device_token': FieldValue.arrayUnion([deviceToken]),
+  //         //     });
+  //         //   }
+  //         //
+  //         //   context.goNamed(RouteConstants.apple_name_email_screen);
+  //         //   return userCredential;
+  //         // } else if (isRegistered == false) {
+  //         //   context.goNamed(RouteConstants.tell_us_about_ur_screen);
+  //         // }
+  //         // else {
+  //         //   // Handle account blocked scenario
+  //         //   SignupController.showSnackBar(
+  //         //     context,
+  //         //     'Please Create an account...',
+  //         //     isError: true,
+  //         //   );
+  //         // }
+  //
+  //
+  //         if (userDoc.exists) {
+  //           isRegistered
+  //               ? context.goNamed(RouteConstants.custom_bottom_bar)
+  //               : context.goNamed(RouteConstants.tell_us_about_ur_screen);
+  //         }
+  //
+  //       } else {
+  //         // If the user does not exist in Firestore, add new user data to Firestore
+  //         final newUser = UserModal(
+  //           status: true,
+  //           userData: UserData(
+  //             userId: userCredential.user!.uid.toString(),
+  //             name: user.displayName ?? '',
+  //             email: user.email ?? '',
+  //             phone: 0,
+  //             userImage: user.photoURL ?? '',
+  //             address: '',
+  //             createdAt: DateTime.now(),
+  //           ),
+  //           deviceToken: deviceToken != null ? [deviceToken] : [],
+  //           isRegistered: false,
+  //         );
+  //
+  //         final isAppleRegistered = {
+  //           'isAppleRegistered': true,
+  //         };
+  //         await _db
+  //             .collection("Users")
+  //             .doc(newUser.userData.userId)
+  //             .set(newUser.toJson(), );
+  //         await _db
+  //             .collection("Users")
+  //             .doc(newUser.userData.userId)
+  //             .set(isAppleRegistered, SetOptions(merge: true));
+  //
+  //
+  //         context.goNamed(RouteConstants.tell_us_about_ur_screen);
+  //       }
+  //     }
+  //   } catch (e, stackTrace) {
+  //     print('Apple sign-in error: ${e} and $stackTrace ');
+  //   } finally {
+  //     controller.isLoadingApple.value = false;
+  //   }
+  //
+  //   // Return null if the login process fails
+  //   return null;
+  // }
 
   // [LogoutUser] - valid for any authentication.
+
   Future<void> logout(BuildContext context) async {
     try {
       // Fetch the current user
@@ -540,9 +679,6 @@ class AuthRepository extends GetxController {
       // print(4);
       // Sign out from Google Sign-In if applicable
       await GoogleSignIn().signOut();
-      // print(5);
-      // Clear local storage (if needed)
-      // await AppLocalStorage.instance().clearAll();
 
       // Sign out from Firebase Auth
       await FirebaseAuth.instance.signOut();
@@ -557,11 +693,11 @@ class AuthRepository extends GetxController {
           isError: false,
         );
       } else {
+        _showSnackbar(
+            message: 'Navigation context is not valid.', context: context);
         debugPrint("Navigation context is not valid.");
-
       }
 
-      print(7);
       // Navigate to the sign-in screen
     } on FirebaseAuthException catch (e) {
       throw AppFirebaseAuthException(e.code).message;
@@ -571,9 +707,23 @@ class AuthRepository extends GetxController {
       throw const FormatExceptionHandler();
     } on PlatformException catch (e) {
       throw PlatformExceptionHandler(e.code).message;
-    } catch (e) {
+    } catch (e, s) {
+      _showSnackbar(message: 'An unknown error occurred: $e', context: context);
+      print("Logout Error:  $e and $s");
       throw 'An unknown error occurred: $e';
     }
+  }
+
+  // Method to show Snackbar
+  void _showSnackbar({required String message, required BuildContext context}) {
+    context != null
+        ? ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(message),
+        backgroundColor: Colors.red,
+      ),
+    )
+        : null;
   }
 
   Future<void> logoutFromVerifyScreen() async {
